@@ -84,3 +84,7 @@ analystgym/backend/app/src/main/resources/static/
 !output/M05/ARCH-MICROSERVICES/**
 !output/M05/ARCH-REVERSE-PROXY/
 !output/M05/ARCH-REVERSE-PROXY/**
+
+!output/M06/
+!output/M06/INT-BASICS/
+!output/M06/INT-BASICS/**

@@ -1,0 +1,12 @@
+{
+  "module": "M06",
+  "section": "M06-S02",
+  "topic": {
+    "id": "INT-REST",
+    "slug": "rest",
+    "title": "REST",
+    "order": 1,
+    "course_order": 37,
+    "passport": "course/modules/M06-integrations/sections/S02-sync-api/topics/rest.yaml"
+  }
+}

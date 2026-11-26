@@ -1,0 +1,12 @@
+{
+  "module": "M05",
+  "section": "M05-S05",
+  "topic": {
+    "id": "SEC-AUTHENTICATION",
+    "slug": "authentication",
+    "title": "Аутентификация",
+    "order": 1,
+    "course_order": 34,
+    "passport": "course/modules/M05-architecture/sections/S05-access-security/topics/authentication.yaml"
+  }
+}

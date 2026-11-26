@@ -1,12 +1,12 @@
 # Course Progress
 
-Готово: 33 / 98 тем.
+Готово: 38 / 98 тем.
 
 Последняя готовая тема:
-33. ARCH-ASYNC
+38. INT-SOAP
 
 Следующая:
-34. SEC-AUTHENTICATION
+39. INT-MQ
 
 Открытые GAP:
 - см. course/gap-registry.yaml

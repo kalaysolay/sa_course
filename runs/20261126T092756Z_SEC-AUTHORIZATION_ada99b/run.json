@@ -1,0 +1,27 @@
+{
+  "runId": "20261126T092756Z_SEC-AUTHORIZATION_ada99b",
+  "topicId": "SEC-AUTHORIZATION",
+  "status": "COMPLETED",
+  "startedAt": "2026-11-26T09:27:56.323Z",
+  "updatedAt": "2026-11-26T09:33:48.530Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

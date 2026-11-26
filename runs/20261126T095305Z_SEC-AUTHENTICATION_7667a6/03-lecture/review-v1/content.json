@@ -1,0 +1,7 @@
+{
+  "reviewer": "content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Различены факторы, локальная и корпоративная сессии, назначение ID token и access token. Ответы 401 и 403 привязаны к конкретному контракту. Все четыре цели объяснены на примерах Compliance.",
+  "issues": []
+}

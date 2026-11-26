@@ -1,0 +1,10 @@
+{"ts":"2026-11-26T09:53:05.541Z","event":"RUN_CREATED","topicId":"SEC-AUTHENTICATION"}
+{"ts":"2026-11-26T09:53:05.546Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-11-26T09:53:05.552Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-11-26T09:53:05.560Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-11-26T09:53:05.561Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-11-26T09:53:05.570Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-11-26T09:53:05.571Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-11-26T10:00:02.548Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-11-26T10:00:02.552Z","event":"CODEX_RUN_FINALIZED","output":"output/M05/SEC-AUTHENTICATION/","metrics":{"measuredAt":"2026-11-26T10:00:02.542Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":48849,"producedCodexOutputChars":47731,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-11-26T10:00:02.553Z","event":"STATE_CHANGED","status":"COMPLETED"}

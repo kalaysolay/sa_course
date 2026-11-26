@@ -1,0 +1,29 @@
+{
+  "topicId": "INT-BASICS",
+  "runId": "20261126T121743Z_INT-BASICS_0dc6da",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO-1",
+    "LO-2",
+    "LO-3",
+    "LO-4"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [
+    "project/compliance/system-analysis/integration-overview.md"
+  ],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

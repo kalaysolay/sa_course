@@ -1,0 +1,11 @@
+{
+  "topicId": "INT-BASICS",
+  "changes": [
+    {
+      "artifact": "project/compliance/system-analysis/integration-overview.md",
+      "operation": "create",
+      "scope": "canonical",
+      "tracker": "Документация!A19:H19"
+    }
+  ]
+}

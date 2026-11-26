@@ -1,22 +1,22 @@
 {
   "course_id": "system-analysis",
-  "updated_at": "2026-11-11T18:07:48.365Z",
+  "updated_at": "2026-11-26T15:06:22.351Z",
   "summary": {
     "total_topics": 98,
-    "completed": 33,
+    "completed": 38,
     "in_progress": 0,
     "blocked": 0,
-    "needs_revision": 13,
+    "needs_revision": 8,
     "planned": 52
   },
   "last_completed": {
-    "topic_id": "ARCH-ASYNC",
-    "course_order": 33,
-    "run_id": "20261111T111226Z_ARCH-ASYNC_ba0a02"
+    "topic_id": "INT-SOAP",
+    "course_order": 38,
+    "run_id": "20261126T150111Z_INT-SOAP_c11ffb"
   },
   "next_candidate": {
-    "topic_id": "SEC-AUTHENTICATION",
-    "course_order": 34
+    "topic_id": "INT-MQ",
+    "course_order": 39
   },
   "topics": {
     "PROF-ANALYST-TYPES": {
@@ -320,51 +320,56 @@
       "course_order": 34,
       "module_id": "M05",
       "title": "Аутентификация",
-      "status": "needs_revision",
-      "output": null,
+      "status": "completed",
+      "output": "output/M05/SEC-AUTHENTICATION/",
       "previous_run_id": "20260814T205625Z_SEC-AUTHENTICATION_9009e6",
       "previous_output": "output/M06/INT-REST/",
-      "note": "Физический пакет отсутствует: ранее тема собиралась в общий пакет output/M06/INT-REST/, которого тоже нет в output/. Требуется пересборка."
+      "note": "Самостоятельный пакет урока пересобран и проверен. GAP-0004 закрыт.",
+      "run_id": "20261126T095305Z_SEC-AUTHENTICATION_7667a6"
     },
     "SEC-AUTHORIZATION": {
       "course_order": 35,
       "module_id": "M05",
       "title": "Авторизация",
-      "status": "needs_revision",
-      "output": null,
+      "status": "completed",
+      "output": "output/M05/SEC-AUTHORIZATION/",
       "previous_run_id": "20260814T205625Z_SEC-AUTHORIZATION_9d87a1",
       "previous_output": "output/M06/INT-REST/",
-      "note": "Физический пакет отсутствует: ранее тема собиралась в общий пакет output/M06/INT-REST/, которого тоже нет в output/. Требуется пересборка."
+      "note": "Урок пересобран отдельным пакетом. Лекция и практика используют учебную матрицу прав Compliance.",
+      "run_id": "20261126T092756Z_SEC-AUTHORIZATION_ada99b"
     },
     "INT-BASICS": {
       "course_order": 36,
       "module_id": "M06",
       "title": "Способы интеграции систем",
-      "status": "needs_revision",
-      "output": null,
+      "status": "completed",
+      "output": "output/M06/INT-BASICS/",
       "previous_run_id": "20260814T212909Z_INT-BASICS_4d7bc1",
       "previous_output": "output/M06/INT-BASICS/",
-      "note": "Lesson package отсутствует в output/: тема помечена completed, но физического пакета нет. Требуется пересборка с нуля."
+      "note": "Пакет пересобран. Подготовлены лекция, практика и начальный интеграционный обзор Compliance.",
+      "run_id": "20261126T121743Z_INT-BASICS_0dc6da"
     },
     "INT-REST": {
       "course_order": 37,
       "module_id": "M06",
       "title": "REST",
-      "status": "needs_revision",
-      "output": null,
+      "status": "completed",
+      "output": "output/M06/INT-REST/",
       "previous_run_id": "20260815T053035Z_INT-REST_075b32",
       "previous_output": "output/M06/INT-REST/",
-      "note": "Lesson package отсутствует в output/: тема помечена completed, но физического пакета нет. Требуется пересборка с нуля."
+      "note": "Пакет пересобран. Лекция и практика разбирают учебный REST-контракт Compliance, включая потерю ответа и безопасный повтор. GAP-0007 закрыт.",
+      "run_id": "20261126T141029Z_INT-REST_294400"
     },
     "INT-SOAP": {
       "course_order": 38,
       "module_id": "M06",
       "title": "SOAP",
-      "status": "needs_revision",
-      "output": null,
+      "status": "completed",
+      "output": "output/M06/INT-SOAP/",
       "previous_run_id": "20260818T051353Z_INT-SOAP_d599e9",
       "previous_output": "output/M06/INT-SOAP/",
-      "note": "Lesson package отсутствует в output/: тема помечена completed, но физического пакета нет. Требуется пересборка с нуля."
+      "note": "Пакет восстановлен. Лекция и практика разбирают SOAP, XSD и WSDL на примере проверки статуса сотрудника. GAP-0008 закрыт.",
+      "run_id": "20261126T150111Z_INT-SOAP_c11ffb"
     },
     "INT-MQ": {
       "course_order": 39,
