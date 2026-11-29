@@ -1,0 +1,261 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Браузерная проверка интерактивных уроков</title>
+<pre id="result">RUNNING</pre>
+<script>
+/* Только отдельный тестовый backend. Тест создаёт курс, файлы и релиз в его БД. */
+(async () => {
+  const output = document.getElementById('result');
+  const fixture = new URLSearchParams(location.hash.slice(1));
+  const passed = [];
+  const check = (ok, label) => { if (!ok) throw new Error(label); passed.push(label); };
+  const wait = async (condition, label) => {
+    const end = Date.now() + 20000;
+    while (!condition()) {
+      if (Date.now() > end) throw new Error(`Таймаут: ${label}. ${frame?.contentDocument?.querySelector('.course-editor-status')?.textContent || ''}`);
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+  };
+  let frame;
+  const doc = () => frame.contentDocument;
+  const find = selector => doc().querySelector(selector);
+  async function open(url, selector, width = 1200) {
+    frame?.remove();
+    frame = document.createElement('iframe');
+    frame.style.width = `${width}px`;
+    frame.style.height = '700px';
+    frame.src = url;
+    await new Promise(resolve => { frame.onload = resolve; document.body.append(frame); });
+    await frame.contentWindow.Api.ready;
+    await wait(() => find(selector), selector);
+  }
+  function set(control, value) {
+    control.value = value;
+    control.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+  }
+  const action = name => find(`[data-action="${name}"]`);
+  const click = text => [...doc().querySelectorAll('a,button')].find(item => item.textContent.trim() === text)?.click();
+  const assertFit = label => check(doc().documentElement.scrollWidth <= frame.clientWidth + 1, label);
+  async function add(kind) {
+    const row = [...doc().querySelectorAll('.course-add-block')].at(-1);
+    row.querySelector('select').value = kind;
+    row.querySelector('button').click();
+    await wait(() => find('[data-block]:last-of-type'), `добавить ${kind}`);
+    return [...doc().querySelectorAll('[data-block]')].at(-1);
+  }
+
+  try {
+    if (!fixture.get('email') || !fixture.get('password')) throw new Error('Укажите email и password отдельного методиста во фрагменте URL.');
+    history.replaceState(null, '', location.pathname);
+    await open('../courses.html', '#coursesHost');
+    if (frame.contentWindow.Api.user) await frame.contentWindow.Api.logout();
+    await frame.contentWindow.Api.login(fixture.get('email'), fixture.get('password'));
+    const title = 'Браузерный курс ' + crypto.randomUUID().slice(0, 8);
+    await open('../admin-courses.html?view=new', '[name=slug]');
+    set(find('[name=title]'), title);
+    set(find('[name=slug]'), 'browser-course-' + crypto.randomUUID());
+    set(find('[name=description]'), 'Проверка сохранения программы, содержимого и публикации.');
+    find('form').requestSubmit();
+    await wait(() => find('a[href*="view=module"]'), 'программа курса');
+    const id = new URLSearchParams(frame.contentWindow.location.search).get('id');
+    click('Добавить модуль');
+    await wait(() => find('[name=title]'), 'форма модуля');
+    set(find('[name=title]'), 'Основы');
+    find('form').requestSubmit();
+    await wait(() => find('a[href*="view=lesson"]'), 'модуль появился');
+    click('Добавить урок');
+    await wait(() => find('[name=durationMinutes]'), 'форма урока');
+    set(find('[name=title]'), 'Чтение документа');
+    set(find('[name=objective]'), 'Проверить порядок и медиа.');
+    find('[name=preview]').click();
+    find('form').requestSubmit();
+    await wait(() => [...doc().querySelectorAll('a')].some(link => link.textContent === 'Открыть документ'), 'урок появился');
+    click('Открыть документ');
+    await wait(() => action('insert'), 'редактор документа');
+    const lesson = new URLSearchParams(frame.contentWindow.location.search).get('lesson');
+    const text = await add('text');
+    set(text.querySelector('[name=source]'), '## Первая тема\n\n**Учебный текст**\n\n- Пункт');
+    const image = await add('image');
+    set(image.querySelector('[name=alt]'), 'Логотип AnalystGYM');
+    const bytes = await (await fetch('../assets/logo.png')).arrayBuffer();
+    const transfer = new frame.contentWindow.DataTransfer();
+    transfer.items.add(new frame.contentWindow.File([bytes], 'logo.png', { type: 'image/png' }));
+    image.querySelector('input[type=file]').files = transfer.files;
+    image.querySelector('[data-action=upload]').click();
+    await wait(() => find('.course-asset-current a'), 'файл принят API');
+    action('save-document').click();
+    await wait(() => find('.course-editor-status')?.textContent.includes('Сохранено'), 'сохранён документ');
+    action('preview').click();
+    await wait(() => find('[data-preview-document] strong'), 'открыт серверный предпросмотр');
+    check(find('[data-preview-document] strong').textContent === 'Учебный текст', 'Автор видит сохранённый снимок документа');
+    await open('../admin-courses.html?id=' + id + '&view=publish', '[data-action=preflight]');
+    action('preflight').click();
+    await wait(() => action('publish'), 'успешная проверка');
+    action('publish').click();
+    await wait(() => find('.course-editor-status')?.textContent.includes('Релиз опубликован'), 'публикация');
+    check(true, 'Отдельные запросы выполнили проверку и публикацию');
+    await frame.contentWindow.Api.logout();
+    await open('../courses.html', '.course-card');
+    check(doc().getElementById('coursesHost').textContent.includes(title), 'Гость видит курс в серверном каталоге');
+    await open(`../course.html?id=${id}&lesson=${lesson}`, '[data-document] strong', 360);
+    await wait(() => find('[data-lesson-media]')?.naturalWidth > 0, 'изображение загрузилось');
+    check(find('[data-document] strong').textContent === 'Учебный текст', 'Гость читает опубликованный пробный урок');
+    check(find('[data-lesson-media]').alt === 'Логотип AnalystGYM', 'Изображение имеет авторское описание');
+    check(doc().querySelectorAll('.course-views a').length === 4, 'В уроке четыре вкладки');
+    assertFit('На ширине 360 px нет горизонтального скролла страницы');
+    click('Тесты');
+    await wait(() => find('[data-document]')?.textContent.includes('В уроке нет тестов'), 'пустая вкладка');
+    check(find('.course-views [aria-current=page]')?.textContent === 'Тесты', 'Активная вкладка обозначена для клавиатуры и скринридера');
+    if (fixture.get('import') === '1') {
+      await frame.contentWindow.Api.login(fixture.get('email'), fixture.get('password'));
+      await open(`../admin-courses.html?id=${id}&lesson=${lesson}`, '[data-action=import-markdown]');
+      const initialBlocks = [...doc().querySelectorAll('[data-block]')].map(block => block.dataset.block);
+      action('import-markdown').click();
+      await wait(() => find('[name=lectureMarkdownFile]'), 'форма импорта Markdown');
+      const localMarkdown = new frame.contentWindow.DataTransfer();
+      localMarkdown.items.add(new frame.contentWindow.File(['## Данные из файла'], 'lecture.md', { type: 'text/markdown' }));
+      find('[name=lectureMarkdownFile]').files = localMarkdown.files;
+      set(find('[name=exercisesMarkdown]'), '- Упражнение из вставленного текста');
+      set(find('[name=answersMarkdown]'), 'Закрытая подсказка автора');
+      find('[name=lectureMarkdownFile]').form.requestSubmit();
+      await wait(() => find('.course-editor-status')?.textContent.includes('Сохранено'), 'Markdown добавлен в черновик');
+      const updatedBlocks = [...doc().querySelectorAll('[data-block]')];
+      check(updatedBlocks.length === initialBlocks.length + 2 && initialBlocks.every((id, index) => updatedBlocks[index].dataset.block === id), 'Импорт добавил блоки после существующих');
+      check(updatedBlocks.at(-2).querySelector('[name=source]')?.value.includes('Данные из файла') &&
+        updatedBlocks.at(-1).querySelector('[name=section]')?.value === 'materials', 'Файл стал лекцией, упражнение стало материалом');
+      action('import-answers').click();
+      await wait(() => find('[name=privateAnswers]'), 'закрытая заметка получена');
+      check(find('[name=privateAnswers]').value === 'Закрытая подсказка автора', 'Ответы видны в отдельной авторской заметке');
+      await frame.contentWindow.Api.logout();
+      await open(`../course.html?id=${id}&lesson=${lesson}`, '[data-document] strong', 360);
+      check(!find('[data-document]').textContent.includes('Данные из файла'), 'Импорт не меняет опубликованный урок');
+    }
+    if (fixture.get('quiz') === '1') {
+      await frame.contentWindow.Api.login(fixture.get('email'), fixture.get('password'));
+      await open(`../admin-courses.html?id=${id}&lesson=${lesson}`, '[data-action=insert]');
+      const quiz = await add('quiz');
+      quiz.querySelector('[name=required]').click();
+      set(quiz.querySelector('[data-quiz-field=title]'), 'Вопрос по уроку');
+      set(quiz.querySelector('[data-quiz-field=prompt]'), 'Какой текст был в лекции?');
+      const options = quiz.querySelectorAll('[data-quiz-field=option]');
+      set(options[0], 'Учебный текст');
+      set(options[1], 'Текст варианта');
+      quiz.querySelector('[data-quiz-field=correct]').click();
+      set(quiz.querySelector('[data-quiz-field=explanation]'), 'Это пример пояснения после проверки.');
+      quiz.querySelector('[data-value=revise]').click();
+      await wait(() => find('.course-editor-status')?.textContent.includes('Редакция привязана'), 'Редакция теста сохранена');
+      action('save-document').click();
+      await wait(() => find('.course-editor-status')?.textContent.includes('Сохранено'), 'Документ с тестом сохранён');
+      action('preview').click();
+      await wait(() => find('[data-preview-document] [data-quiz-answers] input'), 'Тест появился в предпросмотре');
+      find('[data-quiz-answers] input').click();
+      find('[data-quiz-form]').requestSubmit();
+      await wait(() => find('[data-quiz-result]')?.textContent.includes('Тест зачтён'), 'Авторский тест оценён сервером');
+      check(true, 'Автор закрепил и проверил редакцию теста');
+
+      await open(`../admin-courses.html?id=${id}&view=publish`, '[data-action=preflight]');
+      action('preflight').click();
+      await wait(() => action('publish'), 'проверка публикации теста');
+      action('publish').click();
+      await wait(() => find('.course-editor-status')?.textContent.includes('Релиз опубликован'), 'опубликован тест');
+      await open(`../course.html?id=${id}&lesson=${lesson}`, '[data-document] .course-quiz', 360);
+      find('[data-enroll]').click();
+      await wait(() => find('[data-quiz-form]') && !find('[data-quiz-answers]').disabled, 'начато закреплённое прохождение');
+      const pinnedUrl = frame.contentWindow.location.href;
+      find('[data-quiz-answers] input').click();
+      await wait(() => find('[data-quiz-sync]')?.textContent.includes('Черновик сохранён'), 'черновик ответа записан на сервере');
+      await open(pinnedUrl, '[data-quiz-form]', 360);
+      await wait(() => find('[data-quiz-answers] input')?.checked, 'черновик восстановлен');
+      check(true, 'После перезагрузки восстановлен ответ из серверного черновика');
+      find('[data-quiz-form]').requestSubmit();
+      await wait(() => find('[data-quiz-result]')?.textContent.includes('Тест зачтён'), 'сервер зачёл тест ученика');
+      find('[data-read-toggle]').click();
+      await wait(() => find('[data-lesson-progress]')?.textContent.includes('Урок завершён'), 'подтверждён прогресс урока');
+      check(true, 'Чтение и зачтённый ответ завершили урок');
+      assertFit('На ширине 360 px тест не создаёт горизонтальный скролл');
+      if (fixture.get('issues') === '1') {
+        const placement = find('[data-quiz]').closest('.lesson-placement');
+        placement.querySelector(':scope > button').click();
+        await wait(() => find('textarea[name=message]'), 'форма сообщения');
+        check(find('input[name=shareSolution]')?.checked === false, 'Ответы не прикладываются без явного согласия');
+        const message = 'Проверка редакторской очереди · ' + crypto.randomUUID();
+        set(find('textarea[name=message]'), message);
+        find('input[name=shareSolution]').click();
+        find('textarea[name=message]').form.requestSubmit();
+        await wait(() => doc().body.textContent.includes('Сообщение передано редакторам курса'), 'сообщение принято');
+        await open('../admin-content-issues.html', '[data-issue]');
+        const row = [...doc().querySelectorAll('[data-issue]')].find(item => item.textContent.includes(message));
+        check(row?.textContent.includes('Учебный текст'), 'Редактор видит явно приложенный учеником вариант');
+        row.querySelector('[data-resolve]').click();
+        const resolution = 'Формулировка будет уточнена';
+        set(find('textarea[name=resolution]'), resolution);
+        find('textarea[name=resolution]').form.requestSubmit();
+        await wait(() => !find(`article[data-issue="${row.dataset.issue}"]`), 'обращение закрыто');
+        find('[data-status=resolved]').click();
+        await wait(() => find(`article[data-issue="${row.dataset.issue}"]`)?.textContent.includes(resolution), 'решение в истории');
+        check(true, 'Решение редактора сохранено в разобранных обращениях');
+      }
+    }
+    if (fixture.get('rest') === '1') {
+      if (!frame.contentWindow.Api.user) await frame.contentWindow.Api.login(fixture.get('email'), fixture.get('password'));
+      const api = frame.contentWindow.Api;
+      const keyed = () => ({ 'Idempotency-Key': crypto.randomUUID() });
+      const seed = await api.post('/api/admin/fixtures', { kind: 'rest', title: 'Учебный набор ' + crypto.randomUUID().slice(0, 8),
+        data: { applications: [{ id: 1, client: 'Анна', product: 'GYM', status: 'NEW' }], attachments: [] } }, keyed());
+      const prepared = await api.post(`/api/admin/fixtures/${seed.id}/revisions`, { expectedVersion: seed.version }, keyed());
+      await open(`../admin-courses.html?id=${id}&lesson=${lesson}`, '[data-action=insert]');
+      const lab = await add('lab.rest');
+      lab.querySelector('[name=required]').click();
+      set(lab.querySelector('[data-rest-admin=title]'), 'Учебные заявки с Bearer');
+      set(lab.querySelector('[data-rest-admin=instructions]'), 'Получите данные из учебного API.');
+      set(lab.querySelector('[data-rest-admin=trainingAuth]'), 'bearer');
+      set(lab.querySelector('[data-rest-admin=fixtureRevisionId]'), prepared.id);
+      set(lab.querySelector('[data-rest-admin=referenceActions]'), JSON.stringify([{ stepId: 'list', requestSource: 'starter', authSource: 'session.read' }]));
+      lab.querySelector('[data-action=rest][data-value=revise]').click();
+      await wait(() => find('.course-editor-status')?.textContent.includes('Редакция привязана'), 'закреплена редакция REST');
+      action('save-document').click();
+      await wait(() => find('.course-editor-status')?.textContent.includes('Сохранено'), 'документ REST сохранён');
+      action('preview').click();
+      await wait(() => find('[data-rest-preflight]'), 'предпросмотр REST');
+      find('[data-rest-preflight]').click();
+      await wait(() => find('[data-rest-check]')?.textContent.includes('Авторский эталон прошёл'), 'эталон REST подтверждён рантаймом');
+      check(true, 'Редактор получил реальный результат авторского REST-эталона');
+
+      await open(`../admin-courses.html?id=${id}&view=publish`, '[data-action=preflight]');
+      action('preflight').click();
+      await wait(() => action('publish'), 'проверка публикации REST');
+      action('publish').click();
+      await wait(() => find('.course-editor-status')?.textContent.includes('Релиз опубликован'), 'лабораторный релиз опубликован');
+      const account = frame.contentWindow.Api;
+      await account.logout();
+      await account.register(`${crypto.randomUUID()}@rest-qa.test`, fixture.get('password'), 'Ученик проверки');
+      await open(`../course.html?id=${id}&lesson=${lesson}`, '[data-document] .course-rest', 360);
+      find('[data-enroll]').click();
+      await wait(() => find('[data-rest-action=execute]') && !find('[data-rest-action=execute]').disabled, 'закреплённое прохождение REST');
+      const rest = name => find(`[data-rest-action="${name}"]`);
+      set(find('[data-rest-step]'), 'list');
+      rest('execute').click();
+      await wait(() => find('[data-rest-http]')?.textContent.includes('HTTP 401'), 'получен учебный HTTP 401');
+      check(!!frame.contentWindow.Api.user, 'Учебный HTTP 401 не изменил платформенную сессию');
+      rest('credentials').click();
+      await wait(() => find('[data-rest-credential]')?.options.length > 1, 'получены учебные ссылки');
+      set(find('[data-rest-auth]'), 'bearer');
+      find('[data-rest-credential]').selectedIndex = 1;
+      rest('execute').click();
+      await wait(() => find('[data-rest-http]')?.textContent.includes('HTTP 200'), 'получен учебный HTTP 200');
+      check(find('[data-rest-response]').textContent.includes('Анна'), 'Получен реальный ответ с записью из fixture');
+      check(!find('[data-rest-check]').textContent.includes('Практика зачтена'), 'HTTP 200 сам не засчитывает практику');
+      rest('check').click();
+      await wait(() => find('[data-rest-check]')?.textContent.includes('Практика зачтена'), 'прогресс REST проверен');
+      check(true, 'Отдельный Check проверил результат учебного HTTP');
+      find('[data-read-toggle]').click();
+      await wait(() => find('[data-lesson-progress]')?.textContent.includes('Урок завершён'), 'проекция REST дополнила прочтение урока');
+      assertFit('REST-конструктор не расширяет страницу на 360 px');
+      frame.contentWindow.AppUI.confirm = async () => true;
+      await wait(() => rest('close') && !rest('close').disabled, 'доступна кнопка закрытия среды');
+      rest('close').click();
+      await wait(() => find('[data-rest-status]')?.textContent.includes('Среда закрыта'), 'среда закрыта через supervisor');
+      check(true, 'Интерфейс дождался подтверждения закрытия среды');
+    }
+    output.textContent = 'PASS ' + passed.length + '\n' + passed.join('\n');
+  } catch (error) { output.textContent = 'FAIL\n' + error.stack; }
+})();
+</script></html>

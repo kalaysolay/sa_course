@@ -1,12 +1,12 @@
 # Course Progress
 
-Готово: 38 / 98 тем.
+Готово: 41 / 98 тем.
 
 Последняя готовая тема:
-38. INT-SOAP
+41. INT-DATABASE
 
 Следующая:
-39. INT-MQ
+42. INT-API-DESIGN
 
 Открытые GAP:
 - см. course/gap-registry.yaml

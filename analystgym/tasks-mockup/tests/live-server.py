@@ -1,11 +1,14 @@
 """Локальный браузерный стенд: статика из рабочего дерева, /api из отдельного тестового backend."""
 import functools
 import http.server
+import os
 import pathlib
 import urllib.request
 import urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+BACKEND = f"http://127.0.0.1:{int(os.environ.get('ANALYSTGYM_QA_BACKEND_PORT', '8097'))}"
+PORT = int(os.environ.get('ANALYSTGYM_QA_PORT', '5198'))
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -18,7 +21,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def api(self):
         data = self.rfile.read(int(self.headers.get("Content-Length", "0")))
         headers = {k: v for k, v in self.headers.items() if k.lower() not in ("host", "connection", "content-length")}
-        request = urllib.request.Request("http://127.0.0.1:8097" + self.path,
+        request = urllib.request.Request(BACKEND + self.path,
                                          data=data if self.command != "GET" else None,
                                          method=self.command, headers=headers)
         try:
@@ -48,4 +51,4 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     handler = functools.partial(Handler, directory=str(ROOT))
-    http.server.ThreadingHTTPServer(("127.0.0.1", 5198), handler).serve_forever()
+    http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler).serve_forever()

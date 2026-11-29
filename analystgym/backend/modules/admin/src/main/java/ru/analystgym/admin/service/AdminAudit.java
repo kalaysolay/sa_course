@@ -22,6 +22,12 @@ public class AdminAudit {
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void log(UUID userId, String action, String target) {
+        record(userId, action, target);
+    }
+
+    /** Привязывает аудит курсов к транзакции записи и ключу команды. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void record(UUID userId, String action, String target) {
         AuditEvent event = new AuditEvent();
         event.setId(UUID.randomUUID());
         event.setUserId(userId);

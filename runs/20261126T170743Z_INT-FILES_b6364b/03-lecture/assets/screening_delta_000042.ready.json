@@ -1,0 +1,8 @@
+{
+  "batchId": "screening-42-r1",
+  "sequence": 42,
+  "schemaVersion": 1,
+  "fileName": "screening_delta_000042.csv",
+  "recordCount": 2,
+  "sha256": "5ef3349f2f1b9dafe93940433251d3a58bd4ada038b793c041bcb70698495212"
+}

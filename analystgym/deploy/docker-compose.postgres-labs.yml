@@ -1,0 +1,58 @@
+# Изолированный локальный SQL-стенд baseline 1.2. Основной app и PG в другой сети.
+services:
+  postgres-labs:
+    image: ${POSTGRES_LABS_IMAGE:-postgres:16-alpine}
+    environment:
+      POSTGRES_DB: analystgym_labs
+      POSTGRES_USER: labs_control
+      POSTGRES_PASSWORD: ${POSTGRES_LABS_PASSWORD:?set POSTGRES_LABS_PASSWORD}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    read_only: true
+    volumes:
+      - ./postgres-labs-init.sql:/docker-entrypoint-initdb.d/01-labs-access.sql:ro
+    tmpfs:
+      - /var/lib/postgresql/data:rw,noexec,nosuid,nodev,size=268435456
+      - /tmp:rw,noexec,nosuid,nodev,size=16777216,mode=1777
+      - /var/run/postgresql:rw,noexec,nosuid,nodev,size=1048576
+    shm_size: 32m
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 0.75
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+    command:
+      - postgres
+      - -c
+      - max_connections=12
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - work_mem=1MB
+      - -c
+      - temp_file_limit=16MB
+      - -c
+      - max_wal_size=64MB
+      - -c
+      - min_wal_size=32MB
+      - -c
+      - max_parallel_workers_per_gather=0
+      - -c
+      - max_parallel_maintenance_workers=0
+      - -c
+      - password_encryption=scram-sha-256
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "labs_control", "-d", "analystgym_labs"]
+      interval: 1s
+      timeout: 2s
+      retries: 15
+    networks:
+      - sql-labs
+networks:
+  sql-labs:
+    internal: true

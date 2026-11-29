@@ -37,7 +37,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(properties = {
         "app.admin-emails=boss@example.com", "app.google.enabled=false", "app.mail.enabled=false",
         "ratelimit.login-per-min=1000", "ratelimit.register-per-min=1000", "ratelimit.reset-per-min=1000",
-        "review.engine=mock", "review.queue.enabled=false", "quality.recheck.enabled=false"
+        "review.engine=mock", "review.queue.enabled=false", "quality.recheck.enabled=false",
+        "content.lessons.completion-initial-delay-ms=3600000",
+        "labs.retention.check-cleanup-initial-ms=3600000", "labs.retention.operation-cleanup-initial-ms=3600000"
 })
 @AutoConfigureMockMvc
 class SessionIntegrationTest {

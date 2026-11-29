@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Документ черновика урока AnalystGYM",
+  "description": "Схема реализованных типов baseline 1.2. Границы maxBlocks и maxText указаны для конфигурации по умолчанию. Сервер отдельно проверяет принадлежность lessonId, уникальность placement IDs, ширину строк таблицы и готовность ссылок при публикации.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "lessonId",
+    "blocks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "lessonId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "blocks": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/text"
+          },
+          {
+            "$ref": "#/$defs/callout"
+          },
+          {
+            "$ref": "#/$defs/table"
+          },
+          {
+            "$ref": "#/$defs/image"
+          },
+          {
+            "$ref": "#/$defs/video"
+          },
+          {
+            "$ref": "#/$defs/material"
+          },
+          {
+            "$ref": "#/$defs/quiz"
+          },
+          {
+            "$ref": "#/$defs/rest"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "section",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "const": "text"
+        },
+        "section": {
+          "enum": [
+            "lecture",
+            "tests",
+            "practice",
+            "materials"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format",
+            "source"
+          ],
+          "properties": {
+            "format": {
+              "const": "markdown"
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50000
+            }
+          }
+        }
+      }
+    },
+    "callout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "section",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "const": "callout"
+        },
+        "section": {
+          "enum": [
+            "lecture",
+            "tests",
+            "practice",
+            "materials"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "style",
+            "text"
+          ],
+          "properties": {
+            "style": {
+              "enum": [
+                "note",
+                "tip",
+                "warning",
+                "info",
+                "important"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50000
+            }
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "section",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "const": "table"
+        },
+        "section": {
+          "enum": [
+            "lecture",
+            "tests",
+            "practice",
+            "materials"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "columns",
+            "rows"
+          ],
+          "properties": {
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              }
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 200,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 20,
+                "items": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1000
+                }
+              }
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1000
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "section",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "const": "image"
+        },
+        "section": {
+          "enum": [
+            "lecture",
+            "tests",
+            "practice",
+            "materials"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assetId",
+            "alt"
+          ],
+          "properties": {
+            "assetId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "alt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1000
+            }
+          }
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "section",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "const": "video"
+        },
+        "section": {
+          "enum": [
+            "lecture",
+            "tests",
+            "practice",
+            "materials"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assetId",
+            "transcript"
+          ],
+          "properties": {
+            "assetId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "caption": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1000
+            },
+            "transcript": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50000
+            },
+            "posterAssetId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "captionsAssetId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "section",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "const": "material"
+        },
+        "section": {
+          "enum": [
+            "lecture",
+            "tests",
+            "practice",
+            "materials"
+          ]
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            },
+            "assetId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "httpsUrl": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048,
+              "format": "uri",
+              "pattern": "^[Hh][Tt][Tt][Pp][Ss]://"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "assetId"
+              ]
+            },
+            {
+              "required": [
+                "httpsUrl"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "rest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "section", "required", "activityRevisionId"],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "type": { "const": "lab.rest" },
+        "section": { "enum": ["lecture", "practice"] },
+        "required": { "type": "boolean" },
+        "activityRevisionId": { "type": "string", "format": "uuid" }
+      }
+    },
+    "quiz": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "section",
+        "required",
+        "activityRevisionId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "const": "quiz"
+        },
+        "section": {
+          "enum": [
+            "lecture",
+            "tests"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "activityRevisionId": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    }
+  }
+}

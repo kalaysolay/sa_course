@@ -140,6 +140,7 @@ window.AdminServer = (function () {
   function nav() {
     document.getElementById('adminNav').innerHTML = allowed.map(([id, label]) =>
       `<a class="btn btn-ghost" href="#${id}" ${section === id ? 'aria-current="page"' : ''}>${esc(label)}</a>`).join('') +
+      (['METHODIST', 'SUPERADMIN'].includes(Api.user.role) ? '<a class="btn btn-ghost" href="admin-courses.html">Курсы и уроки</a><a class="btn btn-ghost" href="admin-content-issues.html">Ошибки в уроках</a>' : '') +
       '<a class="btn btn-ghost" href="docs/admin-guide.md">Гид по админке</a>';
   }
 

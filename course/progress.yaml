@@ -1,22 +1,22 @@
 {
   "course_id": "system-analysis",
-  "updated_at": "2026-11-26T15:06:22.351Z",
+  "updated_at": "2026-11-29T16:43:20.601Z",
   "summary": {
     "total_topics": 98,
-    "completed": 38,
+    "completed": 41,
     "in_progress": 0,
     "blocked": 0,
-    "needs_revision": 8,
+    "needs_revision": 5,
     "planned": 52
   },
   "last_completed": {
-    "topic_id": "INT-SOAP",
-    "course_order": 38,
-    "run_id": "20261126T150111Z_INT-SOAP_c11ffb"
+    "topic_id": "INT-DATABASE",
+    "course_order": 41,
+    "run_id": "20261127T061547Z_INT-DATABASE_089e0d"
   },
   "next_candidate": {
-    "topic_id": "INT-MQ",
-    "course_order": 39
+    "topic_id": "INT-API-DESIGN",
+    "course_order": 42
   },
   "topics": {
     "PROF-ANALYST-TYPES": {
@@ -374,32 +374,34 @@
     "INT-MQ": {
       "course_order": 39,
       "module_id": "M06",
-      "title": "Очереди сообщений / Message Queue",
-      "status": "needs_revision",
-      "output": null,
+      "title": "Интеграция через брокеры сообщений",
+      "status": "completed",
+      "output": "output/M06/INT-MQ/",
       "previous_run_id": "20260824T203750Z_INT-MQ_843ade",
       "previous_output": "output/M06/INT-MQ/",
-      "note": "Lesson package отсутствует в output/: тема помечена completed, но физического пакета нет. Требуется пересборка с нуля."
+      "note": "Пакет восстановлен. Урок сравнивает очередь RabbitMQ и журнал Kafka, разбирает контракт события и включает чек-лист интеграции. GAP-0009 закрыт.",
+      "run_id": "20261126T154728Z_INT-MQ_7df0b0"
     },
     "INT-FILES": {
       "course_order": 40,
       "module_id": "M06",
       "title": "Интеграция через файлы",
-      "status": "needs_revision",
-      "output": null,
+      "status": "completed",
+      "output": "output/M06/INT-FILES/",
       "previous_run_id": "20260825T045808Z_INT-FILES_9fa644",
       "previous_output": "output/M06/INT-FILES/",
-      "note": "Lesson package отсутствует в output/: тема помечена completed, но физического пакета нет. Требуется пересборка с нуля."
+      "note": "Пакет восстановлен. Урок включает контракт файлового обмена, связанный пример CSV и файла готовности, разбор повторной доставки и семь заданий. GAP-0010 закрыт.",
+      "run_id": "20261126T170743Z_INT-FILES_b6364b"
     },
     "INT-DATABASE": {
       "course_order": 41,
       "module_id": "M06",
       "title": "Интеграция через базы данных",
-      "status": "needs_revision",
-      "output": null,
+      "status": "completed",
+      "output": "output/M06/INT-DATABASE/",
       "previous_run_id": "20260826T192218Z_INT-DATABASE_378826",
       "previous_output": "output/M06/INT-DATABASE/",
-      "note": "Lesson package отсутствует в output/: тема помечена completed, но физического пакета нет. Требуется пересборка с нуля."
+      "run_id": "20261127T061547Z_INT-DATABASE_089e0d"
     },
     "INT-API-DESIGN": {
       "course_order": 42,

@@ -40,7 +40,35 @@ window.AppMD = (function () {
     return 'mermaid';
   }
 
-  function parseTable(lines, start) {
+  // No raw HTML, external diagrams or browser interpretation of arbitrary URLs in author content.
+  function restrictedInline(text) {
+    const token = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*\n]+)\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+    let html = '', end = 0;
+    for (const match of text.matchAll(token)) {
+      html += esc(text.slice(end, match.index));
+      if (match[1]) html += `<code>${esc(match[1])}</code>`;
+      else if (match[2]) html += `<strong>${esc(match[2])}</strong>`;
+      else if (match[3]) html += `<em>${esc(match[3])}</em>`;
+      else {
+        const url = safeHttps(match[5]);
+        html += url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(match[4])}</a>` : esc(match[4]);
+      }
+      end = match.index + match[0].length;
+    }
+    return html + esc(text.slice(end));
+  }
+
+  function safeHttps(value) {
+    if (typeof value !== 'string' || !/^https:\/\//i.test(value) || /[\\\s\u0000-\u001f\u007f]/.test(value)) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function parseTable(lines, start, formatInline) {
     const separator = /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/;
     if (!lines[start + 1] || !separator.test(lines[start + 1])) return null;
     const rows = [];
@@ -54,13 +82,14 @@ window.AppMD = (function () {
     if (!rows.length) return null;
     const [head, ...body] = rows;
     return {
-      html: `<table><thead><tr>${head.map((cell) => `<th>${inline(cell)}</th>`).join('')}</tr></thead>`
-        + `<tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${inline(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+      html: `<table><thead><tr>${head.map((cell) => `<th>${formatInline(cell)}</th>`).join('')}</tr></thead>`
+        + `<tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${formatInline(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
       next: index
     };
   }
 
-  function render(markdown) {
+  function render(markdown, restricted = false) {
+    const formatInline = restricted ? restrictedInline : inline;
     const lines = String(markdown || '').replace(/\r\n/g, '\n').split('\n');
     const html = [];
     let index = 0;
@@ -84,7 +113,7 @@ window.AppMD = (function () {
         }
         index += 1;
         const source = code.join('\n');
-        if (isDiagram(language, source) && window.AppUI) {
+        if (!restricted && isDiagram(language, source) && window.AppUI) {
           html.push(window.AppUI.embedDiagram(diagramType(language, source), source));
         } else {
           html.push(`<pre><code class="language-${esc(language)}">${esc(source)}</code></pre>`);
@@ -92,9 +121,9 @@ window.AppMD = (function () {
         continue;
       }
 
-      const table = parseTable(lines, index);
+      const table = parseTable(lines, index, formatInline);
       if (table) {
-        html.push(table.html);
+        html.push(restricted ? `<div class="lesson-table-scroll" tabindex="0" role="region" aria-label="Таблица">${table.html}</div>` : table.html);
         index = table.next;
         continue;
       }
@@ -102,7 +131,7 @@ window.AppMD = (function () {
       const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
       if (heading) {
         const level = Math.min(heading[1].length + 1, 4);
-        html.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+        html.push(`<h${level}>${formatInline(heading[2])}</h${level}>`);
         index += 1;
         continue;
       }
@@ -119,7 +148,7 @@ window.AppMD = (function () {
           quote.push(lines[index].trim().replace(/^>\s?/, ''));
           index += 1;
         }
-        html.push(`<blockquote>${quote.map((item) => inline(item)).join('<br>')}</blockquote>`);
+        html.push(`<blockquote>${quote.map((item) => formatInline(item)).join('<br>')}</blockquote>`);
         continue;
       }
 
@@ -129,7 +158,7 @@ window.AppMD = (function () {
           items.push(lines[index].trim().replace(/^[-*+]\s+/, ''));
           index += 1;
         }
-        html.push(`<ul>${items.map((item) => `<li>${inline(item)}</li>`).join('')}</ul>`);
+        html.push(`<ul>${items.map((item) => `<li>${formatInline(item)}</li>`).join('')}</ul>`);
         continue;
       }
 
@@ -139,7 +168,7 @@ window.AppMD = (function () {
           items.push(lines[index].trim().replace(/^\d+[.)]\s+/, ''));
           index += 1;
         }
-        html.push(`<ol>${items.map((item) => `<li>${inline(item)}</li>`).join('')}</ol>`);
+        html.push(`<ol>${items.map((item) => `<li>${formatInline(item)}</li>`).join('')}</ol>`);
         continue;
       }
 
@@ -156,11 +185,11 @@ window.AppMD = (function () {
         paragraph.push(lines[index].trim());
         index += 1;
       }
-      if (paragraph.length) html.push(`<p>${inline(paragraph.join(' '))}</p>`);
+      if (paragraph.length) html.push(`<p>${formatInline(paragraph.join(' '))}</p>`);
     }
 
     return html.join('\n');
   }
 
-  return { render, esc, inline };
+  return { render, esc, inline, renderRestricted: markdown => render(markdown, true), safeHttps };
 })();

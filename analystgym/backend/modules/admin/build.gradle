@@ -7,6 +7,8 @@ dependencies {
     implementation project(':modules:practice')
     implementation project(':modules:assessment')
     implementation project(':modules:identity')
+    implementation project(':modules:courses')
+    implementation project(':modules:labs')
     implementation project(':modules:review')
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-validation'

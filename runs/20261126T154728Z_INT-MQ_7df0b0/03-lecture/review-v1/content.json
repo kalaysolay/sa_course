@@ -1,0 +1,7 @@
+{
+  "reviewer": "content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Проверены роли RabbitMQ, границы подтверждений и порядка, числа в примере Kafka, повторы, outbox и границы exactly-once. Чек-лист покрывает путь от бизнес-триггера до восстановления.",
+  "issues": []
+}

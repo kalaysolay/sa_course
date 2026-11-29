@@ -237,6 +237,7 @@ async function serveAsset(reqUrl, res) {
     ['.gif', 'image/gif'],
     ['.webp', 'image/webp'],
     ['.svg', 'image/svg+xml'],
+    ['.md', 'text/plain; charset=utf-8'],
     ['.pdf', 'application/pdf']
   ]);
 

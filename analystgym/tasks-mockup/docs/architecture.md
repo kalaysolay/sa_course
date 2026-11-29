@@ -1,5 +1,17 @@
 # AnalystGym — архитектура Java-приложения (v0.1)
 
+Проект расширения, baseline 1.2 от 2026-11-28: [блочные интерактивные уроки V1](interactive-lessons-spec.md), [контракты](interactive-lessons-contracts.md) и [решения проверки готовности](interactive-lessons-readiness.md). Ниже выбранные в спецификации ADR для будущей реализации, не отчёт о существующем коде.
+
+- **ADR-43 (baseline 1.2, к реализации):** content владеет типизированными JSONB-документами, Activity/Fixture revisions и assets; courses — программой, immutable release и enrollment/progress. Published-ссылки pinned, placement ID не зависит от позиции. Это позволяет вставлять задания в лекцию и открывать их из вкладок без дублирования прогресса, а правки общего задания не меняют исторические попытки.
+- **ADR-44 (baseline 1.2, к реализации):** labs-модуль монолита владеет ActivityCheck/quiz grader, session/operation и PostgreSQL-очередью. Недоверенное исполнение вне main app; SQL — общий отдельный postgres-labs на том же VPS, schema+role на session/checker. REST — управляемый HTTP-стенд с sandbox на session. Ресурсы/секреты/limits только общий config; app без Docker socket, regex/search_path/read-only не считаются изоляцией.
+- **ADR-45 (baseline 1.2, к реализации):** JSQLParser 5.4 в bounded helper и AST allowlist; SQL hard budgets относятся к общему PG, tmpfs входит в память. Один Java 21 runtime-подпроект с независимым supervisor; Docker только у ограниченного provisioner. Admin orchestrates publication, courses → content, labs → courses/content; completion через transactional outbox/kernel DTO. Production edge — существующий nginx с закрытым app upstream; дополнительный proxy chain не обязателен. Включение требует runtime/security/capacity tests.
+
+- **ADR-46 (принято пользователем 2026-11-28, к реализации):** упрощённая модель SQL V1: один VPS, основной PG отдельно, один postgres-labs с database analystgym_labs; на session/checker — schema+role, обычные unqualified table names. Reset удаляет свою schema/роль; TTL не перезапускает PG. Cancel → подтверждённый terminate backend; аварийный whole-PG stop инвалидирует все SQL contexts через resourceEpoch и переводит их в recovery без replay. Hard CPU/RAM/storage общие, per-schema storage threshold мягкий; общий OOM/restart может прервать чужую практику. Отдельный lab-host и PG-контейнер на ученика отменены как обязательные требования. Пределы и последствия — readiness §2.2/6 и contracts §9.
+
+Дополнение к ADR-43. V16–V19 хранят реляционную программу и JSONB-документы с неизменяемыми снимками релизов. Медиа в V17 хранится частями до 1 MiB в основном PostgreSQL, с SHA-256 и квотами ёмкости. Снимки релизов и файлы попадают в один комплект резервных копий. Выдача Range читает части по мере отправки клиенту. V20 добавляет состояние очереди и ресурса. Реальное состояние реализации описано в [журнале](interactive-lessons-implementation-status.md).
+
+Дополнение к ADR-44–46. Локальный REST supervisor работает в отдельной JVM, использует loopback control API и управляет дочерними процессами `applications@1`. Успешный эталон сохраняется в основной БД по immutable activity revision. Результат ученического Check и событие завершения размещения сохраняются в одной транзакции. Рантайм учебного SQL запускает JSQLParser 5.4 из ограниченной JVM и исполняет разрешённые SELECT в отдельном PostgreSQL с временной схемой и ролью. Этот SQL-рантайм пока проверяется напрямую, через интеграционные тесты.
+
 ADR-42 (2026-10-21): региональная цена предзаписи определяется в app через
 локальную DB-IP Country Lite и com.maxmind.db:maxmind-db:4.2.0. Зависимость
 нужна для стандартного бинарного MMDB: собственный парсер сложнее,
@@ -171,11 +183,13 @@ progress, entitlements` · `orders, subscriptions, payments, promo_codes` ·
 
 ## 7. Деплой и окружения
 
-Целевое железо MVP: **VPS 4 CPU / 4 GB RAM**. Бюджет памяти (с запасом):
+Историческая оценка MVP до интерактивных labs: **VPS 4 CPU / 4 GB RAM**. Это не измерение текущего VPS и не гарантия вместимости нового runtime. Прежний бюджет:
 Postgres ~768MB (настроенный `shared_buffers`), Redis ~128MB, app
 (`-Xmx1536m`), Caddy ~64MB, система ~512MB. Файловое хранилище вместо MinIO
 (экономим ~300MB RAM и целый сервис). Swap 2GB как страховка. Сборка
 (Gradle) на проде НЕ живёт — только рантайм.
+
+Для SQL V1 добавить один postgres-labs в общий бюджет этого же VPS: 768 MiB на весь PG, включая bounded tmpfs 256 MiB; executor/parser/watchdog и REST считать дополнительно. Swap учебного контейнера выключен; глобальные настройки host не менять без необходимости. Перед rollout проверить реальные RAM/vCPU и суммарные limits всех процессов. Вмещаемость подтверждается тестом, не этой исторической оценкой.
 
 - Локально: `docker compose up` (app, postgres, redis, caddy; minio —
   только профилем `full`, по умолчанию файлы на volume).

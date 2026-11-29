@@ -1,0 +1,196 @@
+/* Редактор курса закрепляет конкретные редакции задания и фикстуры applications@1. */
+window.AdminLessonRest = (function () {
+  const { esc, path } = CourseLessons;
+  const { authModes, choices, defaultRequest, requestFields, readFields, bindFields } = CourseRest;
+  const endpoint = '/api/admin/activities';
+  const editableFields = { method: 'Метод', path: 'Путь', pathParameters: 'Параметры пути', query: 'Параметры запроса',
+    headers: 'Заголовки', body: 'Тело запроса', auth: 'Учебная авторизация' };
+  const drafts = new Map();
+  let library = [], fixtures = [];
+  const stringify = data => JSON.stringify(data, null, 2);
+  const button = (label, action, style = 'btn-outline') => `<button type="button" class="btn ${style} btn-sm" data-action="rest" data-value="${action}">${label}</button>`;
+  const explainRules = {
+    response_status: 'Проверяет HTTP-статус ответа выбранного шага.',
+    response_header: 'Проверяет наличие или значение заголовка ответа выбранного шага.',
+    response_json: 'Проверяет наличие или значение поля JSON по указателю RFC 6901.',
+    response_field_equal: 'Сравнивает два поля JSON из сохранённых ответов.',
+    intentional_calls: 'Считает отдельные завершённые HTTP-операции по методу, пути и шагу.',
+    same_idempotency_pair: 'Ищет два вызова с тем же учебным ключом и телом, вернувших одну заявку.',
+    created_resources: 'Проверяет число заявок, добавленных после загрузки фикстуры.'
+  };
+
+  function defaults() {
+    return { kind: 'rest', title: '', instructions: '', template: { id: 'applications', version: 1 }, fixtureRevisionId: '',
+      trainingAuth: 'none', starter: defaultRequest(), editable: ['query', 'headers', 'auth'],
+      steps: [{ id: 'list', instruction: 'Получите список заявок.' }], hints: [],
+      referenceActions: [{ stepId: 'list', requestSource: 'starter', authSource: 'none' }],
+      checks: { kind: 'rest_state', rules: [{ type: 'response_status', stepId: 'list', status: 200 }] } };
+  }
+
+  function stateOf(block) {
+    if (!drafts.has(block.id)) setState(block, { authorConfig: defaults() }, !block.activityRevisionId);
+    return drafts.get(block.id);
+  }
+
+  function setState(block, source, showForm = true) {
+    const config = source.authorConfig;
+    drafts.set(block.id, { ...source, showForm, unsaved: false, inputs: {
+      referenceActions: stringify(config.referenceActions), checks: stringify(config.checks), hints: config.hints.join('\n')
+    } });
+  }
+
+  async function loadLibrary() {
+    const [activities, fixtureList] = await Promise.all([
+      Api.get(`${endpoint}?kind=rest&pageSize=100`), Api.get('/api/admin/fixtures?kind=rest&pageSize=100')
+    ]);
+    library = activities.filter(item => item.kind === 'rest');
+    fixtures = fixtureList.filter(item => item.kind === 'rest' && item.latestRevisionId);
+  }
+
+  function render(block, supported = true) {
+    const draft = stateOf(block);
+    const config = draft.authorConfig;
+    const stored = draft.inputs;
+    const published = library.filter(item => item.revisionId || item.latestRevisionId).map(item => [item.id, item.title]);
+    const knownFixtures = fixtures.map(item => [item.latestRevisionId, item.title]);
+    if (config.fixtureRevisionId && !knownFixtures.some(([id]) => id === config.fixtureRevisionId)) {
+      knownFixtures.push([config.fixtureRevisionId, `Текущая редакция · ${config.fixtureRevisionId}`]);
+    }
+    const stepControls = config.steps.map((step, index) => `<fieldset class="course-editor-card" data-rest-admin-step="${index}"><legend>Шаг ${index + 1}</legend>
+      <label class="field">Идентификатор<input data-rest-admin="stepId" value="${esc(step.id)}" spellcheck="false"></label>
+      <label class="field">Инструкция<textarea data-rest-admin="instruction">${esc(step.instruction)}</textarea></label>
+      ${config.steps.length > 1 ? button('Удалить шаг', 'remove-step', 'btn-ghost') : ''}</fieldset>`).join('');
+    return `<div data-rest-admin>
+      <p class="muted">Учебный API applications@1</p>
+      ${block.activityRevisionId ? `<p>Закреплённая редакция <code>${esc(block.activityRevisionId)}</code></p>` : '<p>Сохраните и закрепите редакцию задания.</p>'}
+      ${supported ? '' : '<p role="status">REST-проверки могут быть недоступны на этом стенде.</p>'}
+      <label class="field"><span>Обязательный блок</span><input type="checkbox" name="required" ${block.required ? 'checked' : ''}></label>
+      ${published.length ? `<label class="field">Задание из библиотеки<select data-rest-library>${choices(published)}</select></label>
+      <div class="course-actions">${button('Привязать редакцию', 'pin-library')}${button('Копировать задание', 'copy-library')}${button('Править задание', 'edit-library')}</div>` : ''}
+      ${draft.showForm ? `<section class="course-editor-section mt-16">
+        <label class="field">Название задания<input value="${esc(config.title)}" data-rest-admin="title"></label>
+        <label class="field">Условие<textarea data-rest-admin="instructions">${esc(config.instructions)}</textarea></label>
+        <label class="field">Авторизация учебного API<select data-rest-admin="trainingAuth">${choices(Object.entries(authModes), config.trainingAuth)}</select></label>
+        <label class="field">Редакция фикстуры<select data-rest-admin="fixtureRevisionId">${choices([['', 'Выберите редакцию'], ...knownFixtures], config.fixtureRevisionId)}</select></label>
+        <div class="course-actions"><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="admin-fixtures.html?new=rest">Создать REST-фикстуру</a>
+          ${button('Обновить библиотеку', 'refresh-library')}</div>
+        <fieldset class="rest-request-section mt-16"><legend>Поля для редактирования учеником</legend><div class="course-actions">
+          ${Object.entries(editableFields).map(([key, label]) => `<label><input type="checkbox" data-rest-editable="${key}" ${config.editable.includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}
+        </div></fieldset>
+        <h4 class="mt-16">Стартовый запрос</h4>${requestFields(config.starter, [], true)}
+        <h4 class="mt-16">Шаги</h4>${stepControls}${config.steps.length < 10 ? `<div class="mt-16">${button('Добавить шаг', 'add-step')}</div>` : ''}
+        <label class="field mt-16">Подсказки, по строке<textarea data-rest-admin="hints">${esc(stored.hints)}</textarea></label>
+        <details class="course-editor-card"><summary>Закрытые эталон и критерии</summary>
+          <label class="field mt-16">Эталонные действия · JSON<textarea data-rest-admin="referenceActions" rows="7" spellcheck="false">${esc(stored.referenceActions)}</textarea></label>
+          <p>Действие с <code>requestSource: "starter"</code> повторяет стартовый запрос. Используйте <code>none</code>, <code>session.read</code> или <code>session.write</code> как источник учебной авторизации.</p>
+          <label class="field">Декларативная проверка · JSON<textarea data-rest-admin="checks" rows="8" spellcheck="false">${esc(stored.checks)}</textarea></label>
+          <ul>${Object.entries(explainRules).map(([rule, description]) => `<li><code>${rule}</code>. ${description}</li>`).join('')}</ul></details>
+        <div class="course-actions mt-16">${button('Сохранить настройки', 'save-activity')}${button('Зафиксировать редакцию', 'revise', 'btn-primary')}</div>
+      </section>` : button('Составить новое задание', 'new')}
+    </div>`;
+  }
+
+  function input(block, target) {
+    const draft = stateOf(block);
+    const config = draft.authorConfig;
+    const field = target.dataset.restAdmin;
+    const editable = target.dataset.restEditable;
+    if (editable) {
+      config.editable = config.editable.filter(name => name !== editable);
+      if (target.checked) config.editable.push(editable);
+    } else if (Object.hasOwn(draft.inputs, field)) draft.inputs[field] = target.value;
+    else if (field === 'stepId' || field === 'instruction') {
+      const index = Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep);
+      config.steps[index][field === 'stepId' ? 'id' : field] = target.value;
+    } else if (field) config[field] = target.value;
+    else return false;
+    draft.unsaved = true;
+    return true;
+  }
+
+  function bind(block, panel, changed) {
+    const host = panel.querySelector('[data-rest-request]');
+    if (!host) return;
+    bindFields(host, () => {
+      const draft = stateOf(block);
+      draft.authorConfig.starter = readFields(host);
+      draft.unsaved = true;
+      changed();
+    });
+  }
+
+  async function save(draft, command) {
+    const config = { ...draft.authorConfig, hints: draft.inputs.hints.split(/\r?\n/).map(line => line.trim()).filter(Boolean) };
+    for (const [name, label] of [['referenceActions', 'эталонных действий'], ['checks', 'критериев']]) {
+      try { config[name] = JSON.parse(draft.inputs[name]); }
+      catch (error) { throw { editorMessage: `Исправьте JSON ${label}.` }; }
+    }
+    if (!config.fixtureRevisionId) throw { editorMessage: 'Выберите зафиксированную редакцию REST-фикстуры.' };
+    if (!draft.id) {
+      const created = await command(endpoint, { kind: 'rest', authorConfig: config });
+      draft.id = created.id;
+      draft.version = created.version;
+    } else if (draft.unsaved) {
+      const result = await Api.put(`${endpoint}/${path(draft.id)}/draft`, { expectedVersion: draft.version, authorConfig: config });
+      draft.version = result.version;
+    }
+    draft.authorConfig = config;
+    draft.unsaved = false;
+  }
+
+  async function edit(block, action, target, command) {
+    const draft = stateOf(block);
+    const selectedId = target.closest('[data-rest-admin]').querySelector('[data-rest-library]')?.value;
+    const selected = library.find(item => item.id === selectedId);
+    const sourceRevisionId = selected?.revisionId || selected?.latestRevisionId;
+    switch (action) {
+      case 'refresh-library': await loadLibrary(); return 'Библиотека обновлена.';
+      case 'new': setState(block, { authorConfig: defaults() }); return 'Заполните настройки нового задания.';
+      case 'add-step': {
+        const steps = draft.authorConfig.steps;
+        let suffix = steps.length + 1;
+        while (steps.some(step => step.id === `step-${suffix}`)) suffix++;
+        steps.push({ id: `step-${suffix}`, instruction: '' });
+        break;
+      }
+      case 'remove-step':
+        draft.authorConfig.steps.splice(Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep), 1);
+        break;
+      case 'pin-library':
+        if (!sourceRevisionId) throw { editorMessage: 'Выберите задание с сохранённой редакцией.' };
+        block.activityRevisionId = sourceRevisionId;
+        drafts.delete(block.id);
+        return 'Редакция привязана. Сохраните документ.';
+      case 'copy-library': {
+        if (!sourceRevisionId) throw { editorMessage: 'Выберите задание с сохранённой редакцией.' };
+        const created = await command(endpoint, { kind: 'rest', copy: true, sourceRevisionId });
+        setState(block, await Api.get(`${endpoint}/${path(created.id)}/draft`));
+        return 'Копия задания создана.';
+      }
+      case 'edit-library':
+        setState(block, await Api.get(`${endpoint}/${path(selectedId)}/draft`));
+        return 'Открыт черновик задания.';
+      case 'save-activity':
+        await save(draft, command);
+        return 'Настройки задания сохранены.';
+      case 'revise': {
+        await save(draft, command);
+        const revision = await command(`${endpoint}/${path(draft.id)}/revisions`, { expectedVersion: draft.version });
+        block.activityRevisionId = revision.id;
+        drafts.delete(block.id);
+        return 'Редакция привязана. Сохраните документ.';
+      }
+      default: throw new Error('Неизвестная операция редактора REST');
+    }
+    draft.unsaved = true;
+    return 'Изменения задания ещё не сохранены.';
+  }
+
+  const pending = blocks => blocks.some(block => drafts.get(block.id)?.unsaved);
+  const backup = blocks => blocks.filter(block => drafts.get(block.id)?.unsaved).map(block => {
+    const { id, version, authorConfig, inputs } = drafts.get(block.id);
+    return { placementId: block.id, activityId: id, version, authorConfig, inputDraft: inputs };
+  });
+  const forget = id => drafts.delete(id);
+  return { loadLibrary, render, input, edit, bind, pending, backup, forget };
+})();

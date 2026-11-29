@@ -1,1 +1,9 @@
-// Модуль courses: курсы, модули, уроки, прогресс, paywall (Фаза 5).
+dependencies {
+    api project(':modules:content')
+    implementation project(':modules:identity')
+    implementation project(':shared:persistence')
+    implementation project(':shared:kernel')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

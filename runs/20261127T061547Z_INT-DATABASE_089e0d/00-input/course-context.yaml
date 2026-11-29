@@ -1,0 +1,12 @@
+{
+  "module": "M06",
+  "section": "M06-S04",
+  "topic": {
+    "id": "INT-DATABASE",
+    "slug": "database-integration",
+    "title": "Интеграция через базы данных",
+    "order": 2,
+    "course_order": 41,
+    "passport": "course/modules/M06-integrations/sections/S04-other-integrations/topics/database-integration.yaml"
+  }
+}

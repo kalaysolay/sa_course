@@ -122,7 +122,10 @@ function inlineMarkdown(text, baseId) {
   });
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
     const safeHref = isSafeUrl(href) ? href : '#';
-    return `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noreferrer">${label}</a>`;
+    const relativeMarkdown = /^[^/#][^?#]*\.md$/i.test(safeHref)
+      && !/^[a-z][a-z0-9+.-]*:/i.test(safeHref);
+    const url = relativeMarkdown ? assetUrl(baseId, safeHref) : safeHref;
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${label}</a>`;
   });
   return html;
 }

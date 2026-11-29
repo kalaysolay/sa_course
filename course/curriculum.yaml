@@ -544,7 +544,7 @@
             {
               "id": "INT-MQ",
               "slug": "message-queue",
-              "title": "Очереди сообщений / Message Queue",
+              "title": "Интеграция через брокеры сообщений",
               "order": 1,
               "course_order": 39,
               "passport": "course/modules/M06-integrations/sections/S03-async-messaging/topics/message-queue.yaml"

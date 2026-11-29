@@ -18,6 +18,9 @@ dependencies {
     implementation project(':modules:assessment')
     implementation project(':modules:quality')
     implementation project(':modules:admin')
+    implementation project(':modules:content')
+    implementation project(':modules:courses')
+    implementation project(':modules:labs')
     implementation project(':modules:notify')
     implementation project(':modules:billing')
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -92,5 +95,8 @@ tasks.register('integrationTest', Test) {
     classpath = sourceSets.integrationTest.runtimeClasspath
     // Docker 29 отклоняет старый API по умолчанию у закреплённого Testcontainers 1.20.
     systemProperty 'api.version', System.getProperty('api.version', '1.44')
+    dependsOn ':labs-runtime:installDist'
+    systemProperty 'analystgym.test.runtime.lib',
+            project(':labs-runtime').layout.buildDirectory.dir('install/labs-runtime/lib').get().asFile.absolutePath
     shouldRunAfter test
 }

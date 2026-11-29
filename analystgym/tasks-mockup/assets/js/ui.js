@@ -355,7 +355,7 @@
     const isCourse = product === 'course';    const columns = FOOTERS[isCourse ? 'course' : 'practice'];
     const demo = !window.Api || Api.mode === 'embedded';
     const about = isCourse
-      ? 'Уроки для аналитиков: теория, проверки понимания и практика. Демонстрационный доступ.'
+      ? 'Уроки для аналитиков: теория, проверки понимания и практика.'
       : 'Тренажёр для системных и бизнес-аналитиков: практические задачи, предварительное автоматическое ревью и диагностика знаний.';
     mount.className = 'site-footer';
     mount.innerHTML = `

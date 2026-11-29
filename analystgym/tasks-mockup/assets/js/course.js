@@ -19,6 +19,7 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     if (window.Api) await Api.ready;
+    if (!CourseLessons.demoMode()) return;
     AppUI.mountHeader('courses', 'course');
     AppUI.mountFooter('course');
 
@@ -26,12 +27,12 @@
     course = id ? Store.course(id) : null;
     const host = document.getElementById('courseHost');
     if (!course) {
-      document.getElementById('crumbs').innerHTML = '<a href="courses.html">Курсы</a>';
+      document.getElementById('crumbs').innerHTML = '<a href="courses.html?demo=1">Курсы</a>';
       host.innerHTML = `
         <div class="empty-state">
           <h3>Курс не найден</h3>
           <p class="muted" style="margin-bottom:16px">Возможно, ссылка устарела. Выберите курс из каталога.</p>
-          <a class="btn btn-primary" href="courses.html">К курсам</a>
+          <a class="btn btn-primary" href="courses.html?demo=1">К курсам</a>
         </div>`;
       return;
     }
@@ -58,7 +59,7 @@
 
   function renderCrumbs() {
     document.getElementById('crumbs').innerHTML = `
-      <a href="courses.html">Курсы</a>
+      <a href="courses.html?demo=1">Курсы</a>
       <span class="sep">/</span>
       <span style="color:var(--text-2)">${AppUI.esc(course.title)}</span>
       <div class="grow"></div>
@@ -71,7 +72,7 @@
   }
 
   function lessonUrl(item) {
-    return `course.html?id=${AppUI.esc(course.id)}&lesson=${AppUI.esc(item.id)}`;
+    return `course.html?demo=1&id=${AppUI.esc(course.id)}&lesson=${AppUI.esc(item.id)}`;
   }
 
   /* ==================== каркас ==================== */
@@ -115,7 +116,7 @@
               <div class="mono dim" style="font-size:11px">${flat.length} ${AppUI.plural(flat.length, ['урок', 'урока', 'уроков'])} · ${progress.pct}% пройдено</div>
             </div>
           </div>` : `
-          <a class="panel learn-course learn-course-link" href="course.html?id=${AppUI.esc(course.id)}" title="К описанию курса">
+          <a class="panel learn-course learn-course-link" href="course.html?demo=1&id=${AppUI.esc(course.id)}" title="К описанию курса">
             <span class="course-logo" style="background:${course.logo.bg}">${AppUI.esc(course.logo.letters)}</span>
             <div>
               <h3>${AppUI.esc(course.title)}</h3>
@@ -535,7 +536,7 @@
         </div>
         <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap">
           <button class="btn btn-primary" type="button" id="buyBtn">Оформить доступ</button>
-          <a class="btn btn-ghost" href="course.html?id=${AppUI.esc(course.id)}">К бесплатным урокам</a>
+          <a class="btn btn-ghost" href="course.html?demo=1&id=${AppUI.esc(course.id)}">К бесплатным урокам</a>
         </div>
         <p class="mono dim mt-16" style="font-size:11px">демо: оплата не списывается, доступ сохранится в браузере</p>
       </div>`;

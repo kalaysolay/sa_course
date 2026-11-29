@@ -38,53 +38,5 @@ analystgym/backend/.gradle/
 analystgym/backend/**/build/
 analystgym/backend/app/src/main/resources/static/
 
-# --- output: готовые модули ---
-!output/M01/
-!output/M01/PROF-ROLE/
-!output/M01/PROF-ROLE/**
-!output/M01/PROF-ANALYST-TYPES/
-!output/M01/PROF-ANALYST-TYPES/**
-!output/M01/PROF-BA-SA/
-!output/M01/PROF-BA-SA/**
-!output/M01/PROF-BA-SA-BOUNDARY/
-!output/M01/PROF-BA-SA-BOUNDARY/**
-!output/M01/PROF-LIFECYCLE/
-!output/M01/PROF-LIFECYCLE/**
-!output/M01/PROF-SKILLS/
-!output/M01/PROF-SKILLS/**
-!output/M01/PROF-BA-SA-PATH/
-!output/M01/PROF-BA-SA-PATH/**
-!output/M01/PROF-ARTIFACTS/
-!output/M01/PROF-ARTIFACTS/**
-
-!output/M02/
-!output/M02/TEAM-ROLES/
-!output/M02/TEAM-ROLES/**
-!output/M02/DEV-MODELS/
-!output/M02/DEV-MODELS/**
-!output/M02/SDLC-STAGES/
-!output/M02/SDLC-STAGES/**
-
-# M03 и M04 — целиком (реген и последующие уроки не должны снова выпадать из git)
-!output/M03/
-!output/M03/**
-!output/M04/
-!output/M04/**
-
-!output/M05/
-!output/M05/ARCH-IS-TYPES/
-!output/M05/ARCH-IS-TYPES/**
-!output/M05/ARCH-BASIC-SCHEMA/
-!output/M05/ARCH-BASIC-SCHEMA/**
-!output/M05/ARCH-STYLES/
-!output/M05/ARCH-STYLES/**
-!output/M05/ARCH-MONOLITH/
-!output/M05/ARCH-MONOLITH/**
-!output/M05/ARCH-MICROSERVICES/
-!output/M05/ARCH-MICROSERVICES/**
-!output/M05/ARCH-REVERSE-PROXY/
-!output/M05/ARCH-REVERSE-PROXY/**
-
-!output/M06/
-!output/M06/INT-BASICS/
-!output/M06/INT-BASICS/**
+# Пакеты текущих и будущих модулей переходят в новый checkout вместе с прогрессом.
+!output/M[0-9][0-9]/

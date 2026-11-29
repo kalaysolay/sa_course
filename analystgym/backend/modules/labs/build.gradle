@@ -1,0 +1,11 @@
+// Проверки заданий. Тесты оцениваются внутри приложения без учебного рантайма.
+dependencies {
+    implementation project(':modules:courses')
+    implementation project(':modules:content')
+    implementation project(':modules:identity')
+    implementation project(':shared:persistence')
+    implementation project(':shared:kernel')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

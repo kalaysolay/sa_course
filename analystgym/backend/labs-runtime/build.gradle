@@ -1,0 +1,47 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'ru.analystgym.labs.runtime.ApplicationsTarget'
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'com.github.jsqlparser:jsqlparser:5.4'
+    runtimeOnly 'org.postgresql:postgresql'
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.assertj:assertj-core'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+sourceSets {
+    integrationTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    integrationTestImplementation.extendsFrom testImplementation
+    integrationTestRuntimeOnly.extendsFrom testRuntimeOnly, runtimeOnly
+}
+
+dependencies {
+    integrationTestImplementation 'org.testcontainers:junit-jupiter:1.20.4'
+    integrationTestImplementation 'org.testcontainers:postgresql:1.20.4'
+    integrationTestImplementation 'org.postgresql:postgresql'
+}
+
+tasks.named('processIntegrationTestResources') {
+    from(rootProject.file('../deploy/postgres-labs-init.sql'))
+}
+
+tasks.register('integrationTest', Test) {
+    description = 'Проверяет изоляцию и reset рабочих областей в настоящем PostgreSQL 16.'
+    group = 'verification'
+    testClassesDirs = sourceSets.integrationTest.output.classesDirs
+    classpath = sourceSets.integrationTest.runtimeClasspath
+    systemProperty 'api.version', System.getProperty('api.version', '1.44')
+    shouldRunAfter test
+}

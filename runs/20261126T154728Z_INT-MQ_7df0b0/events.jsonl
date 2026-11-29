@@ -1,0 +1,11 @@
+{"ts":"2026-11-26T15:47:28.723Z","event":"RUN_CREATED","topicId":"INT-MQ"}
+{"ts":"2026-11-26T15:47:28.731Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-11-26T15:47:28.739Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-11-26T15:47:28.749Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-11-26T15:47:28.751Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-11-26T15:47:28.761Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-11-26T15:47:28.763Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-11-26T15:49:06.071Z","event":"CODEX_TASKS_REFRESHED","title":"Интеграция через брокеры сообщений"}
+{"ts":"2026-11-26T15:54:22.357Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-11-26T15:54:22.363Z","event":"CODEX_RUN_FINALIZED","output":"output/M06/INT-MQ/","metrics":{"measuredAt":"2026-11-26T15:54:22.348Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":78222,"producedCodexOutputChars":77334,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-11-26T15:54:22.364Z","event":"STATE_CHANGED","status":"COMPLETED"}

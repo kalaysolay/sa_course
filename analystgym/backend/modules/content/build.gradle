@@ -1,1 +1,7 @@
-// Модуль content: импорт output/*.md, markdown, артефакты, файлы (Фаза 3/5).
+dependencies {
+    implementation project(':modules:identity')
+    implementation project(':shared:persistence')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}

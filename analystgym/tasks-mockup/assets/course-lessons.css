@@ -1,0 +1,83 @@
+/* Серверные уроки и редакторская на компонентах AnalystGYM. */
+.course-lesson-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 16px; }
+.course-lesson-head h1 { font-size: clamp(23px, 3vw, 34px); overflow-wrap: anywhere; }
+.course-lesson-head .lead { margin-top: 8px; }
+.course-views, .course-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.course-views { padding: 12px 28px; background: var(--bg-soft); border-block: 1px solid var(--line-soft); }
+.course-module-title { color: var(--muted); font-size: 13px; margin: 14px 12px 5px; }
+.lesson-link .lm { display: block; }
+.lesson-link { overflow-wrap: anywhere; }
+.lesson-placement { min-width: 0; overflow-wrap: anywhere; scroll-margin-top: calc(var(--header-h) + 16px); }
+.lesson-placement + .lesson-placement { margin-top: 24px; }
+.lesson-placement ul, .lesson-placement ol { padding-inline-start: 1.5em; }
+.lesson-placement pre { overflow-x: auto; overflow-wrap: normal; }
+.lesson-table-scroll { max-width: 100%; overflow-x: auto; }
+.lesson-table-scroll table { min-width: max-content; }
+.lesson-table-scroll caption { text-align: left; color: var(--muted); margin-bottom: 8px; }
+.course-media { margin: 0; }
+.course-media video, .course-media img, .course-image-full { display: block; max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: var(--r-md); }
+.course-media figcaption, .course-media details { margin-top: 8px; }
+.course-media summary { cursor: pointer; }
+.course-image-zoom { border: none; background: none; padding: 0; cursor: zoom-in; }
+.course-callout { border-inline-start: 3px solid var(--accent); border-radius: var(--r-md); background: var(--panel-2); padding: 14px 18px; }
+.course-callout > :last-child { margin-bottom: 0; }
+.course-editor { display: grid; grid-template-columns: minmax(190px, 280px) minmax(0, 1fr); gap: 20px; align-items: start; padding-bottom: 64px; }
+.course-editor-pane { min-width: 0; }
+.course-editor .panel { padding: 18px; min-width: 0; }
+.course-editor h2, .course-editor h3 { margin: 0 0 12px; overflow-wrap: anywhere; }
+.course-editor .field > input, .course-editor .field > textarea, .course-editor .field > select { min-width: 0; width: 100%; }
+.course-editor .field > input[type="checkbox"] { width: auto; justify-self: start; }
+.course-editor-section + .course-editor-section { margin-top: 16px; }
+.course-editor-status:empty { display: none; }
+.course-editor-status { margin-bottom: 14px; overflow-wrap: anywhere; }
+.course-editor-status p { margin: 0 0 6px; }
+.course-editor-status .course-actions { margin-top: 10px; }
+.course-editor-list { display: grid; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+.course-editor-card { padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md); overflow-wrap: anywhere; }
+.course-editor-card + .course-editor-card { margin-top: 10px; }
+.course-editor-card[data-moving="true"] { border-color: var(--accent); }
+.course-editor-card [draggable="true"] { cursor: grab; }
+.course-editor-card > .course-actions { margin-block: 8px; }
+.course-editor-card .course-actions > select, .course-views select { min-width: 0; max-width: 100%; }
+.course-editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.course-field-errors { padding-inline-start: 22px; }
+.course-field-errors code { color: var(--dim); }
+.course-add-block { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-block: 6px; }
+.course-editor .course-asset-current { overflow-wrap: anywhere; }
+.course-editor .learn-body { padding: 12px 0; }
+.course-editor .course-views { padding-inline: 8px; }
+.course-editor .course-views + .learn-body { margin-top: 12px; }
+.course-quiz-option { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.course-quiz-option .field { flex: 1 1 180px; margin-bottom: 0; }
+.course-editor [data-quiz-question] legend { padding-inline: 6px; }
+.course-quiz { border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; background: var(--panel-2); }
+.course-quiz > form > fieldset { min-width: 0; border: none; margin: 0; padding: 0; }
+.course-quiz-question { min-width: 0; margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px; }
+.course-quiz-question legend { padding: 0 4px; color: var(--text); }
+.course-quiz-question label { display: block; margin: 4px 0; }
+.course-quiz [data-quiz-sync] { margin-top: 10px; }
+.course-quiz [data-quiz-result] { border-radius: var(--r-md); }
+.course-progress { padding: 14px 28px; border-top: 1px solid var(--line-soft); }
+.course-rest { border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; min-width: 0; }
+.course-rest [hidden] { display: none; }
+.rest-workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; margin-top: 12px; }
+.rest-response { background: var(--panel-2); border-radius: var(--r-md); padding: 14px; min-width: 0; }
+.rest-response pre { max-height: 20rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rest-builder input, .rest-builder select, .rest-builder textarea { width: 100%; min-width: 0; }
+.rest-request-line { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 3fr); gap: 10px; }
+.rest-request-section { border: 1px solid var(--line); border-radius: var(--r-md); min-width: 0; padding: 10px; margin: 0 0 10px; }
+.rest-request-section legend { padding-inline: 6px; }
+.rest-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-bottom: 10px; }
+.rest-pair > label { font-size: 13px; min-width: 0; }
+.rest-pair input:not([type="checkbox"]) { color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px; }
+.rest-pair input[type="checkbox"] { width: auto; }
+.rest-pair [data-pair-remove] { justify-self: start; }
+@media (max-width: 860px) {
+  .course-editor { grid-template-columns: 1fr; }
+  .rest-workspace { grid-template-columns: 1fr; }
+  .course-lesson-head { flex-direction: column; padding: 18px; }
+  .course-views { padding-inline: 18px; }
+}
+@media (max-width: 520px) {
+  .course-editor-grid { grid-template-columns: 1fr; }
+}

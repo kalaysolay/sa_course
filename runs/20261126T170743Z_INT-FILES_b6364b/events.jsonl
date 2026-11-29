@@ -1,0 +1,14 @@
+{"ts":"2026-11-26T17:07:43.753Z","event":"RUN_CREATED","topicId":"INT-FILES"}
+{"ts":"2026-11-26T17:07:43.760Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-11-26T17:07:43.768Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-11-26T17:07:43.777Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-11-26T17:07:43.778Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-11-26T17:07:43.790Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-11-26T17:07:43.791Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-11-26T17:12:45.068Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-11-26T17:12:45.076Z","event":"CODEX_RUN_FINALIZED","output":"output/M06/INT-FILES/","metrics":{"measuredAt":"2026-11-26T17:12:45.060Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":40927,"producedCodexOutputChars":40441,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-11-26T17:12:45.078Z","event":"STATE_CHANGED","status":"COMPLETED"}
+{"ts":"2026-11-26T17:13:27.898Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-11-26T17:13:28.126Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-11-26T17:13:28.132Z","event":"CODEX_RUN_FINALIZED","output":"output/M06/INT-FILES/","metrics":{"measuredAt":"2026-11-26T17:13:28.120Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":42416,"producedCodexOutputChars":40999,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-11-26T17:13:28.133Z","event":"STATE_CHANGED","status":"COMPLETED"}

@@ -66,7 +66,8 @@
     const authPath = path.startsWith('/api/auth/');
     const owner = expectedUser === undefined ? (Api.user && String(Api.user.id)) : expectedUser;
     if (method !== 'GET') await ensureCsrf();
-    const headers = Object.assign({}, method === 'GET' ? {} : JSON_HEADERS, extraHeaders || {});
+    const multipart = typeof FormData !== 'undefined' && body instanceof FormData;
+    const headers = Object.assign({}, method === 'GET' || multipart ? {} : JSON_HEADERS, extraHeaders || {});
     if (owner && (!authPath || path === '/api/auth/profile' || path === '/api/auth/password/change')) {
       headers['X-Account-ID'] = owner;
     }
@@ -76,8 +77,8 @@
     }
     const response = await fetch(path, {
       method, credentials: 'same-origin', headers,
-      ...(method === 'GET' ? {} : { body: JSON.stringify(body || {}) }),
-      signal: AbortSignal.timeout(15000)
+      ...(method === 'GET' ? {} : { body: multipart ? body : JSON.stringify(body || {}) }),
+      signal: AbortSignal.timeout(multipart ? 300000 : 15000)
     });
     const canRefresh = !authPath || path === '/api/auth/me' || path === '/api/auth/profile'
       || path === '/api/auth/password/change';
@@ -255,7 +256,7 @@
     post: postJson,
     put: putJson,
     patch: (path, body) => sendJson('PATCH', path, body),
-    delete: path => sendJson('DELETE', path),
+    delete: (path, body) => sendJson('DELETE', path, body),
 
     async getTask(id) {
       return getJson('/api/tasks/' + encodeURIComponent(id) + '/detail');

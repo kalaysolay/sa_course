@@ -1,0 +1,840 @@
+openapi: 3.1.0
+info:
+  title: AnalystGYM. Интерактивные уроки
+  version: "1.2"
+  description: Контракт публикации, прохождения, Quiz и локального REST-исполнения.
+paths:
+  /api/admin/courses/{courseId}/lessons/{lessonId}/document:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+      - $ref: '#/components/parameters/LessonId'
+    get:
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Текущий документ с версией всего черновика
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorDocument'
+    put:
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedVersion, document]
+              properties:
+                expectedVersion: { type: integer, minimum: 0 }
+                document:
+                  $ref: './interactive-lessons-document.schema.json'
+      responses:
+        '200':
+          description: Сохранённый документ и новая версия черновика
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorDocument'
+        '409':
+          description: Версия изменилась с момента чтения
+  /api/admin/courses/{courseId}/lessons/{lessonId}/import:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+      - $ref: '#/components/parameters/LessonId'
+    post:
+      description: Добавляет лекцию и упражнения в черновик. Ответы сохраняются отдельно и доступны только редакторам.
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedVersion]
+              anyOf:
+                - required: [lectureMarkdown]
+                - required: [exercisesMarkdown]
+                - required: [answersMarkdown]
+              properties:
+                expectedVersion: { type: integer, minimum: 0 }
+                lectureMarkdown: { type: string, minLength: 1 }
+                exercisesMarkdown: { type: string, minLength: 1 }
+                answersMarkdown: { type: string, minLength: 1 }
+      responses:
+        '200':
+          description: Новая версия черновика. Повтор ключа возвращает ту же версию.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version]
+                properties:
+                  version: { type: integer, minimum: 0 }
+        '400':
+          description: Некорректное поле или превышение лимитов документа
+        '403':
+          description: Требуется роль методиста или суперадминистратора и CSRF
+        '409':
+          description: Конфликт версии или ключа команды
+  /api/admin/courses/{courseId}/lessons/{lessonId}/import/answers:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+      - $ref: '#/components/parameters/LessonId'
+    get:
+      description: Читает импортированные ответы действующего черновика. Доступно методисту и суперадминистратору.
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Закрытые ответы с Cache-Control no-store
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [markdown]
+                properties:
+                  markdown: { type: [string, 'null'] }
+        '403':
+          description: Требуется роль методиста или суперадминистратора
+  /api/admin/courses/{courseId}/preflights:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    post:
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedVersion]
+              properties:
+                expectedVersion: { type: integer, minimum: 0 }
+      responses:
+        '202':
+          description: Результат проверки снимка и маршрут его чтения
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preflight'
+        '409':
+          description: Конфликт версии или ключа команды
+  /api/admin/courses/{courseId}/releases:
+    parameters:
+      - $ref: '#/components/parameters/CourseId'
+    post:
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedDraftVersion, preflightId]
+              properties:
+                expectedDraftVersion: { type: integer, minimum: 0 }
+                preflightId: { type: string, format: uuid }
+      responses:
+        '201':
+          description: Зафиксирован новый неизменяемый релиз
+        '409':
+          description: Конфликт версии, снимка или ключа команды
+        '422':
+          description: Содержание не прошло проверку
+  /api/admin/fixtures:
+    get:
+      security:
+        - platformSession: []
+      parameters:
+        - name: kind
+          in: query
+          schema: { enum: [rest, sql] }
+      responses:
+        '200':
+          description: Страница метаданных фикстур и закреплённых редакций
+    post:
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  required: [kind, title, data]
+                  properties:
+                    kind: { enum: [rest, sql] }
+                    title: { type: string, minLength: 1, maxLength: 240 }
+                    data: { type: object }
+                - type: object
+                  additionalProperties: false
+                  required: [copy, sourceRevisionId]
+                  properties:
+                    copy: { const: true }
+                    sourceRevisionId: { type: string, format: uuid }
+      responses:
+        '201':
+          description: Создан независимый черновик фикстуры
+        '400':
+          description: Содержимое либо параметры копирования некорректны
+  /api/admin/fixtures/{fixtureId}/draft:
+    parameters:
+      - name: fixtureId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Черновик, версия и типизированные данные
+    put:
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedVersion, title, data]
+              properties:
+                expectedVersion: { type: integer, minimum: 0 }
+                title: { type: string, minLength: 1, maxLength: 240 }
+                data: { type: object }
+      responses:
+        '200':
+          description: Сохранённый черновик и новая версия
+        '409':
+          description: Черновик уже изменился
+  /api/admin/fixtures/{fixtureId}/revisions:
+    post:
+      parameters:
+        - name: fixtureId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedVersion]
+              properties:
+                expectedVersion: { type: integer, minimum: 0 }
+      responses:
+        '201':
+          description: Ссылка на точную неизменяемую редакцию
+        '409':
+          description: Черновик уже изменился
+  /api/admin/fixtures/revisions/{revisionId}:
+    get:
+      parameters:
+        - name: revisionId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Данные закреплённой редакции, доступные редактору
+        '404':
+          description: Редакция отсутствует
+  /api/learning/runs/{runId}/blocks/{placementId}/issues:
+    post:
+      parameters:
+        - name: runId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: placementId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [message]
+              properties:
+                message: { type: string, minLength: 1 }
+                checkId: { type: string, format: uuid }
+                shareSolution: { type: boolean, default: false }
+      responses:
+        '201':
+          description: Обращение принято, контекст получен из закреплённого прохождения
+        '404':
+          description: Размещение или попытка недоступны владельцу
+        '429':
+          description: Дневная квота обращений исчерпана
+  /api/admin/content-issues:
+    get:
+      security:
+        - platformSession: []
+      parameters:
+        - name: status
+          in: query
+          schema: { enum: [new, resolved], default: new }
+      responses:
+        '200':
+          description: Страница сообщений, включая явно приложенные решения
+        '403':
+          description: Нужна актуальная роль редактора
+  /api/admin/content-issues/{issueId}:
+    put:
+      parameters:
+        - name: issueId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedVersion, status, resolution]
+              properties:
+                expectedVersion: { type: integer, minimum: 0 }
+                status: { const: resolved }
+                resolution: { type: string, minLength: 1 }
+      responses:
+        '200':
+          description: Обращение закрыто и записано в аудит
+        '409':
+          description: Обращение уже изменилось
+  /api/learning/runs/{runId}/blocks/{placementId}/checks:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - name: placementId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/QuizAnswer'
+                - $ref: '#/components/schemas/RestCheckRequest'
+      responses:
+        '202':
+          description: Quiz завершён или REST-проверка поставлена в очередь. Проекция прогресса может ещё выполняться.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/QuizCheck'
+                  - $ref: '#/components/schemas/RestCheckTicket'
+        '400':
+          description: Некорректный или неполный ответ
+        '404':
+          description: Размещение недоступно в этом прохождении
+        '409':
+          description: Ключ связан с другими данными или прохождение стало недоступно для новых ответов
+        '503':
+          description: Новые проверки временно отключены
+  /api/admin/previews/{previewId}/blocks/{placementId}/rest-preflight:
+    parameters:
+      - name: previewId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - $ref: '#/components/parameters/PlacementId'
+    post:
+      description: Запускает эталон закреплённой редакции в новой среде. Учитывается при публикации курса.
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        $ref: '#/components/requestBodies/EmptyCommand'
+      responses:
+        '202':
+          description: Адрес статуса эталонной операции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RestPreflightTicket'
+        '404': { description: Предпросмотр или размещение недоступны }
+        '503': { description: Исполнение временно отключено или занято }
+  /api/learning/runs/{runId}/blocks/{placementId}/lab-sessions:
+    parameters:
+      - name: runId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+      - $ref: '#/components/parameters/PlacementId'
+    post:
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        $ref: '#/components/requestBodies/EmptyCommand'
+      responses:
+        '202':
+          description: Новая или уже зарезервированная среда
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LabSession'
+        '404': { description: Закреплённое размещение недоступно }
+        '503': { description: Исполнение временно отключено или занято }
+  /api/labs/sessions:
+    get:
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Доступные владельцу среды
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LabSession'
+  /api/labs/sessions/{sessionId}:
+    parameters:
+      - $ref: '#/components/parameters/LabSessionId'
+    get:
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Состояние среды
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LabSession'
+        '404': { description: Среда недоступна }
+  /api/labs/sessions/{sessionId}/credentials:
+    parameters:
+      - $ref: '#/components/parameters/LabSessionId'
+    get:
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Учебные ссылки текущей сессии и поколения
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [mode]
+                properties:
+                  mode: { enum: [none, bearer, basic, api_key] }
+                  readRef: { type: [string, 'null'] }
+                  writeRef: { type: [string, 'null'] }
+        '404': { description: Среда недоступна }
+  /api/labs/sessions/{sessionId}/operations:
+    parameters:
+      - $ref: '#/components/parameters/LabSessionId'
+    post:
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedEpoch, stepId, command]
+              properties:
+                expectedEpoch: { type: integer, minimum: 1 }
+                stepId: { type: string }
+                command:
+                  $ref: '#/components/schemas/RestCommand'
+      responses:
+        '202':
+          $ref: '#/components/responses/LabOperationAccepted'
+        '400': { description: Нарушен контракт учебного запроса }
+        '404': { description: Среда недоступна }
+        '409': { description: Изменилось поколение или состояние среды }
+  /api/labs/sessions/{sessionId}/reset:
+    parameters:
+      - $ref: '#/components/parameters/LabSessionId'
+    post:
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        $ref: '#/components/requestBodies/LabEpochCommand'
+      responses:
+        '202':
+          $ref: '#/components/responses/LabOperationAccepted'
+        '409': { description: Изменилось поколение или состояние среды }
+  /api/labs/sessions/{sessionId}/close:
+    parameters:
+      - $ref: '#/components/parameters/LabSessionId'
+    post:
+      parameters:
+        - $ref: '#/components/parameters/CommandKey'
+      security:
+        - platformSession: []
+          csrf: []
+      requestBody:
+        $ref: '#/components/requestBodies/LabEpochCommand'
+      responses:
+        '202':
+          $ref: '#/components/responses/LabOperationAccepted'
+        '409': { description: Изменилось поколение или состояние среды }
+  /api/labs/operations/{operationId}:
+    parameters:
+      - $ref: '#/components/parameters/LabOperationId'
+    get:
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Состояние операции и доступный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LabOperation'
+        '404': { description: Операция недоступна }
+  /api/labs/operations/{operationId}/cancel:
+    parameters:
+      - $ref: '#/components/parameters/LabOperationId'
+    post:
+      security:
+        - platformSession: []
+          csrf: []
+      responses:
+        '202':
+          $ref: '#/components/responses/LabOperationAccepted'
+        '404': { description: Операция недоступна }
+  /api/learning/checks/{checkId}:
+    parameters:
+      - name: checkId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      security:
+        - platformSession: []
+      responses:
+        '200':
+          description: Результат для владельца и текущее состояние проекции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizCheck'
+        '404':
+          description: Результат недоступен
+        '410':
+          description: Истёк срок хранения подробностей этой проверки
+components:
+  securitySchemes:
+    platformSession:
+      type: apiKey
+      in: cookie
+      name: ag_access
+    csrf:
+      type: apiKey
+      in: header
+      name: X-XSRF-TOKEN
+  parameters:
+    CourseId:
+      name: courseId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    LessonId:
+      name: lessonId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    CommandKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, format: uuid }
+    PlacementId:
+      name: placementId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    LabSessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    LabOperationId:
+      name: operationId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+  requestBodies:
+    EmptyCommand:
+      required: true
+      content:
+        application/json:
+          schema: { type: object, additionalProperties: false }
+    LabEpochCommand:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [expectedEpoch]
+            properties:
+              expectedEpoch: { type: integer, minimum: 1 }
+  responses:
+    LabOperationAccepted:
+      description: Операция принята. Фактический результат доступен по statusUrl.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/LabOperation'
+  schemas:
+    RestPreflightTicket:
+      type: object
+      required: [sessionId, operationId, statusUrl]
+      properties:
+        sessionId: { type: string, format: uuid }
+        operationId: { type: string, format: uuid }
+        statusUrl: { type: string }
+    RestCheckTicket:
+      type: object
+      required: [checkId, statusUrl, status]
+      properties:
+        checkId: { type: string, format: uuid }
+        statusUrl: { type: string }
+        status: { type: string }
+    RestCheckRequest:
+      type: object
+      additionalProperties: false
+      required: [sessionId, expectedEpoch, throughOperationId]
+      properties:
+        sessionId: { type: string, format: uuid }
+        expectedEpoch: { type: integer, minimum: 1 }
+        throughOperationId: { type: [string, 'null'], format: uuid }
+    RestPair:
+      type: object
+      additionalProperties: false
+      required: [name, value, enabled]
+      properties:
+        name: { type: string }
+        value: { type: string }
+        enabled: { type: boolean }
+    RestCommand:
+      type: object
+      additionalProperties: false
+      required: [kind, method, path, query, headers, auth, body]
+      properties:
+        kind: { const: rest }
+        method: { enum: [GET, POST, PUT, PATCH, DELETE] }
+        path: { type: string }
+        query:
+          type: array
+          items:
+            $ref: '#/components/schemas/RestPair'
+        headers:
+          type: array
+          items:
+            $ref: '#/components/schemas/RestPair'
+        auth:
+          type: object
+          additionalProperties: false
+          required: [mode]
+          properties:
+            mode: { enum: [none, bearer, basic, api_key] }
+            credentialRef: { type: string }
+        body:
+          oneOf:
+            - type: object
+              additionalProperties: false
+              required: [mode]
+              properties:
+                mode: { const: none }
+            - type: object
+              additionalProperties: false
+              required: [mode, mediaType, text]
+              properties:
+                mode: { const: raw }
+                mediaType: { type: string }
+                text: { type: string }
+            - type: object
+              additionalProperties: false
+              required: [mode, assetId]
+              properties:
+                mode: { const: binary }
+                assetId: { type: string, format: uuid }
+            - type: object
+              additionalProperties: false
+              required: [mode, assetId, title]
+              properties:
+                mode: { const: multipart }
+                assetId: { type: string, format: uuid }
+                title: { type: string, minLength: 1, maxLength: 120 }
+    LabSession:
+      type: object
+      required: [id, kind, status, epoch, resourceEpoch, version]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { const: rest }
+        status: { type: string }
+        epoch: { type: integer, minimum: 1 }
+        resourceEpoch: { type: integer, minimum: 1 }
+        version: { type: integer, minimum: 0 }
+        idleUntil: { type: string, format: date-time }
+        absoluteUntil: { type: string, format: date-time }
+        lastAcceptedOperationId: { type: [string, 'null'], format: uuid }
+    LabOperation:
+      type: object
+      required: [operationId, sessionId, epoch, kind, status, statusUrl, stopConfirmed]
+      properties:
+        operationId: { type: string, format: uuid }
+        sessionId: { type: string, format: uuid }
+        epoch: { type: integer, minimum: 1 }
+        kind: { type: string }
+        status: { type: string }
+        statusUrl: { type: string }
+        startedAt: { type: [string, 'null'], format: date-time }
+        executionDeadlineAt: { type: [string, 'null'], format: date-time }
+        stopReason: { type: [string, 'null'] }
+        stopConfirmed: { type: boolean }
+        stoppedAt: { type: [string, 'null'], format: date-time }
+        result: { type: [object, 'null'] }
+    AuthorDocument:
+      type: object
+      required: [version, document]
+      properties:
+        version: { type: integer, minimum: 0 }
+        document:
+          $ref: './interactive-lessons-document.schema.json'
+    Preflight:
+      type: object
+      required: [id, status, version, snapshotHash, statusUrl, fieldErrors]
+      properties:
+        id: { type: string, format: uuid }
+        status: { enum: [passed, failed] }
+        version: { type: integer, minimum: 0 }
+        snapshotHash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        statusUrl: { type: string }
+        fieldErrors:
+          type: array
+          items:
+            type: object
+            required: [path, message]
+            properties:
+              path: { type: string }
+              message: { type: string }
+    QuizAnswer:
+      type: object
+      additionalProperties: false
+      required: [answers]
+      properties:
+        answers:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required: [questionId, optionIds]
+            properties:
+              questionId: { type: string, format: uuid }
+              optionIds:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items: { type: string, format: uuid }
+    QuizCheck:
+      type: object
+      required: [id, checkId, statusUrl, outcome, result, createdAt, progressStatus]
+      properties:
+        id: { type: string, format: uuid }
+        checkId: { type: string, format: uuid }
+        statusUrl: { type: string }
+        createdAt: { type: string, format: date-time }
+        detailsAvailableUntil: { type: string, format: date-time }
+        progressStatus: { enum: [pending, applied] }
+        outcome: { enum: [passed, incorrect] }
+        result:
+          type: [object, 'null']
+          required: [outcome, correctQuestions, totalQuestions, percent, passingPercent, feedback]
+          properties:
+            outcome: { enum: [passed, incorrect] }
+            correctQuestions: { type: integer, minimum: 0 }
+            totalQuestions: { type: integer, minimum: 1 }
+            percent: { type: number, minimum: 0, maximum: 100 }
+            passingPercent: { type: integer, minimum: 1, maximum: 100 }
+            feedback:
+              type: array
+              items:
+                type: object
+                required: [questionId, correct, correctOptionIds, explanation]
+                properties:
+                  questionId: { type: string, format: uuid }
+                  correct: { type: boolean }
+                  correctOptionIds:
+                    type: array
+                    items: { type: string, format: uuid }
+                  explanation: { type: string }

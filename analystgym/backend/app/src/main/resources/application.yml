@@ -85,7 +85,57 @@ ratelimit:
   assessment-per-min: ${RATELIMIT_ASSESSMENT_PER_MIN:5}
   complaints-per-min: ${RATELIMIT_COMPLAINTS_PER_MIN:10}
 
+features:
+  interactive-lessons-enabled: ${FEATURES_INTERACTIVE_LESSONS_ENABLED:false}
+
+labs:
+  enabled: ${LABS_ENABLED:false}
+  rest-enabled: ${LABS_REST_ENABLED:false}
+  sql-enabled: ${LABS_SQL_ENABLED:false}
+  retention:
+    check-details-days: ${LABS_CHECK_DETAILS_DAYS:180}
+  control:
+    local-enabled: ${LABS_CONTROL_LOCAL_ENABLED:false}
+    secret: ${LABS_CONTROL_SECRET:}
+
+content:
+  lessons:
+    max-blocks: ${CONTENT_LESSONS_MAX_BLOCKS:100}
+    max-text-chars: ${CONTENT_LESSONS_MAX_TEXT_CHARS:50000}
+    max-page-size: ${CONTENT_LESSONS_MAX_PAGE_SIZE:100}
+  quizzes:
+    max-questions: ${CONTENT_QUIZZES_MAX_QUESTIONS:30}
+    max-options: ${CONTENT_QUIZZES_MAX_OPTIONS:10}
+    max-quiz-bytes: ${CONTENT_QUIZZES_MAX_QUIZ_BYTES:524288}
+    checks-per-minute: ${CONTENT_QUIZZES_CHECKS_PER_MINUTE:30}
+  fixtures:
+    max-rows: ${CONTENT_FIXTURES_MAX_ROWS:1000}
+    max-tables: ${CONTENT_FIXTURES_MAX_TABLES:4}
+    max-columns: ${CONTENT_FIXTURES_MAX_COLUMNS:32}
+    max-attachments: ${CONTENT_FIXTURES_MAX_ATTACHMENTS:64}
+    max-bytes: ${CONTENT_FIXTURES_MAX_BYTES:1048576}
+  issues:
+    per-user-per-day: ${CONTENT_ISSUES_PER_USER_PER_DAY:5}
+    max-message-chars: ${CONTENT_ISSUES_MAX_MESSAGE_CHARS:2000}
+    max-resolution-chars: ${CONTENT_ISSUES_MAX_RESOLUTION_CHARS:2000}
+  assets:
+    max-image-bytes: ${CONTENT_ASSETS_MAX_IMAGE_BYTES:5242880}
+    max-video-bytes: ${CONTENT_ASSETS_MAX_VIDEO_BYTES:209715200}
+    max-attachment-bytes: ${CONTENT_ASSETS_MAX_ATTACHMENT_BYTES:10485760}
+    max-owner-bytes: ${CONTENT_ASSETS_MAX_OWNER_BYTES:1073741824}
+    max-total-bytes: ${CONTENT_ASSETS_MAX_TOTAL_BYTES:5368709120}
+    max-image-pixels: ${CONTENT_ASSETS_MAX_IMAGE_PIXELS:25000000}
+    max-owner-files: ${CONTENT_ASSETS_MAX_OWNER_FILES:512}
+    max-total-files: ${CONTENT_ASSETS_MAX_TOTAL_FILES:4096}
+    orphan-grace-hours: ${CONTENT_ASSETS_ORPHAN_GRACE_HOURS:24}
+
 spring:
+  servlet:
+    multipart:
+      max-file-size: ${CONTENT_MULTIPART_MAX_FILE_SIZE:200MB}
+      max-request-size: ${CONTENT_MULTIPART_MAX_REQUEST_SIZE:201MB}
+      file-size-threshold: 0
+      resolve-lazily: true
   datasource:
     url: ${APP_DB_URL:jdbc:postgresql://localhost:5432/analystgym}
     username: ${APP_DB_USER:analystgym}

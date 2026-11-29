@@ -29,8 +29,10 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     if (window.Api) await Api.ready;
+    if (!CourseLessons.demoMode()) return;
     AppUI.mountHeader('courses', 'course');
     AppUI.mountFooter('course');
+    document.getElementById('coursesLead').textContent = 'Локальные примеры уроков. Тест, API и SQL в этом режиме показывают работу интерфейса.';
 
     const courses = (SA_DATA.courses || []);
     const host = document.getElementById('coursesHost');
@@ -70,7 +72,7 @@
           </div>
           <div class="course-foot">
             ${priceHtml(course)}
-            <a class="btn ${course.price ? 'btn-primary' : 'btn-outline'} btn-sm" href="course.html?id=${AppUI.esc(course.id)}${next && flat.length && next.id !== flat[0].id ? `&lesson=${AppUI.esc(next.id)}` : ''}">${ctaLabel(course, progress)}</a>
+            <a class="btn ${course.price ? 'btn-primary' : 'btn-outline'} btn-sm" href="course.html?demo=1&id=${AppUI.esc(course.id)}${next && flat.length && next.id !== flat[0].id ? `&lesson=${AppUI.esc(next.id)}` : ''}">${ctaLabel(course, progress)}</a>
           </div>
         </article>`;
     }).join('');

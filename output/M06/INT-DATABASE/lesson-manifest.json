@@ -1,0 +1,41 @@
+{
+  "topicId": "INT-DATABASE",
+  "runId": "20261127T061547Z_INT-DATABASE_089e0d",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO-1",
+    "LO-2",
+    "LO-3",
+    "LO-4",
+    "LO-5"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "lessonAssets": {
+    "status": "Созданы учебные материалы",
+    "contracts": [
+      "assets/hr-database-integration-contract.md",
+      "assets/hr-change-table-contract.md"
+    ],
+    "mapping": "assets/hr-field-mapping.md",
+    "sql": "assets/hr-integration-interfaces.sql",
+    "sqlPreview": "assets/hr-integration-interfaces.md",
+    "checklist": "assets/database-integration-checklists.md",
+    "acceptance": "assets/hr-database-acceptance.md",
+    "runbook": "assets/hr-database-runbook.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

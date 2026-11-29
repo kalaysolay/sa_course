@@ -26,6 +26,8 @@ Orchestrator управляет workflow и состоянием. Он не пи
 6. assemble Lesson Package.
 7. update the Google Sheets course tracker.
 
+На запрос из чата о генерации урока запусти `/prepare-codex-next` для следующего урока, `/prepare-codex-lesson <номер>` для номера курса или `/prepare-codex-topic <Topic ID>` для идентификатора. При `CODEX_TASKS_READY` делегируй стадии по порядку из `runs/<runId>/codex-tasks/00-dispatch.md`, передавая каждой роли её пакет, нужный контракт из `agents/` и скилл по карте `skills/README.md`. Если субагенты недоступны, выполняй те же пакеты последовательно в текущем чате. Локальную финализацию проведи перед обновлением трекера, затем проверь готовый пакет в `output/` и вьюере. Настройка нового компьютера описана в `README.md`.
+
 ## Course Tracker
 
 - Google Sheets tracker: https://docs.google.com/spreadsheets/d/1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew/edit
