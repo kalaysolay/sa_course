@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.File;
 import java.io.IOException;
 import java.net.URLEncoder;
+import java.net.URI;
 import java.net.http.HttpRequest;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
@@ -25,7 +26,6 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
 
 /** Локальный provisioner управляет только фиксированным applications@1 и его дочерним JVM. */
 final class ApplicationsSupervisorTarget {
@@ -33,9 +33,7 @@ final class ApplicationsSupervisorTarget {
     private static final Set<String> TRAINING = Set.of("none", "bearer", "basic", "api_key");
     private static final Set<String> HEADERS = Set.of("accept", "idempotency-key", "x-correlation-id", "x-trace-id");
     private static final List<String> RESPONSE_HEADERS = List.of("Content-Type", "Location", "X-Request-Id",
-            "WWW-Authenticate", "Allow", "Content-Disposition");
-    private static final Pattern PATH = Pattern.compile(
-            "/(?:applications(?:/[A-Za-z0-9%._~-]{1,150}(?:/(?:submit|attachments))?)?|attachments/[A-Za-z0-9%._~-]{1,150}|echo)");
+            "WWW-Authenticate", "Allow", "Content-Disposition", "Cache-Control", "Pragma");
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final UUID sessionId;
@@ -120,10 +118,8 @@ final class ApplicationsSupervisorTarget {
             throw new IllegalArgumentException("Учебная среда недоступна");
         }
         String method = string(payload, "method", 8);
-        String path = string(payload, "path", 480);
-        if (!METHODS.contains(method) || !PATH.matcher(path).matches() || path.contains("/../") || path.endsWith("/..")) {
-            throw new IllegalArgumentException("Маршрут не входит в applications@1");
-        }
+        String path = localPath(string(payload, "path", 480));
+        if (!METHODS.contains(method)) throw new IllegalArgumentException("HTTP-метод не входит в учебный профиль");
         var query = new ArrayList<String>();
         for (var pair : pairs(payload.path("query"), 32)) {
             query.add(encode(pair.name()) + "=" + encode(pair.value()));
@@ -166,7 +162,14 @@ final class ApplicationsSupervisorTarget {
             ApplicationsSupervisorTransfer.download(result, received, media, response.body(), fileBytes);
         } else if (media.endsWith("json") || media.startsWith("text/") || media.equals("application/xml") || response.body().length == 0) {
             try {
-                received.put("text", TargetRequests.utf8(response.body()));
+                String text = TargetRequests.utf8(response.body());
+                if (path.equals("/token") && response.statusCode() == 200) {
+                    // Значение не попадает в журнал/БД; следующий Bearer-запрос берёт тот же токен из памяти рантайма.
+                    var token = (ObjectNode) JSON_MAPPER.readTree(text);
+                    token.put("access_token", "[скрыт: токен текущей среды]");
+                    text = JSON_MAPPER.writeValueAsString(token);
+                }
+                received.put("text", text);
             } catch (CharacterCodingException ex) {
                 throw new IOException("Текст ответа имеет неверную кодировку", ex);
             }
@@ -185,6 +188,21 @@ final class ApplicationsSupervisorTarget {
             Thread.sleep(10);
         }
         throw new IOException("Учебная среда не подтвердила чтение состояния");
+    }
+
+    /** Пропускает опечатки к API, сохраняя локальный адрес и закрытый служебный контур. */
+    private static String localPath(String path) {
+        var uri = URI.create(path);
+        String decoded = uri.getPath();
+        if (!path.startsWith("/") || path.startsWith("//") || uri.isAbsolute() || uri.getRawAuthority() != null
+                || uri.getRawQuery() != null || uri.getRawFragment() != null || decoded == null
+                || decoded.startsWith("//") || decoded.contains("\\") || decoded.contains("{") || decoded.contains("}")
+                || decoded.codePoints().anyMatch(c -> Character.isISOControl(c) || Character.isWhitespace(c))
+                || java.util.Arrays.stream(decoded.split("/", -1)).anyMatch(part -> Set.of(".", "..", "_control").contains(part))) {
+            throw new IllegalArgumentException("Ожидается относительный путь учебного API без служебных сегментов");
+        }
+        // Одна и та же UTF-8 запись используется в HTTP-адресе и подписи операции.
+        return uri.toASCIIString();
     }
 
     long epoch() { return epoch; }

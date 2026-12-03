@@ -15,11 +15,12 @@ COPY backend/ ./
 COPY tasks-mockup/ /home/gradle/tasks-mockup/
 # Исключаем только plain JAR точки входа: иначе COPY app-*.jar находит
 # два файла. Тесты и JAR остальных модулей остаются частью сборки.
-RUN gradle build :app:bootJar -x :app:jar --no-daemon
+RUN gradle build :app:bootJar :labs-runtime:installDist -x :app:jar --no-daemon
 
 # Этап рантайма: только JRE, без Gradle и исходников (меньше образ и поверхность атаки).
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /home/gradle/project/app/build/libs/app-*.jar app.jar
+COPY --from=build /home/gradle/project/labs-runtime/build/install/labs-runtime/lib/ /app/rest-runtime/lib/
 EXPOSE 8080
 ENTRYPOINT ["java", "-Xmx1536m", "-jar", "app.jar"]

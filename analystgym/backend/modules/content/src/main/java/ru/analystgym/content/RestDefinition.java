@@ -6,6 +6,7 @@ import static ru.analystgym.content.LessonDocuments.uuid;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -25,7 +26,7 @@ public class RestDefinition {
     private static final Set<String> EDITABLE = Set.of("method", "path", "pathParameters", "query", "headers", "auth", "body");
     private static final Set<String> HEADERS = Set.of("accept", "idempotency-key", "x-correlation-id", "x-trace-id");
     private static final Set<String> MEDIA = Set.of("application/json", "application/merge-patch+json",
-            "text/plain", "application/xml", "application/octet-stream");
+            "text/plain", "application/xml", "application/octet-stream", "application/x-www-form-urlencoded");
     private final int maxBody;
 
     public RestDefinition(@Value("${labs.rest.max-request-bytes:131072}") int maxBody) {
@@ -62,10 +63,19 @@ public class RestDefinition {
         }
         var steps = new HashSet<String>();
         for (var step : array(value.get("steps"), "authorConfig.steps", 20)) {
-            keys(step, "steps", "id", "instruction");
+            keys(step, "steps", "id", "instruction", "title", "starter", "editable", "authorization");
             var id = token(step.get("id"), "steps.id");
             if (!steps.add(id)) throw LessonProblem.invalid("steps.id", "Шаг повторяется");
             string(step.get("instruction"), "steps.instruction", 4000);
+            if (step.has("title")) string(step.get("title"), "steps.title", 240);
+            if (step.has("starter")) starter(step.get("starter"), "steps.starter");
+            if (step.has("authorization")) choice(step.get("authorization"), "steps.authorization", Set.of("none", "read", "write"));
+            if (step.has("editable")) {
+                var fields = new HashSet<String>();
+                for (var field : array(step.get("editable"), "steps.editable", EDITABLE.size())) {
+                    if (!fields.add(choice(field, "steps.editable", EDITABLE))) throw LessonProblem.invalid("steps.editable", "Поле повторяется");
+                }
+            }
         }
         if (steps.isEmpty()) throw LessonProblem.invalid("authorConfig.steps", "Добавьте хотя бы один шаг");
         for (var hint : array(value.get("hints"), "authorConfig.hints", 10)) string(hint, "hints", 4000);
@@ -97,12 +107,34 @@ public class RestDefinition {
     public List<FileUse> fileUses(JsonNode config) {
         var files = new ArrayList<FileUse>();
         fileUse(config.path("starter").path("body"), "authorConfig.starter.body").ifPresent(files::add);
+        for (int index = 0; index < config.path("steps").size(); index++) {
+            fileUse(config.path("steps").get(index).path("starter").path("body"), "authorConfig.steps[" + index + "].starter.body")
+                    .ifPresent(files::add);
+        }
         var actions = config.path("referenceActions");
         for (int index = 0; index < actions.size(); index++) {
             fileUse(actions.get(index).path("request").path("body"), "authorConfig.referenceActions[" + index + "].request.body")
                     .ifPresent(files::add);
         }
         return List.copyOf(files);
+    }
+
+    /** Подготовленный запрос каждого блока — открытая авторская настройка, независимая от закрытого эталона. */
+    public JsonNode forStep(JsonNode config, JsonNode stepId) {
+        requireStep(stepId, config);
+        var result = ((ObjectNode) config).deepCopy();
+        for (var step : config.path("steps")) {
+            if (!step.path("id").equals(stepId)) continue;
+            if (step.has("starter")) result.set("starter", step.get("starter").deepCopy());
+            if (step.has("editable")) result.set("editable", step.get("editable").deepCopy());
+            if (step.has("authorization") && !"none".equals(step.path("authorization").asText())) {
+                boolean auth = false;
+                for (var field : result.path("editable")) if (field.asText().equals("auth")) auth = true;
+                if (!auth) ((com.fasterxml.jackson.databind.node.ArrayNode) result.path("editable")).add("auth");
+            }
+            break;
+        }
+        return result;
     }
 
     /** Возвращает ссылку только у двух поддерживаемых файловых режимов. */
@@ -120,6 +152,48 @@ public class RestDefinition {
         return body;
     }
 
+    /** Черновик допускает незавершённые поля: запрет исполнения не должен мешать автосохранению. */
+    public void draftRequest(JsonNode source) {
+        keys(source, "request", "kind", "method", "path", "query", "headers", "body");
+        if (!"rest".equals(source.path("kind").asText())) throw LessonProblem.invalid("request.kind", "Ожидается rest");
+        choice(source.get("method"), "request.method", METHODS);
+        draftText(source.get("path"), "request.path", 200);
+        for (String name : java.util.List.of("query", "headers")) {
+            for (var pair : array(source.get(name), "request." + name, name.equals("headers") ? 16 : 32)) {
+                keys(pair, "request." + name, "name", "value", "enabled");
+                draftText(pair.get("name"), "request." + name + ".name", 80);
+                draftText(pair.get("value"), "request." + name + ".value", 1000);
+                if (!pair.path("enabled").isBoolean()) throw LessonProblem.invalid("request." + name, "Неверное состояние поля");
+                if (name.equals("headers") && java.util.Set.of("authorization", "proxy-authorization", "cookie", "set-cookie", "x-api-key")
+                        .contains(pair.path("name").asText().trim().toLowerCase(java.util.Locale.ROOT))) {
+                    throw LessonProblem.invalid("request.headers", "Не сохраняйте данные авторизации в заголовках");
+                }
+            }
+        }
+        var value = source.path("body");
+        var mode = choice(value.get("mode"), "request.body.mode", Set.of("none", "raw", "binary", "multipart"));
+        switch (mode) {
+            case "none" -> keys(value, "request.body", "mode");
+            case "raw" -> {
+                keys(value, "request.body", "mode", "mediaType", "text");
+                draftText(value.get("mediaType"), "request.body.mediaType", 120);
+                draftText(value.get("text"), "request.body.text", maxBody);
+            }
+            case "binary", "multipart" -> {
+                keys(value, "request.body", mode.equals("binary") ? new String[]{"mode", "assetId"} : new String[]{"mode", "assetId", "title"});
+                draftText(value.get("assetId"), "request.body.assetId", 36);
+                if (mode.equals("multipart")) draftText(value.get("title"), "request.body.title", 480);
+            }
+            default -> throw new IllegalStateException("Неподдерживаемый режим HTTP");
+        }
+    }
+
+    private static void draftText(JsonNode value, String path, int maxBytes) {
+        if (value == null || !value.isTextual() || value.textValue().getBytes(StandardCharsets.UTF_8).length > maxBytes) {
+            throw LessonProblem.invalid(path, "Значение превышает допустимый размер или имеет неверный формат");
+        }
+    }
+
     /** Проверяет и нормализует назначение, поля редактирования и тип тела. */
     public ObjectNode learnerRequest(JsonNode source, JsonNode config, String authSource) {
         keys(source, "command", "kind", "method", "path", "query", "headers", "auth", "body");
@@ -127,6 +201,9 @@ public class RestDefinition {
         String method = choice(source.get("method"), "command.method", METHODS);
         String path = string(source.get("path"), "command.path", 200);
         route(path, "command.path");
+        if ("/token".equals(path) && !"none".equals(authSource)) {
+            throw LessonProblem.invalid("command.auth", "Учебный /token получает реквизиты клиента из формы; Bearer используется в запросе ресурса");
+        }
         pairs(source.get("query"), "command.query", false);
         pairs(source.get("headers"), "command.headers", true);
         body(source.get("body"), "command.body", method, path);
@@ -175,8 +252,18 @@ public class RestDefinition {
     }
 
     private static void route(String path, String field) {
-        if (!path.matches("/(applications(/[A-Za-z0-9_-]{1,32}(/(submit|attachments))?)?|attachments/[A-Za-z0-9_-]{1,32}|echo)")) {
-            throw LessonProblem.invalid(field, "Путь вне applications@1");
+        try {
+            var uri = URI.create(path);
+            String decoded = uri.getPath();
+            if (!path.startsWith("/") || path.startsWith("//") || uri.isAbsolute() || uri.getRawAuthority() != null
+                    || uri.getRawQuery() != null || uri.getRawFragment() != null || decoded == null
+                    || decoded.startsWith("//") || decoded.contains("\\") || decoded.contains("{") || decoded.contains("}")
+                    || decoded.codePoints().anyMatch(c -> Character.isISOControl(c) || Character.isWhitespace(c))
+                    || java.util.Arrays.stream(decoded.split("/", -1)).anyMatch(part -> Set.of(".", "..", "_control").contains(part))) {
+                throw new IllegalArgumentException();
+            }
+        } catch (IllegalArgumentException error) {
+            throw LessonProblem.invalid(field, "Укажите относительный путь учебного API без служебных сегментов. Query-параметры задаются отдельно");
         }
     }
 

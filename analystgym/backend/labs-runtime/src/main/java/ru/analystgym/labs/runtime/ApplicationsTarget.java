@@ -130,7 +130,11 @@ public final class ApplicationsTarget implements AutoCloseable {
                     Math.max(0, operation.deadline() - System.currentTimeMillis()), TimeUnit.MILLISECONDS);
             try {
                 exchange.getResponseHeaders().set("X-Request-Id", id.toString());
-                auth.verifyTraining(exchange.getRequestHeaders(), !method.equals("GET") && !path.equals("/echo"));
+                if (!knownPath(path)) throw TargetProblem.missing();
+                // /token аутентифицирует учебного клиента собственной формой; подпись операции обязательна и здесь.
+                if (!path.equals("/token")) {
+                    auth.verifyTraining(exchange.getRequestHeaders(), !method.equals("GET") && !path.equals("/echo"));
+                }
                 route(exchange, method, path, operation);
             } finally {
                 deadline.cancel(false);
@@ -181,6 +185,10 @@ public final class ApplicationsTarget implements AutoCloseable {
     }
 
     private void route(HttpExchange exchange, String method, String path, TargetAuth.Operation operation) throws IOException {
+        if (path.equals("/token")) {
+            token(exchange, method, operation);
+            return;
+        }
         if (path.equals("/echo")) {
             echo(exchange, method, operation);
             return;
@@ -244,6 +252,33 @@ public final class ApplicationsTarget implements AutoCloseable {
                 exchange.sendResponseHeaders(204, -1);
             }
             default -> throw method(exchange, "GET, PUT, PATCH, DELETE");
+        }
+    }
+
+    /** Неизвестный адрес возвращает 404 до проверки учебного Bearer, но после подписи операции. */
+    private static boolean knownPath(String path) {
+        return Set.of("/token", "/echo", "/applications").contains(path)
+                || path.matches("/attachments/[A-Za-z0-9%._~-]{1,150}")
+                || path.matches("/applications/[A-Za-z0-9%._~-]{1,150}(/(submit|attachments))?");
+    }
+
+    private void token(HttpExchange exchange, String method, TargetAuth.Operation operation) throws IOException {
+        exchange.getResponseHeaders().set("Cache-Control", "no-store");
+        exchange.getResponseHeaders().set("Pragma", "no-cache");
+        if (!method.equals("POST")) throw method(exchange, "POST");
+        TargetRequests.accept(exchange, JSON);
+        String media = TargetRequests.mediaType(TargetAuth.single(exchange.getRequestHeaders(), "Content-Type"));
+        TargetRequests.requireMediaType(exchange, media.equals(JSON) ? JSON : "application/x-www-form-urlencoded");
+        try {
+            if (exchange.getRequestHeaders().containsKey("Authorization")) {
+                throw new TargetProblem(400, "invalid_request", "Учебный /token принимает реквизиты клиента в теле, без Bearer");
+            }
+            byte[] bytes = TargetRequests.body(exchange, Math.min(limits.requestBytes(), 4096), operation);
+            var form = media.equals(JSON) ? TargetRequests.tokenJson(bytes) : TargetRequests.tokenForm(bytes);
+            respond(exchange, 200, auth.token(form));
+        } catch (TargetProblem error) {
+            if (error.status != 400) throw error;
+            respond(exchange, 400, Map.of("error", error.code, "error_description", error.getMessage()));
         }
     }
 

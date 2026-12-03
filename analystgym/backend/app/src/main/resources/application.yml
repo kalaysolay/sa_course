@@ -96,6 +96,9 @@ labs:
     check-details-days: ${LABS_CHECK_DETAILS_DAYS:180}
   control:
     local-enabled: ${LABS_CONTROL_LOCAL_ENABLED:false}
+    managed-enabled: ${LABS_CONTROL_MANAGED_ENABLED:false}
+    local-recovery-enabled: ${LABS_CONTROL_LOCAL_RECOVERY_ENABLED:false}
+    runtime-classpath: ${LABS_RUNTIME_CLASSPATH:/app/rest-runtime/lib/*}
     secret: ${LABS_CONTROL_SECRET:}
 
 content:

@@ -8,6 +8,8 @@ import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.crypto.Mac;
@@ -16,6 +18,7 @@ import javax.crypto.spec.SecretKeySpec;
 /** Отдельно проверяет подпись операции и учётные данные учебного API. */
 final class TargetAuth {
     private static final SecureRandom RANDOM = new SecureRandom();
+    private static final Set<String> TOKEN_FIELDS = Set.of("grant_type", "client_id", "client_secret", "scope");
     private final UUID session;
     private final int epoch;
     private final String controlSecret;
@@ -112,6 +115,28 @@ final class TargetAuth {
                 scheme.equals("basic") ? username : null, scheme.equals("basic") ? password : null,
                 scheme.equals("api_key") ? apiKey : null);
     }
+
+    /** Выдаёт настоящий токен текущей среды для учебного client_credentials grant. */
+    Map<String, String> token(Map<String, String> form) {
+        if (!scheme.equals("bearer")) throw TargetProblem.missing();
+        if (!TOKEN_FIELDS.containsAll(form.keySet())
+                || !form.containsKey("grant_type")) {
+            throw new TargetProblem(400, "invalid_request", "Укажите grant_type, client_id, client_secret и необязательный scope");
+        }
+        if (!"client_credentials".equals(form.get("grant_type"))) {
+            throw new TargetProblem(400, "unsupported_grant_type", "Поддерживается client_credentials");
+        }
+        // Это открытые реквизиты учебного клиента, а не секреты платформы. Токены случайны и изолированы по средам.
+        if (!matches("demo-client", form.get("client_id")) || !matches("demo-secret", form.get("client_secret"))) {
+            throw new TargetProblem(400, "invalid_client", "Неверные реквизиты учебного клиента");
+        }
+        String scope = form.getOrDefault("scope", "read");
+        if (!scope.equals("read") && !scope.equals("read write")) {
+            throw new TargetProblem(400, "invalid_scope", "Доступны scope read или read write");
+        }
+        return Map.of("access_token", scope.equals("read") ? readToken : writeToken, "token_type", "Bearer", "scope", scope);
+    }
+
 
     static String single(Headers headers, String name) {
         List<String> values = headers.get(name);

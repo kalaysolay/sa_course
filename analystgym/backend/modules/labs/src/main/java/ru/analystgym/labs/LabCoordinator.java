@@ -242,6 +242,50 @@ public class LabCoordinator {
                 .params(id, owner).query(this::operation).optional().orElseThrow(LessonProblem::missing);
     }
 
+    /** Состояние надзора без служебных секретов и пользовательских данных. */
+    public record ResourceStatus(long epoch, boolean fresh, boolean invalidated) { }
+
+    /** Читает текущее поколение для управляемого локального процесса и проверки готовности. */
+    @Transactional
+    public ResourceStatus resourceStatus(LabSettings.Kind kind) {
+        var resource = lockResource(kind);
+        return new ResourceStatus(resource.epoch(), resource.fresh(limits.protection().watchdogHeartbeatMs()), resource.invalidated());
+    }
+
+    /** Не подхватывает занятое или неподтверждённо остановленное поколение чужого процесса. */
+    @Transactional
+    public long managedRestEpoch() {
+        var resource = lockResource(LabSettings.Kind.REST);
+        boolean live = db.sql("SELECT EXISTS (SELECT 1 FROM lab_sessions WHERE kind='rest' AND resource_epoch=? AND " + LIVE + ")")
+                .param(resource.epoch()).query(Boolean.class).single();
+        if (resource.fresh(limits.protection().watchdogHeartbeatMs()) || resource.invalidated() || live) {
+            throw new IllegalStateException("REST-ресурс уже занят или требует подтверждённого восстановления");
+        }
+        return resource.epoch();
+    }
+
+    /** Вызывается локальным владельцем только после проверки фактического отсутствия старых процессов. */
+    @Transactional
+    public long recoverManagedRest(long expectedEpoch) {
+        var resource = lockResource(LabSettings.Kind.REST);
+        if (resource.epoch() != expectedEpoch || resource.fresh(limits.protection().watchdogHeartbeatMs())) {
+            throw new IllegalStateException("REST-ресурс изменился или надзор ещё работает; восстановление отменено");
+        }
+        invalidate(LabSettings.Kind.REST, expectedEpoch);
+        return confirmResourceStopped(LabSettings.Kind.REST, expectedEpoch);
+    }
+
+    /** Закрывает выдачу новых работ до снимка дочерних процессов; выполняющаяся работа требует подтверждения supervisor. */
+    @Transactional
+    public boolean quiesceManagedRest(long epoch) {
+        var resource = lockResource(LabSettings.Kind.REST);
+        if (resource.epoch() != epoch) return false;
+        db.sql("UPDATE lab_resources SET invalidated=true,online=false WHERE kind='rest'").update();
+        return !db.sql("SELECT EXISTS (SELECT 1 FROM lab_jobs j JOIN lab_sessions s ON s.id=j.session_id "
+                + "WHERE s.kind='rest' AND j.resource_epoch=? AND j.status='running')")
+                .param(epoch).query(Boolean.class).single();
+    }
+
     /** Обновляет heartbeat только для точного поколения. */
     @Transactional
     public boolean heartbeat(LabSettings.Kind kind, long epoch, boolean online) {

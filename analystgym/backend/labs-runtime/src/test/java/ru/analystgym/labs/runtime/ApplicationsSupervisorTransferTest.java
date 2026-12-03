@@ -149,6 +149,29 @@ class ApplicationsSupervisorTransferTest {
         }
     }
 
+    /** Опечатка, включая кириллицу, получает подписанный HTTP 404, а служебные адреса не отправляются. */
+    @Test
+    void returns404ForUnknownLocalPaths() throws Exception {
+        var target = target("bearer");
+        try (var http = new ApplicationsSupervisorHttp()) {
+            target.awaitStartup(http, until());
+            for (String path : new String[]{"/tokenы", "/tokens", "/token%D1%8B", "/missing/resource", "/"}) {
+                var response = execute(target, http, "POST", path, "none", empty());
+                assertThat(response.path("httpStatus").asInt()).as(path).isEqualTo(404);
+                assertThat(response.path("body").path("text").asText()).contains("not_found");
+            }
+            for (String path : new String[]{"https://example.test/", "//example.test/", "/../token", "/%2e%2e/token",
+                    "/_control/credentials", "/%5Fcontrol/credentials", "/token?x=1", "/token#x", "/token%0a"}) {
+                assertThatThrownBy(() -> execute(target, http, "POST", path, "none", empty()))
+                        .as(path).isInstanceOf(IllegalArgumentException.class);
+            }
+            assertThat(execute(target, http, "GET", "/applications", "none", empty()).path("httpStatus").asInt()).isEqualTo(401);
+            assertThat(execute(target, http, "GET", "/applications", "session.read", empty()).path("httpStatus").asInt()).isEqualTo(200);
+        } finally {
+            assertThat(target.destroy(2000)).isTrue();
+        }
+    }
+
     private ApplicationsSupervisorTarget target(String mode) throws Exception {
         var settings = JSON_MAPPER.createObjectNode().put("trainingAuth", mode);
         settings.putObject("fixture").putArray("applications").addObject().put("id", 7)

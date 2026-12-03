@@ -80,12 +80,12 @@ public class RestLabSessions {
         var config = exercises.revision(binding.revisionId()).authorConfig();
         schema.requireStep(step, config);
         String source = auth(owner, binding, config.path("trainingAuth").asText(), input == null ? null : input.get("auth"));
-        var request = schema.learnerRequest(input, config, source).put("stepId", step.asText());
+        var request = schema.learnerRequest(input, schema.forStep(config, step), source).put("stepId", step.asText());
         if (RestDefinition.fileUse(request.path("body"), "command.body").isPresent()) {
             var workspace = binding.session();
             if (workspace.epoch() != epoch) throw LessonProblem.conflict("epoch_conflict", "Поколение среды изменилось");
             if (!"ready".equals(workspace.status())) throw LessonProblem.conflict("session_not_ready", "Среда пока недоступна");
-            var pinnedStarter = RestDefinition.fileUse(config.path("starter").path("body"), "authorConfig.starter.body");
+            var pinnedStarter = RestDefinition.fileUse(schema.forStep(config, step).path("starter").path("body"), "authorConfig.starter.body");
             files.expand(request, asset -> pinnedStarter.filter(file -> file.assetId().equals(asset)).isPresent()
                     || documents.assets(access.course().lesson().document()).stream().anyMatch(file -> file.id().equals(asset)));
         }

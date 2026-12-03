@@ -22,6 +22,13 @@ services:
       - APP_JWT_SECRET=${APP_JWT_SECRET}
       # За Caddy с https куки обязаны быть Secure, иначе браузер их не отдаст.
       - APP_COOKIES_SECURE=true
+      # Supervisor запускает само приложение в своём loopback-контуре.
+      - FEATURES_INTERACTIVE_LESSONS_ENABLED=${FEATURES_INTERACTIVE_LESSONS_ENABLED:-false}
+      - LABS_ENABLED=${LABS_ENABLED:-false}
+      - LABS_REST_ENABLED=${LABS_REST_ENABLED:-false}
+      - LABS_CONTROL_LOCAL_ENABLED=${LABS_CONTROL_LOCAL_ENABLED:-false}
+      - LABS_CONTROL_MANAGED_ENABLED=${LABS_CONTROL_MANAGED_ENABLED:-false}
+      - LABS_CONTROL_SECRET=${LABS_CONTROL_SECRET:-}
     depends_on:
       postgres:
         condition: service_healthy

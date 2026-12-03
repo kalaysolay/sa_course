@@ -1,0 +1,167 @@
+package ru.analystgym.app;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.actuate.health.Health;
+import org.springframework.boot.actuate.health.HealthIndicator;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext;
+import org.springframework.context.SmartLifecycle;
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Component;
+import ru.analystgym.labs.LabCoordinator;
+import ru.analystgym.labs.LabSettings;
+
+/** Владеет отдельным REST supervisor в том же контейнере и loopback-сети, что приложение. */
+@Component("restRuntime")
+@ConditionalOnProperty(prefix = "labs.control", name = "managed-enabled", havingValue = "true")
+public class ManagedRestRuntime implements SmartLifecycle, HealthIndicator {
+    private static final Logger LOG = LoggerFactory.getLogger(ManagedRestRuntime.class);
+    private final LabCoordinator labs;
+    private final String classpath;
+    private final String secret;
+    private final boolean enabled;
+    private final boolean localRecovery;
+    private final String databaseUrl;
+    private LocalRestRuntimeLock localLock;
+    private volatile boolean running;
+    private volatile Process process;
+    private long epoch;
+
+    public ManagedRestRuntime(LabCoordinator labs,
+            @Value("${labs.control.runtime-classpath}") String classpath,
+            @Value("${labs.control.secret:}") String secret,
+            @Value("${labs.enabled:false}") boolean labsEnabled,
+            @Value("${labs.rest-enabled:false}") boolean restEnabled,
+            @Value("${labs.control.local-enabled:false}") boolean localEnabled,
+            @Value("${labs.control.local-recovery-enabled:false}") boolean localRecovery,
+            @Value("${spring.datasource.url}") String databaseUrl) {
+        this.labs = labs;
+        this.classpath = classpath;
+        this.secret = secret;
+        this.enabled = labsEnabled && restEnabled && localEnabled;
+        this.localRecovery = localRecovery;
+        this.databaseUrl = databaseUrl;
+    }
+
+    /** HTTP-сервер уже слушает порт: supervisor может начать heartbeat без гонки запуска. */
+    @EventListener
+    public synchronized void ready(ApplicationReadyEvent event) throws IOException {
+        if (process != null) return;
+        if (!enabled || secret.length() < 32) {
+            throw new IllegalStateException("Управляемому REST нужны LABS_ENABLED, LABS_REST_ENABLED, LABS_CONTROL_LOCAL_ENABLED и отдельный секрет");
+        }
+        var directory = Path.of(classpath.endsWith("/*") || classpath.endsWith("\\*")
+                ? classpath.substring(0, classpath.length() - 2) : classpath);
+        if (!Files.isDirectory(directory)) throw new IllegalStateException("Не установлены библиотеки REST-рантайма");
+        try {
+            epoch = prepareEpoch();
+            int port = ((ServletWebServerApplicationContext) event.getApplicationContext()).getWebServer().getPort();
+            String executable = Path.of(System.getProperty("java.home"), "bin",
+                    System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java").toString();
+            var builder = new ProcessBuilder(executable, "-Xmx96m", "-cp", classpath,
+                    "ru.analystgym.labs.runtime.ApplicationsSupervisor").inheritIO();
+            var environment = builder.environment();
+            // БД, JWT и ключи провайдеров не нужны дочернему процессу надзора.
+            environment.keySet().removeIf(name -> !List.of("SYSTEMROOT", "WINDIR", "TEMP", "TMP", "TMPDIR", "PATH")
+                    .contains(name.toUpperCase(java.util.Locale.ROOT)) && !name.startsWith("LAB_REST_"));
+            environment.put("LABS_CONTROL_PORT", Integer.toString(port));
+            environment.put("LABS_CONTROL_SECRET", secret);
+            environment.put("LAB_REST_RESOURCE_EPOCH", Long.toString(epoch));
+            process = builder.start();
+            LOG.info("REST supervisor запущен, поколение {}", epoch);
+            process.onExit().thenRun(() -> {
+                if (running) {
+                    LOG.error("REST supervisor неожиданно завершился; приложение останавливается для перезапуска");
+                    Thread.ofPlatform().name("rest-runtime-exit").start(event.getApplicationContext()::close);
+                }
+            });
+        } catch (IOException | RuntimeException error) {
+            if (process == null) releaseLocalLock();
+            throw error;
+        }
+    }
+
+    private long prepareEpoch() throws IOException {
+        if (!localRecovery) return labs.managedRestEpoch();
+        localLock = LocalRestRuntimeLock.acquire(databaseUrl);
+        localLock.requireStopped();
+        var resource = labs.resourceStatus(LabSettings.Kind.REST);
+        try { return labs.managedRestEpoch(); }
+        catch (IllegalStateException error) {
+            long next = labs.recoverManagedRest(resource.epoch());
+            LOG.info("Подтверждена остановка старого локального REST-рантайма; новое поколение {}", next);
+            return next;
+        }
+    }
+
+    private void releaseLocalLock() {
+        var current = localLock;
+        localLock = null;
+        if (current != null) {
+            try { current.close(); }
+            catch (IOException error) { LOG.warn("Не удалось освободить локальную блокировку REST", error); }
+        }
+    }
+
+    @Override
+    public void start() { running = true; }
+
+    @Override
+    public boolean isRunning() { return running; }
+
+    // Останавливаем дочерние среды раньше HTTP-сервера и источника данных.
+    @Override
+    public int getPhase() { return Integer.MAX_VALUE; }
+
+    /** Подтверждение остановки выдаётся только после фактического завершения всех дочерних процессов. */
+    @Override
+    public synchronized void stop() {
+        running = false;
+        var current = process;
+        if (current == null) { releaseLocalLock(); return; }
+        boolean wasAlive = current.isAlive();
+        boolean idle = labs.quiesceManagedRest(epoch);
+        var children = current.descendants().toList();
+        try {
+            current.destroy();
+            if (!current.waitFor(8, TimeUnit.SECONDS)) current.destroyForcibly().waitFor(3, TimeUnit.SECONDS);
+            for (var child : children) if (child.isAlive()) child.destroyForcibly();
+            long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
+            while (children.stream().anyMatch(ProcessHandle::isAlive) && System.nanoTime() < until) Thread.sleep(50);
+            if (current.isAlive() || children.stream().anyMatch(ProcessHandle::isAlive)) {
+                labs.invalidate(LabSettings.Kind.REST, epoch);
+                LOG.error("Остановка REST не подтверждена; ресурс закрыт");
+                return;
+            }
+            // Supervisor обычно сменил epoch сам. Если control API уже недоступен, завершаем это через координатор.
+            var status = labs.resourceStatus(LabSettings.Kind.REST);
+            if (status.epoch() == epoch && wasAlive && idle && labs.invalidate(LabSettings.Kind.REST, epoch)) {
+                labs.confirmResourceStopped(LabSettings.Kind.REST, epoch);
+            }
+            LOG.info("REST supervisor и дочерние среды остановлены");
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            labs.invalidate(LabSettings.Kind.REST, epoch);
+        } finally {
+            process = null;
+            releaseLocalLock();
+        }
+    }
+
+    /** Здоровье включает фактический heartbeat, а не только наличие Java-процесса. */
+    @Override
+    public Health health() {
+        var current = process;
+        if (!running || current == null || !current.isAlive()) return Health.down().build();
+        var status = labs.resourceStatus(LabSettings.Kind.REST);
+        return status.epoch() == epoch && status.fresh() ? Health.up().build() : Health.down().build();
+    }
+}

@@ -6,7 +6,7 @@ const { join } = require('node:path');
 const vm = require('node:vm');
 
 function rest() {
-  const env = { window: {}, CourseLessons: { esc: value => String(value), path: encodeURIComponent } };
+  const env = { window: {}, URLSearchParams, CourseLessons: { esc: value => String(value), path: encodeURIComponent } };
   vm.runInNewContext(readFileSync(join(__dirname, '../assets/js/course-rest.js'), 'utf8'), env);
   return env.window.CourseRest;
 }
@@ -51,4 +51,51 @@ test('Файловое тело из формы содержит ссылку и
     assetId: '30000000-0000-4000-8000-000000000001', title: ' Вложение ' });
   fields.bodyMode = 'binary';
   assert.deepEqual({ ...api.readFields(host).body }, { mode: 'binary', assetId: '30000000-0000-4000-8000-000000000001' });
+});
+
+test('Ученик видит нужные секции, а редактор сохраняет все настройки запроса', () => {
+  const api = rest();
+  const request = api.defaultRequest();
+  const locked = api.requestFields(request, []);
+  assert.doesNotMatch(locked, /data-rest-pairs="(?:query|headers)"/);
+  assert.match(api.requestFields(request, ['query']), /data-rest-pairs="query"/);
+  assert.match(api.requestFields(request, [], true), /data-rest-pairs="headers"/);
+  const form = api.requestFields({ ...request, method: 'POST', pathTemplate: '/token',
+    body: {mode: 'raw', mediaType: 'application/x-www-form-urlencoded', text: 'grant_type=client_credentials&scope=read'} }, ['body']);
+  assert.doesNotMatch(form, /data-rest-form-name|Способ получения токена \(grant_type\)/);
+  assert.match(form, /<textarea[^>]*data-rest-field="rawText"[^>]*>grant_type=client_credentials&scope=read<\/textarea>/);
+  assert.match(form, /aria-describedby=/);
+});
+
+test('Закреплённый формат показан без стрелки, разрешённый формат и raw-тело доступны для редактирования', () => {
+  const api = rest();
+  const request = { ...api.defaultRequest(), method: 'POST', pathTemplate: '/token',
+    body: { mode: 'raw', mediaType: 'application/json', text: '{}' } };
+  const locked = api.requestFields(request, [], false, true);
+  assert.match(locked, /type="hidden" data-rest-field="bodyMode" value="raw"/);
+  assert.doesNotMatch(locked, /<select[^>]*data-rest-field="bodyMode"/);
+  const editable = api.requestFields(request, ['method', 'path', 'query', 'headers', 'body'], false, true);
+  assert.match(editable, /<select[^>]*data-rest-field="bodyMode">/);
+  assert.doesNotMatch(editable, /(?:select|textarea|input)[^>]*data-rest-field="(?:method|pathTemplate|bodyMode|mediaType|rawText)"[^>]*disabled/);
+});
+
+test('Raw JSON и обычные заголовки видны, служебные заголовки платформы скрыты', () => {
+  const api = rest();
+  const request = { ...api.defaultRequest(), method: 'POST', pathTemplate: '/token',
+    headers: [{ name: 'Accept', value: 'application/json', enabled: true },
+      { name: 'X-Lab-Signature', value: 'platform-secret', enabled: true }],
+    body: { mode: 'raw', mediaType: 'application/json', text: '{\n  "client_id": "demo-client"\n}' } };
+  const html = api.requestFields(request, ['body'], false, true);
+  assert.match(html, /rest-request-address[\s\S]*POST \/token[\s\S]*rest-send/);
+  assert.match(html, /value="Accept"/);
+  assert.doesNotMatch(html, /platform-secret|X-Lab-Signature/);
+  assert.match(html, /<textarea[^>]*>\{\n  "client_id": "demo-client"\n\}<\/textarea>/);
+  assert.equal(api.operationCommand({ ...request, headers: request.headers.slice(0, 1) }, 'none').body.text, request.body.text);
+});
+
+test('Получение токена не предъявляет Bearer от предыдущего запроса', () => {
+  const api = rest();
+  const command = api.operationCommand({ ...api.defaultRequest(), method: 'POST', pathTemplate: '/token' }, 'bearer', 'previous-token');
+  assert.equal(command.auth.mode, 'none');
+  assert.equal(Object.hasOwn(command.auth, 'credentialRef'), false);
 });

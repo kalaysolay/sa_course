@@ -17,7 +17,7 @@ import java.util.UUID;
 final class ApplicationsSupervisorTransfer {
     private static final Set<String> FILE_TYPES = Set.of("image/png", "image/jpeg", "application/pdf", "text/plain");
     private static final Set<String> RAW_TYPES = Set.of("application/json", "application/merge-patch+json",
-            "text/plain", "application/xml", "application/octet-stream");
+            "text/plain", "application/xml", "application/octet-stream", "application/x-www-form-urlencoded");
     static final String OCTETS = "application/octet-stream";
 
     record Body(String type, BodyPublisher stream) { }

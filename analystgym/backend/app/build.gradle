@@ -63,6 +63,26 @@ tasks.register('syncMockup', Sync) {
 
 // Статика всегда свежая: сначала синхронизация, потом упаковка ресурсов.
 processResources.dependsOn syncMockup
+
+// Локальный bootRun использует тот же supervisor, что упакован в контейнер.
+tasks.named('bootRun') {
+    dependsOn ':labs-runtime:installDist'
+    systemProperty 'labs.control.runtime-classpath',
+            project(':labs-runtime').layout.buildDirectory.dir('install/labs-runtime/lib').get().asFile.absolutePath + '/*'
+    doFirst {
+        // bootRun — локальная разработка: весь REST-контур готов без ручного запуска второго процесса.
+        // Явные значения окружения сохраняются; prod/JAR эти значения по умолчанию не получают.
+        ['FEATURES_INTERACTIVE_LESSONS_ENABLED', 'LABS_ENABLED', 'LABS_REST_ENABLED',
+         'LABS_CONTROL_LOCAL_ENABLED', 'LABS_CONTROL_MANAGED_ENABLED', 'LABS_CONTROL_LOCAL_RECOVERY_ENABLED'].each { name ->
+            if (!environment.containsKey(name)) environment name, 'true'
+        }
+        if (!environment.get('LABS_CONTROL_SECRET')) {
+            def bytes = new byte[32]
+            new java.security.SecureRandom().nextBytes(bytes)
+            environment 'LABS_CONTROL_SECRET', bytes.encodeHex().toString()
+        }
+    }
+}
 processResources {
     // Удаляем и старую копию из инкрементальной сборки: исключения Copy её не очищают.
     doFirst {
@@ -98,5 +118,6 @@ tasks.register('integrationTest', Test) {
     dependsOn ':labs-runtime:installDist'
     systemProperty 'analystgym.test.runtime.lib',
             project(':labs-runtime').layout.buildDirectory.dir('install/labs-runtime/lib').get().asFile.absolutePath
+    systemProperty 'analystgym.test.app.classpath', sourceSets.main.runtimeClasspath.asPath
     shouldRunAfter test
 }

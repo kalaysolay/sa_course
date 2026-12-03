@@ -7,7 +7,7 @@
   const runId = page.get('run');
   const view = Object.hasOwn(views, page.get('view')) ? page.get('view') : 'lecture';
   const commands = new Map();
-  let stopped = false, run = null, quizViews = [], restViews = [], navigating = false;
+  let stopped = false, run = null, quizViews = [], restViews = [], navigating = false, newerRelease = false;
   const active = () => !stopped;
   const lessonLink = (course, lesson, section) => url(course, lesson, section, run?.id);
   const runPath = () => '/api/learning/runs/' + path(run.id);
@@ -117,7 +117,7 @@
         <div><p class="muted">${esc(course.title)} · ${esc(info.durationMinutes)} мин</p><h1>${esc(info.title)}</h1>
         ${info.objective ? `<p class="lead">${esc(info.objective)}</p>` : ''}</div>
         <nav class="course-actions" aria-label="Переход между уроками">${navLink(all[position - 1], '← Предыдущий')}${navLink(all[position + 1], 'Следующий →')}</nav>
-      </header>${tabs(view, link)}<div class="learn-body" data-document><p role="status">Загрузка урока…</p></div>${progress}
+      </header>${newerRelease ? '<div class="course-progress"><p>Доступна обновлённая версия курса. Результаты этого прохождения сохранятся в истории.</p><button type="button" class="btn btn-primary btn-sm" data-repeat>Открыть обновлённый курс</button></div>' : ''}${tabs(view, link)}<div class="learn-body" data-document><p role="status">Загрузка урока…</p></div>${progress}
       <div class="course-progress" data-actions>${Api.user && !run ? '<button type="button" class="btn btn-outline btn-sm" data-enroll="lesson">Начать или продолжить прохождение</button>' : ''}<p role="status" data-course-action-status></p></div></main></div>`;
     const documentHost = host.querySelector('[data-document]');
     if (!Api.user && !info.preview) {
@@ -209,6 +209,10 @@
     try {
       run = runId ? await Api.get('/api/learning/runs/' + path(runId)) : null;
       const course = run?.overview || await Api.get('/api/courses/' + path(id));
+      if (run?.active) {
+        try { newerRelease = (await Api.get('/api/courses/' + path(course.id))).releaseId !== course.releaseId; }
+        catch (error) { /* Текущее прохождение доступно независимо от новой витрины. */ }
+      }
       if (!active()) return;
       document.title = `${course.title} — AnalystGym`;
       crumbs.innerHTML += `<span class="sep">/</span><a href="${esc(lessonLink(course.id))}">${esc(course.title)}</a>`;

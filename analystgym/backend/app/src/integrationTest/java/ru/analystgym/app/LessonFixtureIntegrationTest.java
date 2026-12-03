@@ -31,6 +31,7 @@ class LessonFixtureIntegrationTest extends InteractiveLessonHttpTest {
     @Test
     void pinsAndCopiesExactRestFixtureVersion() throws Exception {
         var editor = editor();
+        int initialFixtures = get(editor, FIXTURES + "?kind=rest").size();
         var rest = Map.of("kind", "rest", "title", "Созданная заявка", "data", Map.of("applications", List.of(
                 Map.of("id", 12, "client", "Анна", "product", "GYM", "status", "NEW"))));
         var student = login(account().email());
@@ -50,7 +51,7 @@ class LessonFixtureIntegrationTest extends InteractiveLessonHttpTest {
         var copy = create(editor, FIXTURES, Map.of("copy", true, "sourceRevisionId", revisionId));
         assertThat(text(copy, "id")).isNotEqualTo(text(fixture, "id"));
         assertThat(get(editor, FIXTURES + "/" + text(copy, "id") + "/draft").path("data")).isEqualTo(pinned.path("data"));
-        assertThat(get(editor, FIXTURES + "?kind=rest").size()).isEqualTo(2);
+        assertThat(get(editor, FIXTURES + "?kind=rest").size()).isEqualTo(initialFixtures + 2);
         expect(request("GET", FIXTURES + "/revisions/" + revisionId, student, null, null, false), 403);
     }
 

@@ -91,6 +91,43 @@ final class TargetRequests {
         return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
     }
 
+    /** Читает реквизиты учебного клиента из JSON, сохраняя строковые значения без преобразования. */
+    static Map<String, String> tokenJson(byte[] bytes) {
+        var value = json(bytes);
+        if (!value.isObject() || value.size() > 4) {
+            throw new TargetProblem(400, "invalid_request", "Передайте JSON-объект с реквизитами клиента");
+        }
+        var result = new HashMap<String, String>();
+        var fields = value.fields();
+        while (fields.hasNext()) {
+            var field = fields.next();
+            if (!field.getValue().isTextual()) {
+                throw new TargetProblem(400, "invalid_request", "Значения реквизитов клиента должны быть строками");
+            }
+            result.put(field.getKey(), field.getValue().textValue());
+        }
+        return result;
+    }
+
+    /** Строго читает небольшую OAuth-форму: повторные поля и битое кодирование недопустимы. */
+    static Map<String, String> tokenForm(byte[] bytes) {
+        var result = new HashMap<String, String>();
+        try {
+            String[] pairs = utf8(bytes).split("&", -1);
+            if (pairs.length > 4) throw new IllegalArgumentException();
+            for (String pair : pairs) {
+                int separator = pair.indexOf('=');
+                if (separator < 1) throw new IllegalArgumentException();
+                String name = URLDecoder.decode(pair.substring(0, separator), StandardCharsets.UTF_8);
+                String value = URLDecoder.decode(pair.substring(separator + 1), StandardCharsets.UTF_8);
+                if (result.putIfAbsent(name, value) != null) throw new IllegalArgumentException();
+            }
+            return result;
+        } catch (IllegalArgumentException | CharacterCodingException error) {
+            throw new TargetProblem(400, "invalid_request", "Передайте корректную форму без повторных полей");
+        }
+    }
+
     static String mediaType(String value) {
         if (value == null) {
             return "";

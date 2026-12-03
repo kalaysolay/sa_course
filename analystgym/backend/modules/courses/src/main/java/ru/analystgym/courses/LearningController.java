@@ -98,18 +98,19 @@ public class LearningController {
     /** Загружает сохранённое решение в том же контексте релиза. */
     @GetMapping("/learning/runs/{run}/blocks/{placement}/draft")
     public ResponseEntity<LearningDrafts.Draft> draft(@AuthenticationPrincipal UUID owner, @PathVariable UUID run,
-                                                       @PathVariable UUID placement) {
+                                                       @PathVariable UUID placement, @RequestParam(required=false) String stepId) {
         learner(owner);
-        return privateView(drafts.get(owner, run, placement));
+        return privateView(drafts.get(owner, run, placement, stepId));
     }
 
     /** Фиксирует черновик, если другая вкладка его не изменила. */
     @PutMapping("/learning/runs/{run}/blocks/{placement}/draft")
     public ResponseEntity<LearningDrafts.Draft> draft(@AuthenticationPrincipal UUID owner, @PathVariable UUID run,
-                                                       @PathVariable UUID placement, @RequestBody JsonNode body) {
+                                                       @PathVariable UUID placement, @RequestBody JsonNode body,
+                                                       @RequestParam(required=false) String stepId) {
         learner(owner);
         keys(body, "draft", "expectedVersion", "payload");
-        return privateView(drafts.save(owner, run, placement, version(body, "expectedVersion"), body.get("payload")));
+        return privateView(drafts.save(owner, run, placement, version(body, "expectedVersion"), body.get("payload"), stepId));
     }
 
     private void learner(UUID owner) {

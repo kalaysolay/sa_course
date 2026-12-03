@@ -5,14 +5,14 @@ window.CourseRest = (function () {
   const authModes = { none: 'Без авторизации', bearer: 'Bearer', basic: 'Basic', api_key: 'API key' };
   const inflight = new Set(['creating', 'resetting', 'stopping', 'queued', 'running', 'pending']);
   const sessionText = { creating: 'Подготовка среды', ready: 'Среда готова', resetting: 'Среда сбрасывается',
-    stopping: 'Сервер останавливает работу', needs_recovery: 'Исход операции неизвестен. Требуется сброс среды.',
+    stopping: 'Сервер останавливает работу', needs_recovery: 'Работа учебной среды прервалась. Восстановите её, чтобы продолжить.',
     expired: 'Время работы среды истекло', failed: 'Подготовить среду не удалось', closed: 'Среда закрыта' };
   const opText = { queued: 'Запрос в очереди', running: 'Запрос выполняется', succeeded: 'Получен ответ API',
     rejected: 'Сервер отклонил запрос', failed: 'Техническая ошибка', timed_out: 'Превышено время операции',
-    cancelled: 'Операция отменена', outcome_unknown: 'Изменение могло сохраниться. Исход операции неизвестен.' };
-  const sensitiveHeader = /^(?:authorization|proxy-authorization|cookie|set-cookie|x-api-key)$/i;
+    cancelled: 'Операция отменена', outcome_unknown: 'Сервер не подтвердил выполнение запроса. Он мог успеть изменить данные.' };
+  const sensitiveHeader = /^(?:authorization|proxy-authorization|cookie|set-cookie|x-api-key|x-lab-.*)$/i;
   const defaultRequest = () => ({ method: 'GET', pathTemplate: '/applications', pathParameters: [], query: [], headers: [], body: { mode: 'none' } });
-  const bodyModes = [['none', 'Без тела'], ['raw', 'Исходный текст'], ['binary', 'Двоичный файл'], ['multipart', 'Multipart-вложение']];
+  const bodyModes = [['none', 'Без тела'], ['raw', 'raw'], ['binary', 'Двоичный файл'], ['multipart', 'Multipart-вложение']];
   const text = value => value == null ? '' : String(value);
 
   function choices(values, current) {
@@ -23,42 +23,99 @@ window.CourseRest = (function () {
     return (rows || []).map(row => ({ name: text(row.name), value: text(row.value), enabled: row.enabled !== false }));
   }
 
-  function pairRow(row, disabled) {
+  let fieldSequence = 0;
+  const fieldHints = {
+    method: 'HTTP-метод задаёт действие: GET читает данные, POST отправляет их серверу.',
+    path: 'Адрес ресурса внутри учебного API, например /token или /applications/1. Параметры после ? задаются отдельно.',
+    bodyMode: 'Тело передаёт данные серверу. raw отправляет текст из редактора без изменений. Для обычного GET выберите «Без тела».',
+    mediaType: 'Заголовок Content-Type сообщает серверу формат тела. application/x-www-form-urlencoded — поля формы, соединённые знаком &; application/json — JSON.',
+    rawText: 'Данные, которые отправляются в теле HTTP-запроса. Их формат должен соответствовать Content-Type.',
+    auth: 'Авторизация относится к текущему запросу. /token получает токен по реквизитам клиента; Bearer предъявляет уже выданный токен при чтении защищённого ресурса.',
+    credential: 'Учебный токен этой среды. «Доступ на чтение» разрешает GET; «Чтение и запись» также разрешает изменения. Значение токена хранит рантайм.',
+    grant_type: 'Способ получения токена. client_credentials означает, что приложение получает токен по своим реквизитам, без входа пользователя.',
+    client_id: 'Идентификатор учебного приложения. Для этого стенда: demo-client.',
+    client_secret: 'Реквизит для проверки учебного приложения. В этом стенде: demo-secret. Это открытый учебный пример, не пароль вашего аккаунта.',
+    scope: 'Запрашиваемые права токена: read — чтение; read write — чтение и запись. Несколько прав разделяются пробелом.'
+  };
+  const queryHints = { status: 'Статус заявки: NEW — новая, APPROVED — одобренная.',
+    page: 'Номер страницы результатов. Первая страница имеет номер 1.',
+    pageSize: 'Количество заявок на одной странице результатов.',
+    sort: 'Порядок результатов: id — по возрастанию номера, -id — по убыванию, сначала новые заявки.' };
+  const queryLabels = { status: 'Статус (status)', page: 'Страница (page)', pageSize: 'Заявок на странице (pageSize)', sort: 'Порядок (sort)' };
+
+  function field(label, hint, control, attributes = '') {
+    const id = `rest-field-${++fieldSequence}`;
+    const input = control.replace(/^<(input|select|textarea)\b/, `<$1 id="${id}" aria-describedby="${id}-help"`);
+    return `<div class="field" ${attributes}><div class="rest-field-label"><label for="${id}">${esc(label)}</label>
+      <button type="button" class="rest-help" popovertarget="${id}-help" title="${esc(hint)}" aria-label="Подсказка: ${esc(label)}">?</button>
+      <div class="rest-help-text" id="${id}-help" popover data-rest-tooltip role="tooltip">${esc(hint)}</div></div>${input}</div>`;
+  }
+
+  if (typeof document !== 'undefined') document.addEventListener('beforetoggle', event => {
+    if (!event.target.matches('[data-rest-tooltip]') || event.newState !== 'open') return;
+    const tooltip = event.target;
+    const button = document.querySelector(`[popovertarget="${tooltip.id}"]`);
+    const rect = button.getBoundingClientRect();
+    const card = button.closest('.course-rest')?.getBoundingClientRect();
+    const viewport = document.documentElement.clientWidth;
+    const width = Math.max(120, Math.min(320, (card?.width || viewport) - 24, viewport - 24));
+    tooltip.style.width = `${width}px`;
+    tooltip.style.left = `${Math.max(12, Math.min(rect.left, Math.min(viewport, card?.right || viewport) - width - 12))}px`;
+    tooltip.style.top = `${Math.min(rect.bottom + 8, window.innerHeight - 100)}px`;
+    requestAnimationFrame(() => {
+      if (tooltip.getBoundingClientRect().bottom > window.innerHeight - 12) {
+        tooltip.style.top = `${Math.max(12, rect.top - tooltip.offsetHeight - 8)}px`;
+      }
+    });
+  }, true);
+
+  function pairRow(row, disabled, compact = false) {
+    if (compact) return `<div class="rest-pair rest-pair-value" data-rest-pair>
+      <input data-pair-name type="hidden" value="${esc(row.name)}"><input data-pair-enabled type="checkbox" ${row.enabled ? 'checked' : ''} hidden>
+      ${field(queryLabels[row.name] || row.name, queryHints[row.name] || `Значение параметра ${row.name} в адресе запроса. Измените его по условию задания.`, `<input data-pair-value value="${esc(row.value)}" ${disabled} spellcheck="false">`)}</div>`;
     return `<div class="rest-pair" data-rest-pair>
-      <label>Имя<input data-pair-name value="${esc(row.name)}" ${disabled}></label>
-      <label>Значение<input data-pair-value value="${esc(row.value)}" ${disabled}></label>
-      <label class="rest-pair-enabled"><input type="checkbox" data-pair-enabled ${row.enabled ? 'checked' : ''} ${disabled}> Включено</label>
+      ${field('Имя', 'Название параметра или заголовка, например status или Accept.', `<input data-pair-name value="${esc(row.name)}" ${disabled}>`)}
+      ${field('Значение', 'Значение выбранного параметра, например APPROVED для status.', `<input data-pair-value value="${esc(row.value)}" ${disabled}>`)}
+      ${field('Включено', 'Только включённые строки отправляются серверу.', `<input type="checkbox" data-pair-enabled ${row.enabled ? 'checked' : ''} ${disabled}>`)}
       <button class="btn btn-ghost btn-sm" type="button" data-pair-remove ${disabled}>Убрать</button></div>`;
   }
 
-  function pairFields(name, label, rows, writable) {
+  function pairFields(name, label, rows, writable, compact = false) {
+    if (!writable && !rows?.length) return '';
     const disabled = writable ? '' : 'disabled';
     return `<fieldset class="rest-request-section" data-rest-pairs="${name}"><legend>${label}</legend>
-      <div data-pair-list>${pairs(rows).map(row => pairRow(row, disabled)).join('')}</div>
-      ${writable ? '<button type="button" class="btn btn-outline btn-sm" data-pair-add>Добавить строку</button>' : ''}</fieldset>`;
+      <div data-pair-list>${pairs(rows).map(row => pairRow(row, disabled, compact)).join('')}</div>
+      ${writable && !compact ? '<button type="button" class="btn btn-outline btn-sm" data-pair-add>Добавить строку</button>' : ''}</fieldset>`;
   }
 
-  function requestFields(entry, editable, author = false) {
+  function requestFields(entry, editable, author = false, compact = false) {
     const source = entry || defaultRequest();
     const allowed = (name, aliases = []) => author || editable.includes(name) || aliases.some(n => editable.includes(n));
     const disabled = (name, aliases) => allowed(name, aliases) ? '' : 'disabled';
     const namedPath = source.pathTemplate || source.path || '/applications';
     const body = source.body || { mode: 'none' };
-    return `<div class="rest-builder" data-rest-request>
-      <div class="rest-request-line"><label class="field">Метод<select data-rest-field="method" ${disabled('method')}>${choices(methods.map(m => [m, m]), source.method)}</select></label>
-        <label class="field">${author ? 'Шаблон пути' : 'Путь запроса'}<input data-rest-field="pathTemplate" value="${esc(namedPath)}" ${disabled('path', ['pathTemplate'])} spellcheck="false" autocomplete="off"></label></div>
+    const prepared = compact && !allowed('method') && !allowed('path', ['pathTemplate', 'pathParameters']);
+    const queryValues = compact && allowed('query') && source.query?.length > 0 && source.query.every(row => row.enabled !== false);
+    const send = compact ? '<button type="button" class="btn btn-ghost btn-sm rest-send" data-rest-action="execute" aria-label="Отправить запрос"><span>Отправить<span class="rest-send-detail"> запрос</span></span></button>' : '';
+    const headers = author ? source.headers : (source.headers || []).filter(row => !sensitiveHeader.test(row.name));
+    return `<div class="rest-builder${compact ? ' rest-student-builder' : ''}" data-rest-request>
+      ${prepared ? `<div class="rest-request-address"><code>${esc(source.method)} ${esc(namedPath)}</code>${send}</div>` : ''}
+      <div class="rest-request-line" ${prepared ? 'hidden' : ''}>${field('Метод', fieldHints.method, `<select data-rest-field="method" ${disabled('method')}>${choices(methods.map(m => [m, m]), source.method)}</select>`)}
+        ${field(author ? 'Шаблон пути' : 'Путь запроса', fieldHints.path, `<input data-rest-field="pathTemplate" value="${esc(namedPath)}" ${disabled('path', ['pathTemplate'])} spellcheck="false" autocomplete="off">`)}${prepared ? '' : send}</div>
       ${author || namedPath.includes('{') ? pairFields('pathParameters', 'Параметры пути', source.pathParameters, allowed('pathParameters', ['path'])) : ''}
-      ${pairFields('query', 'Параметры запроса', source.query, allowed('query'))}
-      ${pairFields('headers', 'Заголовки', source.headers, allowed('headers'))}
-      <fieldset class="rest-request-section"><legend>Тело запроса</legend>
-        <label class="field">Режим<select data-rest-field="bodyMode" ${disabled('body')}>${choices(bodyModes, body.mode)}</select></label>
+      ${pairFields('query', 'Query-параметры', source.query, allowed('query'), queryValues)}
+      ${pairFields('headers', 'Заголовки', headers, allowed('headers'))}
+      <fieldset class="rest-request-section" data-rest-content-type ${body.mode === 'raw' ? '' : 'hidden'}><legend>Заголовки${headers?.length || allowed('headers') ? ' тела' : ''}</legend>
+        ${field('Content-Type', fieldHints.mediaType, `<input data-rest-field="mediaType" value="${esc(body.mediaType || 'application/json')}" ${disabled('body')} spellcheck="false">`)}</fieldset>
+      <fieldset class="rest-request-section" ${!allowed('body') && body.mode === 'none' ? 'hidden' : ''}><legend>Тело запроса</legend>
+        ${allowed('body') ? field('Формат тела', fieldHints.bodyMode, `<select data-rest-field="bodyMode">${choices(bodyModes, body.mode)}</select>`)
+          : `<input type="hidden" data-rest-field="bodyMode" value="${esc(body.mode)}"><p class="rest-body-format">Формат тела: <code>${esc(bodyModes.find(([mode]) => mode === body.mode)?.[1] || body.mode)}</code></p>`}
         <div data-rest-raw ${body.mode === 'raw' ? '' : 'hidden'}>
-          <label class="field">Content-Type<input data-rest-field="mediaType" value="${esc(body.mediaType || 'application/json')}" ${disabled('body')} spellcheck="false"></label>
-          <label class="field">Исходное тело<textarea data-rest-field="rawText" ${disabled('body')} spellcheck="false">${esc(body.text)}</textarea></label>
+          ${field('raw', fieldHints.rawText, `<textarea data-rest-field="rawText" ${disabled('body')} rows="7" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(body.text)}</textarea>`)}
         </div>
         <div data-rest-file ${body.mode === 'binary' || body.mode === 'multipart' ? '' : 'hidden'}>
-          <label class="field">ID файла${author ? ' из библиотеки' : ' урока'}<input data-rest-field="assetId" value="${esc(body.assetId)}" ${disabled('body')} spellcheck="false" autocomplete="off"></label>
-          <label class="field" data-rest-multipart ${body.mode === 'multipart' ? '' : 'hidden'}>Название вложения<input data-rest-field="fileTitle" value="${esc(body.title)}" ${disabled('body')} maxlength="120"></label>
+          ${field(`ID файла${author ? ' из библиотеки' : ' урока'}`, 'Идентификатор файла, разрешённого для этого задания.', `<input data-rest-field="assetId" value="${esc(body.assetId)}" ${disabled('body')} spellcheck="false" autocomplete="off">`)}
+          ${field('Название вложения', 'Короткое название файла, которое будет передано вместе с ним.', `<input data-rest-field="fileTitle" value="${esc(body.title)}" ${disabled('body')} maxlength="120">`, `data-rest-multipart ${body.mode === 'multipart' ? '' : 'hidden'}`)}
         </div>
       </fieldset></div>`;
   }
@@ -78,9 +135,10 @@ window.CourseRest = (function () {
   }
 
   function bindFields(host, change) {
-    host.addEventListener('input', () => {
+    host.addEventListener('input', event => {
       const mode = host.querySelector('[data-rest-field="bodyMode"]').value;
       host.querySelector('[data-rest-raw]').hidden = mode !== 'raw';
+      host.querySelector('[data-rest-content-type]').hidden = mode !== 'raw';
       host.querySelector('[data-rest-file]').hidden = mode !== 'binary' && mode !== 'multipart';
       host.querySelector('[data-rest-multipart]').hidden = mode !== 'multipart';
       change();
@@ -115,8 +173,17 @@ window.CourseRest = (function () {
     if (request.headers.some(row => row.enabled && sensitiveHeader.test(row.name))) {
       throw { editorMessage: 'Учебные данные авторизации укажите в отдельной панели.' };
     }
-    return { kind: 'rest', method: request.method, path: expandPath(request), query: request.query, headers: safeRequest(request).headers,
+    const route = expandPath(request);
+    // Реквизиты клиента передаются формой; полученный Bearer относится к следующему запросу ресурса.
+    if (route === '/token') { mode = 'none'; credentialRef = null; }
+    return { kind: 'rest', method: request.method, path: route, query: request.query, headers: safeRequest(request).headers,
       auth: { mode, ...(mode !== 'none' && credentialRef ? { credentialRef } : {}) }, body: request.body };
+  }
+
+  function requestBlock(block, request) {
+    return { ...block, rest: { ...block.rest, title: request.title || `Запрос ${block.rest.steps.indexOf(request) + 1}`, instructions: request.instruction,
+      starter: request.starter || block.rest.starter, editable: request.editable || block.rest.editable,
+      steps: [request], hints: [] } };
   }
 
   function widget(block, state, next, context = {}) {
@@ -125,34 +192,41 @@ window.CourseRest = (function () {
     const summary = `<h2>${esc(config.title)}</h2><p class="muted" data-rest-progress>${progress(block, state)}</p>
       ${AppMD.renderRestricted(config.instructions || '')}`;
     if (context.preview) return `<article class="course-rest" data-rest-preview="${esc(block.id)}">${summary}
-      ${requestFields(config.starter, [])}${context.readOnly ? '' : `<button type="button" class="btn btn-outline" data-rest-preflight>Проверить авторский эталон</button>
+      ${config.steps.length > 1 ? config.steps.map(request => `<section class="rest-call"><h3>${esc(request.title || 'HTTP-запрос')}</h3><p>${esc(request.instruction)}</p>${requestFields(request.starter || config.starter, [])}</section>`).join('') : requestFields(config.starter, [])}${context.readOnly ? '' : `<button type="button" class="btn btn-outline" data-rest-preflight>Проверить авторский эталон</button>
       <p data-rest-preview-status role="status"></p><div data-rest-check aria-live="polite"></div>`}</article>`;
     if (state?.waived || context.readOnly || !context.run) {
       const action = !Api.user ? `<a class="btn btn-primary btn-sm" href="${esc(loginUrl(next))}">Войти для выполнения практики</a>`
         : !context.run ? '<button type="button" class="btn btn-primary btn-sm" data-enroll="lesson">Начать или продолжить прохождение</button>' : '';
       return `<article class="course-rest">${summary}${state?.waived || context.readOnly ? '' : action}</article>`;
     }
-    const stages = (config.steps || []).map(step => [step.id, step.instruction]);
+    if (!context.requestStep && config.steps.length > 1) {
+      return `<article class="course-rest-group" data-rest="${esc(block.id)}" data-rest-group>${summary}
+        ${config.steps.map((request, index) => widget(requestBlock(block, request), state, next,
+          { ...context, requestStep: request.id, requestIndex: index, requestCount: config.steps.length, authorization: request.authorization })).join('')}</article>`;
+    }
     const editable = config.editable || [];
-    return `<article class="course-rest" data-rest="${esc(block.id)}">${summary}
-      ${stages.length ? `<label class="field">Шаг<select data-rest-step>${choices(stages, stages[0][0])}</select></label>` : ''}
+    const heading = context.requestStep ? `<h3>${esc(config.title)}</h3>${AppMD.renderRestricted(config.instructions || '')}` : summary;
+    return `<article class="course-rest${context.requestStep ? ' rest-call' : ''}" ${context.requestStep ? `data-rest-call="${esc(context.requestStep)}"` : `data-rest="${esc(block.id)}"`}>${heading}
+      ${context.requestStep ? '<p class="rest-call-wait" data-rest-wait hidden>Сначала выполните предыдущий запрос.</p>' : ''}
       ${(config.hints || []).length ? `<details><summary>Подсказки</summary><ul>${config.hints.map(hint => `<li>${AppMD.renderRestricted(hint)}</li>`).join('')}</ul></details>` : ''}
-      <div class="rest-workspace"><div data-rest-controls>${requestFields(config.starter, editable)}
-        <fieldset class="rest-request-section"><legend>Учебная авторизация</legend>
-          <label class="field">Режим<select data-rest-auth ${editable.includes('auth') ? '' : 'disabled'}>${choices(Object.entries(authModes), 'none')}</select></label>
-          <label class="field">Данные этой среды<select data-rest-credential disabled><option value="">Без данных</option></select></label>
-          <button type="button" class="btn btn-outline btn-sm" data-rest-action="credentials" hidden>Получить учебные данные</button></fieldset>
-        <div class="course-actions mt-16"><button type="button" class="btn btn-primary" data-rest-action="execute">Отправить запрос</button>
-          <button type="button" class="btn btn-outline" data-rest-action="start">Начать практику</button>
+      <div class="rest-workspace"><div data-rest-controls>
+        <div class="rest-recovery-notice" data-rest-recovery hidden role="status"><p data-rest-recovery-message></p>
+          <button type="button" class="btn btn-outline btn-sm" data-rest-action="reset">Восстановить среду</button></div>
+        ${requestFields(config.starter, editable, false, true)}
+        <fieldset class="rest-request-section" data-rest-auth-section><legend>Авторизация запроса</legend>
+          <p class="muted" data-rest-auth-note hidden>Для /token Bearer не нужен. Реквизиты приложения передаются в полях client_id и client_secret.</p>
+          <div data-rest-auth-controls>${field('Режим', fieldHints.auth, `<select data-rest-auth ${editable.includes('auth') ? '' : 'disabled'}>${choices(Object.entries(authModes), 'none')}</select>`)}
+          ${field('Токен этой среды', fieldHints.credential, '<select data-rest-credential disabled><option value="">Без данных</option></select>', 'data-rest-credential-field')}
+          <button type="button" class="btn btn-outline btn-sm" data-rest-action="credentials" hidden>Получить учебные данные</button></div></fieldset>
+        <div class="course-actions"><button type="button" class="btn btn-outline" data-rest-action="start">Начать практику</button>
           <button type="button" class="btn btn-outline" data-rest-action="check" hidden>Проверить решение</button></div>
-        <div class="course-actions mt-16"><button type="button" class="btn btn-ghost btn-sm" data-rest-action="cancel" hidden>Отменить запрос</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-rest-action="reset" hidden>Сбросить среду</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-rest-action="close" hidden>Закрыть среду</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-rest-action="refresh" hidden>Обновить статус</button></div>
+        <div class="course-actions rest-recovery"><button type="button" class="btn btn-outline btn-sm" data-rest-action="cancel" hidden>Отменить запрос</button>
+          <button type="button" data-rest-action="close" hidden>Закрыть</button>
+          <button type="button" class="btn btn-outline btn-sm" data-rest-action="refresh" hidden>Получить ответ</button></div>
         <p data-rest-sync class="muted" aria-live="polite"></p><p data-rest-status role="status"></p></div>
-      <div class="rest-response"><h3>Ответ учебного API</h3><p data-rest-http class="mono" aria-live="polite">Отправьте запрос, чтобы получить ответ.</p>
-        <pre data-rest-response hidden></pre><div data-rest-download></div><div data-rest-check aria-live="polite"></div></div></div>
-      <details class="mt-16"><summary>Запросы в этой вкладке</summary><ol data-rest-history></ol></details></article>`;
+      <div class="rest-response" hidden><p data-rest-http aria-live="polite"></p>
+        <details data-rest-http-details><summary>Посмотреть ответ сервера</summary><pre data-rest-response hidden></pre></details><div data-rest-download></div></div>
+      <div data-rest-check aria-live="polite"></div></div><ol data-rest-history hidden></ol></article>`;
   }
 
   function progress(block, state) {
@@ -220,29 +294,69 @@ window.CourseRest = (function () {
   }
 
   function bind(article, block, context, onChecked, isActive) {
+    if (article.hasAttribute('data-rest-group')) {
+      const group = { listeners: new Set(), completed: new Set(), busy: false, inflight: false };
+      const widgets = [...article.querySelectorAll('[data-rest-call]')].map((card, index) => {
+        const request = block.rest.steps.find(item => item.id === card.dataset.restCall);
+        return bind(card, requestBlock(block, request), { ...context, group, requestStep: request.id,
+          requestIndex: index, requestCount: block.rest.steps.length, authorization: request.authorization }, onChecked, isActive);
+      });
+      return { dirty: () => widgets.some(widget => widget.dirty()), flush: async () => {
+        for (const widget of widgets) if (!await widget.flush()) return false;
+        return true;
+      }, update(state) { article.querySelector('[data-rest-progress]').textContent = progress(block, state); widgets.forEach(widget => widget.update(state)); } };
+    }
+    const group = context.group;
+    const notifyGroup = () => group?.listeners.forEach(listener => listener());
     const blockId = block.id;
     const owner = String(Api.user.id);
     const contextId = context.run.id;
     const prefix = `/api/learning/runs/${path(contextId)}`;
     const entry = `${prefix}/blocks/${path(blockId)}`;
-    const draftKey = `analystgym:rest-draft:v1:${owner}:${contextId}:${blockId}`;
+    const draftEndpoint = `${entry}/draft${context.requestStep ? '?stepId=' + path(context.requestStep) : ''}`;
+    const draftKey = `analystgym:rest-draft:v1:${owner}:${contextId}:${blockId}${context.requestStep ? ':' + context.requestStep : ''}`;
     const outbox = draftKey + ':operation';
     const statusLine = article.querySelector('[data-rest-status]');
     const syncLine = article.querySelector('[data-rest-sync]');
     const results = article.querySelector('[data-rest-response]');
     const headline = article.querySelector('[data-rest-http]');
     const feedback = article.querySelector('[data-rest-check]');
-    const step = article.querySelector('[data-rest-step]');
+    const step = { value: context.requestStep || block.rest.steps[0].id };
     const auth = article.querySelector('[data-rest-auth]');
     const credential = article.querySelector('[data-rest-credential]');
     const actions = [...article.querySelectorAll('[data-rest-action]')];
     const pending = new Map();
     let session, operation, check, cutoff, busy = false, waived = false;
     let changed = false, draftVersion = 0, edits = 0, draftReady = false, draftConflict = false, saving;
-    let timer, credentialMode;
+    let timer, credentialMode, issuedCredential, wasTokenRequest = false;
     const usable = () => isActive() && String(Api.user?.id) === owner;
     const sessionPath = () => `/api/labs/sessions/${path(session.id)}`;
-    const report = message => { if (usable()) statusLine.textContent = message; };
+    const report = message => { if (usable()) { statusLine.textContent = message; statusLine.hidden = !message; } };
+
+    function tokenRequest() {
+      return article.querySelector('[data-rest-field="pathTemplate"]').value.trim() === '/token';
+    }
+
+    function syncAuthorization() {
+      const token = tokenRequest();
+      const guided = context.authorization && context.authorization !== 'none';
+      const prescribed = context.authorization != null;
+      const note = article.querySelector('[data-rest-auth-note]');
+      note.hidden = !token && !prescribed;
+      if (guided) note.textContent = block.rest.trainingAuth === 'bearer'
+        ? 'Bearer-токен из предыдущего блока будет передан автоматически.' : 'Учебные данные из предыдущего блока будут переданы автоматически.';
+      else if (prescribed && !token) note.textContent = 'Для этого запроса авторизация не требуется.';
+      article.querySelector('[data-rest-auth-controls]').hidden = token || prescribed;
+      article.querySelector('[data-rest-auth-section]').hidden = token || block.rest.trainingAuth === 'none'
+        && !(block.rest.editable || []).includes('auth');
+      if (token || context.authorization === 'none') auth.value = 'none';
+      else if (guided && group?.credentials) auth.value = group.credentials.mode;
+      else if (wasTokenRequest && issuedCredential) auth.value = 'bearer';
+      auth.disabled = token || !(block.rest.editable || []).includes('auth');
+      article.querySelector('[data-rest-credential-field]').hidden = auth.value === 'none';
+      credential.disabled = token || auth.value !== credentialMode;
+      wasTokenRequest = token;
+    }
 
     function storedOperation() {
       try { return JSON.parse(localStorage.getItem(outbox)); }
@@ -291,43 +405,71 @@ window.CourseRest = (function () {
     }
 
     function controls() {
+      syncAuthorization();
       const ready = session?.status === 'ready';
       const opBusy = inflight.has(operation?.status);
       const checkBusy = check && inflight.has(check.status || 'queued') && !outcomeOf(check);
       const recover = session?.status === 'needs_recovery' || operation?.status === 'outcome_unknown';
+      const notice = article.querySelector('[data-rest-recovery]');
+      notice.hidden = !recover || Boolean(group && context.requestIndex > 0);
+      article.querySelector('[data-rest-recovery-message]').textContent = (operation?.status === 'outcome_unknown'
+        ? 'Сервер не подтвердил выполнение запроса: изменения могли сохраниться. '
+        : 'Работа учебной среды прервалась, например после перезапуска сервера. ')
+        + 'Нажмите «Восстановить среду», чтобы продолжить. Заявки вернутся к исходным данным; текст запроса и результаты урока сохранятся.';
       const rules = {
-        execute: [false, !draftReady || draftConflict || recover || opBusy || checkBusy],
-        check: [!ready, !draftReady || draftConflict || recover || opBusy || checkBusy || pending.has('execute')],
-        credentials: [!ready || block.rest.trainingAuth === 'none', opBusy], cancel: [!opBusy, false],
-        reset: [!(ready || recover), false], close: [!session || ['closed', 'expired'].includes(session.status), false],
-        start: [ready, !draftReady || draftConflict || Boolean(recover)],
-        refresh: [!session, false]
+        execute: [false, !draftReady || draftConflict || recover || opBusy || checkBusy || group?.busy || group?.inflight
+          || (context.requestIndex > 0 && !group?.completed.has(context.requestIndex - 1))
+          || (context.authorization && context.authorization !== 'none' && !group?.credentials)],
+        check: [true, true],
+        credentials: [!ready || block.rest.trainingAuth === 'none' || tokenRequest(), opBusy], cancel: [!opBusy, false],
+        reset: [!recover, false], close: [true, true],
+        start: [true, true],
+        refresh: [!(opBusy || checkBusy) || busy, false]
       };
       for (const button of actions) {
         const [hidden, disabled] = rules[button.dataset.restAction];
         button.hidden = hidden;
         button.disabled = waived || Boolean(disabled) || (busy && button.dataset.restAction !== 'cancel');
+        if (group && (button.dataset.restAction === 'start' || button.dataset.restAction === 'credentials'
+            || button.dataset.restAction === 'check' && context.requestIndex < context.requestCount - 1)) button.hidden = true;
+        if (group?.busy && button.dataset.restAction !== 'cancel') button.disabled = true;
       }
+      const waiting = article.querySelector('[data-rest-wait]');
+      if (waiting) waiting.hidden = !context.requestIndex || Boolean(group?.completed.has(context.requestIndex - 1));
+      if (context.requestIndex > 0) article.classList.toggle('rest-call-pending', !group?.completed.has(context.requestIndex - 1));
       article.querySelector('[data-rest-request]').inert = busy || !draftReady;
       auth.closest('fieldset').inert = busy;
-      if (step) step.closest('label').inert = busy || !draftReady;
     }
 
     function updateSession(value) {
       if (!value || !usable()) return;
       const changedEpoch = session && (value.id !== session.id || value.epoch !== session.epoch);
+      const previousStatus = session?.status;
       if (changedEpoch) {
         operation = null; check = null; cutoff = null;
         credential.replaceChildren(new Option('Без данных', ''));
         credential.disabled = true;
         credentialMode = null;
+        issuedCredential = null;
+        auth.value = 'none';
         pending.delete('execute'); pending.delete('check');
         discardReceipt(storedOperation());
+        article.querySelector('.rest-response').hidden = true;
+        results.textContent = '';
       }
       session = value;
       if (Object.hasOwn(value, 'lastAcceptedOperationId')) cutoff = value.lastAcceptedOperationId;
-      report(sessionText[value.status] || 'Ожидаем состояние среды');
+      if (value.status === 'needs_recovery' || value.status === 'ready' && previousStatus !== 'ready') report('');
+      else if (value.status !== 'ready') report(sessionText[value.status] || 'Готовим запрос…');
       controls();
+      if (group) {
+        if (group.session && (group.session.id !== value.id || group.session.epoch !== value.epoch)
+            || ['closed', 'expired', 'failed'].includes(value.status)) {
+          group.completed.clear(); group.credentials = null; group.cutoff = null; group.inflight = false;
+        }
+        group.session = value;
+        notifyGroup();
+      }
     }
 
     async function ready() {
@@ -345,11 +487,16 @@ window.CourseRest = (function () {
       if (!result || !Number.isInteger(result.httpStatus)) {
         headline.textContent = opText[op.status] || 'Ожидается результат операции';
         results.hidden = true;
+        article.querySelector('.rest-response').hidden = true;
         return;
       }
-      headline.textContent = `HTTP ${result.httpStatus}${result.truncated ? ' · Ответ сокращён' : ''}`;
+      article.querySelector('.rest-response').hidden = false;
+      headline.textContent = result.httpStatus >= 200 && result.httpStatus < 300
+        ? `Запрос выполнен · HTTP ${result.httpStatus}` : `Сервер вернул HTTP ${result.httpStatus}. Посмотрите ответ и проверьте данные запроса.`;
       const headers = (result.headers || []).filter(row => !sensitiveHeader.test(row.name)).map(row => `${row.name}: ${row.value}`);
-      results.textContent = [...headers, '', result.body?.text ?? (result.httpStatus === 204 ? 'Тело отсутствует' : '')].join('\n');
+      let responseBody = result.body?.text ?? (result.httpStatus === 204 ? 'Тело отсутствует' : '');
+      try { responseBody = JSON.stringify(JSON.parse(responseBody), null, 2); } catch (error) { /* Ответ не обязан быть JSON. */ }
+      results.textContent = [...headers, '', responseBody].join('\n');
       results.hidden = false;
       const file = result.body?.assetId;
       if (typeof file === 'string' && /^[a-f\d-]{36}$/i.test(file)) {
@@ -365,23 +512,31 @@ window.CourseRest = (function () {
       operation = first;
       const id = first.operationId || first.id;
       if (id) cutoff = id;
+      if (group) { group.cutoff = id; group.inflight = true; notifyGroup(); }
       controls();
       report(opText[first.status] || 'Запрос принят');
       const result = await poll(first, () => Api.get(`/api/labs/operations/${path(id)}`), usable);
       if (!usable()) return;
       operation = result;
-      report(opText[result.status] || 'Ожидается результат операции');
+      report(result.result?.httpStatus ? '' : opText[result.status] || 'Ожидается результат операции');
       showHttp(result.result, result);
+      if (group) {
+        group.inflight = inflight.has(result.status);
+        if (result.result?.httpStatus >= 200 && result.result.httpStatus < 300) group.completed.add(context.requestIndex);
+        notifyGroup();
+      }
       if (record && !inflight.has(result.status)) {
         const item = document.createElement('li');
         item.textContent = result.result?.httpStatus ? `HTTP ${result.result.httpStatus}` : opText[result.status] || result.status;
         article.querySelector('[data-rest-history]').prepend(item);
       }
       if (result.status === 'outcome_unknown') updateSession(await Api.get(sessionPath()));
+      return result;
     }
 
     async function settleCheck(first) {
       check = first;
+      if (group) { group.inflight = true; notifyGroup(); }
       const id = first.checkId || first.id;
       const operationPath = `/api/labs/operations/${path(id)}`;
       const checkPath = first.statusUrl === operationPath ? operationPath : `/api/learning/checks/${path(id)}`;
@@ -390,9 +545,13 @@ window.CourseRest = (function () {
         return { ...result, checkId: id, statusUrl: checkPath, status: outcomeOf(result) || result.status || 'queued' };
       }, usable);
       if (!usable()) return;
+      if (group) { group.inflight = inflight.has(check.status); notifyGroup(); }
       const outcome = outcomeOf(check) || (!inflight.has(check.status) ? 'technical_error' : undefined);
       const rows = check.feedback || check.result?.feedback || [];
-      feedback.innerHTML = assessment(outcome, rows);
+      feedback.innerHTML = outcome === 'passed' ? '<p class="rest-success">✓ Практика выполнена. Можно продолжать урок.</p>'
+        : outcome === 'incorrect' ? '<p>Ответ пока не соответствует заданию. Проверьте значения в полях и отправьте запрос ещё раз.</p>'
+          + `<details><summary>Подробности проверки</summary>${assessment(outcome, rows.filter(row => row.state !== 'passed'))}</details>`
+          : assessment(outcome, rows);
       if (outcome) await onChecked(blockId, outcome === 'passed', check);
     }
 
@@ -415,9 +574,12 @@ window.CourseRest = (function () {
     function applyDraft(payload) {
       const starter = article.querySelector('[data-rest-request]');
       if (!payload?.request) return;
-      starter.outerHTML = requestFields(payload.request.pathTemplate ? payload.request : editorShape(payload.request), block.rest.editable || []);
+      const execute = article.querySelector('[data-rest-action="execute"]');
+      starter.outerHTML = requestFields(payload.request.pathTemplate ? payload.request : editorShape(payload.request), block.rest.editable || [], false, true);
+      article.querySelector('[data-rest-action="execute"]').replaceWith(execute);
       bindFields(article.querySelector('[data-rest-request]'), draftChange);
-      if (step && [...step.options].some(item => item.value === payload.stepId)) step.value = payload.stepId;
+      if (!context.requestStep && block.rest.steps.some(item => item.id === payload.stepId)) step.value = payload.stepId;
+      syncAuthorization();
     }
 
     function localCopy() {
@@ -440,6 +602,7 @@ window.CourseRest = (function () {
     function draftNotice(message, resolution) {
       if (!usable()) return;
       syncLine.replaceChildren(document.createTextNode(message));
+      syncLine.hidden = !message;
       if (resolution) {
         const retry = document.createElement('button');
         retry.type = 'button'; retry.className = 'btn btn-outline btn-sm';
@@ -451,7 +614,7 @@ window.CourseRest = (function () {
 
     async function loadDraft(useBackup) {
       try {
-        const saved = await Api.get(`${entry}/draft`);
+        const saved = await Api.get(draftEndpoint);
         if (!usable()) return;
         draftVersion = saved.version;
         draftReady = true;
@@ -471,7 +634,7 @@ window.CourseRest = (function () {
           changed = false;
           applyDraft(saved.payload);
           eraseBackup();
-          draftNotice(saved.version ? 'Серверный черновик восстановлен.' : '');
+          draftNotice('');
         }
       } catch (error) {
         draftNotice(errorText(error), () => loadDraft(useBackup));
@@ -492,27 +655,31 @@ window.CourseRest = (function () {
       const observed = edits;
       let request;
       try {
-        request = operationCommand(snapshot.request, 'none');
-        delete request.auth;
+        // Черновик сохраняет и незавершённый адрес; исполняемость проверяется при отправке.
+        let route;
+        try { route = expandPath(snapshot.request); } catch (error) { route = snapshot.request.pathTemplate; }
+        request = { kind: 'rest', method: snapshot.request.method, path: route,
+          query: snapshot.request.query, headers: snapshot.request.headers, body: snapshot.request.body };
       } catch (error) {
         draftNotice(error.editorMessage || 'Запрос ещё не сохранён.');
         return false;
       }
-      draftNotice('Сохранение черновика…');
-      saving = Api.put(`${entry}/draft`, { expectedVersion: draftVersion,
+      saving = Api.put(draftEndpoint, { expectedVersion: draftVersion,
         payload: { request, ...(snapshot.stepId ? { stepId: snapshot.stepId } : {}) } }).then(saved => {
         if (!usable()) return false;
         draftVersion = saved.version;
         if (edits === observed) {
           changed = false;
           eraseBackup(snapshot);
-          draftNotice('Черновик сохранён.');
+          draftNotice('');
         } else keepBackup();
         return true;
       }).catch(error => {
         if (!usable()) return false;
         draftConflict = error.status === 409;
-        draftNotice(draftConflict ? 'Черновик изменился на другом устройстве. Ваш запрос остался в форме.' : 'Черновик не сохранён на сервере.',
+        const fields = error.body?.error?.fieldErrors || error.body?.errors || [];
+        const reason = fields.map(item => item.message).filter(Boolean).join(' ');
+        draftNotice(draftConflict ? 'Запрос изменён в другой вкладке. Ваши данные остались здесь.' : `Не удалось сохранить запрос. ${reason || errorText(error)} Ваши данные остались в этом браузере.`,
           draftConflict ? resolveDraftConflict : () => flush(true));
         controls();
         return false;
@@ -523,12 +690,12 @@ window.CourseRest = (function () {
 
     function draftChange() {
       if (!usable()) return;
+      syncAuthorization();
       changed = true;
       edits++;
       keepBackup();
       clearTimeout(timer);
       if (!draftConflict && draftReady) {
-        draftNotice('Черновик ещё не сохранён.');
         timer = setTimeout(() => flush(), 550);
       }
     }
@@ -536,14 +703,33 @@ window.CourseRest = (function () {
     const handlers = {
       start: async () => { if (await flush(true)) await ready(); },
       execute: async () => {
-        const command = operationCommand(readFields(article.querySelector('[data-rest-request]')), auth.value, credential.value);
         if (!await flush(true) || !await ready()) return;
+        // Подготовка новой среды может заменить ссылки на учебный токен.
+        if (!tokenRequest() && context.authorization && context.authorization !== 'none' && !group?.credentials) await handlers.credentials();
+        const command = operationCommand(readFields(article.querySelector('[data-rest-request]')), auth.value, credential.value);
         const first = await send('execute', `${sessionPath()}/operations`, { expectedEpoch: session.epoch, stepId: step?.value, command });
-        await settleOperation(first, true);
+        const completed = await settleOperation(first, true);
+        if (usable() && command.method === 'POST' && command.path === '/token'
+            && completed?.result?.httpStatus === 200 && block.rest.trainingAuth === 'bearer') {
+          // Значение токена остаётся в рантайме; форма использует привязанную к этой среде ссылку.
+          const supplied = await handlers.credentials();
+          if (!usable() || !supplied) return;
+          const issued = JSON.parse(completed.result.body.text);
+          issuedCredential = issued.scope === 'read write' ? supplied.writeRef : supplied.readRef;
+          credential.value = issuedCredential;
+          syncAuthorization();
+          report(group ? 'Токен получен. Теперь выполните следующий запрос ниже.'
+            : 'Токен получен. Укажите путь защищённого ресурса — Bearer будет выбран для этого запроса.');
+        }
+        if (usable() && completed?.result?.httpStatus && (!group || context.requestIndex === context.requestCount - 1)) {
+          report('Проверяем результат…');
+          await handlers.check();
+          report('');
+        }
       },
       check: async () => {
         if (!await flush(true) || !session || session.status !== 'ready') return;
-        const first = await send('check', `${entry}/checks`, { sessionId: session.id, expectedEpoch: session.epoch, throughOperationId: cutoff ?? null });
+        const first = await send('check', `${entry}/checks`, { sessionId: session.id, expectedEpoch: session.epoch, throughOperationId: group?.cutoff ?? cutoff ?? null });
         await settleCheck(first);
       },
       credentials: async () => {
@@ -555,7 +741,8 @@ window.CourseRest = (function () {
         if (supplied.readRef) credential.add(new Option('Доступ на чтение', supplied.readRef));
         if (supplied.writeRef) credential.add(new Option('Чтение и запись', supplied.writeRef));
         credential.disabled = auth.value !== credentialMode;
-        report('Учебные данные доступны для этой среды.');
+        if (group) { group.credentials = supplied; notifyGroup(); }
+        return supplied;
       },
       cancel: async () => {
         const id = operation?.operationId || operation?.id;
@@ -565,9 +752,11 @@ window.CourseRest = (function () {
         report(opText[operation.status] || 'Принят запрос отмены');
       },
       reset: async () => {
-        if (!await AppUI.confirm({ title: 'Сбросить учебную среду?', text: 'Заявки вернутся к исходному набору. Введённый запрос и завершённые проверки сохранятся.' })) return;
+        if (!await flush(true)) return;
+        if (!await AppUI.confirm({ title: 'Восстановить учебную среду?', text: 'Заявки вернутся к исходным данным. Текст запроса и результаты урока сохранятся. После восстановления повторите запрос на получение токена, если он используется в задании.' })) return;
         await send('reset', `${sessionPath()}/reset`, { expectedEpoch: session.epoch });
         updateSession(await poll(await Api.get(sessionPath()), () => Api.get(sessionPath()), usable));
+        if (session.status === 'ready') report('Среда восстановлена. Повторите запрос; для доступа с токеном сначала получите его заново.');
       },
       close: async () => {
         if (!await AppUI.confirm({ title: 'Закрыть учебную среду?', text: 'Состояние заявок удалится. Запрос и завершённые проверки сохранятся.' })) return;
@@ -584,17 +773,34 @@ window.CourseRest = (function () {
 
     for (const button of actions) button.addEventListener('click', async () => {
       const task = button.dataset.restAction;
-      if (waived || !usable() || (busy && task !== 'cancel')) return;
-      if (task !== 'cancel') busy = true;
+      if (waived || !usable() || ((busy || group?.busy) && task !== 'cancel')) return;
+      if (task !== 'cancel') { busy = true; if (group) group.busy = true; notifyGroup(); }
       controls();
       try { await handlers[task](); }
       catch (error) { report(error.editorMessage || errorText(error)); }
-      finally { if (task !== 'cancel') busy = false; controls(); }
+      finally { if (task !== 'cancel') { busy = false; if (group) group.busy = false; notifyGroup(); } controls(); }
     });
     bindFields(article.querySelector('[data-rest-request]'), draftChange);
-    auth.addEventListener('input', () => { credential.disabled = auth.value !== credentialMode; });
-    step?.addEventListener('input', draftChange);
-    draftNotice('Загрузка черновика…');
+    auth.addEventListener('input', syncAuthorization);
+    if (group) group.listeners.add(() => {
+      if (session && group.session && (session.id !== group.session.id || session.epoch !== group.session.epoch)) {
+        operation = null; check = null; cutoff = null; issuedCredential = null; credentialMode = null;
+        pending.clear(); discardReceipt(storedOperation());
+        article.querySelector('.rest-response').hidden = true;
+        results.textContent = '';
+      }
+      session = group.session;
+      const supplied = group.credentials;
+      if (supplied) {
+        credentialMode = supplied.mode;
+        credential.replaceChildren(new Option('Без данных', ''));
+        if (supplied.readRef) credential.add(new Option('Доступ на чтение', supplied.readRef));
+        if (supplied.writeRef) credential.add(new Option('Чтение и запись', supplied.writeRef));
+        credential.value = context.authorization === 'write' ? supplied.writeRef : supplied.readRef;
+      } else { credential.replaceChildren(new Option('Без данных', '')); auth.value = 'none'; }
+      controls();
+    });
+    draftNotice('');
     loadDraft(true);
     const saved = storedOperation();
     if (saved?.sessionId) Api.get(`/api/labs/sessions/${path(saved.sessionId)}`).then(value => {
@@ -603,7 +809,7 @@ window.CourseRest = (function () {
     }).catch(() => {});
     controls();
     return { dirty: () => changed, flush,
-      update(state) { waived = Boolean(state?.waived); article.querySelector('[data-rest-progress]').textContent = progress(block, state); controls(); } };
+      update(state) { waived = Boolean(state?.waived); const label = article.querySelector('[data-rest-progress]'); if (label) label.textContent = progress(block, state); controls(); } };
   }
 
   const LessonAsset = id => '/api/assets/' + path(id) + '/content';

@@ -140,6 +140,20 @@ class InteractiveLabAdmissionIntegrationTest extends InteractiveLessonHttpTest {
         assertThat(labs.getOperation(owner, operation.operationId()).status()).isEqualTo("cancelled");
     }
 
+    /** Подтверждение остановки нельзя применить к живому надзору или к сменившемуся поколению. */
+    @Test
+    void восстановлениеПовторноПроверяетНадзорИПоколение() {
+        long epoch = labs.resourceStatus(REST).epoch();
+        labs.heartbeat(REST, epoch, true);
+        assertThatThrownBy(() -> labs.recoverManagedRest(epoch)).isInstanceOf(IllegalStateException.class);
+        assertThat(labs.resourceStatus(REST).epoch()).isEqualTo(epoch);
+        assertThat(labs.resourceStatus(REST).invalidated()).isFalse();
+        labs.heartbeat(REST, epoch, false);
+        assertThatThrownBy(() -> labs.recoverManagedRest(epoch - 1)).isInstanceOf(IllegalStateException.class);
+        assertThat(labs.resourceStatus(REST).epoch()).isEqualTo(epoch);
+        assertThat(labs.resourceStatus(REST).invalidated()).isFalse();
+    }
+
     private LabCoordinator.Context context(UUID owner, LabSettings.Kind kind) {
         UUID course = UUID.randomUUID();
         UUID lesson = UUID.randomUUID();
