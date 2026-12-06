@@ -1,12 +1,12 @@
 # Course Progress
 
-Готово: 41 / 98 тем.
+Готово: 68 / 98 тем.
 
 Последняя готовая тема:
-41. INT-DATABASE
+93. REQ-CROSS-CONSISTENCY
 
 Следующая:
-42. INT-API-DESIGN
+57. SQL-IN
 
 Открытые GAP:
 - см. course/gap-registry.yaml

@@ -1,0 +1,27 @@
+{
+  "topicId": "REQ-QUALITY-AMBIGUITY",
+  "runId": "20261204T182231Z_REQ-QUALITY-AMBIGUITY_19e854",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "REQ-QUALITY-AMBIGUITY-LO1",
+    "REQ-QUALITY-AMBIGUITY-LO2",
+    "REQ-QUALITY-AMBIGUITY-LO3",
+    "REQ-QUALITY-AMBIGUITY-LO4"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

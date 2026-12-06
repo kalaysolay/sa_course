@@ -1,0 +1,82 @@
+{
+  "database": "PostgreSQL 16.15",
+  "results": [
+    {
+      "file": "03-lecture\\final.md",
+      "block": 1,
+      "exitCode": 0,
+      "stdout": "missing_text|empty_text_missing|word_missing|zero_missing|false_missing\nt|f|f|f|f\n(1 row)",
+      "stderr": ""
+    },
+    {
+      "file": "03-lecture\\final.md",
+      "block": 2,
+      "exitCode": 0,
+      "stdout": "equal_to_100|different_from_100|two_missing|is_missing|is_present\n[NULL]|[NULL]|[NULL]|t|f\n(1 row)",
+      "stderr": ""
+    },
+    {
+      "file": "03-lecture\\final.md",
+      "block": 3,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 3\npayment_id\n2\n(1 row)\npayment_id\n2\n3\n(2 rows)\npayment_id\n(0 rows)\nCOMMIT",
+      "stderr": ""
+    },
+    {
+      "file": "03-lecture\\final.md",
+      "block": 4,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 3\nrecords|known_amounts|known_total|known_average\n3|2|300.00|150.0000000000000000\n(1 row)\nrecords|known_amounts|known_total|known_average\n1|0|[NULL]|[NULL]\n(1 row)\nrecords|known_amounts|known_total|known_average\n0|0|[NULL]|[NULL]\n(1 row)\nCOMMIT",
+      "stderr": ""
+    },
+    {
+      "file": "03-lecture\\final.md",
+      "block": 5,
+      "exitCode": 0,
+      "stdout": "shown_comment|empty_comment|substituted_amount\nНе указан||0\n(1 row)",
+      "stderr": ""
+    },
+    {
+      "file": "03-lecture\\final.md",
+      "block": 6,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 1\nINSERT 0 1\nINSERT 0 1\npayment_id|check_attempts\n1|0\n2|0\n3|[NULL]\n(3 rows)\nCOMMIT",
+      "stderr": ""
+    },
+    {
+      "file": "03-lecture\\final.md",
+      "block": 7,
+      "exitCode": 0,
+      "stdout": "nan_missing|nan_equal|nan_positive_check|infinite_date_missing\nf|t|t|f\n(1 row)",
+      "stderr": ""
+    },
+    {
+      "file": "04-assessment\\answers.md",
+      "block": 1,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 3\npayment_id\n(0 rows)\npayment_id\n3\n(1 row)\npayment_id\n2\n(1 row)\npayment_id\n2\n3\n(2 rows)\nCOMMIT",
+      "stderr": ""
+    },
+    {
+      "file": "04-assessment\\answers.md",
+      "block": 2,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 3\ncount|count|sum|avg|avg\n3|2|300.00|150.0000000000000000|100.0000000000000000\n(1 row)\ncount|count|sum|avg\n1|0|[NULL]|[NULL]\n(1 row)\ncount|count|sum|avg\n0|0|[NULL]|[NULL]\n(1 row)\nCOMMIT",
+      "stderr": ""
+    },
+    {
+      "file": "04-assessment\\answers.md",
+      "block": 3,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 1\nINSERT 0 1\nINSERT 0 1\npayment_id|check_attempts|shown_attempts\n1|0|0\n2|0|0\n3|[NULL]|0\n(3 rows)\nCOMMIT",
+      "stderr": ""
+    },
+    {
+      "file": "04-assessment\\answers.md",
+      "block": 4,
+      "exitCode": 0,
+      "stdout": "missing|equal_to_itself|positive_check|missing_date\nf|t|t|f\n(1 row)",
+      "stderr": ""
+    }
+  ]
+}

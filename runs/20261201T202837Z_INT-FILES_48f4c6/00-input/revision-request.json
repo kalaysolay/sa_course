@@ -1,0 +1,23 @@
+{
+  "topicId": "INT-FILES",
+  "date": "2026-12-02",
+  "kind": "targeted_enrichment",
+  "previousRunId": "20261126T170743Z_INT-FILES_b6364b",
+  "userRequest": "Дополнить FILES и SOAP сильными фрагментами старых уроков. Сохранить действующие примеры и техническую точность; не делать полный rewrite.",
+  "scope": [
+    "Добавить связное объяснение landing/архив/quarantine и состояния пакета на существующем кейсе screening-42.",
+    "Согласовать состояние обработки, последний применённый выпуск, дубль и повторную попытку. Не превращать APPLIED в неприменённый или REJECTED в автоматически APPLIED.",
+    "Разбор quarantine: ответственный, срок реакции, временные и содержательные ошибки, контролируемый replay, исправленный batch и восстановление снимком. Сохранить sequence/batchId исходного кейса.",
+    "Безопасность хранения, доступа к архиву и quarantine, секреты и маскирование журналов. Без команд SFTP и юридических сроков.",
+    "Добавить assets/file-exchange-contract.md: заполненный образец текущего учебного обмена, разделяя согласованные условия примера и открытые вопросы. Ссылки на существующие CSV/ready.json, не второй конфликтующий пример.",
+    "Добавить 2 задания и ответы на новые навыки, всего 9, с LO и наблюдаемыми критериями."
+  ],
+  "primaryEvidence": "00-input/enrichment-evidence.json",
+  "baseline": "00-input/previous-package",
+  "authorArchive": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M06/INT-FILES",
+  "constraints": [
+    "Писать только в своём новом run. Не менять curriculum, canonical project, output и Google Sheets.",
+    "Сначала план/research по 01-plan-research, затем writer по 02-writer; сообщить о готовности. Assessment только после отдельного подтверждения ревью.",
+    "Следовать docs/lean-production-contract.md, skills/revise-lesson и роли автора. Дополнение явно разрешено пользователем независимо от прежних minor/suggestion."
+  ]
+}

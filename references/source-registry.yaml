@@ -6,7 +6,10 @@
       "title": "PlantUML State Diagram",
       "publisher": "PlantUML",
       "availability": "available",
-      "location": { "type": "web_url", "url": "https://plantuml.com/state-diagram" },
+      "location": {
+        "type": "web_url",
+        "url": "https://plantuml.com/state-diagram"
+      },
       "verified_at": "2026-11-11",
       "notes": "State syntax, initial/final nodes and transition labels; normative semantics verified in OMG UML 2.5.1 chapter 14."
     },
@@ -16,7 +19,10 @@
       "title": "PlantUML Activity Diagram (new syntax)",
       "publisher": "PlantUML",
       "availability": "available",
-      "location": { "type": "web_url", "url": "https://plantuml.com/activity-diagram-beta" },
+      "location": {
+        "type": "web_url",
+        "url": "https://plantuml.com/activity-diagram-beta"
+      },
       "verified_at": "2026-11-11",
       "notes": "Syntax for actions, conditions, loops, fork/join, swimlanes and terminal symbols; normative semantics are grounded in OMG UML."
     },
@@ -26,7 +32,10 @@
       "title": "OMG Unified Modeling Language 2.5.1",
       "publisher": "Object Management Group",
       "availability": "available",
-      "location": { "type": "web_url", "url": "https://www.omg.org/spec/UML/2.5.1/PDF" },
+      "location": {
+        "type": "web_url",
+        "url": "https://www.omg.org/spec/UML/2.5.1/PDF"
+      },
       "verified_at": "2026-11-11",
       "notes": "Chapter 18, sections 18.1.3–18.1.4 verified for UML-USE-CASE; chapter 15, sections 15.2–15.6 verified for UML-ACTIVITY."
     },
@@ -36,7 +45,10 @@
       "title": "OMG Unified Modeling Language 2.5",
       "publisher": "Object Management Group",
       "availability": "available",
-      "location": { "type": "web_url", "url": "https://www.omg.org/spec/UML/2.5/PDF" },
+      "location": {
+        "type": "web_url",
+        "url": "https://www.omg.org/spec/UML/2.5/PDF"
+      },
       "verified_at": "2026-11-11",
       "notes": "Previous edition; sections 9.2.3–9.2.4 verified for generalization notation."
     },
@@ -46,7 +58,10 @@
       "title": "PlantUML Use Case Diagram",
       "publisher": "PlantUML",
       "availability": "available",
-      "location": { "type": "web_url", "url": "https://plantuml.com/use-case-diagram" },
+      "location": {
+        "type": "web_url",
+        "url": "https://plantuml.com/use-case-diagram"
+      },
       "verified_at": "2026-11-11",
       "notes": "Tool syntax only; UML semantics are grounded in OMG specifications."
     },
@@ -113,10 +128,10 @@
       "availability": "available",
       "location": {
         "type": "web_url",
-        "url": "https://www.postgresql.org/docs/current/tutorial-arch.html"
+        "url": "https://www.postgresql.org/docs/18/tutorial-arch.html"
       },
       "verified_version": "PostgreSQL 18",
-      "verified_at": "2026-09-05"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "SRC-POSTGRESQL-CLUSTER",
@@ -126,10 +141,10 @@
       "availability": "available",
       "location": {
         "type": "web_url",
-        "url": "https://www.postgresql.org/docs/current/creating-cluster.html"
+        "url": "https://www.postgresql.org/docs/18/creating-cluster.html"
       },
       "verified_version": "PostgreSQL 18",
-      "verified_at": "2026-09-05"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "SRC-POSTGRESQL-SCHEMAS",
@@ -139,10 +154,10 @@
       "availability": "available",
       "location": {
         "type": "web_url",
-        "url": "https://www.postgresql.org/docs/current/ddl-schemas.html"
+        "url": "https://www.postgresql.org/docs/18/ddl-schemas.html"
       },
       "verified_version": "PostgreSQL 18",
-      "verified_at": "2026-09-05"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "SRC-POSTGRESQL-PSQL",
@@ -152,10 +167,10 @@
       "availability": "available",
       "location": {
         "type": "web_url",
-        "url": "https://www.postgresql.org/docs/current/app-psql.html"
+        "url": "https://www.postgresql.org/docs/18/app-psql.html"
       },
       "verified_version": "PostgreSQL 18",
-      "verified_at": "2026-09-05"
+      "verified_at": "2026-12-02"
     },
     {
       "id": "SRC-POSTGRESQL-CATALOGS",
@@ -165,10 +180,127 @@
       "availability": "available",
       "location": {
         "type": "web_url",
-        "url": "https://www.postgresql.org/docs/current/catalogs-overview.html"
+        "url": "https://www.postgresql.org/docs/18/catalogs-overview.html"
       },
       "verified_version": "PostgreSQL 18",
-      "verified_at": "2026-09-05"
+      "verified_at": "2026-12-02"
+    },
+    {
+      "id": "SRC-POSTGRESQL-CONCEPTS",
+      "type": "official_documentation",
+      "title": "PostgreSQL 18 — Concepts",
+      "publisher": "PostgreSQL Global Development Group",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://www.postgresql.org/docs/18/tutorial-concepts.html"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Повторная проверка при восстановлении INT-API-DESIGN и первых четырёх уроков M07; карта утверждений — sources.md соответствующего пакета."
+    },
+    {
+      "id": "SRC-POSTGRESQL-LIBPQ-CONNECT",
+      "type": "official_documentation",
+      "title": "PostgreSQL 18 — Database Connection Control Functions",
+      "publisher": "PostgreSQL Global Development Group",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://www.postgresql.org/docs/18/libpq-connect.html"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Повторная проверка при восстановлении INT-API-DESIGN и первых четырёх уроков M07; карта утверждений — sources.md соответствующего пакета."
+    },
+    {
+      "id": "SRC-POSTGRESQL-FUNCTIONS-INFO",
+      "type": "official_documentation",
+      "title": "PostgreSQL 18 — System Information Functions and Operators",
+      "publisher": "PostgreSQL Global Development Group",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://www.postgresql.org/docs/18/functions-info.html"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Повторная проверка при восстановлении INT-API-DESIGN и первых четырёх уроков M07; карта утверждений — sources.md соответствующего пакета."
+    },
+    {
+      "id": "SRC-RFC9110-IDEMPOTENCY",
+      "type": "official_documentation",
+      "title": "RFC 9110 §9.2.2 — Idempotent Methods",
+      "publisher": "IETF",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Повторная проверка при восстановлении INT-API-DESIGN и первых четырёх уроков M07; карта утверждений — sources.md соответствующего пакета."
+    },
+    {
+      "id": "SRC-AWS-IDEMPOTENT-APIS",
+      "type": "official_documentation",
+      "title": "Making retries safe with idempotent APIs",
+      "publisher": "Amazon Web Services",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Повторная проверка при восстановлении INT-API-DESIGN и первых четырёх уроков M07; карта утверждений — sources.md соответствующего пакета."
+    },
+    {
+      "id": "SRC-OASIS-WSS11",
+      "type": "official_specification",
+      "title": "OASIS SOAP Message Security 1.1",
+      "publisher": "OASIS",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://docs.oasis-open.org/wss/v1.1/wss-v1.1-spec-os-SOAPMessageSecurity.pdf"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Дополнение FILES/SOAP: конкретные основания и границы применения приведены в source pack соответствующего урока."
+    },
+    {
+      "id": "SRC-OWASP-WEB-SERVICE-SECURITY",
+      "type": "official_documentation",
+      "title": "OWASP Web Service Security Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Web_Service_Security_Cheat_Sheet.html"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Дополнение FILES/SOAP: конкретные основания и границы применения приведены в source pack соответствующего урока."
+    },
+    {
+      "id": "SRC-OWASP-FILE-UPLOAD",
+      "type": "official_documentation",
+      "title": "OWASP File Upload Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Дополнение FILES/SOAP: конкретные основания и границы применения приведены в source pack соответствующего урока."
+    },
+    {
+      "id": "SRC-OWASP-LOGGING",
+      "type": "official_documentation",
+      "title": "OWASP Logging Cheat Sheet",
+      "publisher": "OWASP Foundation",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      },
+      "verified_at": "2026-12-02",
+      "notes": "Дополнение FILES/SOAP: конкретные основания и границы применения приведены в source pack соответствующего урока."
     }
   ]
 }

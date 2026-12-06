@@ -1,0 +1,92 @@
+{
+  "database": "PostgreSQL 16.15",
+  "items": 9,
+  "types": {
+    "knowledge": 3,
+    "application": 5,
+    "project_case": 1
+  },
+  "coverage": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO1": [
+        "DT-K01",
+        "DT-A05",
+        "DT-A07",
+        "DT-P09"
+      ],
+      "LO2": [
+        "DT-K02",
+        "DT-A04",
+        "DT-A06",
+        "DT-A07",
+        "DT-P09"
+      ],
+      "LO3": [
+        "DT-K03",
+        "DT-A04",
+        "DT-A05",
+        "DT-A07",
+        "DT-A08",
+        "DT-P09"
+      ],
+      "LO4": [
+        "DT-K03",
+        "DT-A04",
+        "DT-A05",
+        "DT-A06",
+        "DT-A07",
+        "DT-A08",
+        "DT-P09"
+      ],
+      "LO5": [
+        "DT-A08",
+        "DT-P09"
+      ],
+      "LO6": [
+        "DT-P09"
+      ]
+    }
+  },
+  "results": [
+    {
+      "file": "exercises.md",
+      "block": 1,
+      "pass": true,
+      "stdout": "0.3|0.30000000000000004|f",
+      "stderr": ""
+    },
+    {
+      "file": "exercises.md",
+      "block": 2,
+      "pass": true,
+      "stdout": "123.46|999999.99|2147483648|0012",
+      "stderr": ""
+    },
+    {
+      "file": "exercises.md",
+      "block": 3,
+      "pass": true,
+      "stdout": "0.02|0.01",
+      "stderr": ""
+    },
+    {
+      "file": "exercises.md",
+      "block": 4,
+      "pass": true,
+      "stdout": "t",
+      "stderr": ""
+    },
+    {
+      "file": "answers.md",
+      "block": 1,
+      "pass": true,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 2\n1|1250.00|text\n2|900.50|text\nALTER TABLE\nKZT|2|2150.50\nCOMMIT",
+      "stderr": ""
+    }
+  ]
+}

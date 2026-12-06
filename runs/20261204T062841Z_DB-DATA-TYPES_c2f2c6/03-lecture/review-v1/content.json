@@ -1,0 +1,1 @@
+{"reviewer":"subject-and-coverage","artifact":"03-lecture/draft-v1.md","verdict":"APPROVED","summary":"LO1–LO6 покрыты. Выбор типов, финансовая точность, округление и миграция объяснены корректно; источники соответствуют утверждениям. Все 11 SQL-примеров проверены на PostgreSQL 16.15 отдельным запуском.","issues":[]}

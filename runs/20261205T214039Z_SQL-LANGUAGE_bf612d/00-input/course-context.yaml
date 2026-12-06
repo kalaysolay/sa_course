@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S03",
+  "topic": {
+    "id": "SQL-LANGUAGE",
+    "slug": "sql-language",
+    "title": "Язык SQL",
+    "order": 1,
+    "course_order": 53,
+    "passport": "course/modules/M07-databases-basic/sections/S03-basic-sql/topics/sql-language.yaml"
+  }
+}

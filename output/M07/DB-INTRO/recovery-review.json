@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-02",
+  "topicId": "DB-INTRO",
+  "decision": "ACCEPTED_AFTER_REPAIRS",
+  "basis": "Проверены учебное содержание, переходы между темами, задания и ответы, критерии оценки, первичные источники, соответствие существующим каноническим артефактам и комплектность пакета.",
+  "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-INTRO",
+  "originalRunId": "20260828T135922Z_DB-INTRO_fe7f60",
+  "fixes": [
+    {
+      "package": "M07/DB-INTRO",
+      "file": "sources.md",
+      "reason": "Добавлена отдельная карта повторной проверки первичных источников, историческая политика источников отделена от текущей."
+    },
+    {
+      "package": "M07/DB-INTRO",
+      "file": "lecture.md",
+      "reason": "Историческое ограничение источников не выдано за текущий запрет."
+    },
+    {
+      "package": "M07/DB-INTRO",
+      "file": "lecture.md",
+      "reason": "Схемы перестроены сверху вниз для читаемости; пояснения направления приведены в соответствие с рисунком."
+    }
+  ],
+  "canonicalArtifacts": [
+    {
+      "path": "project/compliance/data/database-requirements.md",
+      "status": "already_present_identical_after_newline_normalization",
+      "sha256": "79f40ed364c9b72147b010bab93758be08a70731957405bbdbcc297baf944d21"
+    }
+  ],
+  "canonicalProjectChanged": false,
+  "sourceEvidence": [
+    {
+      "title": "PostgreSQL 18: Architectural Fundamentals",
+      "url": "https://www.postgresql.org/docs/18/tutorial-arch.html",
+      "supports": "Клиент, сервер СУБД и хранимые данные — разные участники.",
+      "verifiedOn": "2026-12-02"
+    }
+  ],
+  "limitations": [
+    "Учебные решения и открытые вопросы Compliance требуют подтверждения владельцев перед production-применением."
+  ]
+}

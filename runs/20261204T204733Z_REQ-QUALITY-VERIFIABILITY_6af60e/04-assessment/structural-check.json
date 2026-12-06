@@ -1,0 +1,9 @@
+{
+  "uniqueIds": true,
+  "nonemptyAnswers": true,
+  "nonemptyExplanations": true,
+  "observableCriteria": true,
+  "knownLOs": true,
+  "count": 9,
+  "projectCase": true
+}

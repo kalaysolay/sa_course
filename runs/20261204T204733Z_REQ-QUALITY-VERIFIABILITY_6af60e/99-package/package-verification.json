@@ -1,0 +1,41 @@
+{
+  "copied": [
+    {
+      "file": "lecture.md",
+      "sha256": "be23ddd258eaa6e54263cf1f8488150654c2b8fbc85c32b55d6fda19dd309720"
+    },
+    {
+      "file": "exercises.md",
+      "sha256": "87abe8a75ca02e9f37e32662c3b76fa87da973b35c31cc46c52d7259c8aed178"
+    },
+    {
+      "file": "answers.md",
+      "sha256": "808273a3e00ab2d302720b4dc6a922e14233519486651fdba6ae1f018534fe59"
+    },
+    {
+      "file": "sources.md",
+      "sha256": "26e79bcbc21decdd4fdc2bf5237fbdd1855fe96cc784d55765515c978e77c7a5"
+    },
+    {
+      "file": "project/task.md",
+      "sha256": "1bc5d43cc8d3ae3b6a195c867a6625a9d469ab6126777e39b72621d48697bf4c"
+    }
+  ],
+  "links": [
+    {
+      "file": "project/task.md",
+      "href": "../exercises.md",
+      "exists": true
+    }
+  ],
+  "issues": [],
+  "progress": {
+    "course_order": 86,
+    "module_id": "M09",
+    "title": "Проверяемость",
+    "status": "completed",
+    "output": "output/M09/REQ-QUALITY-VERIFIABILITY/",
+    "run_id": "20261204T204733Z_REQ-QUALITY-VERIFIABILITY_6af60e"
+  },
+  "status": "PASS"
+}

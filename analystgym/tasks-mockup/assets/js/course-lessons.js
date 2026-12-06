@@ -43,7 +43,7 @@ window.CourseLessons = (function () {
     const caption = content.caption ? `<figcaption>${esc(content.caption)}</figcaption>` : '';
     switch (block.type) {
       case 'text':
-        return AppMD.renderRestricted(content.source);
+        return `<div class="lesson-prose lesson-rich-content">${LessonRichContent.render(content)}</div>`;
       case 'callout':
         return `<aside class="course-callout">${AppMD.renderRestricted(content.text)}</aside>`;
       case 'table': {

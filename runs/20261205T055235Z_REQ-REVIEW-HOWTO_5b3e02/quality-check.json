@@ -1,0 +1,36 @@
+{
+  "lecturePath": "03-lecture/final.md",
+  "status": "PASSED",
+  "errors": [],
+  "assessmentReview": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO-1": [
+        "REV-01",
+        "REV-09"
+      ],
+      "LO-2": [
+        "REV-02",
+        "REV-03",
+        "REV-07",
+        "REV-09"
+      ],
+      "LO-3": [
+        "REV-04",
+        "REV-06",
+        "REV-09"
+      ],
+      "LO-4": [
+        "REV-05",
+        "REV-06",
+        "REV-07",
+        "REV-08",
+        "REV-09"
+      ]
+    }
+  }
+}

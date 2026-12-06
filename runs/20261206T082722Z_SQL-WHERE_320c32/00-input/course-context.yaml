@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S03",
+  "topic": {
+    "id": "SQL-WHERE",
+    "slug": "where",
+    "title": "WHERE",
+    "order": 3,
+    "course_order": 55,
+    "passport": "course/modules/M07-databases-basic/sections/S03-basic-sql/topics/where.yaml"
+  }
+}

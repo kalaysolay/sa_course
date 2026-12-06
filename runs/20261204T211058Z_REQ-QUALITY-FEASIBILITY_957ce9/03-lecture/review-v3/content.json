@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content-coverage",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "CONTENT-COMPLIANCE-DOMAIN устранён: весь кейс — декларации сотрудников внутренней Compliance. Учебный сервис обозначен допущением. Автоматический результат отделён от решения офицера. LO1–LO4 и coverageNotes покрыты; расчёт и границы выводов корректны, источники соответствуют принципам.",
+  "issues": []
+}

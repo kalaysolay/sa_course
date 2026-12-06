@@ -1,0 +1,10 @@
+{"ts":"2026-12-01T20:28:38.046Z","event":"RUN_CREATED","topicId":"INT-SOAP"}
+{"ts":"2026-12-01T20:28:38.052Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-01T20:28:38.059Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-01T20:28:38.069Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-01T20:28:38.069Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-01T20:28:38.080Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-01T20:28:38.081Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-01T20:38:09.619Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-01T20:38:09.624Z","event":"CODEX_RUN_FINALIZED","output":"output/M06/INT-SOAP/","metrics":{"measuredAt":"2026-12-01T20:38:09.613Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":65652,"producedCodexOutputChars":69541,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-01T20:38:09.625Z","event":"STATE_CHANGED","status":"COMPLETED"}

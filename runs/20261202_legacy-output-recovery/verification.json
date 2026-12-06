@@ -1,0 +1,892 @@
+{
+  "date": "2026-12-02",
+  "source": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course",
+  "destination": "D:/Projects/sa_course",
+  "comparison": [
+    {
+      "package": "M01/PROF-ANALYST-TYPES",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M01/PROF-ARTIFACTS",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M01/PROF-BA-SA",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M01/PROF-BA-SA-BOUNDARY",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M01/PROF-BA-SA-PATH",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M01/PROF-LIFECYCLE",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M01/PROF-ROLE",
+      "oldFiles": 8,
+      "newExists": true,
+      "same": 2,
+      "newFiles": 8
+    },
+    {
+      "package": "M01/PROF-SKILLS",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M02/DEV-MODELS",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M02/SDLC-STAGES",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M02/TEAM-ROLES",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M03/REQ-ELICITATION",
+      "oldFiles": 11,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M03/REQ-FNFR",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M03/REQ-INTRO",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M03/REQ-MANAGEMENT",
+      "oldFiles": 8,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M03/REQ-MODELING",
+      "oldFiles": 8,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M03/REQ-SPECIFICATION",
+      "oldFiles": 8,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M03/REQ-STAKEHOLDERS",
+      "oldFiles": 8,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M04/UML-ACTIVITY",
+      "oldFiles": 9,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 14
+    },
+    {
+      "package": "M04/UML-SEQUENCE",
+      "oldFiles": 10,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 18
+    },
+    {
+      "package": "M04/UML-STATE",
+      "oldFiles": 9,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 14
+    },
+    {
+      "package": "M04/UML-USE-CASE",
+      "oldFiles": 7,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M05/ARCH-API-GATEWAY",
+      "oldFiles": 8,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M05/ARCH-ASYNC",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M05/ARCH-BASIC-SCHEMA",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M05/ARCH-CACHE",
+      "oldFiles": 9,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M05/ARCH-IS-TYPES",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M05/ARCH-MICROSERVICES",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M05/ARCH-MONOLITH",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M05/ARCH-REVERSE-PROXY",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M05/ARCH-STORAGE",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M05/ARCH-STYLES",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 6
+    },
+    {
+      "package": "M05/ARCH-SYNC",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M05/SEC-AUTHENTICATION",
+      "oldFiles": 12,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M05/SEC-AUTHORIZATION",
+      "oldFiles": 11,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M06/INT-API-DESIGN",
+      "oldFiles": 8,
+      "newExists": true,
+      "same": 2,
+      "newFiles": 10
+    },
+    {
+      "package": "M06/INT-BASICS",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M06/INT-DATABASE",
+      "oldFiles": 7,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 15
+    },
+    {
+      "package": "M06/INT-FILES",
+      "oldFiles": 7,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 9
+    },
+    {
+      "package": "M06/INT-MQ",
+      "oldFiles": 7,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M06/INT-REST",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M06/INT-SOAP",
+      "oldFiles": 11,
+      "newExists": true,
+      "same": 0,
+      "newFiles": 7
+    },
+    {
+      "package": "M07/DB-INTRO",
+      "oldFiles": 7,
+      "newExists": true,
+      "same": 4,
+      "newFiles": 8
+    },
+    {
+      "package": "M07/DB-PSQL",
+      "oldFiles": 6,
+      "newExists": true,
+      "same": 3,
+      "newFiles": 8
+    },
+    {
+      "package": "M07/DB-RELATIONAL",
+      "oldFiles": 7,
+      "newExists": true,
+      "same": 4,
+      "newFiles": 8
+    },
+    {
+      "package": "M07/DB-STRUCTURE",
+      "oldFiles": 7,
+      "newExists": true,
+      "same": 4,
+      "newFiles": 8
+    }
+  ],
+  "packages": [
+    {
+      "package": "M06/INT-API-DESIGN",
+      "manifest": {
+        "topicId": "INT-API-DESIGN",
+        "runId": "20260827T194221Z_INT-API-DESIGN_e7105b",
+        "status": "COMPLETED",
+        "learningOutcomes": [
+          "INT-API-DESIGN-LO1",
+          "INT-API-DESIGN-LO2",
+          "INT-API-DESIGN-LO3",
+          "INT-API-DESIGN-LO4",
+          "INT-API-DESIGN-LO5",
+          "INT-API-DESIGN-LO6"
+        ],
+        "files": {
+          "lecture": "lecture.md",
+          "exercises": "exercises.md",
+          "answers": "answers.md",
+          "sources": "sources.md",
+          "projectTask": "project/task.md",
+          "projectSolutions": [
+            "project/solution/api-contract.md",
+            "project/solution/integration-checklist.md"
+          ],
+          "assessment": "assessment.json"
+        },
+        "projectChanges": [
+          "project/compliance/system-analysis/api-contract.md",
+          "project/compliance/system-analysis/integration-checklist.md",
+          "project/compliance/project-state.yaml"
+        ],
+        "lessonPackageArtifacts": [
+          "Лекция с картой границ и sequence diagram успешного и неопределённого исхода",
+          "14 оценочных заданий: 6 knowledge, 7 application и 1 project case",
+          "Начальная каноническая версия требований к Compliance API",
+          "Начальная каноническая версия универсального чек-листа интеграций",
+          "Проектное задание и две reference solutions"
+        ],
+        "reviews": {
+          "scopeCriticV1": "REJECTED",
+          "scopeCriticV2": "APPROVED",
+          "lecturePanelV1": "REJECTED",
+          "subjectFinal": "APPROVED",
+          "coverageFinal": "APPROVED",
+          "methodologyFinal": "APPROVED",
+          "editorialFinal": "APPROVED",
+          "formatFinal": "APPROVED",
+          "assessment": "APPROVED",
+          "project": "APPROVED",
+          "finalVerifier": "APPROVED"
+        },
+        "canonicalProjectChanged": true,
+        "sourceCaveat": "У темы нет первичных источников, а references/author-materials пуст. Внешнее исследование было запрещено паспортом; конкретные endpoint, поля, коды и политики отмечены как учебные решения или открытые вопросы.",
+        "restoration": {
+          "date": "2026-12-02",
+          "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M06/INT-API-DESIGN",
+          "qualityReview": "recovery-review.json",
+          "status": "verified",
+          "canonicalProjectChanged": false,
+          "trackerVerifiedOn": "2026-12-02"
+        },
+        "courseTracker": {
+          "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+          "lessonPlanRow": 46,
+          "status": "verified",
+          "recoveryVerifiedOn": "2026-12-02"
+        }
+      },
+      "canonical": [
+        {
+          "path": "project/compliance/system-analysis/api-contract.md",
+          "exists": true,
+          "sameAsSolution": false
+        },
+        {
+          "path": "project/compliance/system-analysis/integration-checklist.md",
+          "exists": true,
+          "sameAsSolution": false
+        }
+      ],
+      "missingLocalLinks": [],
+      "markdownFiles": 7,
+      "mermaidBlocks": 2,
+      "files": [
+        {
+          "path": "answers.md",
+          "bytes": 14994,
+          "sha256": "9be0807a2d4f91f2597753c74c22dfe696bd1752ee801319a5e8b0ac5388aa1d"
+        },
+        {
+          "path": "assessment.json",
+          "bytes": 27124,
+          "sha256": "941015f44632978832d70bfff2d0e35fddeae607c4b5d0d93d3a0003eada5d0b"
+        },
+        {
+          "path": "exercises.md",
+          "bytes": 10831,
+          "sha256": "5e5f3614c0af939d91563c66dbbbe9f6ec7bfa6e6dfbd42d5503956e1d8b16bb"
+        },
+        {
+          "path": "lecture.md",
+          "bytes": 75931,
+          "sha256": "a64aee4ba48d6dad7cbea0f3bce518ce2261ce0b710a88b8a0543bb1cd6a4ace"
+        },
+        {
+          "path": "lesson-manifest.json",
+          "bytes": 2693,
+          "sha256": "8064d0c5b04b1c7ce017df91c9823e9425b3cf02407b0048cc12cf3d092ffdac"
+        },
+        {
+          "path": "project/solution/api-contract.md",
+          "bytes": 17617,
+          "sha256": "d0f57cbb87f68d2d4aa7e5b1a6767b302dc4d8b565e6f48f0de4d85940dd9c15"
+        },
+        {
+          "path": "project/solution/integration-checklist.md",
+          "bytes": 14146,
+          "sha256": "fa815d576d8a10dcf0f89939c683a76b529b3f76b2acad5385ac2072b97cc9ba"
+        },
+        {
+          "path": "project/task.md",
+          "bytes": 1700,
+          "sha256": "35c107e57fc0410d311fe3082dba8caa58e58beddc5808f309b3100abb9775be"
+        },
+        {
+          "path": "recovery-review.json",
+          "bytes": 4020,
+          "sha256": "0b7081596fb1000530865f6df9db4869e269bb2f71402329aa3f99e5233555c0"
+        },
+        {
+          "path": "sources.md",
+          "bytes": 43102,
+          "sha256": "a640046a9937dba7def4cf290f862a4ac58e03f5ffb929282d50a71134a2a5d0"
+        }
+      ]
+    },
+    {
+      "package": "M07/DB-INTRO",
+      "manifest": {
+        "topicId": "DB-INTRO",
+        "runId": "20260828T135922Z_DB-INTRO_fe7f60",
+        "status": "COMPLETED",
+        "learningOutcomes": [
+          "DB-INTRO-LO1",
+          "DB-INTRO-LO2",
+          "DB-INTRO-LO3",
+          "DB-INTRO-LO4",
+          "DB-INTRO-LO5"
+        ],
+        "files": {
+          "lecture": "lecture.md",
+          "exercises": "exercises.md",
+          "answers": "answers.md",
+          "sources": "sources.md",
+          "projectTask": "project/task.md",
+          "projectSolutions": [
+            "project/solution/database-requirements.md"
+          ]
+        },
+        "projectChanges": [
+          "project/compliance/data/database-requirements.md",
+          "project/compliance/project-state.yaml"
+        ],
+        "lessonPackageArtifacts": [
+          "Подробная вводная лекция с Mermaid-схемой записи и чтения",
+          "8 тестов, 4 прикладных задания и 1 проектная практика",
+          "Ответы, разбор и rubric на 20 баллов",
+          "Начальная каноническая версия требований к данным и БД Compliance"
+        ],
+        "reviews": {
+          "scope": "APPROVED",
+          "subject": "APPROVED",
+          "coverage": "APPROVED",
+          "methodology": "APPROVED",
+          "editorial": "APPROVED",
+          "format": "APPROVED",
+          "assessment": "APPROVED",
+          "project": "APPROVED",
+          "finalVerifier": "APPROVED"
+        },
+        "canonicalProjectChanged": true,
+        "courseTracker": {
+          "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+          "lessonPlanRow": 47,
+          "documentationRow": 24,
+          "status": "verified",
+          "recoveryVerifiedOn": "2026-12-02"
+        },
+        "sourceCaveat": "У темы нет содержимого в зарегистрированном каталоге author-materials, а внешний поиск запрещён. Конкретные технология, поля, сроки и числовые НФТ оставлены открытыми.",
+        "restoration": {
+          "date": "2026-12-02",
+          "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-INTRO",
+          "qualityReview": "recovery-review.json",
+          "status": "verified",
+          "canonicalProjectChanged": false,
+          "trackerVerifiedOn": "2026-12-02"
+        }
+      },
+      "canonical": [
+        {
+          "path": "project/compliance/data/database-requirements.md",
+          "exists": true,
+          "sameAsSolution": false
+        }
+      ],
+      "missingLocalLinks": [],
+      "markdownFiles": 6,
+      "mermaidBlocks": 1,
+      "files": [
+        {
+          "path": "answers.md",
+          "bytes": 14380,
+          "sha256": "122ab0aeff82be6a4e13c73c3e4d8c3f466d8f49a874892e739dc36ed0d241e1"
+        },
+        {
+          "path": "exercises.md",
+          "bytes": 9273,
+          "sha256": "63d066c5cba6cbb623c7910d0514723af951b1876a502cad510de55c651cf493"
+        },
+        {
+          "path": "lecture.md",
+          "bytes": 53661,
+          "sha256": "34d919b0e48766ef8f4cfdbc5c6ad4c25da57eb789b5ca4b3b902a5208dcdd78"
+        },
+        {
+          "path": "lesson-manifest.json",
+          "bytes": 2203,
+          "sha256": "9576e15ab28b32f5b2a64e32ccab74a8c61aff6e79a0aa5577e47d96b447d53e"
+        },
+        {
+          "path": "project/solution/database-requirements.md",
+          "bytes": 22016,
+          "sha256": "6a1c2e5c7e422bf315e854bb0b0e0b45e8e68b67ce4b3e38224b6638764a2456"
+        },
+        {
+          "path": "project/task.md",
+          "bytes": 2030,
+          "sha256": "e5bfffb639b53611c729488bef212d37e07576a62f6ab6222a4f64a610b3629f"
+        },
+        {
+          "path": "recovery-review.json",
+          "bytes": 2307,
+          "sha256": "214a80efe41ee8dd5164069cbd6cd77bf379c4e70661ae345ae3f78e50fccc5b"
+        },
+        {
+          "path": "sources.md",
+          "bytes": 11129,
+          "sha256": "5eb65a0df8170441619bff814e0c7437df7c903d366fe01d067c513d47fea208"
+        }
+      ]
+    },
+    {
+      "package": "M07/DB-RELATIONAL",
+      "manifest": {
+        "topicId": "DB-RELATIONAL",
+        "runId": "20260828T194520Z_DB-RELATIONAL_440c7e",
+        "status": "COMPLETED",
+        "learningOutcomes": [
+          "DB-RELATIONAL-LO1",
+          "DB-RELATIONAL-LO2",
+          "DB-RELATIONAL-LO3",
+          "DB-RELATIONAL-LO4",
+          "DB-RELATIONAL-LO5",
+          "DB-RELATIONAL-LO6"
+        ],
+        "files": {
+          "lecture": "lecture.md",
+          "exercises": "exercises.md",
+          "answers": "answers.md",
+          "sources": "sources.md",
+          "projectTask": "project/task.md",
+          "projectSolutions": [
+            "project/solution/relational-concept-map.md"
+          ]
+        },
+        "projectChanges": [],
+        "lessonPackageArtifacts": [
+          "Подробная лекция о реляционной модели с двумя Mermaid-схемами и живым Compliance-сценарием",
+          "8 тестов, 4 прикладных задания и 1 проектная практика",
+          "Ответы, подробный разбор и rubric на 20 баллов",
+          "Lesson-only задание и эталон концептуальной карты данных Compliance"
+        ],
+        "reviews": {
+          "scope": "APPROVED",
+          "subject": "APPROVED",
+          "coverage": "APPROVED",
+          "methodology": "APPROVED",
+          "editorial": "APPROVED",
+          "format": "APPROVED",
+          "assessment": "APPROVED_AFTER_REVISION_2",
+          "project": "APPROVED",
+          "finalVerifier": "APPROVED"
+        },
+        "canonicalProjectChanged": false,
+        "courseTracker": {
+          "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+          "lessonPlanRow": 48,
+          "documentationStatus": "no_change_required",
+          "status": "verified",
+          "recoveryVerifiedOn": "2026-12-02"
+        },
+        "sourceCaveat": "Зарегистрированный каталог author-materials не содержит материалов, а внешний поиск запрещён. Урок использует устойчивые базовые определения и подтверждённый контекст курса, не фиксируя production-схему или выбор СУБД.",
+        "restoration": {
+          "date": "2026-12-02",
+          "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-RELATIONAL",
+          "qualityReview": "recovery-review.json",
+          "status": "verified",
+          "canonicalProjectChanged": false,
+          "trackerVerifiedOn": "2026-12-02"
+        }
+      },
+      "canonical": [],
+      "missingLocalLinks": [],
+      "markdownFiles": 6,
+      "mermaidBlocks": 2,
+      "files": [
+        {
+          "path": "answers.md",
+          "bytes": 24843,
+          "sha256": "eda7405ff33084217828ddb77be76590cf529e84e6a8c81ee0703cd5269c7f84"
+        },
+        {
+          "path": "exercises.md",
+          "bytes": 12677,
+          "sha256": "5d07ef0aa1e62aa4446f8993d8fe58f58cc5bdf3e64dc4fd071b6bad1bb61bee"
+        },
+        {
+          "path": "lecture.md",
+          "bytes": 55177,
+          "sha256": "a183f42fcdc7e921bf523cfa2f10cea5202b6aac4657eae12f6b8595cb4a2f1e"
+        },
+        {
+          "path": "lesson-manifest.json",
+          "bytes": 2358,
+          "sha256": "502c3cc3634263b3b27a34df13a374831357e84f4381c31dd14fea151aea5cb5"
+        },
+        {
+          "path": "project/solution/relational-concept-map.md",
+          "bytes": 7766,
+          "sha256": "646ae88d243363cccb42e7cda9bc28956a7344471ec2eb6248e6a581e8a7a3a3"
+        },
+        {
+          "path": "project/task.md",
+          "bytes": 5542,
+          "sha256": "9362af06d495eeec82fc8bf4e13be7102db8443cc084050ed0f4524cf6e97573"
+        },
+        {
+          "path": "recovery-review.json",
+          "bytes": 2157,
+          "sha256": "f901523c45958b22089dd2587d7ab7232cf5d8af6260510f19b106f7cf5e8eab"
+        },
+        {
+          "path": "sources.md",
+          "bytes": 26787,
+          "sha256": "51f22233fefe0d89e0f86c29b0d5bd17361be4958924b6aca52425d98374d575"
+        }
+      ]
+    },
+    {
+      "package": "M07/DB-STRUCTURE",
+      "manifest": {
+        "topicId": "DB-STRUCTURE",
+        "runId": "20260905T123031Z_DB-STRUCTURE_4efcfa",
+        "status": "COMPLETED",
+        "learningOutcomes": [
+          "DB-STRUCTURE-LO1",
+          "DB-STRUCTURE-LO2",
+          "DB-STRUCTURE-LO3",
+          "DB-STRUCTURE-LO4",
+          "DB-STRUCTURE-LO5",
+          "DB-STRUCTURE-LO6"
+        ],
+        "files": {
+          "lecture": "lecture.md",
+          "exercises": "exercises.md",
+          "answers": "answers.md",
+          "sources": "sources.md",
+          "projectTask": "project/task.md",
+          "projectSolutions": [
+            "project/solution/database-structure-map.md"
+          ]
+        },
+        "projectChanges": [],
+        "lessonPackageArtifacts": [
+          "Полная лекция о структуре PostgreSQL и чтении пути к объекту",
+          "8 заданий на знание, 4 прикладных задания и 1 проектный кейс",
+          "Ответы, объяснения, наблюдаемые критерии и rubric на 20 баллов",
+          "Lesson-only задание и эталон карты структуры учебного окружения Compliance",
+          "Source pack на основе 5 официальных разделов документации PostgreSQL 18"
+        ],
+        "reviews": {
+          "scope": "APPROVED_AFTER_SOURCE_REFRESH",
+          "research": "APPROVED",
+          "subject": "APPROVED",
+          "coverage": "APPROVED",
+          "methodology": "APPROVED",
+          "editorial": "APPROVED",
+          "format": "APPROVED",
+          "assessment": "APPROVED_AFTER_SOURCE_REFRESH",
+          "project": "APPROVED_AFTER_SOURCE_REFRESH",
+          "source": "APPROVED",
+          "finalVerifier": "APPROVED"
+        },
+        "canonicalProjectChanged": false,
+        "courseTracker": {
+          "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+          "lessonPlanRow": 49,
+          "documentationStatus": "no_change_required",
+          "status": "verified",
+          "recoveryVerifiedOn": "2026-12-02"
+        },
+        "sourceBasis": "Пять официальных разделов документации PostgreSQL 18 проверены 2026-09-05 и зарегистрированы как primary sources; внешний research ограничен доменом postgresql.org.",
+        "restoration": {
+          "date": "2026-12-02",
+          "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-STRUCTURE",
+          "qualityReview": "recovery-review.json",
+          "status": "verified",
+          "canonicalProjectChanged": false,
+          "trackerVerifiedOn": "2026-12-02"
+        }
+      },
+      "canonical": [],
+      "missingLocalLinks": [],
+      "markdownFiles": 6,
+      "mermaidBlocks": 1,
+      "files": [
+        {
+          "path": "answers.md",
+          "bytes": 13322,
+          "sha256": "4b12b686998e3254919907d9f8a6db2f393fd5bf5470a7d827e06d800ca1e8b7"
+        },
+        {
+          "path": "exercises.md",
+          "bytes": 9464,
+          "sha256": "af0b041143444cb93461b46d371327ec71c3312dddb40dc6527a0bde8898082b"
+        },
+        {
+          "path": "lecture.md",
+          "bytes": 46371,
+          "sha256": "68557ea6fa7c984a14366a4bfdeb0d8585336a6753b22d125c4457de4b6ccdbe"
+        },
+        {
+          "path": "lesson-manifest.json",
+          "bytes": 2441,
+          "sha256": "5b54da4a3efa1097eb3851219ff4e5726d435899a0fe48727deaed9017e0629c"
+        },
+        {
+          "path": "project/solution/database-structure-map.md",
+          "bytes": 8961,
+          "sha256": "8fd75bba0436c9c88dc50b358958644f9fdda8b7aee86d6f4ccabbfbaeaaad87"
+        },
+        {
+          "path": "project/task.md",
+          "bytes": 5471,
+          "sha256": "7644a7362418b135d56c07425651f2073e51ecd2716712bf347dcfaff182ab22"
+        },
+        {
+          "path": "recovery-review.json",
+          "bytes": 3682,
+          "sha256": "0e62a924fdf26bd7169e30e2b747641d0bff3e7f7d8c33c8efe1babf6d6921ae"
+        },
+        {
+          "path": "sources.md",
+          "bytes": 27454,
+          "sha256": "1d368e609f261f284f44379a557f37791b48d4094d36bad9359b015acf5e8f30"
+        }
+      ]
+    },
+    {
+      "package": "M07/DB-PSQL",
+      "manifest": {
+        "topicId": "DB-PSQL",
+        "runId": "20260911T045957Z_DB-PSQL_f739a4",
+        "status": "COMPLETED",
+        "workflowVersion": "0.4-lean",
+        "learningOutcomes": [
+          "DB-PSQL-LO1",
+          "DB-PSQL-LO2",
+          "DB-PSQL-LO3",
+          "DB-PSQL-LO4",
+          "DB-PSQL-LO5",
+          "DB-PSQL-LO6"
+        ],
+        "files": {
+          "lecture": "lecture.md",
+          "exercises": "exercises.md",
+          "answers": "answers.md",
+          "sources": "sources.md",
+          "projectTask": "project/task.md"
+        },
+        "projectChanges": [],
+        "reviews": {
+          "content": "APPROVED",
+          "learning": "APPROVED",
+          "format": "APPROVED",
+          "assessment": "APPROVED",
+          "project": "SKIPPED"
+        },
+        "metrics": "payload-metrics.json",
+        "restoration": {
+          "date": "2026-12-02",
+          "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-PSQL",
+          "qualityReview": "recovery-review.json",
+          "status": "verified",
+          "canonicalProjectChanged": false,
+          "trackerVerifiedOn": "2026-12-02"
+        },
+        "courseTracker": {
+          "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+          "lessonPlanRow": 50,
+          "status": "verified",
+          "recoveryVerifiedOn": "2026-12-02"
+        }
+      },
+      "canonical": [],
+      "missingLocalLinks": [],
+      "markdownFiles": 5,
+      "mermaidBlocks": 1,
+      "files": [
+        {
+          "path": "answers.md",
+          "bytes": 8583,
+          "sha256": "72012a1590f3665af994aed60bbeec6839ecb193166f2a501185d90e254bae7d"
+        },
+        {
+          "path": "exercises.md",
+          "bytes": 8647,
+          "sha256": "ac98b2f767ace3ea08718633d2b3c50c36d55b0dc25d46142966074982c62ded"
+        },
+        {
+          "path": "lecture.md",
+          "bytes": 35522,
+          "sha256": "68ddf7a6094919b3045a147370d564b73ab9e714c4689d877c50e0420890bad6"
+        },
+        {
+          "path": "lesson-manifest.json",
+          "bytes": 1173,
+          "sha256": "4565452805fd263cc6e8f4302b1bc8653936aa04ec19c5e4ece3c0a142cbee43"
+        },
+        {
+          "path": "payload-metrics.json",
+          "bytes": 737,
+          "sha256": "2adf67711614c784d6cb73bc25ca54ac463bd33432acc4b3056cae736ec07526"
+        },
+        {
+          "path": "project/task.md",
+          "bytes": 786,
+          "sha256": "98c5f285f63252781a451e80701e7f2fbbbc9420515594a307f56b482f141b19"
+        },
+        {
+          "path": "recovery-review.json",
+          "bytes": 2618,
+          "sha256": "29007eb954f3b000ae18f58f1346af466591fa5a19331672d5f826aac5e4d457"
+        },
+        {
+          "path": "sources.md",
+          "bytes": 5282,
+          "sha256": "3782c7d639cea2954069fd49425bc5ecbca8192385c2fd96f46f88878af8e85b"
+        }
+      ]
+    }
+  ]
+}

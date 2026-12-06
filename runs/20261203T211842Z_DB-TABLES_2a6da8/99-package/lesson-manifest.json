@@ -1,0 +1,27 @@
+{
+  "topicId": "DB-TABLES",
+  "runId": "20261203T211842Z_DB-TABLES_2a6da8",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "DB-TABLES-LO1",
+    "DB-TABLES-LO2",
+    "DB-TABLES-LO3",
+    "DB-TABLES-LO4"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

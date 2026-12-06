@@ -1,19 +1,21 @@
 {
   "topicId": "INT-SOAP",
-  "runId": "20261126T150111Z_INT-SOAP_c11ffb",
+  "runId": "20261201T202838Z_INT-SOAP_f60769",
   "status": "COMPLETED",
   "workflowVersion": "0.4-lean",
   "learningOutcomes": [
     "LO-1",
     "LO-2",
     "LO-3",
-    "LO-4"
+    "LO-4",
+    "LO-5"
   ],
   "files": {
     "lecture": "lecture.md",
     "exercises": "exercises.md",
     "answers": "answers.md",
-    "sources": "sources.md"
+    "sources": "sources.md",
+    "projectTask": "project/task.md"
   },
   "projectChanges": [],
   "reviews": {
@@ -23,5 +25,14 @@
     "assessment": "APPROVED",
     "project": "SKIPPED"
   },
-  "metrics": "payload-metrics.json"
+  "metrics": "payload-metrics.json",
+  "lessonAssets": [
+    "assets/soap-integration-card.md"
+  ],
+  "enrichment": {
+    "date": "2026-12-02",
+    "previousRunId": "20261126T150111Z_INT-SOAP_c11ffb",
+    "kind": "targeted_enrichment",
+    "report": "course/M06-enrichment-2026-12-02.md"
+  }
 }

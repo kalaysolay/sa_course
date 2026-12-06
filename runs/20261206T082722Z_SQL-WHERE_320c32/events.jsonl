@@ -1,0 +1,10 @@
+{"ts":"2026-12-06T08:27:22.630Z","event":"RUN_CREATED","topicId":"SQL-WHERE"}
+{"ts":"2026-12-06T08:27:22.636Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-06T08:27:22.642Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-06T08:27:22.651Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-06T08:27:22.652Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-06T08:27:22.660Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-06T08:27:22.661Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-06T08:44:19.132Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-06T08:44:19.138Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/SQL-WHERE/","metrics":{"measuredAt":"2026-12-06T08:44:19.124Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":61498,"producedCodexOutputChars":63492,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-06T08:44:19.139Z","event":"STATE_CHANGED","status":"COMPLETED"}

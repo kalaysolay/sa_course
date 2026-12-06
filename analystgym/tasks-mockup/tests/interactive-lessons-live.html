@@ -35,9 +35,8 @@
   const click = text => [...doc().querySelectorAll('a,button')].find(item => item.textContent.trim() === text)?.click();
   const assertFit = label => check(doc().documentElement.scrollWidth <= frame.clientWidth + 1, label);
   async function add(kind) {
-    const row = [...doc().querySelectorAll('.course-add-block')].at(-1);
-    row.querySelector('select').value = kind;
-    row.querySelector('button').click();
+    const row = [...doc().querySelectorAll('.lesson-insert')].at(-1);
+    row.querySelector(`[data-action="insert"][data-value^="${kind}:"]`).click();
     await wait(() => find('[data-block]:last-of-type'), `добавить ${kind}`);
     return [...doc().querySelectorAll('[data-block]')].at(-1);
   }
@@ -72,15 +71,18 @@
     await wait(() => action('insert'), 'редактор документа');
     const lesson = new URLSearchParams(frame.contentWindow.location.search).get('lesson');
     const text = await add('text');
-    set(text.querySelector('[name=source]'), '## Первая тема\n\n**Учебный текст**\n\n- Пункт');
-    const image = await add('image');
-    set(image.querySelector('[name=alt]'), 'Логотип AnalystGYM');
+    text.querySelector('[contenteditable=true]').focus();
+    doc().execCommand('insertHTML', false, '<h2>Первая тема</h2><p><strong>Учебный текст</strong></p><ul><li>Пункт</li></ul>');
+    // Медиа вставляется внутрь визуального текста, отдельного image-размещения больше нет.
+    text.querySelector('[data-rich-command=image]').click();
+    await wait(() => find('.modal [name=alt]'), 'открылось окно изображения');
+    set(find('.modal [name=alt]'), 'Логотип AnalystGYM');
     const bytes = await (await fetch('../assets/logo.png')).arrayBuffer();
     const transfer = new frame.contentWindow.DataTransfer();
     transfer.items.add(new frame.contentWindow.File([bytes], 'logo.png', { type: 'image/png' }));
-    image.querySelector('input[type=file]').files = transfer.files;
-    image.querySelector('[data-action=upload]').click();
-    await wait(() => find('.course-asset-current a'), 'файл принят API');
+    find('.modal input[type=file]').files = transfer.files;
+    find('.modal form').requestSubmit();
+    await wait(() => find('.lesson-prose img'), 'файл принят API и вставлен в текст');
     action('save-document').click();
     await wait(() => find('.course-editor-status')?.textContent.includes('Сохранено'), 'сохранён документ');
     action('preview').click();
@@ -119,7 +121,7 @@
       await wait(() => find('.course-editor-status')?.textContent.includes('Сохранено'), 'Markdown добавлен в черновик');
       const updatedBlocks = [...doc().querySelectorAll('[data-block]')];
       check(updatedBlocks.length === initialBlocks.length + 2 && initialBlocks.every((id, index) => updatedBlocks[index].dataset.block === id), 'Импорт добавил блоки после существующих');
-      check(updatedBlocks.at(-2).querySelector('[name=source]')?.value.includes('Данные из файла') &&
+      check(updatedBlocks.at(-2).querySelector('[contenteditable=true]')?.textContent.includes('Данные из файла') &&
         updatedBlocks.at(-1).querySelector('[name=section]')?.value === 'materials', 'Файл стал лекцией, упражнение стало материалом');
       action('import-answers').click();
       await wait(() => find('[name=privateAnswers]'), 'закрытая заметка получена');
@@ -231,7 +233,6 @@
       find('[data-enroll]').click();
       await wait(() => find('[data-rest-action=execute]') && !find('[data-rest-action=execute]').disabled, 'закреплённое прохождение REST');
       const rest = name => find(`[data-rest-action="${name}"]`);
-      set(find('[data-rest-step]'), 'list');
       rest('execute').click();
       await wait(() => find('[data-rest-http]')?.textContent.includes('HTTP 401'), 'получен учебный HTTP 401');
       check(!!frame.contentWindow.Api.user, 'Учебный HTTP 401 не изменил платформенную сессию');

@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S01",
+  "topic": {
+    "id": "REQ-QUALITY-CONSISTENCY",
+    "slug": "consistency",
+    "title": "Консистентность",
+    "order": 4,
+    "course_order": 85,
+    "passport": "course/modules/M09-quality/sections/S01-quality-criteria/topics/consistency.yaml"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Все 5 LO покрыты. Направления, смысл связей, частичное покрытие и анализ влияния объяснены корректно. Учебные условия Compliance явно отделены от фактов проекта; источники соответствуют source pack.",
+  "issues": []
+}

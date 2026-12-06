@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-02",
+  "checks": [
+    {
+      "topicId": "INT-API-DESIGN",
+      "status": "PASS",
+      "runId": "20260827T194221Z_INT-API-DESIGN_e7105b",
+      "diagrams": 2
+    },
+    {
+      "topicId": "DB-INTRO",
+      "status": "PASS",
+      "runId": "20260828T135922Z_DB-INTRO_fe7f60",
+      "diagrams": 1
+    },
+    {
+      "topicId": "DB-RELATIONAL",
+      "status": "PASS",
+      "runId": "20260828T194520Z_DB-RELATIONAL_440c7e",
+      "diagrams": 2
+    },
+    {
+      "topicId": "DB-STRUCTURE",
+      "status": "PASS",
+      "runId": "20260905T123031Z_DB-STRUCTURE_4efcfa",
+      "diagrams": 1
+    },
+    {
+      "topicId": "DB-PSQL",
+      "status": "PASS",
+      "runId": "20260911T045957Z_DB-PSQL_f739a4",
+      "diagrams": 1
+    }
+  ]
+}

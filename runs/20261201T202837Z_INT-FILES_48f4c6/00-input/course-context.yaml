@@ -1,0 +1,12 @@
+{
+  "module": "M06",
+  "section": "M06-S04",
+  "topic": {
+    "id": "INT-FILES",
+    "slug": "file-integration",
+    "title": "Интеграция через файлы",
+    "order": 1,
+    "course_order": 40,
+    "passport": "course/modules/M06-integrations/sections/S04-other-integrations/topics/file-integration.yaml"
+  }
+}

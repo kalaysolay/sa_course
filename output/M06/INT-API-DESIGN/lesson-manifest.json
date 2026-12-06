@@ -1,0 +1,66 @@
+{
+  "topicId": "INT-API-DESIGN",
+  "runId": "20260827T194221Z_INT-API-DESIGN_e7105b",
+  "status": "COMPLETED",
+  "learningOutcomes": [
+    "INT-API-DESIGN-LO1",
+    "INT-API-DESIGN-LO2",
+    "INT-API-DESIGN-LO3",
+    "INT-API-DESIGN-LO4",
+    "INT-API-DESIGN-LO5",
+    "INT-API-DESIGN-LO6"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md",
+    "projectTask": "project/task.md",
+    "projectSolutions": [
+      "project/solution/api-contract.md",
+      "project/solution/integration-checklist.md"
+    ],
+    "assessment": "assessment.json"
+  },
+  "projectChanges": [
+    "project/compliance/system-analysis/api-contract.md",
+    "project/compliance/system-analysis/integration-checklist.md",
+    "project/compliance/project-state.yaml"
+  ],
+  "lessonPackageArtifacts": [
+    "Лекция с картой границ и sequence diagram успешного и неопределённого исхода",
+    "14 оценочных заданий: 6 knowledge, 7 application и 1 project case",
+    "Начальная каноническая версия требований к Compliance API",
+    "Начальная каноническая версия универсального чек-листа интеграций",
+    "Проектное задание и две reference solutions"
+  ],
+  "reviews": {
+    "scopeCriticV1": "REJECTED",
+    "scopeCriticV2": "APPROVED",
+    "lecturePanelV1": "REJECTED",
+    "subjectFinal": "APPROVED",
+    "coverageFinal": "APPROVED",
+    "methodologyFinal": "APPROVED",
+    "editorialFinal": "APPROVED",
+    "formatFinal": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "APPROVED",
+    "finalVerifier": "APPROVED"
+  },
+  "canonicalProjectChanged": true,
+  "sourceCaveat": "У темы нет первичных источников, а references/author-materials пуст. Внешнее исследование было запрещено паспортом; конкретные endpoint, поля, коды и политики отмечены как учебные решения или открытые вопросы.",
+  "restoration": {
+    "date": "2026-12-02",
+    "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M06/INT-API-DESIGN",
+    "qualityReview": "recovery-review.json",
+    "status": "verified",
+    "canonicalProjectChanged": false,
+    "trackerVerifiedOn": "2026-12-02"
+  },
+  "courseTracker": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "lessonPlanRow": 46,
+    "status": "verified",
+    "recoveryVerifiedOn": "2026-12-02"
+  }
+}

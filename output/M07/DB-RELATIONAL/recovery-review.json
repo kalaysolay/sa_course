@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-02",
+  "topicId": "DB-RELATIONAL",
+  "decision": "ACCEPTED_AFTER_REPAIRS",
+  "basis": "Проверены учебное содержание, переходы между темами, задания и ответы, критерии оценки, первичные источники, соответствие существующим каноническим артефактам и комплектность пакета.",
+  "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-RELATIONAL",
+  "originalRunId": "20260828T194520Z_DB-RELATIONAL_440c7e",
+  "fixes": [
+    {
+      "package": "M07/DB-RELATIONAL",
+      "file": "sources.md",
+      "reason": "Добавлена отдельная карта повторной проверки первичных источников, историческая политика источников отделена от текущей."
+    },
+    {
+      "package": "M07/DB-RELATIONAL",
+      "file": "lecture.md",
+      "reason": "Историческое ограничение источников не выдано за текущий запрет."
+    },
+    {
+      "package": "M07/DB-RELATIONAL",
+      "file": "lecture.md",
+      "reason": "Схемы перестроены сверху вниз для читаемости; пояснения направления приведены в соответствие с рисунком."
+    }
+  ],
+  "canonicalArtifacts": [],
+  "canonicalProjectChanged": false,
+  "sourceEvidence": [
+    {
+      "title": "PostgreSQL 18: Concepts",
+      "url": "https://www.postgresql.org/docs/18/tutorial-concepts.html",
+      "supports": "Реляционная СУБД управляет отношениями; таблицы содержат однотипные строки с общей структурой.",
+      "verifiedOn": "2026-12-02"
+    }
+  ],
+  "limitations": [
+    "Учебные решения и открытые вопросы Compliance требуют подтверждения владельцев перед production-применением."
+  ]
+}

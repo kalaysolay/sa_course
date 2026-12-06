@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S02",
+  "topic": {
+    "id": "REQ-REVIEW-DEFECTS",
+    "slug": "review-defects",
+    "title": "Типовые дефекты требований",
+    "order": 2,
+    "course_order": 90,
+    "passport": "course/modules/M09-quality/sections/S02-review/topics/review-defects.yaml"
+  }
+}

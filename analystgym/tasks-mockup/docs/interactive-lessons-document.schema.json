@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Документ черновика урока AnalystGYM",
-  "description": "Схема реализованных типов baseline 1.2. Границы maxBlocks и maxText указаны для конфигурации по умолчанию. Сервер отдельно проверяет принадлежность lessonId, уникальность placement IDs, ширину строк таблицы и готовность ссылок при публикации.",
+  "description": "Схема реализованных типов baseline 1.2 и визуального текста. Сервер дополнительно проверяет принадлежность lessonId, placement IDs, сочетания/глубину узлов richtext, сумму текстовых символов, HTTPS-ссылки и готовность файлов при публикации.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -77,20 +77,64 @@
           ]
         },
         "content": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "format",
-            "source"
-          ],
-          "properties": {
-            "format": {
-              "const": "markdown"
+          "oneOf": [
+            {
+              "type": "object", "additionalProperties": false, "required": ["format", "source"],
+              "properties": { "format": { "const": "markdown" }, "source": { "type": "string", "minLength": 1, "maxLength": 50000 } }
             },
-            "source": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 50000
+            { "$ref": "#/$defs/richtext" }
+          ]
+        }
+      }
+    },
+    "richtext": {
+      "type": "object", "additionalProperties": false, "required": ["format", "doc"],
+      "properties": {
+        "format": { "const": "richtext" },
+        "doc": { "allOf": [{ "$ref": "#/$defs/richNode" }, { "properties": { "type": { "const": "doc" } } }] }
+      }
+    },
+    "richNode": {
+      "type": "object", "additionalProperties": false, "required": ["type"],
+      "properties": {
+        "type": { "enum": ["doc", "text", "paragraph", "heading", "bulletList", "orderedList", "listItem", "blockquote", "codeBlock", "hardBreak", "horizontalRule", "callout", "table", "tableRow", "tableCell", "tableHeader", "mediaImage", "mediaVideo"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 50000 },
+        "content": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/richNode" } },
+        "attrs": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "level": { "type": "integer", "minimum": 2, "maximum": 4 },
+            "style": { "enum": ["note", "tip", "warning", "info", "important"] },
+            "start": { "type": "integer", "minimum": 1, "maximum": 1000000 },
+            "type": { "type": "null" },
+            "language": { "type": ["string", "null"], "maxLength": 100 },
+            "colspan": { "type": "integer", "minimum": 1, "maximum": 20 },
+            "rowspan": { "type": "integer", "minimum": 1, "maximum": 20 },
+            "colwidth": { "type": "null" }, "align": { "type": "null" },
+            "assetId": { "type": "string", "format": "uuid" },
+            "alt": { "type": ["string", "null"], "maxLength": 1000 },
+            "caption": { "type": ["string", "null"], "maxLength": 1000 },
+            "transcript": { "type": ["string", "null"], "maxLength": 50000 },
+            "posterAssetId": { "type": ["string", "null"], "format": "uuid" },
+            "captionsAssetId": { "type": ["string", "null"], "format": "uuid" }
+          }
+        },
+        "marks": {
+          "type": "array", "maxItems": 6,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["type"],
+            "properties": {
+              "type": { "enum": ["bold", "italic", "underline", "strike", "code", "link"] },
+              "attrs": {
+                "type": "object", "additionalProperties": false,
+                "properties": {
+                  "href": { "type": "string", "format": "uri", "pattern": "^https://", "maxLength": 2048 },
+                  "target": { "type": ["string", "null"], "maxLength": 240 },
+                  "rel": { "type": ["string", "null"], "maxLength": 240 },
+                  "class": { "type": ["string", "null"], "maxLength": 240 },
+                  "title": { "type": ["string", "null"], "maxLength": 240 }
+                }
+              }
             }
           }
         }

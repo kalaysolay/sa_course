@@ -1,0 +1,35 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO-1": [
+      "CC-93-1",
+      "CC-93-3",
+      "CC-93-5",
+      "CC-93-6"
+    ],
+    "LO-2": [
+      "CC-93-2",
+      "CC-93-3",
+      "CC-93-4",
+      "CC-93-5",
+      "CC-93-6"
+    ],
+    "LO-3": [
+      "CC-93-4",
+      "CC-93-6",
+      "CC-93-7"
+    ],
+    "LO-4": [
+      "CC-93-6",
+      "CC-93-8",
+      "CC-93-9"
+    ]
+  },
+  "itemCount": 9,
+  "projectCaseItems": 1,
+  "selfCheck": "У каждого задания есть ответ, объяснение, наблюдаемые критерии и привязка к существующим LO. Задание 8 проверяет действие при сопротивлении команды."
+}

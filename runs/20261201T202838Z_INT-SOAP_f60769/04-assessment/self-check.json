@@ -1,0 +1,44 @@
+{
+  "topicId": "INT-SOAP",
+  "verdict": "APPROVED",
+  "count": 9,
+  "originalItemsPreserved": 7,
+  "originalProjectCase": "Q7",
+  "addedItems": [
+    "Q8",
+    "Q9"
+  ],
+  "coverage": {
+    "LO-1": [
+      "Q1",
+      "Q7"
+    ],
+    "LO-2": [
+      "Q2",
+      "Q6",
+      "Q7"
+    ],
+    "LO-3": [
+      "Q3",
+      "Q4",
+      "Q6",
+      "Q7"
+    ],
+    "LO-4": [
+      "Q5",
+      "Q7"
+    ],
+    "LO-5": [
+      "Q8",
+      "Q9"
+    ]
+  },
+  "checks": [
+    "schema",
+    "learning_outcome_coverage",
+    "project_case",
+    "answers_explanations_criteria",
+    "original_items_unchanged"
+  ],
+  "issues": []
+}

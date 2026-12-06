@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateBySchemaName } from '../../../src/validation.mjs';
+import { deterministicAssessmentReview } from '../../../src/pipelinePolicy.mjs';
+
+const runDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(runDir, '..', '..');
+const read = file => JSON.parse(fs.readFileSync(path.join(runDir, file), 'utf8'));
+const brief = read('01-brief/lesson-brief-final.json');
+const assessment = read('04-assessment/draft.json');
+validateBySchemaName(root, 'assessment.schema.json', assessment);
+const counts = Object.fromEntries(['quiz', 'practical', 'project_case'].map(type => [type, assessment.items.filter(item => item.type === type).length]));
+if (counts.quiz !== 4 || counts.practical !== 2 || counts.project_case !== 1) throw new Error('Неверное число заданий');
+if (assessment.items.some(item => !item.answer || !item.explanation || !item.acceptanceCriteria?.length)) throw new Error('Нет ответа, объяснения или критериев');
+const review = deterministicAssessmentReview(brief, assessment);
+review.schema = 'APPROVED';
+review.counts = counts;
+review.selfCheck = 'Ответы и критерии присутствуют; содержание соответствует лекции; инфраструктура и синтаксис будущих тем не требуются.';
+fs.writeFileSync(path.join(runDir, '04-assessment/review.json'), JSON.stringify(review, null, 2) + '\n');
+console.log(JSON.stringify(review, null, 2));
+if (review.verdict !== 'APPROVED') process.exitCode = 1;

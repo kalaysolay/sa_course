@@ -1,0 +1,46 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "K01",
+      "K02",
+      "A05",
+      "A07",
+      "P08"
+    ],
+    "LO2": [
+      "K02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "P08"
+    ],
+    "LO3": [
+      "A06",
+      "P08"
+    ],
+    "LO4": [
+      "A04",
+      "A06",
+      "A07",
+      "P08"
+    ]
+  },
+  "scope": "Детерминированная схема и покрытие LO, не semantic review",
+  "shape": {
+    "itemCount": 8,
+    "knowledgeCount": 2,
+    "applicationCount": 5,
+    "projectCaseCount": 1,
+    "allLearningOutcomesCovered": true,
+    "stakeholderFrictionIncluded": true,
+    "contextSufficientForDefiniteLevels": true,
+    "unknownImpactNotMinor": true,
+    "note": "Авторский self-check формы и покрытия, не отдельное semantic review. Детерминированная проверка запускается отдельно через src/pipelinePolicy.mjs."
+  }
+}

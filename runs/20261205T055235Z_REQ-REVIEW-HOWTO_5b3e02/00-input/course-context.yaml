@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S02",
+  "topic": {
+    "id": "REQ-REVIEW-HOWTO",
+    "slug": "review-howto",
+    "title": "Как проводить ревью",
+    "order": 1,
+    "course_order": 89,
+    "passport": "course/modules/M09-quality/sections/S02-review/topics/review-howto.yaml"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "topicId": "INT-FILES",
+  "runId": "20261201T202837Z_INT-FILES_48f4c6",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO-1",
+    "LO-2",
+    "LO-3",
+    "LO-4"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md",
+    "projectTask": "project/task.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json",
+  "lessonAssets": [
+    "assets/file-exchange-contract.md",
+    "assets/screening_delta_000042.csv",
+    "assets/screening_delta_000042.ready.json"
+  ],
+  "enrichment": {
+    "date": "2026-12-02",
+    "previousRunId": "20261126T170743Z_INT-FILES_b6364b",
+    "kind": "targeted_enrichment",
+    "report": "course/M06-enrichment-2026-12-02.md"
+  }
+}

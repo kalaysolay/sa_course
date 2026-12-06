@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S02",
+  "topic": {
+    "id": "DB-RELATIONSHIPS",
+    "slug": "relationships",
+    "title": "Связи 1:1, 1:N, M:N",
+    "order": 6,
+    "course_order": 52,
+    "passport": "course/modules/M07-databases-basic/sections/S02-tables-model/topics/relationships.yaml"
+  }
+}

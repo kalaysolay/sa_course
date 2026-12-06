@@ -1,0 +1,13 @@
+{"ts":"2026-12-04T13:28:41.504Z","event":"RUN_CREATED","topicId":"DB-PK"}
+{"ts":"2026-12-04T13:28:41.509Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-04T13:28:41.513Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-04T13:28:41.520Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-04T13:28:41.520Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-04T13:28:41.527Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-04T13:28:41.529Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-04T13:38:51.877Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-04T13:38:51.880Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/DB-PK/","metrics":{"measuredAt":"2026-12-04T13:38:51.873Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":57733,"producedCodexOutputChars":65837,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-04T13:38:51.881Z","event":"STATE_CHANGED","status":"COMPLETED"}
+{"ts":"2026-12-04T13:39:31.876Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-04T13:39:31.879Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/DB-PK/","metrics":{"measuredAt":"2026-12-04T13:39:31.872Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":58099,"producedCodexOutputChars":65911,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-04T13:39:31.880Z","event":"STATE_CHANGED","status":"COMPLETED"}

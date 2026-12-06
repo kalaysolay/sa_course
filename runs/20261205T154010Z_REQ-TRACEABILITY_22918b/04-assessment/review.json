@@ -1,0 +1,47 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "A1",
+      "A2",
+      "A8"
+    ],
+    "LO2": [
+      "A3",
+      "A5",
+      "A7",
+      "A9"
+    ],
+    "LO3": [
+      "A2",
+      "A3",
+      "A4",
+      "A6",
+      "A8"
+    ],
+    "LO4": [
+      "A5",
+      "A7"
+    ],
+    "LO5": [
+      "A6",
+      "A9"
+    ]
+  },
+  "localChecks": {
+    "schemaRequiredFields": "PASSED",
+    "itemCount": 9,
+    "expectedItemCount": 9,
+    "uniqueItemIds": true,
+    "projectCaseCount": 3,
+    "requiredProjectCaseCount": 3,
+    "everyItemHasAnswerExplanationAndCriteria": true,
+    "unknownLearningOutcomeIds": [],
+    "selfCheckCoverageMatches": true,
+    "markdownFencesBalanced": true
+  }
+}

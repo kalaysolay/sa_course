@@ -1,0 +1,27 @@
+{
+  "runId": "20261204T132841Z_DB-PK_95bd63",
+  "topicId": "DB-PK",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-04T13:28:41.503Z",
+  "updatedAt": "2026-12-04T13:39:31.879Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

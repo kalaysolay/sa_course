@@ -1,0 +1,29 @@
+{
+  "verifiedOn": "2026-12-02",
+  "sources": [
+    {
+      "id": "SRC-OASIS-WSS11",
+      "title": "OASIS SOAP Message Security 1.1",
+      "url": "https://docs.oasis-open.org/wss/v1.1/wss-v1.1-spec-os-SOAPMessageSecurity.pdf",
+      "supports": "Разделы Introduction и Goals: целостность и конфиденциальность SOAP-сообщений, привязка security tokens; профили не сводятся к единственному типу токена. Это уровень сообщения, не замена TLS и не гарантия авторизации или однократного бизнес-эффекта."
+    },
+    {
+      "id": "SRC-OWASP-WEB-SERVICE-SECURITY",
+      "title": "OWASP Web Service Security Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Web_Service_Security_Cheat_Sheet.html",
+      "supports": "Разделы Transport Confidentiality, Server Authentication, Message Integrity/Confidentiality, Authorization: TLS и проверка сертификата, отдельные свойства защиты сообщения и право вызова. Требования к ротации и реакции на сбой в кейсе согласуются сторонами, не являются готовой конфигурацией."
+    },
+    {
+      "id": "SRC-OWASP-FILE-UPLOAD",
+      "title": "OWASP File Upload Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+      "supports": "File Storage Location, User Permissions, Filesystem Permissions, Upload and Download Limits: ограничение доступа и размеров, изоляция хранения, недоверенный вход. Руководство про загрузку файлов; перенос этих принципов на SFTP-каталоги является явно обозначенным проектным выводом, не стандартом SFTP."
+    },
+    {
+      "id": "SRC-OWASP-LOGGING",
+      "title": "OWASP Logging Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "supports": "Event attributes, Data to exclude, Protection, Monitoring of events: идентификатор взаимодействия, события и причины, исключение/маскирование токенов, паролей и чувствительного содержимого, контроль доступа и процесс мониторинга."
+    }
+  ]
+}

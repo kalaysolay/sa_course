@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S01",
+  "topic": {
+    "id": "REQ-QUALITY-BREVITY",
+    "slug": "brevity",
+    "title": "Краткость без потери смысла",
+    "order": 7,
+    "course_order": 88,
+    "passport": "course/modules/M09-quality/sections/S01-quality-criteria/topics/brevity.yaml"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "topicId": "SQL-SELECT",
+  "title": "Практика 54. SELECT",
+  "dataset": {
+    "table": "compliance_checks",
+    "columns": ["check_id", "client_id", "status", "required_documents", "received_documents"],
+    "rows": [[101,"C018","new",4,1],[102,"C041","in_review",3,2],[103,"C018","done",2,2],[104,"C063","in_review",5,3]],
+    "note": "Вымышленные учебные данные; одна строка — одна проверка. Счётчики измеряют документы одной проверки. Порядок строк результата не фиксируется; повторы учитываются."
+  },
+  "items": [
+    {
+      "id": "Q1",
+      "type": "short_answer",
+      "learningOutcomes": ["LO1"],
+      "prompt": "Прочитайте SELECT check_id, status FROM compliance_checks; словами. Что задают SELECT и FROM? Исчезнут ли client_id и счётчики из исходной таблицы?",
+      "answer": "Из compliance_checks получить check_id и status для каждой проверки. SELECT задаёт выходные столбцы, FROM — источник. Запрос возвращает отдельный результат с четырьмя строками и двумя столбцами, исходная таблица не меняется.",
+      "explanation": "Выбор состава выдачи не удаляет поля источника и не записывает изменения в таблицу.",
+      "acceptanceCriteria": ["Верно названы роли SELECT и FROM.", "Результат отделён от исходной таблицы.", "Указано, что исходные значения сохраняются."]
+    },
+    {
+      "id": "Q2",
+      "type": "short_answer",
+      "learningOutcomes": ["LO2", "LO3"],
+      "prompt": "Для SELECT status FROM compliance_checks; назовите заголовок, все значения и число строк. Можно ли убрать второе in_review и считать перестановку строк ошибкой?",
+      "answer": "Один столбец status; четыре строки: new, in_review, done, in_review. Повтор in_review сохраняется. Иной порядок этих четырёх строк допустим.",
+      "explanation": "Запрос выводит статус каждой проверки; в нём нет отбора строк или удаления повторов. Без сортировки порядок строк не гарантирован.",
+      "acceptanceCriteria": ["Названы четыре значения, включая оба in_review.", "Порядок строк не объявлен обязательным."]
+    },
+    {
+      "id": "Q3",
+      "type": "short_answer",
+      "learningOutcomes": ["LO3", "LO5"],
+      "prompt": "В чём разница между SELECT * FROM compliance_checks; и SELECT check_id, client_id, status FROM compliance_checks;? Какой запрос выбрать для выгрузки с заранее согласованными тремя полями и почему?",
+      "answer": "Первый возвращает все пять столбцов, второй — перечисленные три. На нашем наборе оба возвращают четыре строки. Для согласованной выгрузки нужен явный список: новый столбец источника сам не добавится в выдачу.",
+      "explanation": "Звёздочка сокращает список столбцов; она не означает отдельное правило выбора всех строк.",
+      "acceptanceCriteria": ["Верно различены пять и три столбца.", "Оба запроса сохраняют четыре строки.", "Выбор явного списка связан с устойчивым составом выгрузки."]
+    },
+    {
+      "id": "Q4",
+      "type": "short_answer",
+      "learningOutcomes": ["LO1", "LO4"],
+      "prompt": "После SELECT check_id AS check_number FROM compliance_checks; коллега ищет поле check_number в исходной таблице. Объясните, где действует это имя и как получить такой заголовок повторно.",
+      "answer": "check_number — заголовок результата, а исходное поле осталось check_id. Для новой выдачи нужно снова написать SELECT check_id AS check_number FROM compliance_checks;.",
+      "explanation": "AS задаёт псевдоним результата и не переименовывает поле в базе данных.",
+      "acceptanceCriteria": ["Псевдоним ограничен выдачей.", "Повторный запрос использует исходное имя check_id."]
+    },
+    {
+      "id": "Q5",
+      "type": "short_answer",
+      "learningOutcomes": ["LO3", "LO5"],
+      "prompt": "Какой результат даст SELECT 'status' AS selected_value FROM compliance_checks;? Исправьте запрос, если нужны реальные статусы, и объясните, оставит ли исправление только проверки в работе.",
+      "answer": "Заголовок selected_value, четыре строки с буквальным текстом status. Исправление: SELECT status FROM compliance_checks;. Оно возвращает статусы всех четырёх проверок, а не только in_review.",
+      "explanation": "Одинарные кавычки задают текстовую константу. Выбор поля не является условием отбора проверок.",
+      "acceptanceCriteria": ["Указаны четыре одинаковых текстовых значения.", "В исправлении нет одинарных кавычек вокруг имени поля.", "Не обещан отбор одного статуса."]
+    },
+    {
+      "id": "E1",
+      "type": "exercise",
+      "learningOutcomes": ["LO1", "LO2", "LO3"],
+      "prompt": "Напишите запрос, который выводит только client_id, затем check_id. Приведите полную таблицу результата и укажите, должен ли C018 встретиться дважды.",
+      "answer": {
+        "sql": "SELECT client_id, check_id FROM compliance_checks;",
+        "columns": ["client_id", "check_id"],
+        "rows": [["C018",101],["C041",102],["C018",103],["C063",104]]
+      },
+      "explanation": "Порядок столбцов задан списком. Две проверки клиента C018 остаются двумя строками.",
+      "acceptanceCriteria": ["Источник compliance_checks.", "Ровно два столбца в заданном порядке.", "Приведены все четыре пары, включая две для C018.", "Иной порядок строк допускается."]
+    },
+    {
+      "id": "E2",
+      "type": "exercise",
+      "learningOutcomes": ["LO2", "LO4"],
+      "prompt": "Для сверки сначала нужен status, затем номер проверки с заголовком check_number. Напишите запрос и полный результат. Назовите исходное имя поля номера после выполнения.",
+      "answer": {
+        "sql": "SELECT status, check_id AS check_number FROM compliance_checks;",
+        "columns": ["status", "check_number"],
+        "rows": [["new",101],["in_review",102],["done",103],["in_review",104]],
+        "sourceField": "check_id"
+      },
+      "explanation": "Перестановка выходных столбцов и AS изменяют форму выдачи, исходное поле остаётся check_id.",
+      "acceptanceCriteria": ["status стоит первым.", "Второй заголовок check_number задан через AS.", "Четыре статуса правильно сопоставлены номерам.", "Исходное имя check_id сохранено."]
+    },
+    {
+      "id": "E3",
+      "type": "exercise",
+      "learningOutcomes": ["LO2", "LO5"],
+      "prompt": "Для двух столбцов check_id и client_id написали SELECT check_id client_id FROM compliance_checks;. Объясните фактический результат в PostgreSQL и исправьте запрос. Затем объясните ошибку SELECT check_number FROM compliance_checks; и восстановите запрос с одним столбцом под заголовком check_number.",
+      "answer": {
+        "missingCommaResult": {"columns":["client_id"],"rows":[[101],[102],[103],[104]]},
+        "fixedSql": "SELECT check_id, client_id FROM compliance_checks;",
+        "fixedResult": {"columns":["check_id","client_id"],"rows":[[101,"C018"],[102,"C041"],[103,"C018"],[104,"C063"]]},
+        "unknownColumnReason": "check_number отсутствует в исходной таблице; это только ранее использованный псевдоним.",
+        "aliasSql": "SELECT check_id AS check_number FROM compliance_checks;",
+        "aliasResult": {"columns":["check_number"],"rows":[[101],[102],[103],[104]]}
+      },
+      "explanation": "Пропущенная запятая может превратить второе имя в неявный псевдоним. Отсутствующее исходное поле, напротив, вызывает ошибку.",
+      "acceptanceCriteria": ["Первая запись не названа обязательной синтаксической ошибкой.", "Распознан один столбец client_id с номерами проверок.", "Два поля разделены запятой.", "Для заголовка check_number использованы check_id и явный AS."]
+    },
+    {
+      "id": "P1",
+      "type": "project_case",
+      "learningOutcomes": ["LO1", "LO2", "LO3", "LO4", "LO5"],
+      "prompt": "Комплаенс-офицеру нужна учебная сверка по каждой проверке: check_number, client_id, missing_documents именно в таком порядке. missing_documents — требуемые минус полученные документы. Напишите один запрос с явным списком, приведите полный результат, объясните расчёт для проверки 104 и две проверки клиента C018. По чеклисту объясните сохранность исходных полей и отсутствие требования к порядку строк.",
+      "answer": {
+        "sql": "SELECT check_id AS check_number, client_id, required_documents - received_documents AS missing_documents FROM compliance_checks;",
+        "columns": ["check_number","client_id","missing_documents"],
+        "rows": [[101,"C018",3],[102,"C041",1],[103,"C018",0],[104,"C063",2]],
+        "explanation104": "5 - 3 = 2 документа; оба счётчика относятся к одной проверке и измеряют документы.",
+        "verification": "Все четыре проверки сохранены, C018 встречается дважды. Исходные поля и значения не меняются; AS и выражение создают только выходные столбцы. Порядок строк не гарантируется."
+      },
+      "explanation": "Кейс соединяет состав выдачи, псевдоним, вычисление по строке и проверку результата на исходном наборе.",
+      "acceptanceCriteria": ["Один SELECT из compliance_checks без SELECT *.", "Три столбца с заданными заголовками и порядком.", "Разница вычислена в правильном направлении и по одной строке.", "Все четыре строки верны; для C018 сохранены обе проверки.", "Приведена проверка единиц, исходных данных и порядка строк."],
+      "artifactStatus": "Только учебное решение в Lesson Package; канонические документы проекта не создаются."
+    }
+  ]
+}

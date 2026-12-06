@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S02",
+  "topic": {
+    "id": "DB-PK",
+    "slug": "primary-key",
+    "title": "Первичный ключ",
+    "order": 4,
+    "course_order": 50,
+    "passport": "course/modules/M07-databases-basic/sections/S02-tables-model/topics/primary-key.yaml"
+  }
+}

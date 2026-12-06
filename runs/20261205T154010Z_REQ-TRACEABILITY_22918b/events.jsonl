@@ -1,0 +1,10 @@
+{"ts":"2026-12-05T15:40:10.806Z","event":"RUN_CREATED","topicId":"REQ-TRACEABILITY"}
+{"ts":"2026-12-05T15:40:10.809Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-05T15:40:10.813Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-05T15:40:10.820Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-05T15:40:10.821Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-05T15:40:10.826Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-05T15:40:10.826Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-05T15:51:05.166Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-05T15:51:05.170Z","event":"CODEX_RUN_FINALIZED","output":"output/M09/REQ-TRACEABILITY/","metrics":{"measuredAt":"2026-12-05T15:51:05.150Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":70048,"producedCodexOutputChars":87488,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-05T15:51:05.171Z","event":"STATE_CHANGED","status":"COMPLETED"}

@@ -1,0 +1,136 @@
+{
+  "topicId": "SQL-WHERE",
+  "title": "Практика к лекции 55. WHERE",
+  "instructions": "Решите задания по учебной таблице compliance_requests. SQL рассчитан на PostgreSQL. Можно рассуждать без запуска базы. Сравнивайте состав строк, а не их порядок: сортировка не задана. Во всех заданиях достаточно одного условия WHERE. Примеры относятся только к материалам урока и не меняют канонические документы проекта.",
+  "dataContext": {
+    "table": "compliance_requests",
+    "columns": {"request_id": "Числовой идентификатор заявки", "status": "Текстовый код: new — новая, review — на рассмотрении, done — завершённая", "risk_score": "Числовая оценка риска; NULL означает отсутствие известного значения"},
+    "rows": [
+      {"request_id": 101, "status": "new", "risk_score": 69},
+      {"request_id": 102, "status": "review", "risk_score": 70},
+      {"request_id": 103, "status": "new", "risk_score": 71},
+      {"request_id": 104, "status": "done", "risk_score": 0},
+      {"request_id": 105, "status": "new", "risk_score": null},
+      {"request_id": 106, "status": "review", "risk_score": 85}
+    ],
+    "note": "Имя таблицы, поля, статусы и оценки — условия учебной задачи, а не реальная схема или обязательные бизнес-правила Compliance."
+  },
+  "items": [
+    {
+      "id": "Q1",
+      "type": "short_answer",
+      "learningOutcomes": ["LO-1"],
+      "question": "В запросе SELECT request_id FROM compliance_requests WHERE status = 'new'; какая часть отвечает за столбцы результата, какая — за отбор строк и какая — за источник? Исчезнут ли неподходящие заявки из исходной таблицы?",
+      "expectedResult": "SELECT request_id выбирает столбец request_id; WHERE status = 'new' отбирает строки; FROM compliance_requests задаёт таблицу. Исходные заявки не удаляются и не меняются.",
+      "explanation": "Результат запроса и исходная таблица — разные вещи. SELECT с WHERE читает данные: ограничение результата не удаляет записи.",
+      "acceptanceCriteria": ["Правильно названы роли SELECT, FROM и WHERE.", "Отбор строк отделён от выбора столбцов.", "Явно сказано, что исходная таблица не меняется."]
+    },
+    {
+      "id": "Q2",
+      "type": "result_prediction",
+      "learningOutcomes": ["LO-1", "LO-3"],
+      "question": "Назовите столбцы и request_id результата: SELECT request_id FROM compliance_requests WHERE status = 'new'; Попадёт ли заявка 105 с неизвестным risk_score? Почему status можно не выводить?",
+      "expectedResult": "Один столбец request_id, три строки с ID 101, 103, 105. Заявка 105 подходит по status; risk_score в условии не участвует. Поле фильтра не обязательно включать в SELECT.",
+      "explanation": "Условие проверяет известный статус new. Неизвестная оценка не мешает проверке другого поля. WHERE может использовать status, даже если результат показывает только request_id.",
+      "solutionSql": "SELECT request_id FROM compliance_requests WHERE status = 'new';",
+      "expectedIds": [101, 103, 105],
+      "acceptanceCriteria": ["Указан ровно один столбец request_id.", "Названы все три подходящих ID без лишних строк.", "Объяснены включение заявки 105 и отсутствие status в SELECT."]
+    },
+    {
+      "id": "Q3",
+      "type": "sql_task",
+      "learningOutcomes": ["LO-2", "LO-3"],
+      "question": "Сотруднику нужны номера заявок на рассмотрении. Напишите запрос, который выводит только request_id для статуса review. Заранее назовите ожидаемые ID.",
+      "expectedResult": "SELECT request_id FROM compliance_requests WHERE status = 'review'; Ожидаемые ID: 102, 106.",
+      "explanation": "Статус «на рассмотрении» хранится как текстовый код review. Для равенства используем =, для текста — одинарные кавычки. SELECT содержит только запрошенный столбец.",
+      "solutionSql": "SELECT request_id FROM compliance_requests WHERE status = 'review';",
+      "expectedIds": [102, 106],
+      "acceptanceCriteria": ["Части запроса идут в порядке SELECT, FROM, WHERE.", "Выводится request_id из нужной таблицы.", "Использовано условие status = 'review' с одинарными кавычками.", "Ожидаемый состав результата совпадает с данными."]
+    },
+    {
+      "id": "Q4",
+      "type": "comparison_task",
+      "learningOutcomes": ["LO-2", "LO-3"],
+      "question": "Правило учебной очереди: «показать номера заявок с оценкой не ниже 70». Коллега написал WHERE risk_score > 70. Исправьте условие, запишите полный запрос и назовите ID до и после исправления. Какую роль играют оценки 69, 70 и 71 в проверке?",
+      "expectedResult": "До исправления: 103, 106. Правильно: SELECT request_id FROM compliance_requests WHERE risk_score >= 70; После исправления: 102, 103, 106. Значения 69, 70, 71 проверяют точки ниже границы, на границе и выше неё.",
+      "explanation": "«Не ниже» включает сам порог. Условие > 70 корректно по синтаксису, но теряет заявку 102 с оценкой ровно 70. Обычное сравнение не включает заявку 105 с NULL.",
+      "solutionSql": "SELECT request_id FROM compliance_requests WHERE risk_score >= 70;",
+      "expectedIds": [102, 103, 106],
+      "acceptanceCriteria": ["Оператор > заменён на >=, число записано без кавычек.", "Правильно указаны оба набора ID и потерянная пограничная заявка.", "Объяснено назначение трёх граничных значений."]
+    },
+    {
+      "id": "Q5",
+      "type": "result_prediction",
+      "learningOutcomes": ["LO-3", "LO-4"],
+      "question": "Для каждого отдельного условия назовите request_id результата: а) risk_score = 70; б) risk_score <> 70; в) risk_score < 70; г) risk_score <= 70. Во всех случаях запрос имеет вид SELECT request_id FROM compliance_requests WHERE условие; Объясните, почему заявка 105 не входит даже в вариант б).",
+      "expectedResult": "а) 102; б) 101, 103, 104, 106; в) 101, 104; г) 101, 102, 104. Для NULL обычное сравнение даёт неизвестно, а WHERE оставляет только истинные условия.",
+      "explanation": "= выбирает равные значения, <> — известные неравные, < исключает сам порог, <= включает его. Отсутствие известного значения не доказывает, что оно отличается от 70.",
+      "cases": [
+        {"sql": "SELECT request_id FROM compliance_requests WHERE risk_score = 70;", "expectedIds": [102]},
+        {"sql": "SELECT request_id FROM compliance_requests WHERE risk_score <> 70;", "expectedIds": [101, 103, 104, 106]},
+        {"sql": "SELECT request_id FROM compliance_requests WHERE risk_score < 70;", "expectedIds": [101, 104]},
+        {"sql": "SELECT request_id FROM compliance_requests WHERE risk_score <= 70;", "expectedIds": [101, 102, 104]}
+      ],
+      "acceptanceCriteria": ["Для всех четырёх условий указаны точные наборы ID.", "Порог 70 включён только там, где это следует из оператора.", "NULL не трактуется как 0 или как заведомо неравное 70 значение."]
+    },
+    {
+      "id": "Q6",
+      "type": "sql_task",
+      "learningOutcomes": ["LO-2", "LO-4"],
+      "question": "Нужно найти заявки без известной оценки. Запрос SELECT request_id FROM compliance_requests WHERE risk_score = NULL; вернул ноль строк. Исправьте его. Затем отдельным запросом найдите заявки с известной оценкой. Для обоих запросов назовите ID и объясните, куда попадёт заявка 104 с оценкой 0.",
+      "expectedResult": "Для отсутствующего значения: SELECT request_id FROM compliance_requests WHERE risk_score IS NULL; → 105. Для известного значения: SELECT request_id FROM compliance_requests WHERE risk_score IS NOT NULL; → 101, 102, 103, 104, 106. Оценка 0 известна, поэтому заявка 104 входит во второй результат.",
+      "explanation": "= NULL не даёт истинного результата даже для строки с NULL. Наличие и отсутствие значения проверяют через IS NOT NULL и IS NULL. Ноль является числом, а не пропуском.",
+      "cases": [
+        {"sql": "SELECT request_id FROM compliance_requests WHERE risk_score IS NULL;", "expectedIds": [105]},
+        {"sql": "SELECT request_id FROM compliance_requests WHERE risk_score IS NOT NULL;", "expectedIds": [101, 102, 103, 104, 106]}
+      ],
+      "acceptanceCriteria": ["Записаны два отдельных запроса с IS NULL и IS NOT NULL.", "Названы правильные наборы ID.", "Объяснены ошибка = NULL и отличие 0 от NULL."]
+    },
+    {
+      "id": "Q7",
+      "type": "debugging",
+      "learningOutcomes": ["LO-2", "LO-4"],
+      "question": "Три попытки найти номера новых заявок в PostgreSQL содержат ошибки: а) SELECT request_id WHERE status = 'new' FROM compliance_requests; б) SELECT request_id FROM compliance_requests WHERE status == 'new'; в) SELECT request_id FROM compliance_requests WHERE status = \"new\"; Для каждой назовите причину ошибки. Напишите общий исправленный запрос и ожидаемые ID.",
+      "expectedResult": "а) FROM должен предшествовать WHERE; б) для равенства нужен =; в) двойные кавычки означают имя столбца new, которого нет в учебной таблице; текст требует одинарных кавычек. Исправление: SELECT request_id FROM compliance_requests WHERE status = 'new'; ID: 101, 103, 105.",
+      "explanation": "Порядок частей задаёт структуру запроса; оператор и вид кавычек задают смысл выражения. После исправления нужно проверить результат, а не ограничиться исчезновением сообщения об ошибке.",
+      "solutionSql": "SELECT request_id FROM compliance_requests WHERE status = 'new';",
+      "expectedIds": [101, 103, 105],
+      "acceptanceCriteria": ["Каждая из трёх ошибок объяснена отдельно для PostgreSQL.", "В исправленном запросе верны порядок, оператор и кавычки.", "Указаны ожидаемые ID для проверки исправления."]
+    },
+    {
+      "id": "Q8",
+      "type": "diagnosis",
+      "learningOutcomes": ["LO-4"],
+      "question": "Запрос SELECT request_id FROM compliance_requests WHERE status = 'archived'; выполнен без ошибки и вернул ноль строк. Коллега считает, что нужно переставить WHERE перед FROM. Оцените предложение. Что означает результат на нашей таблице и что проверить, если сотрудник ожидал увидеть заявки?",
+      "expectedResult": "Запрос корректен; в учебных данных нет статуса archived, поэтому совпадений нет. Переставлять WHERE нельзя: это нарушит структуру. Проверить ожидаемый код статуса, выбранное поле и наличие соответствующих данных; не менять условие наугад.",
+      "explanation": "Пустой результат — успешное выполнение без подходящих строк. Это отличается от синтаксической ошибки. Если ожидания расходятся с результатом, сначала сверяют требование и данные.",
+      "solutionSql": "SELECT request_id FROM compliance_requests WHERE status = 'archived';",
+      "expectedIds": [],
+      "acceptanceCriteria": ["Пустой результат отличён от ошибки выполнения.", "Предложение переставить WHERE отклонено с объяснением.", "Названы конкретные проверки кода, поля и данных."]
+    },
+    {
+      "id": "Q9",
+      "type": "project_case",
+      "learningOutcomes": ["LO-2", "LO-3", "LO-4"],
+      "question": "Владелец процесса просит очередь «высокого риска». На вопрос о правиле отвечает: «Как обычно, вы же понимаете», а затем не отвечает. Подготовьте короткое сообщение с конкретными вариантами для оценок 69, 70, 71 и отдельным вопросом о NULL. Объясните, что зафиксировать, если ответ не получен. Затем рассмотрите отдельное учебное условие: владелец явно подтвердил «известная оценка не ниже 70». Напишите запрос только для этого подтверждённого условия и ожидаемые ID.",
+      "expectedResult": "Предложить выбор между от 70 включительно и строго выше 70, попросить отметить, какие из 69/70/71 включать; отдельно уточнить обращение с неизвестной оценкой. Без ответа сохранить открытый вопрос; предположение не считать согласованным правилом. После явного подтверждения: SELECT request_id FROM compliance_requests WHERE risk_score >= 70; → 102, 103, 106.",
+      "explanation": "Фраза «высокий риск» не задаёт порог и судьбу пропусков. Конкретные строки помогают получить проверяемое решение. После подтверждения >= 70 передаёт включённую границу и само исключает NULL: дополнительное условие не требуется.",
+      "solutionSql": "SELECT request_id FROM compliance_requests WHERE risk_score >= 70;",
+      "expectedIds": [102, 103, 106],
+      "acceptanceCriteria": ["Уточнение содержит проверяемый выбор и примеры 69/70/71.", "Отдельно задан вопрос о неизвестной оценке.", "Молчание не выдано за согласование; вопрос остаётся открытым.", "SQL написан только для явно подтверждённого условия, с >= и точными ID."]
+    }
+  ],
+  "coverage": {
+    "LO-1": ["Q1", "Q2"],
+    "LO-2": ["Q3", "Q4", "Q6", "Q7", "Q9"],
+    "LO-3": ["Q2", "Q3", "Q4", "Q5", "Q9"],
+    "LO-4": ["Q5", "Q6", "Q7", "Q8", "Q9"]
+  },
+  "selfCheck": {
+    "itemCount": 9,
+    "allOutcomesCovered": true,
+    "allItemsHaveExplanationAndCriteria": true,
+    "scope": "Только один фильтр WHERE в каждом запросе; сочетания условий не требуются. Диалект PostgreSQL указан. Канонические документы не меняются.",
+    "dataConsistency": "Все задания используют неизменную таблицу из лекции; наборы ID проверены отдельно при валидации."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "module": "M06",
+  "section": "M06-S02",
+  "topic": {
+    "id": "INT-SOAP",
+    "slug": "soap",
+    "title": "SOAP",
+    "order": 2,
+    "course_order": 38,
+    "passport": "course/modules/M06-integrations/sections/S02-sync-api/topics/soap.yaml"
+  }
+}

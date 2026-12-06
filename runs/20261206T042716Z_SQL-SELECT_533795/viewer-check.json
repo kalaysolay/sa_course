@@ -1,0 +1,36 @@
+{
+  "title": "Лекция 54. SELECT",
+  "status": "Готово",
+  "diagrams": 1,
+  "errors": [],
+  "tables": 6,
+  "textLength": 18279,
+  "materials": [
+    "Лекция",
+    "answers.md",
+    "exercises.md",
+    "sources.md"
+  ],
+  "materialChecks": [
+    {
+      "file": "exercises.md",
+      "status": "Готово",
+      "textLength": 4608
+    },
+    {
+      "file": "answers.md",
+      "status": "Готово",
+      "textLength": 5268
+    },
+    {
+      "file": "sources.md",
+      "status": "Готово",
+      "textLength": 2679
+    },
+    {
+      "file": "project/task.md",
+      "status": "Готово",
+      "textLength": 299
+    }
+  ]
+}

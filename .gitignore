@@ -5,6 +5,9 @@ runs/*
 !runs/*/
 !runs/*/**
 
+# Временные профили браузеров QA: cookies, локальное хранилище и кэши.
+runs/**/qa-browser-profile/
+
 # Lesson packages в output/
 output/*
 !output/.gitkeep

@@ -1,0 +1,7 @@
+{
+  "reviewer": "subject-coverage-scope",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "LO1–LO6 и границы покрыты. NULL, логика, агрегаты, DEFAULT/CHECK и NaN объяснены корректно и подтверждены PostgreSQL. Смысл полей и правила урока 48 сохранены; обязательность суммы введена явно, неполные суммы отнесены к сырой загрузке.",
+  "issues": []
+}

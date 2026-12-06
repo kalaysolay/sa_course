@@ -1,0 +1,1714 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew/edit",
+    "properties": {
+      "title": "План лекций курса системного аналитика",
+      "locale": "ru_RU",
+      "timeZone": "America/Los_Angeles"
+    },
+    "sheets": [
+      {
+        "properties": {
+          "sheetId": 697458013,
+          "title": "План лекций",
+          "index": 0,
+          "sheetType": "GRID",
+          "gridProperties": {
+            "rowCount": 1000,
+            "columnCount": 26,
+            "frozenRowCount": 4,
+            "frozenColumnCount": 1,
+            "rowGroupControlAfter": true,
+            "columnGroupControlAfter": true
+          }
+        },
+        "data": [
+          {
+            "startRow": 41,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "M06. Интеграции\n- M06-S02. Синхронные API\n- * SOAP",
+                    "userEnteredValue": {
+                      "stringValue": "M06. Интеграции\n- M06-S02. Синхронные API\n- * SOAP"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T150111Z_INT-SOAP_c11ffb.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T150111Z_INT-SOAP_c11ffb.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция, практика и ответы\nИсточники: sources.md\nSOAP, XSD и WSDL: в лекции\nКарточка: assets/soap-integration-card.md\nЧек-лист: в лекции\nМанифест: lesson-manifest.json",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция, практика и ответы\nИсточники: sources.md\nSOAP, XSD и WSDL: в лекции\nКарточка: assets/soap-integration-card.md\nЧек-лист: в лекции\nМанифест: lesson-manifest.json"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T150111Z_INT-SOAP_c11ffb."
+                  },
+                  {
+                    "formattedValue": "Дополнены безопасность, Header/WS-Security, ротация, чек-лист и карточка HR-вызова. 9 заданий. Учебные материалы; канонический проект не менялся.",
+                    "userEnteredValue": {
+                      "stringValue": "Дополнены безопасность, Header/WS-Security, ротация, чек-лист и карточка HR-вызова. 9 заданий. Учебные материалы; канонический проект не менялся."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T150111Z_INT-SOAP_c11ffb."
+                  },
+                  {
+                    "formattedValue": "Готово",
+                    "userEnteredValue": {
+                      "stringValue": "Готово"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T150111Z_INT-SOAP_c11ffb.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "38",
+                    "userEnteredValue": {
+                      "numberValue": 38
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "INT-SOAP",
+                    "userEnteredValue": {
+                      "stringValue": "INT-SOAP"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M06/INT-SOAP/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M06/INT-SOAP/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T150111Z_INT-SOAP_c11ffb."
+                  },
+                  {
+                    "formattedValue": "20261201T202838Z_INT-SOAP_f60769",
+                    "userEnteredValue": {
+                      "stringValue": "20261201T202838Z_INT-SOAP_f60769"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T150111Z_INT-SOAP_c11ffb."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "startRow": 43,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "M06. Интеграции\n- M06-S04. Другие способы интеграции\n- * Интеграция через файлы",
+                    "userEnteredValue": {
+                      "stringValue": "M06. Интеграции\n- M06-S04. Другие способы интеграции\n- * Интеграция через файлы"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T170743Z_INT-FILES_b6364b.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T170743Z_INT-FILES_b6364b.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция, практика и ответы\nИсточники: sources.md\nОбразцы CSV и JSON: assets/\nКонтракт: assets/file-exchange-contract.md\nМанифест: lesson-manifest.json",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция, практика и ответы\nИсточники: sources.md\nОбразцы CSV и JSON: assets/\nКонтракт: assets/file-exchange-contract.md\nМанифест: lesson-manifest.json"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T170743Z_INT-FILES_b6364b."
+                  },
+                  {
+                    "formattedValue": "Дополнены состояния поставки, quarantine/replay, безопасность и наблюдаемость. Заполнен образец контракта; 9 заданий. Учебные материалы.",
+                    "userEnteredValue": {
+                      "stringValue": "Дополнены состояния поставки, quarantine/replay, безопасность и наблюдаемость. Заполнен образец контракта; 9 заданий. Учебные материалы."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T170743Z_INT-FILES_b6364b."
+                  },
+                  {
+                    "formattedValue": "Готово",
+                    "userEnteredValue": {
+                      "stringValue": "Готово"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T170743Z_INT-FILES_b6364b.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "40",
+                    "userEnteredValue": {
+                      "numberValue": 40
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "INT-FILES",
+                    "userEnteredValue": {
+                      "stringValue": "INT-FILES"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M06/INT-FILES/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M06/INT-FILES/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T170743Z_INT-FILES_b6364b."
+                  },
+                  {
+                    "formattedValue": "20261201T202837Z_INT-FILES_48f4c6",
+                    "userEnteredValue": {
+                      "stringValue": "20261201T202837Z_INT-FILES_48f4c6"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: точечное дополнение действующего урока. Содержательное и методическое ревью APPROVED, формат, ссылки, покрытие LO и отображение во вьюере проверены. Сохранены исходные технические примеры и семь заданий, добавлены два. Отчёт: course/M06-enrichment-2026-12-02.md. Предыдущая редакция: 20261126T170743Z_INT-FILES_b6364b."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "isError": false
+}

@@ -1,0 +1,36 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "Q1",
+      "Q4",
+      "C1"
+    ],
+    "LO2": [
+      "Q2",
+      "C1"
+    ],
+    "LO3": [
+      "Q3",
+      "Q4",
+      "P1",
+      "P2"
+    ],
+    "LO4": [
+      "Q4",
+      "P1",
+      "C1"
+    ]
+  },
+  "schema": "APPROVED",
+  "counts": {
+    "quiz": 4,
+    "practical": 2,
+    "project_case": 1
+  },
+  "selfCheck": "Ответы и критерии присутствуют; содержание соответствует лекции; инфраструктура и синтаксис будущих тем не требуются."
+}

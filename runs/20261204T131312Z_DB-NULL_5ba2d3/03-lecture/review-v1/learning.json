@@ -1,0 +1,7 @@
+{
+  "reviewer": "methodology-editorial",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Кейс Compliance последовательно ведёт от ошибки отчёта к логике, расчётам и словарю. Схема совпадает с SQL. Переходы от типов к обязательности и далее к идентификации поддерживают цели урока.",
+  "issues": []
+}

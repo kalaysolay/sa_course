@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S01",
+  "topic": {
+    "id": "REQ-QUALITY-FEASIBILITY",
+    "slug": "feasibility",
+    "title": "Выполнимость",
+    "order": 6,
+    "course_order": 87,
+    "passport": "course/modules/M09-quality/sections/S01-quality-criteria/topics/feasibility.yaml"
+  }
+}

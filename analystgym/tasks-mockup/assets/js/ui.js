@@ -39,10 +39,9 @@
     };
   };
 
-  /* ---------- тема оформления (тёмная / серая / светлая) ---------- */
+  /* ---------- тема оформления (серая IDE / светлая) ---------- */
 
   const THEMES = [
-    { id: 'dark', name: 'Тёмная' },
     { id: 'gray', name: 'Серая · IDE' },
     { id: 'light', name: 'Светлая' }
   ];
@@ -55,14 +54,11 @@
   UI.theme = function () {
     try {
       const saved = localStorage.getItem('sa-trainer:theme');
-      // Дефолт сайта — «Серая IDE»: явно выбранную тёмную/светлую уважаем,
-      // всё остальное (нет записи, битое значение) — серая.
-      if (saved === 'dark' || saved === 'light') return saved;
+      // Прежнюю тёмную тему и неизвестные значения заменяем серой IDE.
+      if (saved === 'light') return saved;
       return 'gray';
     } catch (error) {
-      // Локалстор недоступен (приватный режим): тема уже применена
-      // инлайн-скриптом в head. Тёмная = отсутствие атрибута,
-      // поэтому «остальное» = серая.
+      // Без localStorage сохраняем текущую тему страницы до перезагрузки.
       const attr = document.documentElement.dataset.theme;
       if (attr === 'light') return attr;
       return 'gray';
@@ -70,9 +66,8 @@
   };
 
   UI.setTheme = function (mode) {
-    const value = mode === 'gray' ? 'gray' : mode === 'light' ? 'light' : 'dark';
-    if (value === 'dark') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', value);
+    const value = mode === 'light' ? 'light' : 'gray';
+    document.documentElement.setAttribute('data-theme', value);
     try {
       localStorage.setItem('sa-trainer:theme', value);
     } catch (error) {
@@ -81,7 +76,13 @@
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
       const label = button.querySelector('[data-theme-label]');
       if (label) label.textContent = themeName(value);
-      button.title = `Оформление: ${themeName(value)}. Нажмите, чтобы выбрать`;
+      if (button.hasAttribute('data-theme-switch')) {
+        const next = value === 'light' ? 'серую тему (IDE)' : 'светлую тему';
+        button.title = `Включить ${next}`;
+        button.setAttribute('aria-label', button.title);
+      } else {
+        button.title = `Оформление: ${themeName(value)}. Нажмите, чтобы выбрать`;
+      }
     });
   };
 
@@ -240,6 +241,10 @@
             : `<a href="${item.href}" ${item.id === active ? 'aria-current="page"' : ''}>${UI.esc(item.label)}</a>`).join('')}
         </nav>
         <div class="header-actions">
+          <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-theme-switch aria-label="Включить светлую тему" title="Включить светлую тему">
+            <svg class="theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+          </button>
           <span data-auth-slot style="display:contents"></span>
           ${!isCourse && (stats.reviewed || stats.assessment) ? `
             <div class="progress-chip" title="Ваш прогресс в макете">
@@ -254,6 +259,9 @@
         </div>
       </div>`;
     paintAuthSlot(mount);
+    mount.querySelector('[data-theme-switch]').addEventListener('click', () => {
+      UI.setTheme(UI.theme() === 'light' ? 'gray' : 'light');
+    });
     if (window.Api && Api.catalogError && !document.getElementById('catalogError')) {
       const banner = document.createElement('div');
       banner.id = 'catalogError';
@@ -486,18 +494,41 @@
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.innerHTML = `
-      <div class="modal ${opts.wide ? 'wide' : ''}" role="dialog" aria-modal="true">
+      <div class="modal ${opts.wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${UI.esc(opts.title || 'Диалог')}">
         ${opts.title ? `<h3>${UI.esc(opts.title)}</h3>` : ''}
         <div data-role="body">${opts.html || ''}</div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" data-role="close">${UI.esc(opts.closeText || 'Закрыть')}</button>
         </div>
       </div>`;
+    const previousFocus = document.activeElement;
     document.body.append(backdrop);
     document.body.style.overflow = 'hidden';
-    const close = () => UI.closeModal();
+    let closing = false;
+    const close = async () => {
+      if (closing || !backdrop.isConnected) return;
+      closing = true;
+      if (opts.beforeClose && !await opts.beforeClose()) { closing = false; return; }
+      backdrop.remove();
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = document.querySelector('.modal-backdrop') ? 'hidden' : '';
+      if (previousFocus?.isConnected) previousFocus.focus();
+      opts.onClose?.();
+    };
+    function onKey(event) {
+      if ([...document.querySelectorAll('.modal-backdrop')].at(-1) !== backdrop) return;
+      if (event.key === 'Escape') { event.preventDefault(); close(); }
+      if (event.key === 'Tab') {
+        const focusable = [...backdrop.querySelectorAll('button,input,textarea,select,a[href],iframe,[tabindex="0"]')].filter(node => !node.disabled && node.getClientRects().length);
+        const first = focusable[0], last = focusable.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    }
+    document.addEventListener('keydown', onKey);
     backdrop.querySelector('[data-role="close"]').addEventListener('click', close);
     backdrop.addEventListener('click', (event) => { if (event.target === backdrop) close(); });
+    queueMicrotask(() => { if (document.activeElement === previousFocus) backdrop.querySelector('input,textarea,select,button')?.focus(); });
     return { root: backdrop, body: backdrop.querySelector('[data-role="body"]'), close };
   };
 

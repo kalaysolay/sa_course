@@ -1,0 +1,152 @@
+{
+  "engine": "SQLite",
+  "scope": "Basic comparisons and NULL results only; PostgreSQL syntax verified against official documentation.",
+  "cases": [
+    {
+      "condition": "status = 'new'",
+      "expected": [
+        101,
+        103,
+        105
+      ],
+      "actual": [
+        101,
+        103,
+        105
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score >= 70",
+      "expected": [
+        102,
+        103,
+        106
+      ],
+      "actual": [
+        102,
+        103,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score > 70",
+      "expected": [
+        103,
+        106
+      ],
+      "actual": [
+        103,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score < 70",
+      "expected": [
+        101,
+        104
+      ],
+      "actual": [
+        101,
+        104
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score <= 70",
+      "expected": [
+        101,
+        102,
+        104
+      ],
+      "actual": [
+        101,
+        102,
+        104
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score = 70",
+      "expected": [
+        102
+      ],
+      "actual": [
+        102
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "status <> 'new'",
+      "expected": [
+        102,
+        104,
+        106
+      ],
+      "actual": [
+        102,
+        104,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score <> 70",
+      "expected": [
+        101,
+        103,
+        104,
+        106
+      ],
+      "actual": [
+        101,
+        103,
+        104,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score IS NULL",
+      "expected": [
+        105
+      ],
+      "actual": [
+        105
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score IS NOT NULL",
+      "expected": [
+        101,
+        102,
+        103,
+        104,
+        106
+      ],
+      "actual": [
+        101,
+        102,
+        103,
+        104,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "condition": "risk_score = NULL",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "condition": "status = 'archived'",
+      "expected": [],
+      "actual": [],
+      "status": "PASS"
+    }
+  ]
+}

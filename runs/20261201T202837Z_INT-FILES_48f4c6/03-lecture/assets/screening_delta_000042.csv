@@ -1,0 +1,3 @@
+record_id,operation,name,country
+00017,UPSERT,"Atlas, Ltd.",KZ
+00031,DEACTIVATE,,

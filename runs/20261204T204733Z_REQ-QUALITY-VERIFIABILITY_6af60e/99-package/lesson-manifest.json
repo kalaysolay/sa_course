@@ -1,0 +1,28 @@
+{
+  "topicId": "REQ-QUALITY-VERIFIABILITY",
+  "runId": "20261204T204733Z_REQ-QUALITY-VERIFIABILITY_6af60e",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO-1",
+    "LO-2",
+    "LO-3",
+    "LO-4",
+    "LO-5"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

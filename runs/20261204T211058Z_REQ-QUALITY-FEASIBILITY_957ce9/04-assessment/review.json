@@ -1,0 +1,37 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "A87-01",
+      "A87-02",
+      "A87-09"
+    ],
+    "LO2": [
+      "A87-03",
+      "A87-04",
+      "A87-07",
+      "A87-08",
+      "A87-09"
+    ],
+    "LO3": [
+      "A87-02",
+      "A87-04",
+      "A87-05",
+      "A87-06",
+      "A87-09"
+    ],
+    "LO4": [
+      "A87-03",
+      "A87-07",
+      "A87-08",
+      "A87-09"
+    ]
+  },
+  "caseConsistency": "PASS",
+  "revision": 2,
+  "projectAnswerWords": 172
+}

@@ -1,0 +1,4513 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew/edit",
+    "properties": {
+      "title": "План лекций курса системного аналитика",
+      "locale": "ru_RU",
+      "timeZone": "America/Los_Angeles"
+    },
+    "sheets": [
+      {
+        "properties": {
+          "sheetId": 697458013,
+          "title": "План лекций",
+          "index": 0,
+          "sheetType": "GRID",
+          "gridProperties": {
+            "rowCount": 1000,
+            "columnCount": 26,
+            "frozenRowCount": 4,
+            "frozenColumnCount": 1,
+            "rowGroupControlAfter": true,
+            "columnGroupControlAfter": true
+          }
+        },
+        "data": [
+          {
+            "startRow": 45,
+            "startColumn": 1,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Сверка 10.11.2026: сохранена историческая отметка генерации. lecture.md и пакет не найдены в D:/Projects/sa_course/output и D:/Projects/BASA_Course/output. Требуется восстановление пакета.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Историческая отметка редактирования; текущий файл лекции отсутствует.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы: answers.md\nПроектное задание: project/task.md\nИсточники: sources.md\nКонтракт API: project/compliance/system-analysis/api-contract.md\nЧек-лист интеграций: project/compliance/system-analysis/integration-checklist.md\nМанифест урока: lesson-manifest.json",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы: answers.md\nПроектное задание: project/task.md\nИсточники: sources.md\nКонтракт API: project/compliance/system-analysis/api-contract.md\nЧек-лист интеграций: project/compliance/system-analysis/integration-checklist.md\nМанифест урока: lesson-manifest.json"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический перечень. Наличие этих файлов в пакете при сверке 10.11.2026 не подтверждено."
+                  },
+                  {
+                    "formattedValue": "Создан: project/compliance/system-analysis/api-contract.md\nСоздан: project/compliance/system-analysis/integration-checklist.md",
+                    "userEnteredValue": {
+                      "stringValue": "Создан: project/compliance/system-analysis/api-contract.md\nСоздан: project/compliance/system-analysis/integration-checklist.md"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Пакет отсутствует",
+                    "userEnteredValue": {
+                      "stringValue": "Пакет отсутствует"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Пакет лекции отсутствует локально; исторические Output и Run ID сохранены. Существующие canonical project documents проверяются отдельно на листе Документация.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "42",
+                    "userEnteredValue": {
+                      "numberValue": 42
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "INT-API-DESIGN",
+                    "userEnteredValue": {
+                      "stringValue": "INT-API-DESIGN"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M06/INT-API-DESIGN/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M06/INT-API-DESIGN/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "20260827T194221Z_INT-API-DESIGN_e7105b",
+                    "userEnteredValue": {
+                      "stringValue": "20260827T194221Z_INT-API-DESIGN_e7105b"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Сверка 10.11.2026: сохранена историческая отметка генерации. lecture.md и пакет не найдены в D:/Projects/sa_course/output и D:/Projects/BASA_Course/output. Требуется восстановление пакета.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Историческая отметка редактирования; текущий файл лекции отсутствует.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: output/M07/DB-INTRO/lecture.md\nТесты и задания: output/M07/DB-INTRO/exercises.md\nОтветы: output/M07/DB-INTRO/answers.md\nПрактика: output/M07/DB-INTRO/project/task.md\nКанонический артефакт: project/compliance/data/database-requirements.md",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: output/M07/DB-INTRO/lecture.md\nТесты и задания: output/M07/DB-INTRO/exercises.md\nОтветы: output/M07/DB-INTRO/answers.md\nПрактика: output/M07/DB-INTRO/project/task.md\nКанонический артефакт: project/compliance/data/database-requirements.md"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический перечень. Наличие этих файлов в пакете при сверке 10.11.2026 не подтверждено."
+                  },
+                  {
+                    "formattedValue": "Создана и одобрена начальная каноническая версия требований к данным; продолжение запланировано в 47 DB-TABLES",
+                    "userEnteredValue": {
+                      "stringValue": "Создана и одобрена начальная каноническая версия требований к данным; продолжение запланировано в 47 DB-TABLES"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Пакет отсутствует",
+                    "userEnteredValue": {
+                      "stringValue": "Пакет отсутствует"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Пакет лекции отсутствует локально; исторические Output и Run ID сохранены. Существующие canonical project documents проверяются отдельно на листе Документация.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "43",
+                    "userEnteredValue": {
+                      "numberValue": 43
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "DB-INTRO",
+                    "userEnteredValue": {
+                      "stringValue": "DB-INTRO"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M07/DB-INTRO/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M07/DB-INTRO/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "20260828T135922Z_DB-INTRO_fe7f60",
+                    "userEnteredValue": {
+                      "stringValue": "20260828T135922Z_DB-INTRO_fe7f60"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Сверка 10.11.2026: сохранена историческая отметка генерации. lecture.md и пакет не найдены в D:/Projects/sa_course/output и D:/Projects/BASA_Course/output. Требуется восстановление пакета.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Историческая отметка редактирования; текущий файл лекции отсутствует.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "lecture.md — подробная лекция с 2 Mermaid-схемами\nexercises.md — 8 тестов, 4 прикладных задания и проектная практика\nanswers.md — ответы, разбор и rubric на 20 баллов\nproject/task.md — lesson-only задание на концептуальную карту\nproject/solution/relational-concept-map.md — lesson-only эталон",
+                    "userEnteredValue": {
+                      "stringValue": "lecture.md — подробная лекция с 2 Mermaid-схемами\nexercises.md — 8 тестов, 4 прикладных задания и проектная практика\nanswers.md — ответы, разбор и rubric на 20 баллов\nproject/task.md — lesson-only задание на концептуальную карту\nproject/solution/relational-concept-map.md — lesson-only эталон"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический перечень. Наличие этих файлов в пакете при сверке 10.11.2026 не подтверждено."
+                  },
+                  {
+                    "formattedValue": "Новый канонический артефакт не создавался. project/compliance/data/database-requirements.md не изменён; концептуальная проработка продолжена только в учебной практике урока 44.",
+                    "userEnteredValue": {
+                      "stringValue": "Новый канонический артефакт не создавался. project/compliance/data/database-requirements.md не изменён; концептуальная проработка продолжена только в учебной практике урока 44."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Пакет отсутствует",
+                    "userEnteredValue": {
+                      "stringValue": "Пакет отсутствует"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Пакет лекции отсутствует локально; исторические Output и Run ID сохранены. Существующие canonical project documents проверяются отдельно на листе Документация.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "44",
+                    "userEnteredValue": {
+                      "numberValue": 44
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "DB-RELATIONAL",
+                    "userEnteredValue": {
+                      "stringValue": "DB-RELATIONAL"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M07/DB-RELATIONAL/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M07/DB-RELATIONAL/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "20260828T194520Z_DB-RELATIONAL_440c7e",
+                    "userEnteredValue": {
+                      "stringValue": "20260828T194520Z_DB-RELATIONAL_440c7e"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Сверка 10.11.2026: сохранена историческая отметка генерации. lecture.md и пакет не найдены в D:/Projects/sa_course/output и D:/Projects/BASA_Course/output. Требуется восстановление пакета.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Историческая отметка редактирования; текущий файл лекции отсутствует.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: готова\nПрактика: 8 заданий на знание, 4 прикладных задания, 1 проектный кейс\nОтветы: готовы; rubric 20 баллов\nПроектное задание: lesson-only карта структуры учебного окружения Compliance\nИсточники: source pack; 5 официальных разделов документации PostgreSQL 18",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: готова\nПрактика: 8 заданий на знание, 4 прикладных задания, 1 проектный кейс\nОтветы: готовы; rubric 20 баллов\nПроектное задание: lesson-only карта структуры учебного окружения Compliance\nИсточники: source pack; 5 официальных разделов документации PostgreSQL 18"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический перечень. Наличие этих файлов в пакете при сверке 10.11.2026 не подтверждено."
+                  },
+                  {
+                    "formattedValue": "Канонический артефакт не создавался и не изменялся; lesson-only практика завершена и одобрена.",
+                    "userEnteredValue": {
+                      "stringValue": "Канонический артефакт не создавался и не изменялся; lesson-only практика завершена и одобрена."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Пакет отсутствует",
+                    "userEnteredValue": {
+                      "stringValue": "Пакет отсутствует"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Пакет лекции отсутствует локально; исторические Output и Run ID сохранены. Существующие canonical project documents проверяются отдельно на листе Документация.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "45",
+                    "userEnteredValue": {
+                      "numberValue": 45
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "DB-STRUCTURE",
+                    "userEnteredValue": {
+                      "stringValue": "DB-STRUCTURE"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M07/DB-STRUCTURE/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M07/DB-STRUCTURE/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "20260905T123031Z_DB-STRUCTURE_4efcfa",
+                    "userEnteredValue": {
+                      "stringValue": "20260905T123031Z_DB-STRUCTURE_4efcfa"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Сверка 10.11.2026: сохранена историческая отметка генерации. lecture.md и пакет не найдены в D:/Projects/sa_course/output и D:/Projects/BASA_Course/output. Требуется восстановление пакета.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Историческая отметка редактирования; текущий файл лекции отсутствует.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: output/M07/DB-PSQL/lecture.md\nПрактика: output/M07/DB-PSQL/exercises.md\nОтветы: output/M07/DB-PSQL/answers.md\nИсточники: output/M07/DB-PSQL/sources.md\nУчебный кейс: output/M07/DB-PSQL/project/task.md",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: output/M07/DB-PSQL/lecture.md\nПрактика: output/M07/DB-PSQL/exercises.md\nОтветы: output/M07/DB-PSQL/answers.md\nИсточники: output/M07/DB-PSQL/sources.md\nУчебный кейс: output/M07/DB-PSQL/project/task.md"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический перечень. Наличие этих файлов в пакете при сверке 10.11.2026 не подтверждено."
+                  },
+                  {
+                    "formattedValue": "Учебный пакет создан и прошёл ревью. Канонические проектные документы не создавались и не изменялись.",
+                    "userEnteredValue": {
+                      "stringValue": "Учебный пакет создан и прошёл ревью. Канонические проектные документы не создавались и не изменялись."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Пакет отсутствует",
+                    "userEnteredValue": {
+                      "stringValue": "Пакет отсутствует"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Пакет лекции отсутствует локально; исторические Output и Run ID сохранены. Существующие canonical project documents проверяются отдельно на листе Документация.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "46",
+                    "userEnteredValue": {
+                      "numberValue": 46
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "DB-PSQL",
+                    "userEnteredValue": {
+                      "stringValue": "DB-PSQL"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M07/DB-PSQL/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M07/DB-PSQL/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "20260911T045957Z_DB-PSQL_f739a4",
+                    "userEnteredValue": {
+                      "stringValue": "20260911T045957Z_DB-PSQL_f739a4"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "startRow": 1,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Сверка: физически доступны 33 из 98 пакетов (1–33). Отсутствуют 13 исторических пакетов (34–46); 52 урока запланированы. Пакеты 22 и 31–33 восстановлены и доступны локально.",
+                    "userEnteredValue": {
+                      "stringValue": "Сверка: физически доступны 33 из 98 пакетов (1–33). Отсутствуют 13 исторических пакетов (34–46); 52 урока запланированы. Пакеты 22 и 31–33 восстановлены и доступны локально."
+                    },
+                    "userEnteredFormat": {
+                      "textFormat": {
+                        "foregroundColor": {
+                          "red": 0.21568628,
+                          "green": 0.25490198,
+                          "blue": 0.31764707
+                        },
+                        "fontFamily": "Carlito",
+                        "fontSize": 11,
+                        "italic": true,
+                        "foregroundColorStyle": {
+                          "rgbColor": {
+                            "red": 0.21568628,
+                            "green": 0.25490198,
+                            "blue": 0.31764707
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "properties": {
+          "sheetId": 813202601,
+          "title": "Документация",
+          "index": 1,
+          "sheetType": "GRID",
+          "gridProperties": {
+            "rowCount": 200,
+            "columnCount": 8,
+            "frozenRowCount": 1
+          }
+        },
+        "data": [
+          {
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Название артефакта (документа)",
+                    "userEnteredValue": {
+                      "stringValue": "Название артефакта (документа)"
+                    },
+                    "userEnteredFormat": {
+                      "backgroundColor": {
+                        "red": 0.84705883,
+                        "green": 0.84705883,
+                        "blue": 0.84705883
+                      },
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "bold": true
+                      },
+                      "backgroundColorStyle": {
+                        "rgbColor": {
+                          "red": 0.84705883,
+                          "green": 0.84705883,
+                          "blue": 0.84705883
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "В каком модуле начинаем",
+                    "userEnteredValue": {
+                      "stringValue": "В каком модуле начинаем"
+                    },
+                    "userEnteredFormat": {
+                      "backgroundColor": {
+                        "red": 0.84705883,
+                        "green": 0.84705883,
+                        "blue": 0.84705883
+                      },
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "bold": true
+                      },
+                      "backgroundColorStyle": {
+                        "rgbColor": {
+                          "red": 0.84705883,
+                          "green": 0.84705883,
+                          "blue": 0.84705883
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Урок(и)",
+                    "userEnteredValue": {
+                      "stringValue": "Урок(и)"
+                    },
+                    "userEnteredFormat": {
+                      "backgroundColor": {
+                        "red": 0.84705883,
+                        "green": 0.84705883,
+                        "blue": 0.84705883
+                      },
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "bold": true
+                      },
+                      "backgroundColorStyle": {
+                        "rgbColor": {
+                          "red": 0.84705883,
+                          "green": 0.84705883,
+                          "blue": 0.84705883
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Начат",
+                    "userEnteredValue": {
+                      "stringValue": "Начат"
+                    },
+                    "userEnteredFormat": {
+                      "backgroundColor": {
+                        "red": 0.84705883,
+                        "green": 0.84705883,
+                        "blue": 0.84705883
+                      },
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "bold": true
+                      },
+                      "backgroundColorStyle": {
+                        "rgbColor": {
+                          "red": 0.84705883,
+                          "green": 0.84705883,
+                          "blue": 0.84705883
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Где начато",
+                    "userEnteredValue": {
+                      "stringValue": "Где начато"
+                    },
+                    "userEnteredFormat": {
+                      "backgroundColor": {
+                        "red": 0.84705883,
+                        "green": 0.84705883,
+                        "blue": 0.84705883
+                      },
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "bold": true
+                      },
+                      "backgroundColorStyle": {
+                        "rgbColor": {
+                          "red": 0.84705883,
+                          "green": 0.84705883,
+                          "blue": 0.84705883
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Завершен",
+                    "userEnteredValue": {
+                      "stringValue": "Завершен"
+                    },
+                    "userEnteredFormat": {
+                      "backgroundColor": {
+                        "red": 0.84705883,
+                        "green": 0.84705883,
+                        "blue": 0.84705883
+                      },
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "bold": true
+                      },
+                      "backgroundColorStyle": {
+                        "rgbColor": {
+                          "red": 0.84705883,
+                          "green": 0.84705883,
+                          "blue": 0.84705883
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Прошел ревью",
+                    "userEnteredValue": {
+                      "stringValue": "Прошел ревью"
+                    },
+                    "userEnteredFormat": {
+                      "backgroundColor": {
+                        "red": 0.84705883,
+                        "green": 0.84705883,
+                        "blue": 0.84705883
+                      },
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "bold": true
+                      },
+                      "backgroundColorStyle": {
+                        "rgbColor": {
+                          "red": 0.84705883,
+                          "green": 0.84705883,
+                          "blue": 0.84705883
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "Прошел ИИ-ревью",
+                    "userEnteredValue": {
+                      "stringValue": "Прошел ИИ-ревью"
+                    },
+                    "userEnteredFormat": {
+                      "backgroundColor": {
+                        "red": 0.84705883,
+                        "green": 0.84705883,
+                        "blue": 0.84705883
+                      },
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "bold": true
+                      },
+                      "backgroundColorStyle": {
+                        "rgbColor": {
+                          "red": 0.84705883,
+                          "green": 0.84705883,
+                          "blue": 0.84705883
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "startRow": 19,
+            "startColumn": 3,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "project/compliance/system-analysis/api-contract.md",
+                    "userEnteredValue": {
+                      "stringValue": "project/compliance/system-analysis/api-contract.md"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    }
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "project/compliance/system-analysis/integration-checklist.md",
+                    "userEnteredValue": {
+                      "stringValue": "project/compliance/system-analysis/integration-checklist.md"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    }
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "startRow": 23,
+            "startColumn": 3,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "project/compliance/data/database-requirements.md",
+                    "userEnteredValue": {
+                      "stringValue": "project/compliance/data/database-requirements.md"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    }
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "isError": false
+}

@@ -1,0 +1,15 @@
+{"ts":"2026-12-04T21:10:58.309Z","event":"RUN_CREATED","topicId":"REQ-QUALITY-FEASIBILITY"}
+{"ts":"2026-12-04T21:10:58.314Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-04T21:10:58.320Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-04T21:10:58.329Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-04T21:10:58.331Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-04T21:10:58.339Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-04T21:10:58.340Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-04T21:21:29.972Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-04T21:21:29.975Z","event":"CODEX_RUN_FINALIZED","output":"output/M09/REQ-QUALITY-FEASIBILITY/","metrics":{"measuredAt":"2026-12-04T21:21:29.966Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":62593,"producedCodexOutputChars":71261,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-04T21:21:29.976Z","event":"STATE_CHANGED","status":"COMPLETED"}
+{"ts":"2026-12-04T21:23:30.744Z","event":"POST_PACKAGE_QA_REJECTED","severity":"major","category":"course_case_consistency","reason":"Counterparty scenario conflicts with the internal employee Compliance course boundary; revise to employee declarations."}
+{"ts":"2026-12-04T21:23:30.747Z","event":"STATE_CHANGED","status":"LECTURE_REWORK"}
+{"ts":"2026-12-05T04:43:31.780Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-05T04:43:31.785Z","event":"CODEX_RUN_FINALIZED","output":"output/M09/REQ-QUALITY-FEASIBILITY/","metrics":{"measuredAt":"2026-12-05T04:43:31.772Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":68516,"producedCodexOutputChars":75665,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-05T04:43:31.786Z","event":"STATE_CHANGED","status":"COMPLETED"}

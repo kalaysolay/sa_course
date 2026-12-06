@@ -1,0 +1,27 @@
+{
+  "runId": "20261205T154010Z_REQ-TRACEABILITY_22918b",
+  "topicId": "REQ-TRACEABILITY",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-05T15:40:10.805Z",
+  "updatedAt": "2026-12-05T15:51:05.171Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

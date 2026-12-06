@@ -21,6 +21,8 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -209,9 +211,10 @@ class InteractiveLessonsIntegrationTest extends InteractiveLessonHttpTest {
         }
     }
 
-    /** Загруженное изображение закрыто до релиза; несуществующий файл блокирует публикацию с путём ошибки. */
-    @Test
-    void mediaBecomesReadableOnlyWhenPublishedInPreview() throws Exception {
+    /** Старое и вложенное richtext-изображение закрыты до релиза; неверный файл блокирует публикацию. */
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void mediaBecomesReadableOnlyWhenPublishedInPreview(boolean richtext) throws Exception {
         var staff = account();
         setRole(staff, Roles.METHODIST);
         var author = login(staff.email());
@@ -228,6 +231,17 @@ class InteractiveLessonsIntegrationTest extends InteractiveLessonHttpTest {
         var image = blocks.addObject().put("id", UUID.randomUUID().toString())
                 .put("type", "image").put("section", "lecture").putObject("content")
                 .put("alt", "Схема занятия").put("assetId", UUID.randomUUID().toString());
+        if (richtext) {
+            var richBlock = (com.fasterxml.jackson.databind.node.ObjectNode) blocks.get(1);
+            richBlock.put("type", "text");
+            var richContent = json.createObjectNode().put("format", "richtext");
+            var callout = richContent.putObject("doc").put("type", "doc").putArray("content")
+                    .addObject().put("type", "callout");
+            callout.putObject("attrs").put("style", "note");
+            // Ссылка живёт глубоко в тексте, но должна попасть в общий preflight и ACL релиза.
+            callout.putArray("content").addObject().put("type", "mediaImage").set("attrs", image);
+            richBlock.set("content", richContent);
+        }
         var invalid = put(author, docPath, Map.of("expectedVersion", lesson.version(), "document", doc));
         var invalidCheck = preflight(author, adminCourse, version(invalid));
         assertThat(text(invalidCheck, "status")).isEqualTo("failed");

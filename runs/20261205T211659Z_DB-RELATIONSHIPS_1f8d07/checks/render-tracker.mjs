@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { FileBlob, SpreadsheetFile } from '@oai/artifact-tool';
+const checks = new URL('./', import.meta.url);
+const input = new URL('./tracker-export.xlsx', checks);
+const workbook = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToPath(input)));
+const inspection = await workbook.inspect({kind: 'table', range: "'План лекций'!A56:J56", include: 'values', tableMaxRows: 1, tableMaxCols: 10, tableMaxCellChars: 250, maxChars: 3000});
+await fs.writeFile(new URL('./tracker-row56-inspect.ndjson', checks), inspection.ndjson);
+const preview = await workbook.render({sheetName: 'План лекций', range: 'A55:J57', format: 'png', scale: 1.5});
+await fs.writeFile(new URL('./tracker-row56.png', checks), new Uint8Array(await preview.arrayBuffer()));
+console.log('Rendered tracker A55:J57.');

@@ -1,0 +1,48 @@
+{
+  "artifact": "03-lecture/final.md",
+  "verdict": "APPROVED",
+  "issues": [],
+  "lectureChars": 17174,
+  "assessmentReview": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO1": [
+        "EX1",
+        "EX2",
+        "EX3",
+        "EX6",
+        "EX9"
+      ],
+      "LO2": [
+        "EX1",
+        "EX2",
+        "EX3",
+        "EX4",
+        "EX5",
+        "EX6",
+        "EX7",
+        "EX9"
+      ],
+      "LO3": [
+        "EX1",
+        "EX2",
+        "EX3",
+        "EX4",
+        "EX5",
+        "EX6",
+        "EX7",
+        "EX8",
+        "EX9"
+      ],
+      "LO4": [
+        "EX3",
+        "EX8",
+        "EX9"
+      ]
+    }
+  }
+}

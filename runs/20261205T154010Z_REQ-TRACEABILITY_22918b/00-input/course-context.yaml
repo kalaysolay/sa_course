@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S03",
+  "topic": {
+    "id": "REQ-TRACEABILITY",
+    "slug": "traceability",
+    "title": "Traceability",
+    "order": 1,
+    "course_order": 92,
+    "passport": "course/modules/M09-quality/sections/S03-consistency/topics/traceability.yaml"
+  }
+}

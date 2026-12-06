@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-02",
+  "results": [
+    {
+      "topicId": "INT-FILES",
+      "runId": "20261201T202837Z_INT-FILES_48f4c6",
+      "stage": "published",
+      "format": "PASS",
+      "linksChecked": 6,
+      "mermaidBlocks": 2,
+      "baselineExamplesPreserved": true,
+      "assessment": {
+        "status": "PASS",
+        "items": 9,
+        "coverage": {
+          "LO-1": [
+            "Q1",
+            "Q7"
+          ],
+          "LO-2": [
+            "Q2",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8",
+            "Q9"
+          ],
+          "LO-3": [
+            "Q3",
+            "Q4",
+            "Q7"
+          ],
+          "LO-4": [
+            "Q3",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8",
+            "Q9"
+          ]
+        }
+      }
+    },
+    {
+      "topicId": "INT-SOAP",
+      "runId": "20261201T202838Z_INT-SOAP_f60769",
+      "stage": "published",
+      "format": "PASS",
+      "linksChecked": 2,
+      "mermaidBlocks": 1,
+      "baselineExamplesPreserved": true,
+      "assessment": {
+        "status": "PASS",
+        "items": 9,
+        "coverage": {
+          "LO-1": [
+            "Q1",
+            "Q7"
+          ],
+          "LO-2": [
+            "Q2",
+            "Q6",
+            "Q7"
+          ],
+          "LO-3": [
+            "Q3",
+            "Q4",
+            "Q6",
+            "Q7"
+          ],
+          "LO-4": [
+            "Q5",
+            "Q7"
+          ],
+          "LO-5": [
+            "Q8",
+            "Q9"
+          ]
+        }
+      }
+    }
+  ]
+}

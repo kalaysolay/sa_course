@@ -1,0 +1,8 @@
+{
+  "stage": "before-semantic-review",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "issues": [],
+  "lectureChars": 22802,
+  "briefChars": 5995
+}

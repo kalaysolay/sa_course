@@ -1,0 +1,28 @@
+{
+  "topicId": "REQ-QUALITY-BREVITY",
+  "runId": "20261205T044807Z_REQ-QUALITY-BREVITY_ff1936",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO1",
+    "LO2",
+    "LO3",
+    "LO4",
+    "LO5"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

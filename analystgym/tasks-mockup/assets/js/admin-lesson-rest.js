@@ -56,9 +56,14 @@ window.AdminLessonRest = (function () {
     if (config.fixtureRevisionId && !knownFixtures.some(([id]) => id === config.fixtureRevisionId)) {
       knownFixtures.push([config.fixtureRevisionId, `Текущая редакция · ${config.fixtureRevisionId}`]);
     }
-    const stepControls = config.steps.map((step, index) => `<fieldset class="course-editor-card" data-rest-admin-step="${index}"><legend>Шаг ${index + 1}</legend>
+    const stepControls = config.steps.map((step, index) => `<fieldset class="course-editor-card" data-rest-admin-step="${index}"><legend>HTTP-блок ${index + 1}</legend>
+      <label class="field">Заголовок блока<input data-rest-admin="stepTitle" value="${esc(step.title || '')}"></label>
       <label class="field">Идентификатор<input data-rest-admin="stepId" value="${esc(step.id)}" spellcheck="false"></label>
       <label class="field">Инструкция<textarea data-rest-admin="instruction">${esc(step.instruction)}</textarea></label>
+      <label class="field">Авторизация запроса<select data-rest-admin="stepAuthorization">${choices([['','Ученик настраивает сам'],['none','Без авторизации'],['read','Токен на чтение'],['write','Токен на чтение и запись']], step.authorization || '')}</select></label>
+      <details><summary>Подготовленный запрос и доступные поля</summary>
+        ${requestFields(step.starter || config.starter, [], true)}
+        <div class="course-actions">${Object.entries(editableFields).map(([key,label]) => `<label><input type="checkbox" data-rest-step-editable="${key}" ${(step.editable || config.editable).includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}</div></details>
       ${config.steps.length > 1 ? button('Удалить шаг', 'remove-step', 'btn-ghost') : ''}</fieldset>`).join('');
     return `<div data-rest-admin>
       <p class="muted">Учебный API applications@1</p>
@@ -71,14 +76,15 @@ window.AdminLessonRest = (function () {
         <label class="field">Название задания<input value="${esc(config.title)}" data-rest-admin="title"></label>
         <label class="field">Условие<textarea data-rest-admin="instructions">${esc(config.instructions)}</textarea></label>
         <label class="field">Авторизация учебного API<select data-rest-admin="trainingAuth">${choices(Object.entries(authModes), config.trainingAuth)}</select></label>
-        <label class="field">Редакция фикстуры<select data-rest-admin="fixtureRevisionId">${choices([['', 'Выберите редакцию'], ...knownFixtures], config.fixtureRevisionId)}</select></label>
-        <div class="course-actions"><a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="admin-fixtures.html?new=rest">Создать REST-фикстуру</a>
+        <label class="field">Данные для практики<select data-rest-admin="fixtureRevisionId">${choices([['', 'Выберите подготовленную версию'], ...knownFixtures], config.fixtureRevisionId)}</select></label>
+        <p class="muted">Набор заявок, который получит ученик в начале задания.</p>
+        <div class="course-actions">${button('Создать набор данных', 'data-library', 'btn-ghost')}
           ${button('Обновить библиотеку', 'refresh-library')}</div>
         <fieldset class="rest-request-section mt-16"><legend>Поля для редактирования учеником</legend><div class="course-actions">
           ${Object.entries(editableFields).map(([key, label]) => `<label><input type="checkbox" data-rest-editable="${key}" ${config.editable.includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}
         </div></fieldset>
         <h4 class="mt-16">Стартовый запрос</h4>${requestFields(config.starter, [], true)}
-        <h4 class="mt-16">Шаги</h4>${stepControls}${config.steps.length < 10 ? `<div class="mt-16">${button('Добавить шаг', 'add-step')}</div>` : ''}
+        <h4 class="mt-16">HTTP-блоки ученика</h4>${stepControls}${config.steps.length < 10 ? `<div class="mt-16">${button('Добавить HTTP-блок', 'add-step')}</div>` : ''}
         <label class="field mt-16">Подсказки, по строке<textarea data-rest-admin="hints">${esc(stored.hints)}</textarea></label>
         <details class="course-editor-card"><summary>Закрытые эталон и критерии</summary>
           <label class="field mt-16">Эталонные действия · JSON<textarea data-rest-admin="referenceActions" rows="7" spellcheck="false">${esc(stored.referenceActions)}</textarea></label>
@@ -95,7 +101,16 @@ window.AdminLessonRest = (function () {
     const config = draft.authorConfig;
     const field = target.dataset.restAdmin;
     const editable = target.dataset.restEditable;
-    if (editable) {
+    if (target.dataset.restStepEditable) {
+      const index = Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep);
+      const key = target.dataset.restStepEditable;
+      config.steps[index].editable = (config.steps[index].editable || config.editable).filter(name => name !== key);
+      if (target.checked) config.steps[index].editable.push(key);
+    } else if (field === 'stepTitle' || field === 'stepAuthorization') {
+      const index = Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep);
+      const name = field === 'stepTitle' ? 'title' : 'authorization';
+      if (target.value) config.steps[index][name] = target.value; else delete config.steps[index][name];
+    } else if (editable) {
       config.editable = config.editable.filter(name => name !== editable);
       if (target.checked) config.editable.push(editable);
     } else if (Object.hasOwn(draft.inputs, field)) draft.inputs[field] = target.value;
@@ -117,6 +132,15 @@ window.AdminLessonRest = (function () {
       draft.unsaved = true;
       changed();
     });
+    panel.querySelectorAll('[data-rest-admin-step]').forEach(card => {
+      const request = card.querySelector('[data-rest-request]');
+      bindFields(request, () => {
+        const draft = stateOf(block);
+        draft.authorConfig.steps[Number(card.dataset.restAdminStep)].starter = readFields(request);
+        draft.unsaved = true;
+        changed();
+      });
+    });
   }
 
   async function save(draft, command) {
@@ -125,7 +149,7 @@ window.AdminLessonRest = (function () {
       try { config[name] = JSON.parse(draft.inputs[name]); }
       catch (error) { throw { editorMessage: `Исправьте JSON ${label}.` }; }
     }
-    if (!config.fixtureRevisionId) throw { editorMessage: 'Выберите зафиксированную редакцию REST-фикстуры.' };
+    if (!config.fixtureRevisionId) throw { editorMessage: 'Выберите подготовленную версию данных для практики.' };
     if (!draft.id) {
       const created = await command(endpoint, { kind: 'rest', authorConfig: config });
       draft.id = created.id;

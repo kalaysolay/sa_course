@@ -1,0 +1,294 @@
+{
+  "status": "PASSED",
+  "engine": "node:sqlite, DatabaseSync, in-memory",
+  "limitations": "Проверены переносимые SELECT-ключи и контрпримеры на учебных данных. Это не интеграционная проверка PostgreSQL и не проверка PostgreSQL-ошибки исходной записи OR с одиночной строкой.",
+  "itemCount": 9,
+  "datasetRowsMatchLecture": true,
+  "allItemsHaveExplanationsAndObservableCriteria": true,
+  "assessmentReview": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO-01": [
+        "ASM-01",
+        "ASM-02",
+        "ASM-04",
+        "ASM-09"
+      ],
+      "LO-02": [
+        "ASM-01",
+        "ASM-02",
+        "ASM-03",
+        "ASM-05",
+        "ASM-07",
+        "ASM-09"
+      ],
+      "LO-03": [
+        "ASM-05",
+        "ASM-08",
+        "ASM-09"
+      ],
+      "LO-04": [
+        "ASM-03",
+        "ASM-04",
+        "ASM-05",
+        "ASM-06",
+        "ASM-08"
+      ],
+      "LO-05": [
+        "ASM-01",
+        "ASM-06",
+        "ASM-07",
+        "ASM-09"
+      ]
+    }
+  },
+  "checkedQueryCount": 14,
+  "checkedQueries": [
+    {
+      "itemId": "ASM-01",
+      "label": "Ключ ответа",
+      "sql": "SELECT check_id FROM compliance_checks WHERE status = 'review' AND risk_score >= 70;",
+      "expectedIds": [
+        103,
+        108
+      ],
+      "actualIds": [
+        103,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-02",
+      "label": "Ключ ответа",
+      "sql": "SELECT check_id FROM compliance_checks WHERE risk_score >= 70 OR assignee_id = 7;",
+      "expectedIds": [
+        101,
+        103,
+        104,
+        105,
+        107,
+        108
+      ],
+      "actualIds": [
+        101,
+        103,
+        104,
+        105,
+        107,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-03",
+      "label": "Ключ ответа",
+      "sql": "SELECT check_id FROM compliance_checks WHERE status = 'new' OR status = 'review';",
+      "expectedIds": [
+        101,
+        102,
+        103,
+        104,
+        107,
+        108
+      ],
+      "actualIds": [
+        101,
+        102,
+        103,
+        104,
+        107,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-04",
+      "label": "Ключ ответа",
+      "sql": "SELECT check_id FROM compliance_checks WHERE status = 'new' OR status = 'review';",
+      "expectedIds": [
+        101,
+        102,
+        103,
+        104,
+        107,
+        108
+      ],
+      "actualIds": [
+        101,
+        102,
+        103,
+        104,
+        107,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-04",
+      "label": "Исходное противоречивое AND",
+      "sql": "SELECT check_id FROM compliance_checks WHERE status = 'new' AND status = 'review';",
+      "expectedIds": [],
+      "actualIds": [],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-05",
+      "label": "Ключ ответа",
+      "sql": "SELECT check_id FROM compliance_checks WHERE risk_score >= 70 AND (status = 'new' OR status = 'review');",
+      "expectedIds": [
+        101,
+        103,
+        108
+      ],
+      "actualIds": [
+        101,
+        103,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-05",
+      "label": "Запрос без нужных скобок",
+      "sql": "SELECT check_id FROM compliance_checks WHERE risk_score >= 70 AND status = 'new' OR status = 'review';",
+      "expectedIds": [
+        101,
+        103,
+        104,
+        108
+      ],
+      "actualIds": [
+        101,
+        103,
+        104,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-06",
+      "label": "Ключ ответа",
+      "sql": "SELECT check_id FROM compliance_checks WHERE assignee_id IS NULL OR risk_score >= 70;",
+      "expectedIds": [
+        101,
+        102,
+        103,
+        105,
+        106,
+        108
+      ],
+      "actualIds": [
+        101,
+        102,
+        103,
+        105,
+        106,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-06",
+      "label": "Ошибочное сравнение с NULL",
+      "sql": "SELECT check_id FROM compliance_checks WHERE assignee_id = NULL OR risk_score >= 70;",
+      "expectedIds": [
+        101,
+        103,
+        105,
+        108
+      ],
+      "actualIds": [
+        101,
+        103,
+        105,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-07",
+      "label": "Ключ ответа",
+      "sql": "SELECT check_id FROM compliance_checks WHERE status = 'review' AND risk_score >= 70;",
+      "expectedIds": [
+        103,
+        108
+      ],
+      "actualIds": [
+        103,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-07",
+      "label": "Порог без включения границы",
+      "sql": "SELECT check_id FROM compliance_checks WHERE status = 'review' AND risk_score > 70;",
+      "expectedIds": [
+        108
+      ],
+      "actualIds": [
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-08",
+      "label": "Риск обязателен для обоих статусов",
+      "sql": "SELECT check_id FROM compliance_checks WHERE risk_score >= 70 AND (status = 'new' OR status = 'review');",
+      "expectedIds": [
+        101,
+        103,
+        108
+      ],
+      "actualIds": [
+        101,
+        103,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-08",
+      "label": "Все новые; review только с высоким риском",
+      "sql": "SELECT check_id FROM compliance_checks WHERE status = 'new' OR (status = 'review' AND risk_score >= 70);",
+      "expectedIds": [
+        101,
+        102,
+        103,
+        107,
+        108
+      ],
+      "actualIds": [
+        101,
+        102,
+        103,
+        107,
+        108
+      ],
+      "status": "PASSED"
+    },
+    {
+      "itemId": "ASM-09",
+      "label": "Ключ ответа",
+      "sql": "SELECT check_id, status, risk_score, assignee_id FROM compliance_checks WHERE (status = 'new' OR status = 'review') AND (assignee_id IS NULL OR risk_score >= 70);",
+      "expectedIds": [
+        101,
+        102,
+        103,
+        108
+      ],
+      "actualIds": [
+        101,
+        102,
+        103,
+        108
+      ],
+      "status": "PASSED"
+    }
+  ]
+}

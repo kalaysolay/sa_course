@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETED",
+  "publishedEqualsReviewed": true,
+  "brokenLinks": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "caseConsistency": "employee_declarations",
+  "lectureSha256": "33d3a4fe9c79e67a991dc7be3ff1b6167e7745e1acc50f97236d1fbfec7ac402"
+}

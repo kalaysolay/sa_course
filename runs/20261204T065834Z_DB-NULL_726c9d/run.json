@@ -1,0 +1,27 @@
+{
+  "runId": "20261204T065834Z_DB-NULL_726c9d",
+  "topicId": "DB-NULL",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-04T06:58:34.587Z",
+  "updatedAt": "2026-12-04T07:19:31.309Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

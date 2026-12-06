@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "status": "PASS",
+  "restoredPackages": [
+    "M06/INT-API-DESIGN",
+    "M07/DB-INTRO",
+    "M07/DB-RELATIONAL",
+    "M07/DB-STRUCTURE",
+    "M07/DB-PSQL"
+  ],
+  "sourceArchiveUnchanged": true,
+  "originalFilesChecked": 35,
+  "completedPackagesVerified": 46,
+  "progress": {
+    "total_topics": 98,
+    "completed": 46,
+    "in_progress": 0,
+    "blocked": 0,
+    "needs_revision": 0,
+    "planned": 52
+  },
+  "nextTopic": {
+    "topic_id": "DB-TABLES",
+    "course_order": 47
+  },
+  "tracker": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "lessonPlanRows": [
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "documentationRows": [
+      20,
+      21,
+      24
+    ],
+    "valuesReread": true,
+    "formattingAndValidationPreserved": true,
+    "visualCheck": "not_available_browser_requires_sign_in",
+    "localExport": "output/План лекций курса системного аналитика.updated.xlsx",
+    "localExportRowsVerified": true
+  },
+  "viewer": {
+    "lectureCount": 46,
+    "renderedMermaidDiagrams": 7,
+    "diagramErrors": 0,
+    "apiExercises": 14,
+    "apiRubricSections": 8
+  },
+  "limitations": [
+    "Живое подключение к PostgreSQL не выполнялось.",
+    "Визуальное размещение ячеек в Google Sheets не проверено; доступна проверка метаданных."
+  ]
+}

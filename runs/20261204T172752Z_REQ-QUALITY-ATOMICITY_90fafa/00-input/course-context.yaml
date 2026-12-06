@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S01",
+  "topic": {
+    "id": "REQ-QUALITY-ATOMICITY",
+    "slug": "atomicity",
+    "title": "Атомарность",
+    "order": 1,
+    "course_order": 82,
+    "passport": "course/modules/M09-quality/sections/S01-quality-criteria/topics/atomicity.yaml"
+  }
+}

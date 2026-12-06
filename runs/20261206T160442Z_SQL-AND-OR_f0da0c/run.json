@@ -1,0 +1,27 @@
+{
+  "runId": "20261206T160442Z_SQL-AND-OR_f0da0c",
+  "topicId": "SQL-AND-OR",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-06T16:04:42.704Z",
+  "updatedAt": "2026-12-06T16:15:48.747Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

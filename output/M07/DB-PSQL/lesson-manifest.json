@@ -1,0 +1,44 @@
+{
+  "topicId": "DB-PSQL",
+  "runId": "20260911T045957Z_DB-PSQL_f739a4",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "DB-PSQL-LO1",
+    "DB-PSQL-LO2",
+    "DB-PSQL-LO3",
+    "DB-PSQL-LO4",
+    "DB-PSQL-LO5",
+    "DB-PSQL-LO6"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md",
+    "projectTask": "project/task.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json",
+  "restoration": {
+    "date": "2026-12-02",
+    "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-PSQL",
+    "qualityReview": "recovery-review.json",
+    "status": "verified",
+    "canonicalProjectChanged": false,
+    "trackerVerifiedOn": "2026-12-02"
+  },
+  "courseTracker": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "lessonPlanRow": 50,
+    "status": "verified",
+    "recoveryVerifiedOn": "2026-12-02"
+  }
+}

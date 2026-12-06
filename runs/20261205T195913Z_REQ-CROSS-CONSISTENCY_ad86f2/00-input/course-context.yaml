@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S03",
+  "topic": {
+    "id": "REQ-CROSS-CONSISTENCY",
+    "slug": "cross-consistency",
+    "title": "Поиск противоречий между требованиями, моделями, API и данными",
+    "order": 2,
+    "course_order": 93,
+    "passport": "course/modules/M09-quality/sections/S03-consistency/topics/cross-consistency.yaml"
+  }
+}

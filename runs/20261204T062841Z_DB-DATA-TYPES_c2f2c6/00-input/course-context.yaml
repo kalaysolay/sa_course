@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S02",
+  "topic": {
+    "id": "DB-DATA-TYPES",
+    "slug": "data-types",
+    "title": "Основные типы данных",
+    "order": 2,
+    "course_order": 48,
+    "passport": "course/modules/M07-databases-basic/sections/S02-tables-model/topics/data-types.yaml"
+  }
+}

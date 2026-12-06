@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S01",
+  "topic": {
+    "id": "REQ-QUALITY-COMPLETENESS",
+    "slug": "completeness",
+    "title": "Полнота",
+    "order": 2,
+    "course_order": 83,
+    "passport": "course/modules/M09-quality/sections/S01-quality-criteria/topics/completeness.yaml"
+  }
+}

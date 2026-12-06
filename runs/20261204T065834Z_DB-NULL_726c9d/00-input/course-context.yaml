@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S02",
+  "topic": {
+    "id": "DB-NULL",
+    "slug": "null-values",
+    "title": "NULL и особые значения",
+    "order": 3,
+    "course_order": 49,
+    "passport": "course/modules/M07-databases-basic/sections/S02-tables-model/topics/null-values.yaml"
+  }
+}

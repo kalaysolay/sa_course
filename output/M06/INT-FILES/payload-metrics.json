@@ -1,10 +1,10 @@
 {
-  "measuredAt": "2026-11-26T17:13:28.120Z",
+  "measuredAt": "2026-12-01T20:37:25.244Z",
   "stageCount": 0,
   "payloadInputChars": 0,
   "payloadOutputChars": 0,
-  "plannedCodexInputChars": 42416,
-  "producedCodexOutputChars": 40999,
+  "plannedCodexInputChars": 65629,
+  "producedCodexOutputChars": 71289,
   "exactUsageAvailable": false,
   "exactUsage": {
     "inputTokens": 0,

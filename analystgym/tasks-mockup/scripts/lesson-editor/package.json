@@ -1,0 +1,16 @@
+{
+  "name": "analystgym-lesson-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild editor.js --bundle --minify --format=iife --global-name=LessonEditor --outfile=../../assets/vendor/lesson-editor.js --legal-comments=eof"
+  },
+  "dependencies": {
+    "@tiptap/core": "3.31.3",
+    "@tiptap/starter-kit": "3.31.3",
+    "@tiptap/extension-table": "3.31.3",
+    "@tiptap/extension-placeholder": "3.31.3",
+    "lucide": "0.468.0"
+  },
+  "devDependencies": { "esbuild": "0.25.12" }
+}

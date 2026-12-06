@@ -1,0 +1,7 @@
+{
+  "reviewer": "content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Покрыты LO1–LO4 и требования brief. Уровни обоснованы сценариями и последствиями; локальная шкала отделена от источников, severity — от priority. Учебные условия Compliance обозначены явно; содержание согласуется с source pack.",
+  "issues": []
+}

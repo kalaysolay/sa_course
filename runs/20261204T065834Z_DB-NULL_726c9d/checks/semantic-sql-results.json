@@ -1,0 +1,47 @@
+{
+  "database": "PostgreSQL 16.15",
+  "results": [
+    {
+      "name": "three-valued-logic",
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "[NULL]|f|t|[NULL]|[NULL]",
+      "stderr": ""
+    },
+    {
+      "name": "average-denominator",
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "150.0000000000000000|100.0000000000000000",
+      "stderr": ""
+    },
+    {
+      "name": "check-null-and-nan",
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "2",
+      "stderr": ""
+    },
+    {
+      "name": "not-null-rejects-null",
+      "pass": true,
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  23502: null value in column \"amount\" of relation \"required_amount\" violates not-null constraint\nDETAIL:  Failing row contains (null).\nSCHEMA NAME:  pg_temp_3\nTABLE NAME:  required_amount\nCOLUMN NAME:  amount\nLOCATION:  ExecConstraints, execMain.c:2057"
+    },
+    {
+      "name": "not-null-allows-empty-text",
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "0",
+      "stderr": ""
+    },
+    {
+      "name": "numeric-precision-rejects-infinity",
+      "pass": true,
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  22003: numeric field overflow\nDETAIL:  A field with precision 12, scale 2 cannot hold an infinite value.\nLOCATION:  apply_typmod_special, numeric.c:7993"
+    }
+  ]
+}

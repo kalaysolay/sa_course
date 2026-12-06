@@ -1,0 +1,7 @@
+{
+  "reviewer": "subject-coverage-scope",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "Уточнены связь с уроком 47, оператор = с NULL и критерии наличия. Результаты SQL совпадают со схемой и текстом. LO1–LO6 и границы урока соблюдены. Первоисточники PostgreSQL 16 проверены.",
+  "issues": []
+}

@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-02",
+  "topicId": "INT-API-DESIGN",
+  "decision": "ACCEPTED_AFTER_REPAIRS",
+  "basis": "Проверены учебное содержание, переходы между темами, задания и ответы, критерии оценки, первичные источники, соответствие существующим каноническим артефактам и комплектность пакета.",
+  "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M06/INT-API-DESIGN",
+  "originalRunId": "20260827T194221Z_INT-API-DESIGN_e7105b",
+  "fixes": [
+    {
+      "package": "M06/INT-API-DESIGN",
+      "file": "exercises.md, answers.md, assessment.json",
+      "reason": "Восстановлены все 14 полных заданий, наблюдаемые критерии и 8 разделов rubric из оригинального assessment; убрана зависимость от отсутствующего draft-v1.json."
+    },
+    {
+      "package": "M06/INT-API-DESIGN",
+      "file": "project/task.md",
+      "reason": "Ссылки на образцы и rubric ведут к файлам внутри пакета."
+    },
+    {
+      "package": "M06/INT-API-DESIGN",
+      "file": "lecture.md",
+      "reason": "Убран служебный этап генератора из текста лекции."
+    },
+    {
+      "package": "M06/INT-API-DESIGN",
+      "file": "sources.md",
+      "reason": "Добавлена отдельная карта повторной проверки первичных источников, историческая политика источников отделена от текущей."
+    },
+    {
+      "package": "M06/INT-API-DESIGN",
+      "file": "lecture.md",
+      "reason": "Схемы перестроены сверху вниз для читаемости; пояснения направления приведены в соответствие с рисунком."
+    },
+    {
+      "package": "M06/INT-API-DESIGN",
+      "file": "lecture.md",
+      "reason": "Длинные сообщения sequence diagram разбиты на строки и уменьшены интервалы между участниками; повторный рендер подтвердил читаемость."
+    }
+  ],
+  "canonicalArtifacts": [
+    {
+      "path": "project/compliance/system-analysis/api-contract.md",
+      "status": "already_present_identical_after_newline_normalization",
+      "sha256": "54c2ff17768392f264e3e35782daa7c2c3977052af5d4c3e875207b63d97529f"
+    },
+    {
+      "path": "project/compliance/system-analysis/integration-checklist.md",
+      "status": "already_present_identical_after_newline_normalization",
+      "sha256": "65f4034adb74737c8de12c553543f779026d9f32f381c0a87cb469c6bc07e04a"
+    }
+  ],
+  "canonicalProjectChanged": false,
+  "sourceEvidence": [
+    {
+      "title": "RFC 9110 §9.2.2",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2",
+      "supports": "Идемпотентность относится к эффекту повторения; автоматический повтор требует известных безопасных условий.",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "title": "AWS Builders Library: Making retries safe with idempotent APIs",
+      "url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "supports": "Ключ намерения, повтор после неопределённого исхода, несовпадение параметров и ограниченный срок хранения ключа.",
+      "verifiedOn": "2026-12-02"
+    }
+  ],
+  "limitations": [
+    "Учебные решения и открытые вопросы Compliance требуют подтверждения владельцев перед production-применением."
+  ]
+}

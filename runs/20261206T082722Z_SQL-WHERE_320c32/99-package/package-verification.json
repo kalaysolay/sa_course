@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "runId": "20261206T082722Z_SQL-WHERE_320c32",
+  "output": "D:\\Projects\\sa_course\\output\\M07\\SQL-WHERE",
+  "files": [
+    "lecture.md",
+    "exercises.md",
+    "answers.md",
+    "sources.md"
+  ],
+  "assessmentItems": 9,
+  "coverage": {
+    "LO-1": [
+      "Q1",
+      "Q2"
+    ],
+    "LO-2": [
+      "Q3",
+      "Q4",
+      "Q6",
+      "Q7",
+      "Q9"
+    ],
+    "LO-3": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q9"
+    ],
+    "LO-4": [
+      "Q5",
+      "Q6",
+      "Q7",
+      "Q8",
+      "Q9"
+    ]
+  },
+  "localLinks": [
+    {
+      "file": "exercises.md",
+      "target": "answers.md"
+    }
+  ],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "visualCheck": "Performed separately in the course viewer."
+}

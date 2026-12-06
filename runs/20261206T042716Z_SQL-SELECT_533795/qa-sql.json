@@ -1,0 +1,347 @@
+{
+  "status": "PASS",
+  "engine": "Node.js node:sqlite, in-memory fixture",
+  "limitation": "Выполнен переносимый базовый синтаксис. SQLite не заменяет интеграционную проверку PostgreSQL; особенности PostgreSQL сверены в семантическом ревью лекции.",
+  "datasetRows": 4,
+  "assessmentItems": 9,
+  "coverage": {
+    "LO1": [
+      "Q1",
+      "Q4",
+      "E1",
+      "P1"
+    ],
+    "LO2": [
+      "Q2",
+      "E1",
+      "E2",
+      "E3",
+      "P1"
+    ],
+    "LO3": [
+      "Q2",
+      "Q3",
+      "Q5",
+      "E1",
+      "P1"
+    ],
+    "LO4": [
+      "Q4",
+      "E2",
+      "P1"
+    ],
+    "LO5": [
+      "Q3",
+      "Q5",
+      "E3",
+      "P1"
+    ]
+  },
+  "sqlBlocksChecked": 31,
+  "successfulExecutions": 29,
+  "expectedErrors": 2,
+  "sourceDataUnchanged": true,
+  "checks": [
+    {
+      "source": "03-lecture/final.md:block-1",
+      "sql": "SELECT check_id FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-2",
+      "sql": "SELECT check_id, client_id, status FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "client_id",
+        "status"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-3",
+      "sql": "SELECT client_id, check_id, status FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "client_id",
+        "check_id",
+        "status"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-4",
+      "sql": "SELECT status FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "status"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-5",
+      "sql": "SELECT * FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "client_id",
+        "status",
+        "required_documents",
+        "received_documents"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-6",
+      "sql": "SELECT check_id AS check_number, status FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_number",
+        "status"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-7",
+      "sql": "SELECT check_id, required_documents - received_documents AS missing_documents FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "missing_documents"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-8",
+      "sql": "SELECT check_id client_id FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "client_id"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-9",
+      "sql": "SELECT check_id, client_id FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "client_id"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "03-lecture/final.md:block-10",
+      "sql": "SELECT check_number FROM compliance_checks;",
+      "result": "EXPECTED_ERROR",
+      "reason": "Нет исходного поля check_number"
+    },
+    {
+      "source": "03-lecture/final.md:block-11",
+      "sql": "SELECT 'status' AS selected_value FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "selected_value"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/exercises.md:block-1",
+      "sql": "SELECT check_id, status FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "status"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/exercises.md:block-2",
+      "sql": "SELECT status FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "status"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/exercises.md:block-3",
+      "sql": "SELECT * FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "client_id",
+        "status",
+        "required_documents",
+        "received_documents"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/exercises.md:block-4",
+      "sql": "SELECT check_id, client_id, status FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "client_id",
+        "status"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/exercises.md:block-5",
+      "sql": "SELECT check_id AS check_number FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_number"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/exercises.md:block-6",
+      "sql": "SELECT 'status' AS selected_value FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "selected_value"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/exercises.md:block-7",
+      "sql": "SELECT check_id client_id FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "client_id"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/exercises.md:block-8",
+      "sql": "SELECT check_number FROM compliance_checks;",
+      "result": "EXPECTED_ERROR",
+      "reason": "Нет исходного поля check_number"
+    },
+    {
+      "source": "04-assessment/answers.md:block-1",
+      "sql": "SELECT check_id AS check_number FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_number"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/answers.md:block-2",
+      "sql": "SELECT status FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "status"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/answers.md:block-3",
+      "sql": "SELECT client_id, check_id FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "client_id",
+        "check_id"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/answers.md:block-4",
+      "sql": "SELECT status, check_id AS check_number FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "status",
+        "check_number"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/answers.md:block-5",
+      "sql": "SELECT check_id, client_id FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "client_id"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/answers.md:block-6",
+      "sql": "SELECT check_id AS check_number FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_number"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "04-assessment/answers.md:block-7",
+      "sql": "SELECT check_id AS check_number, client_id, required_documents - received_documents AS missing_documents FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_number",
+        "client_id",
+        "missing_documents"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "draft.json:E1.sql",
+      "sql": "SELECT client_id, check_id FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "client_id",
+        "check_id"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "draft.json:E2.sql",
+      "sql": "SELECT status, check_id AS check_number FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "status",
+        "check_number"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "draft.json:E3.fixedSql",
+      "sql": "SELECT check_id, client_id FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_id",
+        "client_id"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "draft.json:E3.aliasSql",
+      "sql": "SELECT check_id AS check_number FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_number"
+      ],
+      "rowCount": 4
+    },
+    {
+      "source": "draft.json:P1.sql",
+      "sql": "SELECT check_id AS check_number, client_id, required_documents - received_documents AS missing_documents FROM compliance_checks;",
+      "result": "PASS",
+      "columns": [
+        "check_number",
+        "client_id",
+        "missing_documents"
+      ],
+      "rowCount": 4
+    }
+  ]
+}

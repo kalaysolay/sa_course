@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S02",
+  "topic": {
+    "id": "REQ-REVIEW-SEVERITY",
+    "slug": "review-severity",
+    "title": "Critical / Major / Minor замечания",
+    "order": 3,
+    "course_order": 91,
+    "passport": "course/modules/M09-quality/sections/S02-review/topics/review-severity.yaml"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "topicId": "DB-PSQL",
+  "decision": "ACCEPTED_AFTER_REPAIRS",
+  "basis": "Проверены учебное содержание, переходы между темами, задания и ответы, критерии оценки, первичные источники, соответствие существующим каноническим артефактам и комплектность пакета.",
+  "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-PSQL",
+  "originalRunId": "20260911T045957Z_DB-PSQL_f739a4",
+  "fixes": [
+    {
+      "package": "M07/DB-PSQL",
+      "file": "lesson-manifest.json, payload-metrics.json",
+      "reason": "Добавлено существующее учебное задание в manifest; отсутствующие метрики пересчитаны штатной функцией по исходному run."
+    },
+    {
+      "package": "M07/DB-PSQL",
+      "file": "lecture.md",
+      "reason": "Мостик к DB-TABLES приведён в соответствие с curriculum."
+    },
+    {
+      "package": "M07/DB-PSQL",
+      "file": "sources.md",
+      "reason": "Добавлена отдельная карта повторной проверки первичных источников, историческая политика источников отделена от текущей."
+    }
+  ],
+  "canonicalArtifacts": [],
+  "canonicalProjectChanged": false,
+  "sourceEvidence": [
+    {
+      "title": "PostgreSQL 18: psql",
+      "url": "https://www.postgresql.org/docs/18/app-psql.html",
+      "supports": "Флаги -h/-p/-U/-d/-W/-X; метакоманды, буфер, приглашение и выход.",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "title": "PostgreSQL 18: Database Connection Control Functions",
+      "url": "https://www.postgresql.org/docs/18/libpq-connect.html",
+      "supports": "Параметры соединения, локальный адрес и настройки TLS.",
+      "verifiedOn": "2026-12-02"
+    },
+    {
+      "title": "PostgreSQL 18: System Information Functions",
+      "url": "https://www.postgresql.org/docs/18/functions-info.html",
+      "supports": "current_database, current_user, inet_server_addr/port и version.",
+      "verifiedOn": "2026-12-02"
+    }
+  ],
+  "limitations": [
+    "Живой PostgreSQL-стенд не предоставлен; подключение и реквизиты из лекции остаются учебными примерами."
+  ]
+}

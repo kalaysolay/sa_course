@@ -1,0 +1,23 @@
+{
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "checks": {
+    "briefRequiredFields": true,
+    "lectureHeading": true,
+    "markdownPackageFormat": true,
+    "localLinkIntegrity": true,
+    "headingsPreserved": true,
+    "noExternalClientCase": true,
+    "assertDeterministicQuality": true,
+    "mustCoverVerbatimCount": 9
+  },
+  "characters": 21188,
+  "mermaidBlocks": 2,
+  "publicLinks": [
+    "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/",
+    "https://spec.openapis.org/oas/v3.1.1.html",
+    "https://www.postgresql.org/docs/18/ddl-constraints.html"
+  ],
+  "issues": [],
+  "note": "Точечная тематическая доработка; final.md не изменён. Требуется повторное semantic review."
+}

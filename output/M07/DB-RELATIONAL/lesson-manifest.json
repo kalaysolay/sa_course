@@ -1,0 +1,58 @@
+{
+  "topicId": "DB-RELATIONAL",
+  "runId": "20260828T194520Z_DB-RELATIONAL_440c7e",
+  "status": "COMPLETED",
+  "learningOutcomes": [
+    "DB-RELATIONAL-LO1",
+    "DB-RELATIONAL-LO2",
+    "DB-RELATIONAL-LO3",
+    "DB-RELATIONAL-LO4",
+    "DB-RELATIONAL-LO5",
+    "DB-RELATIONAL-LO6"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md",
+    "projectTask": "project/task.md",
+    "projectSolutions": [
+      "project/solution/relational-concept-map.md"
+    ]
+  },
+  "projectChanges": [],
+  "lessonPackageArtifacts": [
+    "Подробная лекция о реляционной модели с двумя Mermaid-схемами и живым Compliance-сценарием",
+    "8 тестов, 4 прикладных задания и 1 проектная практика",
+    "Ответы, подробный разбор и rubric на 20 баллов",
+    "Lesson-only задание и эталон концептуальной карты данных Compliance"
+  ],
+  "reviews": {
+    "scope": "APPROVED",
+    "subject": "APPROVED",
+    "coverage": "APPROVED",
+    "methodology": "APPROVED",
+    "editorial": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED_AFTER_REVISION_2",
+    "project": "APPROVED",
+    "finalVerifier": "APPROVED"
+  },
+  "canonicalProjectChanged": false,
+  "courseTracker": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "lessonPlanRow": 48,
+    "documentationStatus": "no_change_required",
+    "status": "verified",
+    "recoveryVerifiedOn": "2026-12-02"
+  },
+  "sourceCaveat": "Зарегистрированный каталог author-materials не содержит материалов, а внешний поиск запрещён. Урок использует устойчивые базовые определения и подтверждённый контекст курса, не фиксируя production-схему или выбор СУБД.",
+  "restoration": {
+    "date": "2026-12-02",
+    "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-RELATIONAL",
+    "qualityReview": "recovery-review.json",
+    "status": "verified",
+    "canonicalProjectChanged": false,
+    "trackerVerifiedOn": "2026-12-02"
+  }
+}

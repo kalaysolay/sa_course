@@ -1,0 +1,93 @@
+{
+  "database": "PostgreSQL 16.15",
+  "results": [
+    {
+      "block": 1,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "2147483647|2147483648",
+      "stderr": ""
+    },
+    {
+      "block": 2,
+      "expectedError": true,
+      "pass": true,
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  22003: integer out of range\nLOCATION:  int84, int8.c:1298"
+    },
+    {
+      "block": 3,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "001257|1257",
+      "stderr": ""
+    },
+    {
+      "block": 4,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "t",
+      "stderr": ""
+    },
+    {
+      "block": 5,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "12.35|9999999999.99",
+      "stderr": ""
+    },
+    {
+      "block": 6,
+      "expectedError": true,
+      "pass": true,
+      "exitCode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  22003: numeric field overflow\nDETAIL:  A field with precision 12, scale 2 must round to an absolute value less than 10^10.\nLOCATION:  apply_typmod, numeric.c:7942"
+    },
+    {
+      "block": 7,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "0.3|0.30000000000000004|f",
+      "stderr": ""
+    },
+    {
+      "block": 8,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "0.02|0.01",
+      "stderr": ""
+    },
+    {
+      "block": 9,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 1\n001257|1250.50|KZT|t\nCOMMIT",
+      "stderr": ""
+    },
+    {
+      "block": 10,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 1\nALTER TABLE\nINSERT 0 1\n2|2147483648\nCOMMIT",
+      "stderr": ""
+    },
+    {
+      "block": 11,
+      "expectedError": false,
+      "pass": true,
+      "exitCode": 0,
+      "stdout": "BEGIN\nCREATE TABLE\nINSERT 0 2\n1|1250.00|1250.00\n2| 900.50 |900.50\nALTER TABLE\nKZT|2|2150.50\nCOMMIT",
+      "stderr": ""
+    }
+  ]
+}

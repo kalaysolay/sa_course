@@ -1,0 +1,21 @@
+{
+  "measuredAt": "2026-12-01T20:01:50.366Z",
+  "stageCount": 0,
+  "payloadInputChars": 0,
+  "payloadOutputChars": 0,
+  "plannedCodexInputChars": 63914,
+  "producedCodexOutputChars": 67498,
+  "exactUsageAvailable": false,
+  "exactUsage": {
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "totalTokens": 0,
+    "cachedInputTokens": 0,
+    "reasoningTokens": 0
+  },
+  "reconstruction": {
+    "date": "2026-12-02",
+    "sourceRun": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/runs/20260911T045957Z_DB-PSQL_f739a4",
+    "note": "Пересчитано из сохранившегося исходного run; это не учёт токенов текущего восстановления."
+  }
+}

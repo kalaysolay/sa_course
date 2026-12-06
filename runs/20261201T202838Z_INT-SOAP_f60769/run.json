@@ -1,0 +1,27 @@
+{
+  "runId": "20261201T202838Z_INT-SOAP_f60769",
+  "topicId": "INT-SOAP",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-01T20:28:38.044Z",
+  "updatedAt": "2026-12-01T20:38:09.624Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

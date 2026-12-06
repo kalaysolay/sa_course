@@ -1,0 +1,59 @@
+{
+  "version": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "results": [
+    {
+      "name": "three-valued logic",
+      "expected": "[NULL]|f|t|[NULL]|[NULL]",
+      "observed": "[NULL]|f|t|[NULL]|[NULL]",
+      "passed": true
+    },
+    {
+      "name": "for an unknown flag, equality is UNKNOWN and IS FALSE is FALSE",
+      "expected": "[NULL]|f",
+      "observed": "[NULL]|f",
+      "passed": true
+    },
+    {
+      "name": "presence does not imply a valid amount",
+      "expected": "1|NaN",
+      "observed": "1|NaN",
+      "passed": true
+    },
+    {
+      "name": "CHECK accepts NULL and NaN for a bare positive test",
+      "expected": "2",
+      "observed": "2",
+      "passed": true
+    },
+    {
+      "name": "NOT NULL rejects NULL",
+      "expected": "23502",
+      "observed": "ERROR:  23502: null value in column \"amount\" of relation \"amounts\" violates not-null constraint\nDETAIL:  Failing row contains (null).\nSCHEMA NAME:  pg_temp_3\nTABLE NAME:  amounts\nCOLUMN NAME:  amount\nLOCATION:  ExecConstraints, execMain.c:2057",
+      "passed": true
+    },
+    {
+      "name": "NOT NULL accepts empty text",
+      "expected": "0",
+      "observed": "0",
+      "passed": true
+    },
+    {
+      "name": "NUMERIC(12,2) rejects Infinity",
+      "expected": "22003",
+      "observed": "ERROR:  22003: numeric field overflow\nDETAIL:  A field with precision 12, scale 2 cannot hold an infinite value.\nLOCATION:  apply_typmod_special, numeric.c:7993",
+      "passed": true
+    },
+    {
+      "name": "psql distinguishes absent from empty",
+      "expected": "[NULL]|",
+      "observed": "[NULL]|",
+      "passed": true
+    },
+    {
+      "name": "normal parameter for NULL equality",
+      "expected": "off",
+      "observed": "off",
+      "passed": true
+    }
+  ]
+}

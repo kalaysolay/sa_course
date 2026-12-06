@@ -1,0 +1,61 @@
+{
+  "topicId": "DB-STRUCTURE",
+  "runId": "20260905T123031Z_DB-STRUCTURE_4efcfa",
+  "status": "COMPLETED",
+  "learningOutcomes": [
+    "DB-STRUCTURE-LO1",
+    "DB-STRUCTURE-LO2",
+    "DB-STRUCTURE-LO3",
+    "DB-STRUCTURE-LO4",
+    "DB-STRUCTURE-LO5",
+    "DB-STRUCTURE-LO6"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md",
+    "projectTask": "project/task.md",
+    "projectSolutions": [
+      "project/solution/database-structure-map.md"
+    ]
+  },
+  "projectChanges": [],
+  "lessonPackageArtifacts": [
+    "Полная лекция о структуре PostgreSQL и чтении пути к объекту",
+    "8 заданий на знание, 4 прикладных задания и 1 проектный кейс",
+    "Ответы, объяснения, наблюдаемые критерии и rubric на 20 баллов",
+    "Lesson-only задание и эталон карты структуры учебного окружения Compliance",
+    "Source pack на основе 5 официальных разделов документации PostgreSQL 18"
+  ],
+  "reviews": {
+    "scope": "APPROVED_AFTER_SOURCE_REFRESH",
+    "research": "APPROVED",
+    "subject": "APPROVED",
+    "coverage": "APPROVED",
+    "methodology": "APPROVED",
+    "editorial": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED_AFTER_SOURCE_REFRESH",
+    "project": "APPROVED_AFTER_SOURCE_REFRESH",
+    "source": "APPROVED",
+    "finalVerifier": "APPROVED"
+  },
+  "canonicalProjectChanged": false,
+  "courseTracker": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "lessonPlanRow": 49,
+    "documentationStatus": "no_change_required",
+    "status": "verified",
+    "recoveryVerifiedOn": "2026-12-02"
+  },
+  "sourceBasis": "Пять официальных разделов документации PostgreSQL 18 проверены 2026-09-05 и зарегистрированы как primary sources; внешний research ограничен доменом postgresql.org.",
+  "restoration": {
+    "date": "2026-12-02",
+    "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-STRUCTURE",
+    "qualityReview": "recovery-review.json",
+    "status": "verified",
+    "canonicalProjectChanged": false,
+    "trackerVerifiedOn": "2026-12-02"
+  }
+}

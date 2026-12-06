@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S02",
+  "topic": {
+    "id": "DB-FK",
+    "slug": "foreign-key",
+    "title": "Внешний ключ",
+    "order": 5,
+    "course_order": 51,
+    "passport": "course/modules/M07-databases-basic/sections/S02-tables-model/topics/foreign-key.yaml"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "verdict": "PASSED",
+  "artifact": "03-lecture/draft-v1.md",
+  "briefSchema": true,
+  "formatIssues": [],
+  "missingMustCover": [],
+  "ungroundedLinks": [],
+  "publicLinks": 9,
+  "mermaidBlocks": 1,
+  "lectureChars": 12783,
+  "checks": [
+    "validateBySchemaName: lesson-brief.schema.json",
+    "validateLecturePackageFormat: точный заголовок, закрытые fences, нет run-relative ссылок",
+    "Все mustCover присутствуют как подстроки",
+    "Все 9 ссылок лекции входят в проверенный source-pack"
+  ],
+  "case": "Compliance: обращения сотрудников",
+  "scope": "Вводный SQL; без обучения WHERE/JOIN и исполнению DDL/DML",
+  "limitations": "Это детерминированные проверки перед semantic-ревью; рендер Mermaid и содержательная оценка ещё не выполнены."
+}

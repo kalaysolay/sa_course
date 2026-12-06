@@ -1,0 +1,42 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "DB-TABLES-LO1": [
+      "DB-TABLES-Q1",
+      "DB-TABLES-Q7"
+    ],
+    "DB-TABLES-LO2": [
+      "DB-TABLES-Q3",
+      "DB-TABLES-Q6",
+      "DB-TABLES-Q7"
+    ],
+    "DB-TABLES-LO3": [
+      "DB-TABLES-Q2",
+      "DB-TABLES-Q4",
+      "DB-TABLES-Q7"
+    ],
+    "DB-TABLES-LO4": [
+      "DB-TABLES-Q3",
+      "DB-TABLES-Q5",
+      "DB-TABLES-Q7"
+    ]
+  },
+  "schema": "PASS",
+  "knowledgeItems": 3,
+  "applicationItems": 3,
+  "projectCaseItems": 1,
+  "itemCount": 7,
+  "checks": [
+    "required fields",
+    "all LO covered",
+    "project_case present",
+    "answers and criteria present",
+    "choice keys valid",
+    "coverage map matches items",
+    "brief category minimums met"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "topicId": "REQ-QUALITY-COMPLETENESS",
+  "runId": "20261204T174120Z_REQ-QUALITY-COMPLETENESS_a3b355",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO1",
+    "LO2",
+    "LO3",
+    "LO4"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

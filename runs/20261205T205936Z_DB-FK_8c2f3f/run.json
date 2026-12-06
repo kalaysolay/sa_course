@@ -1,0 +1,27 @@
+{
+  "runId": "20261205T205936Z_DB-FK_8c2f3f",
+  "topicId": "DB-FK",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-05T20:59:36.055Z",
+  "updatedAt": "2026-12-05T21:09:12.948Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

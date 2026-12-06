@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content-reviewer",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "Тематический major устранён: внутреннее обращение сотрудника проверяет комплаенс-офицер; checkId и requestId различены и сопоставлены с хранением. Контрпримеры, условия сравнения, required/null и все обязательства brief сохранены. Остаточных конфликтов нет.",
+  "issues": []
+}

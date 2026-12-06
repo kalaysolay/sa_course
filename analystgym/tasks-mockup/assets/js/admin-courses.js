@@ -7,6 +7,11 @@
   let editor, pane, status, course, documentDraft, ordered, dirty = false, busy = false, stopped = false;
   let preflight, authorDialog, restLibraryAvailable = false;
   let releases = [];
+  let draftPreview = false, uploadsPending = 0;
+  const richEditors = new Map();
+  const visualTypes = new Set(['text', 'table', 'image', 'video', 'callout']);
+  const glyph = name => LessonEditor.icon(name);
+  const typeLabel = block => visualTypes.has(block.type) ? 'Текст' : types[block.type] || block.type;
   const requests = new Map();
   const page = (options = {}) => 'admin-courses.html?' + query(options);
   const base = () => `${root}/${path(course.id)}`;
@@ -37,6 +42,12 @@
     if (dirty) return;
     dirty = true;
     status.textContent = 'Изменения ещё не сохранены.';
+    updateSaveState();
+  }
+
+  function updateSaveState() {
+    const label = pane.querySelector('[data-save-state]');
+    if (label) { label.textContent = dirty ? 'Есть несохранённые изменения' : 'Все изменения сохранены'; label.dataset.dirty = String(dirty); }
   }
 
   function confirmDiscard() {
@@ -93,6 +104,7 @@
     dirty = false;
     preflight = null;
     render?.();
+    updateSaveState();
     show(`Сохранено · версия ${course.version} · ${new Date().toLocaleTimeString('ru-RU')}`);
   }
 
@@ -100,11 +112,13 @@
     return `<div class="panel"><h2>${esc(course?.title || 'Курсы')}</h2><nav class="course-editor-list" aria-label="Разделы редакторской">
       ${link('Все курсы')}${course ? link('Программа', { id: course.id }) + link('Настройки курса', { id: course.id, view: 'settings' }) +
         link('Публикация', { id: course.id, view: 'publish' }) : ''}
-      <a class="btn btn-outline btn-sm" href="admin-fixtures.html">Учебные фикстуры</a></nav></div>`;
+      </nav></div>`;
   }
 
   function setPane(content) {
     if (stopped) return;
+    for (const instance of richEditors.values()) instance.destroy();
+    richEditors.clear();
     editor.querySelector('aside').innerHTML = top();
     pane.innerHTML = content;
   }
@@ -248,21 +262,10 @@
 
   function blockFields(block) {
     const data = block.content;
-    const image = 'image/png,image/jpeg,image/webp';
     switch (block.type) {
       case 'quiz': return AdminLessonQuizzes.render(block);
       case 'lab.rest': return AdminLessonRest.render(block, restLibraryAvailable);
-      case 'text': return area('source', 'Текст Markdown', data.source);
-      case 'callout': return area('text', 'Текст акцента', data.text);
-      case 'table': return `${field('caption', 'Подпись таблицы', data.caption)}
-        ${field('columns', 'Заголовки столбцов через табуляцию', data.columns.join('\t'))}
-        ${area('rows', 'Строки таблицы, ячейки через табуляцию', data.rows.map(row => row.join('\t')).join('\n'))}`;
-      case 'image': return `${mediaField('assetId', 'Изображение PNG, JPEG или WebP', data.assetId, image)}
-        ${field('alt', 'Текстовое описание изображения', data.alt)}${field('caption', 'Подпись', data.caption)}`;
-      case 'video': return `${mediaField('assetId', 'Видео MP4 или WebM', data.assetId, 'video/mp4,video/webm')}
-        ${mediaField('posterAssetId', 'Обложка видео', data.posterAssetId, image)}
-        ${mediaField('captionsAssetId', 'Субтитры WebVTT', data.captionsAssetId, '.vtt,text/vtt')}
-        ${field('caption', 'Подпись', data.caption)}${area('transcript', 'Текстовая расшифровка', data.transcript)}`;
+      case 'text': case 'callout': case 'table': case 'image': case 'video': return '<div class="lesson-rich-editor" data-rich-editor></div>';
       case 'material': return `${field('title', 'Название материала', data.title)}${field('httpsUrl', 'Внешняя ссылка HTTPS', data.httpsUrl, 'type="url"')}
         ${mediaField('assetId', 'Или прикрепите файл', data.assetId, '.pdf,.txt,.png,.jpg,.jpeg,.webp')}`;
       default: return '<p class="muted">Этот тип блока требует обновления редактора.</p>';
@@ -271,32 +274,114 @@
 
   function newBlock(type) {
     if (['quiz', 'lab.rest'].includes(type)) return { id: crypto.randomUUID(), type, section: 'lecture', required: false };
-    const content = { text: { format: 'markdown', source: '' }, table: { columns: [], rows: [] }, image: { alt: '' },
-      video: { transcript: '' }, callout: { style: 'note', text: '' }, material: { title: '' } };
+    const content = { text: { format: 'richtext', doc: { type: 'doc', content: [{ type: 'paragraph' }] } }, material: { title: '' } };
     return { id: crypto.randomUUID(), type, section: type === 'material' ? 'materials' : 'lecture', content: content[type] };
   }
 
   function documentForm(focusId) {
     const info = course.modules.flatMap(module => module.lessons).find(item => item.id === route.lesson);
     const blocks = documentDraft.blocks;
-    const add = index => `<div class="course-add-block"><label>Тип блока <select data-insert-type>
-      ${Object.entries(types).filter(([kind]) => kind !== 'lab.sql').map(([kind, text]) => `<option value="${kind}">${text}</option>`).join('')}</select></label>${button('Добавить блок', 'insert', index)}</div>`;
-    setPane(`<div class="panel course-editor-section"><h2>${esc(info?.title || 'Документ урока')}</h2>
-      <div class="course-actions">${button('Сохранить документ', 'save-document', '', 'btn-primary')}
-      ${button('Отменить правки', 'reload')}${button('Предпросмотр сохранённой версии', 'preview')}
-      ${button('Импортировать Markdown', 'import-markdown')}${button('Закрытые ответы', 'import-answers')}</div></div>
-      <div class="panel course-editor-section"><h3>Блоки урока</h3>${add(0)}
-      ${blocks.map((block, index) => `<section class="course-editor-card" data-block="${esc(block.id)}" data-drop-block="${esc(block.id)}">
-        <h3 tabindex="-1"><span draggable="true" data-drag-block="${esc(block.id)}">${index + 1}. ${esc(types[block.type] || block.type)}</span></h3>
-        <div class="course-actions">${index > 0 ? button('↑ Блок', 'block-up', block.id) : ''}${index + 1 < blocks.length ? button('↓ Блок', 'block-down', block.id) : ''}
-          ${button('Дублировать', 'duplicate-block', block.id)}${button('Удалить', 'delete-block', block.id, 'btn-danger btn-sm')}</div>
-        ${select('section', 'Раздел урока', [['lecture', views.lecture], block.type === 'quiz' ? ['tests', views.tests] : block.type === 'lab.rest' ? ['practice', views.practice] : ['materials', views.materials]], block.section)}
-        ${blockFields(block)}</section>${add(index + 1)}`).join('')}</div>`);
+    document.body.classList.add('is-lesson-editor');
+    const add = index => `<div class="lesson-insert" aria-label="Добавить в урок"><span>Добавить</span>
+      ${[['text', 'Текст', 'FileText'], ['material', 'Материал', 'Paperclip'], ['quiz', 'Тест', 'CircleHelp'], ['lab.rest', 'REST', 'Braces']].map(([kind, text, icon]) =>
+        button(`${glyph(icon)}<span>${text}</span>`, 'insert', `${kind}:${index}`, 'btn-ghost btn-sm')).join('')}
+      <span class="lesson-sql-soon" title="SQL-практика пока не подключена к серверу">SQL <small>Скоро</small></span></div>`;
+    const blockControl = (label, action, id, icon) => button(`${glyph(icon)}<span>${label}</span>`, action, id, 'btn-ghost btn-sm');
+    setPane(`<header class="lesson-editor-head">
+      <div class="lesson-editor-heading"><a class="lesson-back" href="${esc(page({ id: course.id }))}">${glyph('ArrowLeft')} К программе курса</a>
+      <p class="lesson-eyebrow">РЕДАКТОР УРОКА <span>· Черновик</span></p><h1>${esc(info?.title || 'Документ урока')}</h1>
+      <p class="muted">${esc(info?.durationMinutes || 15)} мин · ${blocks.length} ${new Intl.PluralRules('ru').select(blocks.length) === 'one' ? 'блок' : new Intl.PluralRules('ru').select(blocks.length) === 'few' ? 'блока' : 'блоков'}</p></div>
+      <div class="lesson-save-actions"><span data-save-state></span><div class="course-actions">
+        ${button(`${glyph('Eye')}<span>${draftPreview ? 'К редактированию' : 'Предпросмотр'}</span>`, 'preview-draft')}
+        ${button(`${glyph('Save')}<span>Сохранить урок</span>`, 'save-document', '', 'btn-primary')}
+      </div></div>
+    </header>
+    <div class="lesson-editor-workspace">
+      <nav class="lesson-outline" aria-label="Содержание урока"><span class="lesson-eyebrow">СОДЕРЖАНИЕ</span>
+        ${blocks.length ? blocks.map((block, index) => `<button type="button" data-action="focus-block" data-value="${esc(block.id)}"><span>${String(index + 1).padStart(2, '0')}</span><span data-outline-title="${esc(block.id)}">${esc(outlineTitle(block))}</span></button>`).join('') : '<p class="muted">Здесь появятся блоки урока</p>'}
+        <div class="lesson-outline-tools">${button('Импортировать Markdown', 'import-markdown', '', 'btn-ghost btn-sm')}${button('Закрытые ответы', 'import-answers', '', 'btn-ghost btn-sm')}${button('Отменить правки', 'reload', '', 'btn-ghost btn-sm')}</div>
+      </nav>
+      <div class="lesson-canvas">${draftPreview ? '<div class="lesson-draft-preview"><p class="lesson-preview-note">Предпросмотр текущих правок · вид ученика</p><div data-draft-preview></div></div>' : `
+        ${!blocks.length ? `<div class="lesson-empty">${glyph('FileText')}<h2>Здесь начинается ваш урок</h2><p>Добавьте текст. В нём уже есть таблицы, изображения, видео и акценты.</p></div>` : ''}
+        ${add(0)}${blocks.map((block, index) => `<section id="editor-block-${esc(block.id)}" class="lesson-editor-block" data-block="${esc(block.id)}" data-drop-block="${esc(block.id)}">
+          <header class="lesson-block-head"><h2 tabindex="-1"><span class="lesson-block-number" draggable="true" data-drag-block="${esc(block.id)}">${String(index + 1).padStart(2, '0')}</span>${esc(typeLabel(block))}</h2>
+            <div class="lesson-block-tools"><span class="lesson-section-label">${esc(views[block.section])}</span><details class="lesson-block-menu"><summary aria-label="Действия с блоком" title="Действия с блоком">${glyph('MoreHorizontal')}</summary><div>
+              ${index > 0 ? blockControl('Выше', 'block-up', block.id, 'ChevronUp') : ''}${index + 1 < blocks.length ? blockControl('Ниже', 'block-down', block.id, 'ChevronDown') : ''}
+              ${blockControl('Дублировать', 'duplicate-block', block.id, 'Copy')}${blockControl('Удалить', 'delete-block', block.id, 'Trash2')}
+            </div></details></div>
+          </header>
+          ${blockFields(block)}
+          <details class="lesson-block-settings"><summary>${glyph('Settings2')} Размещение блока</summary>
+            ${select('section', 'Раздел урока', [['lecture', views.lecture], block.type === 'quiz' ? ['tests', views.tests] : block.type === 'lab.rest' ? ['practice', views.practice] : ['materials', views.materials]], block.section)}
+          </details>
+        </section>${add(index + 1)}`).join('')}`}
+      </div>
+    </div>`);
+    updateSaveState();
+    if (draftPreview) {
+      const preview = pane.querySelector('[data-draft-preview]');
+      const groups = Object.entries(views).filter(([section]) => blocks.some(block => block.section === section));
+      preview.innerHTML = groups.map(([section, label]) => `<section class="lesson-preview-section"><h2>${esc(label)}</h2><div data-preview-section="${section}"></div></section>`).join('') || '<p class="muted">Добавьте первый блок, чтобы увидеть урок.</p>';
+      for (const [section] of groups) renderDocument(preview.querySelector(`[data-preview-section="${section}"]`), documentDraft, section, () => '#', block =>
+        ['quiz', 'lab.rest'].includes(block.type) ? `<div class="course-callout"><strong>${esc(typeLabel(block))}</strong><p>${block.activityRevisionId ? 'Задание добавлено. Интерактивная проверка доступна в предпросмотре сохранённой версии.' : 'Сначала закрепите редакцию задания.'}</p></div>` : null);
+      preview.insertAdjacentHTML('beforeend', `<div class="course-actions mt-16">${button('Открыть интерактивный предпросмотр сохранённой версии', 'preview')}</div>`);
+      return;
+    }
     for (const panel of pane.querySelectorAll('[data-block]')) {
       const block = blocks.find(item => item.id === panel.dataset.block);
       if (block.type === 'lab.rest') AdminLessonRest.bind(block, panel, markDirty);
+      if (visualTypes.has(block.type)) richEditors.set(block.id, LessonEditor.mount(panel.querySelector('[data-rich-editor]'), block, {
+        changed: () => {
+          markDirty();
+          const title = pane.querySelector(`[data-outline-title="${block.id}"]`);
+          if (title) title.textContent = outlineTitle(block);
+        }, message: (text, isError = false) => show(text, [], isError), upload: uploadFile
+      }));
     }
-    if (focusId) [...pane.querySelectorAll('[data-block]')].find(node => node.dataset.block === focusId)?.querySelector('h3').focus();
+    if (focusId) focusBlock(focusId);
+  }
+
+  function outlineTitle(block) {
+    if (!visualTypes.has(block.type)) return block.content?.title || typeLabel(block);
+    if (block.content?.format === 'richtext') {
+      const text = node => node.text || (node.content || []).map(text).join(' ');
+      return text(block.content.doc.content?.find(node => ['heading', 'paragraph'].includes(node.type)) || {}).trim().slice(0, 65) || 'Текст';
+    }
+    return (block.content?.source?.split('\n').find(line => line.trim())?.replace(/^#+\s*/, '') || block.content?.caption || typeLabel(block)).slice(0, 65);
+  }
+
+  function focusBlock(id) {
+    const target = document.getElementById('editor-block-' + id);
+    target?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (richEditors.has(id)) richEditors.get(id).focus();
+    else target?.querySelector('h2').focus({ preventScroll: true });
+  }
+
+  function syncRichEditors() {
+    const previous = JSON.stringify(documentDraft);
+    for (const instance of richEditors.values()) instance.sync();
+    if (JSON.stringify(documentDraft) !== previous) markDirty();
+  }
+
+  function practiceData(id) {
+    const src = 'admin-fixtures.html?' + query({ new: 'rest', embedded: '1', returnTo: page({ id: course.id, lesson: route.lesson }) });
+    const modal = AppUI.modal({ title: 'Данные для практики', wide: true,
+      html: `<iframe class="practice-data-frame" title="Создание данных для REST-задания" src="${esc(src)}"></iframe>`,
+      beforeClose: () => stopped || (frame.contentWindow.PracticeData?.canClose() ?? true),
+      onClose: () => {
+        window.removeEventListener('message', receive);
+        if (!stopped) guarded(async () => {
+          await AdminLessonRest.loadLibrary(); restLibraryAvailable = true; documentForm(id); show('Список данных для практики обновлён.');
+        }, 'Обновление данных для практики…');
+      }
+    });
+    authorDialog = modal;
+    const frame = modal.body.querySelector('iframe');
+    const receive = async event => {
+      if (event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.type !== 'ag:practice-data-close') return;
+      modal.close();
+    };
+    window.addEventListener('message', receive);
   }
 
   function openMarkdownImport() {
@@ -459,14 +544,23 @@
     const file = target.closest('[data-media-field]').querySelector('[data-media-input]').files[0];
     if (!file) { show('Сначала выберите файл.', [], true); return; }
     await guarded(async () => {
-      const form = new FormData();
-      form.set('purpose', 'author_content');
-      form.set('file', file);
-      const result = await Api.post('/api/assets/uploads', form, { 'Idempotency-Key': crypto.randomUUID() });
-      if (!result.id || result.state !== 'ready') throw { editorMessage: 'Файл не прошёл проверку.' };
+      const result = await uploadFile(file);
       updateAsset(target, name, result.id);
       show('Файл загружен. Сохраните документ, чтобы добавить его к уроку.');
     }, 'Загрузка файла…');
+  }
+
+  async function uploadFile(file) {
+    if (stopped) throw { editorMessage: 'Редактор закрыт.' };
+    const form = new FormData();
+    form.set('purpose', 'author_content');
+    form.set('file', file);
+    uploadsPending++;
+    try {
+      const result = await Api.post('/api/assets/uploads', form, { 'Idempotency-Key': crypto.randomUUID() });
+      if (!result.id || result.state !== 'ready') throw { editorMessage: 'Файл не прошёл проверку.' };
+      return result;
+    } finally { uploadsPending--; }
   }
 
   function updateAsset(target, name, id) {
@@ -493,6 +587,8 @@
   }
 
   const actions = {
+    'focus-block': focusBlock,
+    'preview-draft': () => { syncRichEditors(); draftPreview = !draftPreview; documentForm(); },
     'copy-changes': copyChanges,
     reload: async () => { if (await confirmDiscard()) { dirty = false; location.reload(); } },
     'cancel-order': async () => { if (await confirmDiscard()) { dirty = false; program(); status.replaceChildren(); } },
@@ -502,16 +598,18 @@
     'import-markdown': openMarkdownImport,
     'import-answers': () => guarded(openImportedAnswers, 'Загрузка ответов…'),
     'save-document': () => guarded(async () => {
+      if (uploadsPending) throw { editorMessage: 'Дождитесь завершения загрузки медиа.' };
+      syncRichEditors();
       if (AdminLessonQuizzes.pending(documentDraft.blocks)) throw { editorMessage: 'Зафиксируйте редакцию изменённого теста перед сохранением документа.' };
       if (documentDraft.blocks.some(block => block.type === 'quiz' && !block.activityRevisionId)) throw { editorMessage: 'Выберите или зафиксируйте редакцию каждого теста.' };
       if (AdminLessonRest.pending(documentDraft.blocks)) throw { editorMessage: 'Зафиксируйте изменённое REST-задание или сохраните его настройки отдельно.' };
       if (documentDraft.blocks.some(block => block.type === 'lab.rest' && !block.activityRevisionId)) throw { editorMessage: 'Выберите или зафиксируйте редакцию каждого REST-задания.' };
       const saved = await Api.put(lessonDocument(), { expectedVersion: course.version, document: documentDraft });
-      documentDraft = saved.document;
       changed({ ...course, version: saved.version });
     }),
-    insert: (index, target) => {
-      const type = target.parentElement.querySelector('[data-insert-type]').value;
+    insert: value => {
+      const [type, index] = value.split(':');
+      if (!['text', 'material', 'quiz', 'lab.rest'].includes(type)) return;
       const block = newBlock(type);
       documentDraft.blocks.splice(Number(index), 0, block);
       markDirty();
@@ -525,7 +623,10 @@
       markDirty();
       documentForm(block.id);
     },
-    'delete-block': id => { AdminLessonQuizzes.forget(id); AdminLessonRest.forget(id); documentDraft.blocks = documentDraft.blocks.filter(block => block.id !== id); markDirty(); documentForm(); },
+    'delete-block': async id => {
+      if (!await AppUI.confirm({ title: 'Удалить блок?', text: 'Блок будет удалён из черновика урока.', confirmText: 'Удалить блок', danger: true })) return;
+      AdminLessonQuizzes.forget(id); AdminLessonRest.forget(id); documentDraft.blocks = documentDraft.blocks.filter(block => block.id !== id); markDirty(); documentForm();
+    },
     quiz: (name, target) => guarded(async () => {
       const block = documentDraft.blocks.find(item => item.id === target.closest('[data-block]').dataset.block);
       const pinChanged = await AdminLessonQuizzes.edit(block, name, target, command);
@@ -537,14 +638,17 @@
       documentForm(block.id);
       show(pinChanged ? 'Редакция привязана. Сохраните документ.' : 'Изменения теста ещё не сохранены.');
     }, 'Обновление теста…'),
-    rest: (name, target) => guarded(async () => {
+    rest: (name, target) => {
+      if (name === 'data-library') { practiceData(target.closest('[data-block]').dataset.block); return; }
+      return guarded(async () => {
       const block = documentDraft.blocks.find(item => item.id === target.closest('[data-block]').dataset.block);
       const message = await AdminLessonRest.edit(block, name, target, command);
       if (name === 'refresh-library') restLibraryAvailable = true;
       else if (!['edit-library', 'save-activity'].includes(name)) markDirty();
       documentForm(block.id);
       show(message);
-    }, 'Проверка настроек REST…'),
+      }, 'Проверка настроек REST…');
+    },
     upload: (name, target) => upload(target, name),
     'clear-asset': (name, target) => updateAsset(target, name),
     preview: async () => {
@@ -623,11 +727,10 @@
       const value = event.target.value;
       if (name === 'section') block.section = value;
       else if (name === 'required') block.required = event.target.checked;
-      else if (name === 'columns') block.content.columns = value.split('\t');
-      else if (name === 'rows') block.content.rows = value ? value.split(/\r?\n/).map(row => row.split('\t')) : [];
       else if (['caption', 'httpsUrl'].includes(name) && !value.trim()) delete block.content[name];
       else block.content[name] = value;
       markDirty();
+      if (name === 'section') blockNode.querySelector('.lesson-section-label').textContent = views[value];
     });
     editor.addEventListener('change', event => {
       const id = event.target.dataset.moveLesson;
@@ -636,6 +739,7 @@
     document.addEventListener('click', async event => {
       const action = event.target.closest('[data-action]');
       if (action && editor.contains(action)) {
+        if (uploadsPending) { show('Дождитесь завершения загрузки медиа.'); return; }
         if (!busy && actions[action.dataset.action]) await actions[action.dataset.action](action.dataset.value, action);
         return;
       }
@@ -645,6 +749,11 @@
       if (await confirmDiscard()) { dirty = false; location.href = anchor.href; }
     });
     window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
+    document.addEventListener('keydown', event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && documentDraft) {
+        event.preventDefault(); if (!busy) actions['save-document']();
+      }
+    });
   }
 
   function bindDrag() {

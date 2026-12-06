@@ -1,0 +1,17 @@
+{
+  "topicId": "REQ-TRACEABILITY",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "PASSED",
+  "briefSchema": true,
+  "formatIssues": [],
+  "missingMustCover": [],
+  "localLinks": [],
+  "sourceUrls": [
+    "https://www.iiba.org/knowledgehub/the-business-analysis-standard/4-implementing-business-analysis/4-4-understanding-requirements-and-designs/",
+    "https://swehb.nasa.gov/spaces/SWEHBVB/pages/32604521/SWE-059%2B-%2BBidirectional%2BTraceability%2BBetween%2BSoftware%2BRequirements%2Band%2BSoftware%2BDesign"
+  ],
+  "characters": 18241,
+  "words": 2464,
+  "mermaidBlocks": 1,
+  "checksScope": "Required schema fields, lecture title, package links, balanced fences, literal mustCover, source URL consistency; semantic review is separate."
+}

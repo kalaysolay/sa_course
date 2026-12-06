@@ -4,15 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Фикстуры уроков — AnalystGym</title>
+  <title>Данные для практики — AnalystGym</title>
+  <script>try{var __t=localStorage.getItem('sa-trainer:theme');document.documentElement.setAttribute('data-theme',__t==='light'?'light':'gray')}catch(e){document.documentElement.setAttribute('data-theme','gray')}</script>
   <link rel="stylesheet" href="./assets/styles.css">
   <link rel="stylesheet" href="./assets/course-lessons.css">
+  <link rel="stylesheet" href="./assets/lesson-editor.css">
 </head>
-<body>
+<body class="fixture-page">
   <header id="siteHeader"></header>
   <main class="wrap wrap-wide">
     <nav class="task-crumb" aria-label="Хлебные крошки"><a href="admin.html">Админка</a><span class="sep">/</span><a href="admin-courses.html">Курсы и уроки</a></nav>
-    <header class="page-head"><h1>Учебные фикстуры</h1></header>
+    <a class="btn btn-outline btn-sm fixture-return" href="admin-courses.html" data-fixture-return>Вернуться к курсам</a>
+    <header class="page-head"><h1>Данные для практики</h1></header>
+    <p class="fixture-intro">Исходные записи, с которыми работает ученик в задании: например, заявки в REST API или таблицы базы данных. Сохранённую версию набора можно использовать в нескольких заданиях.</p>
     <p id="fixtureStatus" role="status" aria-live="polite"></p>
     <section class="course-editor" id="fixtureEditor"><p>Загрузка…</p></section>
   </main>

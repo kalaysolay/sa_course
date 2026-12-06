@@ -1,0 +1,7 @@
+{
+  "reviewer": "subject-coverage-scope",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "Связь с уроками 47–49 точна. Данные и типы совпадают. Описаны границы PRIMARY KEY, IDENTITY и бизнес-уникальности. Семь примеров выполнены на PostgreSQL 16.15, включая четыре ожидаемых отказа.",
+  "issues": []
+}

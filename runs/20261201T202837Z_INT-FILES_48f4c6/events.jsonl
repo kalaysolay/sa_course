@@ -1,0 +1,10 @@
+{"ts":"2026-12-01T20:28:37.317Z","event":"RUN_CREATED","topicId":"INT-FILES"}
+{"ts":"2026-12-01T20:28:37.322Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-01T20:28:37.328Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-01T20:28:37.336Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-01T20:28:37.337Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-01T20:28:37.351Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-01T20:28:37.352Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-01T20:37:25.255Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-01T20:37:25.260Z","event":"CODEX_RUN_FINALIZED","output":"output/M06/INT-FILES/","metrics":{"measuredAt":"2026-12-01T20:37:25.244Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":65629,"producedCodexOutputChars":71289,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-01T20:37:25.261Z","event":"STATE_CHANGED","status":"COMPLETED"}

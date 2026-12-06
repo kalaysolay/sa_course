@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content-reviewer",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "LO и mustCover покрыты. Контрпримеры сравнивают одинаковые условия; required/null, ограничения хранения и допустимые различия объяснены корректно. Факты подтверждены первичными источниками, кейс обозначен учебным.",
+  "issues": []
+}

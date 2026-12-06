@@ -1,0 +1,16 @@
+{
+  "status": "PASSED",
+  "files": [
+    "lecture.md",
+    "exercises.md",
+    "answers.md",
+    "sources.md"
+  ],
+  "checks": [
+    "packaged files match approved run artifacts",
+    "relative Markdown links resolve",
+    "viewer API returns exact published content for all four materials",
+    "manifest completed and required reviews approved"
+  ],
+  "visualVerification": "Not completed: Windows browser UI policy enforcement unsupported; no fallback UI automation attempted."
+}

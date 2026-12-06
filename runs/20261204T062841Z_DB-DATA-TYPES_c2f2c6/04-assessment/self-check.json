@@ -1,0 +1,46 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "DT-K01",
+      "DT-A05",
+      "DT-A07",
+      "DT-P09"
+    ],
+    "LO2": [
+      "DT-K02",
+      "DT-A04",
+      "DT-A06",
+      "DT-A07",
+      "DT-P09"
+    ],
+    "LO3": [
+      "DT-K03",
+      "DT-A04",
+      "DT-A05",
+      "DT-A07",
+      "DT-A08",
+      "DT-P09"
+    ],
+    "LO4": [
+      "DT-K03",
+      "DT-A04",
+      "DT-A05",
+      "DT-A06",
+      "DT-A07",
+      "DT-A08",
+      "DT-P09"
+    ],
+    "LO5": [
+      "DT-A08",
+      "DT-P09"
+    ],
+    "LO6": [
+      "DT-P09"
+    ]
+  }
+}

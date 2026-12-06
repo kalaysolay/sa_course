@@ -1,0 +1,60 @@
+{
+  "topicId": "DB-INTRO",
+  "runId": "20260828T135922Z_DB-INTRO_fe7f60",
+  "status": "COMPLETED",
+  "learningOutcomes": [
+    "DB-INTRO-LO1",
+    "DB-INTRO-LO2",
+    "DB-INTRO-LO3",
+    "DB-INTRO-LO4",
+    "DB-INTRO-LO5"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md",
+    "projectTask": "project/task.md",
+    "projectSolutions": [
+      "project/solution/database-requirements.md"
+    ]
+  },
+  "projectChanges": [
+    "project/compliance/data/database-requirements.md",
+    "project/compliance/project-state.yaml"
+  ],
+  "lessonPackageArtifacts": [
+    "Подробная вводная лекция с Mermaid-схемой записи и чтения",
+    "8 тестов, 4 прикладных задания и 1 проектная практика",
+    "Ответы, разбор и rubric на 20 баллов",
+    "Начальная каноническая версия требований к данным и БД Compliance"
+  ],
+  "reviews": {
+    "scope": "APPROVED",
+    "subject": "APPROVED",
+    "coverage": "APPROVED",
+    "methodology": "APPROVED",
+    "editorial": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "APPROVED",
+    "finalVerifier": "APPROVED"
+  },
+  "canonicalProjectChanged": true,
+  "courseTracker": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "lessonPlanRow": 47,
+    "documentationRow": 24,
+    "status": "verified",
+    "recoveryVerifiedOn": "2026-12-02"
+  },
+  "sourceCaveat": "У темы нет содержимого в зарегистрированном каталоге author-materials, а внешний поиск запрещён. Конкретные технология, поля, сроки и числовые НФТ оставлены открытыми.",
+  "restoration": {
+    "date": "2026-12-02",
+    "sourcePackage": "C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output/M07/DB-INTRO",
+    "qualityReview": "recovery-review.json",
+    "status": "verified",
+    "canonicalProjectChanged": false,
+    "trackerVerifiedOn": "2026-12-02"
+  }
+}

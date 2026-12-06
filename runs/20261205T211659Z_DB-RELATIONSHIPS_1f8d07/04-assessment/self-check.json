@@ -1,0 +1,41 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "DBREL-01",
+      "DBREL-02",
+      "DBREL-08",
+      "DBREL-09"
+    ],
+    "LO2": [
+      "DBREL-02",
+      "DBREL-04",
+      "DBREL-08",
+      "DBREL-09"
+    ],
+    "LO3": [
+      "DBREL-03",
+      "DBREL-04",
+      "DBREL-07",
+      "DBREL-09"
+    ],
+    "LO4": [
+      "DBREL-05",
+      "DBREL-06",
+      "DBREL-07",
+      "DBREL-09"
+    ],
+    "LO5": [
+      "DBREL-03",
+      "DBREL-04",
+      "DBREL-06",
+      "DBREL-07",
+      "DBREL-08",
+      "DBREL-09"
+    ]
+  }
+}

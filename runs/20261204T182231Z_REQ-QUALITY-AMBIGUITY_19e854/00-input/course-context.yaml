@@ -1,0 +1,12 @@
+{
+  "module": "M09",
+  "section": "M09-S01",
+  "topic": {
+    "id": "REQ-QUALITY-AMBIGUITY",
+    "slug": "ambiguity",
+    "title": "Однозначность",
+    "order": 3,
+    "course_order": 84,
+    "passport": "course/modules/M09-quality/sections/S01-quality-criteria/topics/ambiguity.yaml"
+  }
+}

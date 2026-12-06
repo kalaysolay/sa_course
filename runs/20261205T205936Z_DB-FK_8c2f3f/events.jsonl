@@ -1,0 +1,10 @@
+{"ts":"2026-12-05T20:59:36.056Z","event":"RUN_CREATED","topicId":"DB-FK"}
+{"ts":"2026-12-05T20:59:36.061Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-05T20:59:36.067Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-05T20:59:36.076Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-05T20:59:36.077Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-05T20:59:36.085Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-05T20:59:36.086Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-05T21:09:12.943Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-05T21:09:12.948Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/DB-FK/","metrics":{"measuredAt":"2026-12-05T21:09:12.931Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":58392,"producedCodexOutputChars":63171,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-05T21:09:12.949Z","event":"STATE_CHANGED","status":"COMPLETED"}

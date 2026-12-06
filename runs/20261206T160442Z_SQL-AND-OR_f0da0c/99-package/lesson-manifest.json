@@ -1,0 +1,28 @@
+{
+  "topicId": "SQL-AND-OR",
+  "runId": "20261206T160442Z_SQL-AND-OR_f0da0c",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO-01",
+    "LO-02",
+    "LO-03",
+    "LO-04",
+    "LO-05"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

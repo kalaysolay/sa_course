@@ -1,0 +1,46 @@
+{
+  "lectureFile": "03-lecture/final.md",
+  "status": "PASSED",
+  "issues": [],
+  "assessmentReview": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO-01": [
+        "ASM-01",
+        "ASM-02",
+        "ASM-04",
+        "ASM-09"
+      ],
+      "LO-02": [
+        "ASM-01",
+        "ASM-02",
+        "ASM-03",
+        "ASM-05",
+        "ASM-07",
+        "ASM-09"
+      ],
+      "LO-03": [
+        "ASM-05",
+        "ASM-08",
+        "ASM-09"
+      ],
+      "LO-04": [
+        "ASM-03",
+        "ASM-04",
+        "ASM-05",
+        "ASM-06",
+        "ASM-08"
+      ],
+      "LO-05": [
+        "ASM-01",
+        "ASM-06",
+        "ASM-07",
+        "ASM-09"
+      ]
+    }
+  }
+}

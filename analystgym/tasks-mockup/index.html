@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>try{var __t=localStorage.getItem('sa-trainer:theme');if(__t==='light')document.documentElement.setAttribute('data-theme','light');else if(__t!=='dark')document.documentElement.setAttribute('data-theme','gray')}catch(e){document.documentElement.setAttribute('data-theme','gray')}</script>
+  <script>try{var __t=localStorage.getItem('sa-trainer:theme');document.documentElement.setAttribute('data-theme',__t==='light'?'light':'gray')}catch(e){document.documentElement.setAttribute('data-theme','gray')}</script>
   <link rel="icon" type="image/png" href="./assets/logo.png">
   <link rel="stylesheet" href="./assets/styles.css?v=20261020-courses">
 </head>
@@ -64,7 +64,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // Тема применяется автоматически (инлайн-скрипт в head + initTheme);
-      // переключатель больше не на хабе — он переехал в кабинет.
+      // переключатель доступен в шапке тренажёра, курсов и в кабинете.
       AppUI.initTheme();
       /* Если файл логотипа ещё не положили в assets — показываем текстовую заглушку */
       const logoImg = document.getElementById('hubLogoImg');

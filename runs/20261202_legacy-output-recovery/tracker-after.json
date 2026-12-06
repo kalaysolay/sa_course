@@ -1,0 +1,4343 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "spreadsheetId": "1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew",
+    "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1She4DAsy9KIQ0uXdMDbTvtDsftT3BNBiorYMScyArew/edit",
+    "properties": {
+      "title": "План лекций курса системного аналитика",
+      "locale": "ru_RU",
+      "timeZone": "America/Los_Angeles"
+    },
+    "sheets": [
+      {
+        "properties": {
+          "sheetId": 697458013,
+          "title": "План лекций",
+          "index": 0,
+          "sheetType": "GRID",
+          "gridProperties": {
+            "rowCount": 1000,
+            "columnCount": 26,
+            "frozenRowCount": 4,
+            "frozenColumnCount": 1,
+            "rowGroupControlAfter": true,
+            "columnGroupControlAfter": true
+          }
+        },
+        "data": [
+          {
+            "startRow": 45,
+            "startColumn": 1,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nПолный assessment: assessment.json\nОбразцы: project/solution/api-contract.md\nОбразцы: project/solution/integration-checklist.md\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nПолный assessment: assessment.json\nОбразцы: project/solution/api-contract.md\nОбразцы: project/solution/integration-checklist.md\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Восстановлен пакет урока. API-контракт и чек-лист уже были в canonical project; совпадение содержимого подтверждено. Восстановлены полные задания и критерии оценки.",
+                    "userEnteredValue": {
+                      "stringValue": "Восстановлен пакет урока. API-контракт и чек-лист уже были в canonical project; совпадение содержимого подтверждено. Восстановлены полные задания и критерии оценки."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Готово",
+                    "userEnteredValue": {
+                      "stringValue": "Готово"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "42",
+                    "userEnteredValue": {
+                      "numberValue": 42
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "INT-API-DESIGN",
+                    "userEnteredValue": {
+                      "stringValue": "INT-API-DESIGN"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M06/INT-API-DESIGN/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M06/INT-API-DESIGN/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "20260827T194221Z_INT-API-DESIGN_e7105b",
+                    "userEnteredValue": {
+                      "stringValue": "20260827T194221Z_INT-API-DESIGN_e7105b"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический Run ID сохранён; восстановление 02.12.2026 не является новой генерацией."
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nОбразец: project/solution/database-requirements.md\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nОбразец: project/solution/database-requirements.md\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Восстановлен пакет урока. Начальная версия требований к данным уже существует и совпадает с образцом. Развитие документа продолжается в DB-TABLES.",
+                    "userEnteredValue": {
+                      "stringValue": "Восстановлен пакет урока. Начальная версия требований к данным уже существует и совпадает с образцом. Развитие документа продолжается в DB-TABLES."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Готово",
+                    "userEnteredValue": {
+                      "stringValue": "Готово"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "43",
+                    "userEnteredValue": {
+                      "numberValue": 43
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "DB-INTRO",
+                    "userEnteredValue": {
+                      "stringValue": "DB-INTRO"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M07/DB-INTRO/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M07/DB-INTRO/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "20260828T135922Z_DB-INTRO_fe7f60",
+                    "userEnteredValue": {
+                      "stringValue": "20260828T135922Z_DB-INTRO_fe7f60"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический Run ID сохранён; восстановление 02.12.2026 не является новой генерацией."
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-RELATIONAL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-RELATIONAL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nУчебный образец: project/solution/relational-concept-map.md\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nУчебный образец: project/solution/relational-concept-map.md\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-RELATIONAL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Восстановлен учебный пакет с концептуальной картой, заданиями и критериями. Канонические документы не изменялись.",
+                    "userEnteredValue": {
+                      "stringValue": "Восстановлен учебный пакет с концептуальной картой, заданиями и критериями. Канонические документы не изменялись."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-RELATIONAL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Готово",
+                    "userEnteredValue": {
+                      "stringValue": "Готово"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-RELATIONAL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "44",
+                    "userEnteredValue": {
+                      "numberValue": 44
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "DB-RELATIONAL",
+                    "userEnteredValue": {
+                      "stringValue": "DB-RELATIONAL"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M07/DB-RELATIONAL/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M07/DB-RELATIONAL/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-RELATIONAL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "20260828T194520Z_DB-RELATIONAL_440c7e",
+                    "userEnteredValue": {
+                      "stringValue": "20260828T194520Z_DB-RELATIONAL_440c7e"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический Run ID сохранён; восстановление 02.12.2026 не является новой генерацией."
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-STRUCTURE восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-STRUCTURE восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nУчебный образец: project/solution/database-structure-map.md\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nУчебный образец: project/solution/database-structure-map.md\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-STRUCTURE восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Восстановлен учебный пакет. Исправлены ссылки, редакторские фразы и читаемость схемы; источники закреплены за PostgreSQL 18. Канонические документы не изменялись.",
+                    "userEnteredValue": {
+                      "stringValue": "Восстановлен учебный пакет. Исправлены ссылки, редакторские фразы и читаемость схемы; источники закреплены за PostgreSQL 18. Канонические документы не изменялись."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-STRUCTURE восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Готово",
+                    "userEnteredValue": {
+                      "stringValue": "Готово"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-STRUCTURE восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "45",
+                    "userEnteredValue": {
+                      "numberValue": 45
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "DB-STRUCTURE",
+                    "userEnteredValue": {
+                      "stringValue": "DB-STRUCTURE"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M07/DB-STRUCTURE/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M07/DB-STRUCTURE/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-STRUCTURE восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "20260905T123031Z_DB-STRUCTURE_4efcfa",
+                    "userEnteredValue": {
+                      "stringValue": "20260905T123031Z_DB-STRUCTURE_4efcfa"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический Run ID сохранён; восстановление 02.12.2026 не является новой генерацией."
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-PSQL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-PSQL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нет"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nМетрики: payload-metrics.json\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json",
+                    "userEnteredValue": {
+                      "stringValue": "Лекция: lecture.md\nПрактика: exercises.md\nОтветы и критерии: answers.md\nИсточники: sources.md\nУчебное задание: project/task.md\nМетрики: payload-metrics.json\nМанифест: lesson-manifest.json\nПроверка восстановления: recovery-review.json"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-PSQL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Восстановлен учебный пакет и метрики исходного run. Проверены команды по PostgreSQL 18. Живое подключение к PostgreSQL не выполнялось; канонические документы не изменялись.",
+                    "userEnteredValue": {
+                      "stringValue": "Восстановлен учебный пакет и метрики исходного run. Проверены команды по PostgreSQL 18. Живое подключение к PostgreSQL не выполнялось; канонические документы не изменялись."
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-PSQL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "Готово",
+                    "userEnteredValue": {
+                      "stringValue": "Готово"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-PSQL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Готово"
+                          },
+                          {
+                            "userEnteredValue": "Запланировано"
+                          },
+                          {
+                            "userEnteredValue": "В работе"
+                          },
+                          {
+                            "userEnteredValue": "Нужна правка"
+                          },
+                          {
+                            "userEnteredValue": "Блокер"
+                          },
+                          {
+                            "userEnteredValue": "Пакет отсутствует"
+                          }
+                        ]
+                      },
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "46",
+                    "userEnteredValue": {
+                      "numberValue": 46
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "DB-PSQL",
+                    "userEnteredValue": {
+                      "stringValue": "DB-PSQL"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    }
+                  },
+                  {
+                    "formattedValue": "output/M07/DB-PSQL/",
+                    "userEnteredValue": {
+                      "stringValue": "output/M07/DB-PSQL/"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "right": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "02.12.2026: пакет DB-PSQL восстановлен из C:/Users/homepc/Documents/Курс системный аналитик/BASA_Course/output после проверки и исправлений. Подробности: course/legacy-output-recovery-2026-12-02.md; recovery-review.json внутри пакета. Исходный Run ID сохранён."
+                  },
+                  {
+                    "formattedValue": "20260911T045957Z_DB-PSQL_f739a4",
+                    "userEnteredValue": {
+                      "stringValue": "20260911T045957Z_DB-PSQL_f739a4"
+                    },
+                    "userEnteredFormat": {
+                      "borders": {
+                        "top": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        },
+                        "left": {
+                          "style": "SOLID",
+                          "width": 1,
+                          "color": {
+                            "red": 0.8980392,
+                            "green": 0.90588236,
+                            "blue": 0.92156863
+                          },
+                          "colorStyle": {
+                            "rgbColor": {
+                              "red": 0.8980392,
+                              "green": 0.90588236,
+                              "blue": 0.92156863
+                            }
+                          }
+                        }
+                      },
+                      "verticalAlignment": "TOP",
+                      "wrapStrategy": "WRAP",
+                      "textFormat": {
+                        "fontFamily": "Carlito",
+                        "fontSize": 11
+                      }
+                    },
+                    "note": "Исторический Run ID сохранён; восстановление 02.12.2026 не является новой генерацией."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "startRow": 1,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Сверка 02.12.2026: физически доступны 46 из 98 пакетов (1–46). Пакеты 42–46 восстановлены из авторского архива после проверки качества. 52 урока запланированы; следующая тема — 47 DB-TABLES.",
+                    "userEnteredValue": {
+                      "stringValue": "Сверка 02.12.2026: физически доступны 46 из 98 пакетов (1–46). Пакеты 42–46 восстановлены из авторского архива после проверки качества. 52 урока запланированы; следующая тема — 47 DB-TABLES."
+                    },
+                    "userEnteredFormat": {
+                      "textFormat": {
+                        "foregroundColor": {
+                          "red": 0.21568628,
+                          "green": 0.25490198,
+                          "blue": 0.31764707
+                        },
+                        "fontFamily": "Carlito",
+                        "fontSize": 11,
+                        "italic": true,
+                        "foregroundColorStyle": {
+                          "rgbColor": {
+                            "red": 0.21568628,
+                            "green": 0.25490198,
+                            "blue": 0.31764707
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "properties": {
+          "sheetId": 813202601,
+          "title": "Документация",
+          "index": 1,
+          "sheetType": "GRID",
+          "gridProperties": {
+            "rowCount": 200,
+            "columnCount": 8,
+            "frozenRowCount": 1
+          }
+        },
+        "data": [
+          {
+            "startRow": 19,
+            "startColumn": 3,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический api-contract.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "project/compliance/system-analysis/api-contract.md",
+                    "userEnteredValue": {
+                      "stringValue": "project/compliance/system-analysis/api-contract.md"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический api-contract.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md."
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический api-contract.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический api-contract.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический api-contract.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  }
+                ]
+              },
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический integration-checklist.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "project/compliance/system-analysis/integration-checklist.md",
+                    "userEnteredValue": {
+                      "stringValue": "project/compliance/system-analysis/integration-checklist.md"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический integration-checklist.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md."
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический integration-checklist.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический integration-checklist.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет INT-API-DESIGN восстановлен из авторского архива. Существующий канонический integration-checklist.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "startRow": 23,
+            "startColumn": 3,
+            "rowData": [
+              {
+                "values": [
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из авторского архива. Существующий канонический database-requirements.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "project/compliance/data/database-requirements.md",
+                    "userEnteredValue": {
+                      "stringValue": "project/compliance/data/database-requirements.md"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из авторского архива. Существующий канонический database-requirements.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md."
+                  },
+                  {
+                    "formattedValue": "Нет",
+                    "userEnteredValue": {
+                      "stringValue": "Нет"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из авторского архива. Существующий канонический database-requirements.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из авторского архива. Существующий канонический database-requirements.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  },
+                  {
+                    "formattedValue": "Да",
+                    "userEnteredValue": {
+                      "stringValue": "Да"
+                    },
+                    "userEnteredFormat": {
+                      "verticalAlignment": "MIDDLE",
+                      "wrapStrategy": "WRAP"
+                    },
+                    "note": "02.12.2026: пакет DB-INTRO восстановлен из авторского архива. Существующий канонический database-requirements.md совпадает с образцом в восстановленном пакете после нормализации окончаний строк. Документ не перезаписывался. Стадия жизненного цикла и отметки ревью сохранены; отчёт: course/legacy-output-recovery-2026-12-02.md.",
+                    "dataValidation": {
+                      "condition": {
+                        "type": "ONE_OF_LIST",
+                        "values": [
+                          {
+                            "userEnteredValue": "Нет"
+                          },
+                          {
+                            "userEnteredValue": "На ревью"
+                          },
+                          {
+                            "userEnteredValue": "Да"
+                          },
+                          {
+                            "userEnteredValue": "Нужна доработка"
+                          }
+                        ]
+                      },
+                      "strict": true,
+                      "showCustomUi": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "isError": false
+}

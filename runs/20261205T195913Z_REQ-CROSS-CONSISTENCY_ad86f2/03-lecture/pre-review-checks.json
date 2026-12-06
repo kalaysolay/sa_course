@@ -1,0 +1,19 @@
+{
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "checks": {
+    "briefRequiredFields": true,
+    "lectureHeading": true,
+    "markdownPackageFormat": true,
+    "localLinkIntegrity": true
+  },
+  "characters": 20617,
+  "mermaidBlocks": 2,
+  "publicLinks": [
+    "https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/",
+    "https://spec.openapis.org/oas/v3.1.1.html",
+    "https://www.postgresql.org/docs/18/ddl-constraints.html"
+  ],
+  "issues": [],
+  "note": "Детерминированные проверки. Семантическое ревью и визуальная проверка схем выполняются далее отдельной стадией."
+}

@@ -1,0 +1,7 @@
+{
+  "reviewer": "content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "LO1–LO5 и границы темы покрыты. SQL и таблицы согласованы; AS, повторы, порядок строк, константа и потеря запятой объяснены верно. Источники PostgreSQL 18 проверены; Compliance явно учебный.",
+  "issues": []
+}

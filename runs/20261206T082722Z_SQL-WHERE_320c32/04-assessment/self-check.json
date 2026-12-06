@@ -1,0 +1,207 @@
+{
+  "schema": "PASS",
+  "itemCount": 9,
+  "review": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO-1": [
+        "Q1",
+        "Q2"
+      ],
+      "LO-2": [
+        "Q3",
+        "Q4",
+        "Q6",
+        "Q7",
+        "Q9"
+      ],
+      "LO-3": [
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q9"
+      ],
+      "LO-4": [
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9"
+      ]
+    }
+  },
+  "sqlCheckEngine": "Node node:sqlite, portable SELECT comparisons/NULL only",
+  "sqlChecks": [
+    {
+      "item": "Q2",
+      "sql": "SELECT request_id FROM compliance_requests WHERE status = 'new';",
+      "expectedIds": [
+        101,
+        103,
+        105
+      ],
+      "actualIds": [
+        101,
+        103,
+        105
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q3",
+      "sql": "SELECT request_id FROM compliance_requests WHERE status = 'review';",
+      "expectedIds": [
+        102,
+        106
+      ],
+      "actualIds": [
+        102,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q4",
+      "sql": "SELECT request_id FROM compliance_requests WHERE risk_score >= 70;",
+      "expectedIds": [
+        102,
+        103,
+        106
+      ],
+      "actualIds": [
+        102,
+        103,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q5",
+      "sql": "SELECT request_id FROM compliance_requests WHERE risk_score = 70;",
+      "expectedIds": [
+        102
+      ],
+      "actualIds": [
+        102
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q5",
+      "sql": "SELECT request_id FROM compliance_requests WHERE risk_score <> 70;",
+      "expectedIds": [
+        101,
+        103,
+        104,
+        106
+      ],
+      "actualIds": [
+        101,
+        103,
+        104,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q5",
+      "sql": "SELECT request_id FROM compliance_requests WHERE risk_score < 70;",
+      "expectedIds": [
+        101,
+        104
+      ],
+      "actualIds": [
+        101,
+        104
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q5",
+      "sql": "SELECT request_id FROM compliance_requests WHERE risk_score <= 70;",
+      "expectedIds": [
+        101,
+        102,
+        104
+      ],
+      "actualIds": [
+        101,
+        102,
+        104
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q6",
+      "sql": "SELECT request_id FROM compliance_requests WHERE risk_score IS NULL;",
+      "expectedIds": [
+        105
+      ],
+      "actualIds": [
+        105
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q6",
+      "sql": "SELECT request_id FROM compliance_requests WHERE risk_score IS NOT NULL;",
+      "expectedIds": [
+        101,
+        102,
+        103,
+        104,
+        106
+      ],
+      "actualIds": [
+        101,
+        102,
+        103,
+        104,
+        106
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q7",
+      "sql": "SELECT request_id FROM compliance_requests WHERE status = 'new';",
+      "expectedIds": [
+        101,
+        103,
+        105
+      ],
+      "actualIds": [
+        101,
+        103,
+        105
+      ],
+      "status": "PASS"
+    },
+    {
+      "item": "Q8",
+      "sql": "SELECT request_id FROM compliance_requests WHERE status = 'archived';",
+      "expectedIds": [],
+      "actualIds": [],
+      "status": "PASS"
+    },
+    {
+      "item": "Q9",
+      "sql": "SELECT request_id FROM compliance_requests WHERE risk_score >= 70;",
+      "expectedIds": [
+        102,
+        103,
+        106
+      ],
+      "actualIds": [
+        102,
+        103,
+        106
+      ],
+      "status": "PASS"
+    }
+  ]
+}

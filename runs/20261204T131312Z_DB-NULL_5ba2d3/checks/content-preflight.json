@@ -1,0 +1,64 @@
+{
+  "phase": "content",
+  "failures": [],
+  "results": {
+    "03-lecture/final.md": [
+      {
+        "block": 1,
+        "lang": "sql",
+        "output": "t|f|f|f|f",
+        "stderr": "",
+        "status": 0
+      },
+      {
+        "block": 2,
+        "lang": "sql",
+        "output": "[NULL]|[NULL]|[NULL]|t|f",
+        "stderr": "",
+        "status": 0
+      },
+      {
+        "block": 3,
+        "lang": "psql",
+        "output": "",
+        "stderr": "",
+        "status": 0
+      },
+      {
+        "block": 4,
+        "lang": "sql",
+        "output": "1|f|f\n2|t|t\n3|[NULL]|f\n2\n2\n2\n3",
+        "stderr": "",
+        "status": 0
+      },
+      {
+        "block": 5,
+        "lang": "sql",
+        "output": "3|2|300.00|150.0000000000000000\n1|0|[NULL]|[NULL]\n0|0|[NULL]|[NULL]",
+        "stderr": "",
+        "status": 0
+      },
+      {
+        "block": 6,
+        "lang": "sql",
+        "output": "Не указан||0",
+        "stderr": "",
+        "status": 0
+      },
+      {
+        "block": 7,
+        "lang": "sql",
+        "output": "1|0\n2|0\n3|[NULL]",
+        "stderr": "",
+        "status": 0
+      },
+      {
+        "block": 8,
+        "lang": "sql",
+        "output": "f|t|t|f",
+        "stderr": "",
+        "status": 0
+      }
+    ]
+  }
+}

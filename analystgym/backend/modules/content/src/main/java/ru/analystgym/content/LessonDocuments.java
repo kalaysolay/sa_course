@@ -94,11 +94,17 @@ public class LessonDocuments {
     private void validateContent(String type, JsonNode content, String path) {
         switch (type) {
             case "text" -> {
-                keys(content, path, "format", "source");
-                if (!"markdown".equals(string(content.get("format"), path + ".format", 20))) {
-                    throw LessonProblem.invalid(path + ".format", "Поддерживается Markdown");
+                keys(content, path, "format", "source", "doc");
+                String format = string(content.get("format"), path + ".format", 20);
+                if ("richtext".equals(format)) {
+                    if (content.has("source")) throw LessonProblem.invalid(path + ".source", "Используйте doc для визуального текста");
+                    LessonRichText.validate(content.get("doc"), path + ".doc", maxText);
+                } else if ("markdown".equals(format)) {
+                    if (content.has("doc")) throw LessonProblem.invalid(path + ".doc", "Используйте source для Markdown");
+                    string(content.get("source"), path + ".source", maxText);
+                } else {
+                    throw LessonProblem.invalid(path + ".format", "Поддерживается richtext или markdown");
                 }
-                string(content.get("source"), path + ".source", maxText);
             }
             case "callout" -> {
                 keys(content, path, "text", "style");
@@ -163,7 +169,7 @@ public class LessonDocuments {
         }
     }
 
-    private static void validateUrl(String value, String path) {
+    static void validateUrl(String value, String path) {
         try {
             URI uri = URI.create(value);
             if ("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost() != null && uri.getUserInfo() == null) {
@@ -222,6 +228,10 @@ public class LessonDocuments {
             var block = doc.blocks().get(i);
             String path = "blocks[" + i + "].content.";
             switch (block.type()) {
+                case "text" -> {
+                    if ("richtext".equals(block.content().path("format").asText()))
+                        LessonRichText.assets(block.content().path("doc"), path + "doc", refs);
+                }
                 case "image" -> asset(refs, block, path, "assetId", "image/png", "image/jpeg", "image/webp");
                 case "video" -> {
                     asset(refs, block, path, "assetId", "video/mp4", "video/webm");

@@ -1,6 +1,36 @@
 {
   "gaps": [
     {
+      "id": "GAP-0017",
+      "status": "open",
+      "severity": "minor",
+      "type": "verification_gap",
+      "detected_during": {
+        "topic_id": "SQL-AND-OR",
+        "run_id": "20261206T160442Z_SQL-AND-OR_f0da0c"
+      },
+      "description": "Урок №56: SQL-примеры, ключи и контрпримеры проверены на учебных данных через SQLite, но не запускались на PostgreSQL. Предметное, методическое и форматное ревью одобрены; это ограничение среды проверки, а не установленная ошибка SQL.",
+      "affected_topics": ["SQL-AND-OR"],
+      "suggested_action": "Повторить проверку учебных SELECT и 14 ключей/контрпримеров на PostgreSQL с теми же восемью строками; сверить состав результатов с lecture.md и answers.md. Evidence текущей проверки: runs/20261206T160442Z_SQL-AND-OR_f0da0c/04-assessment/sql-validation.json.",
+      "created_at": "2026-12-06T16:22:00Z",
+      "resolved_at": null
+    },
+    {
+      "id": "GAP-0018",
+      "status": "open",
+      "severity": "minor",
+      "type": "verification_gap",
+      "detected_during": {
+        "topic_id": "SQL-AND-OR",
+        "run_id": "20261206T160442Z_SQL-AND-OR_f0da0c"
+      },
+      "description": "Урок №56: строка 60 трекера Google Sheets обновлена и повторно проверена через API, включая значения, dataValidation и метаданные оформления. Нативная визуальная проверка переноса и отсутствия обрезки ячеек не выполнена: браузер требует входа в Google. Отображение самой лекции, схемы и практики в локальном вьюере проверено.",
+      "affected_topics": ["SQL-AND-OR"],
+      "suggested_action": "После входа в Google открыть лист «План лекций», A60:J60, и визуально проверить читаемость строки и многострочной ячейки материалов. Отчёт: runs/20261206T160442Z_SQL-AND-OR_f0da0c/99-package/tracker-update-report.md.",
+      "created_at": "2026-12-06T16:22:00Z",
+      "resolved_at": null
+    },
+    {
       "id": "GAP-0001",
       "status": "open",
       "severity": "minor",
@@ -189,7 +219,7 @@
     },
     {
       "id": "GAP-0012",
-      "status": "open",
+      "status": "resolved",
       "severity": "minor",
       "type": "missing_lesson_package",
       "detected_during": {
@@ -202,11 +232,12 @@
       ],
       "suggested_action": "Пересобрать пакет: node scripts/publisher.mjs /prepare-codex-topic INT-API-DESIGN → ... → /finalize-codex-run <runId>.",
       "created_at": "2026-11-11T11:10:55.350Z",
-      "resolved_at": null
+      "resolved_at": "2026-12-01T20:05:52.660Z",
+      "resolution": "02.12.2026: пакет найден в авторском архиве, проверен, исправлен и восстановлен; см. course/legacy-output-recovery-2026-12-02.md."
     },
     {
       "id": "GAP-0013",
-      "status": "open",
+      "status": "resolved",
       "severity": "minor",
       "type": "missing_lesson_package",
       "detected_during": {
@@ -219,11 +250,12 @@
       ],
       "suggested_action": "Пересобрать пакет: node scripts/publisher.mjs /prepare-codex-topic DB-INTRO → ... → /finalize-codex-run <runId>.",
       "created_at": "2026-11-11T11:10:55.359Z",
-      "resolved_at": null
+      "resolved_at": "2026-12-01T20:05:52.660Z",
+      "resolution": "02.12.2026: пакет найден в авторском архиве, проверен, исправлен и восстановлен; см. course/legacy-output-recovery-2026-12-02.md."
     },
     {
       "id": "GAP-0014",
-      "status": "open",
+      "status": "resolved",
       "severity": "minor",
       "type": "missing_lesson_package",
       "detected_during": {
@@ -236,11 +268,12 @@
       ],
       "suggested_action": "Пересобрать пакет: node scripts/publisher.mjs /prepare-codex-topic DB-RELATIONAL → ... → /finalize-codex-run <runId>.",
       "created_at": "2026-11-11T11:10:55.369Z",
-      "resolved_at": null
+      "resolved_at": "2026-12-01T20:05:52.660Z",
+      "resolution": "02.12.2026: пакет найден в авторском архиве, проверен, исправлен и восстановлен; см. course/legacy-output-recovery-2026-12-02.md."
     },
     {
       "id": "GAP-0015",
-      "status": "open",
+      "status": "resolved",
       "severity": "minor",
       "type": "missing_lesson_package",
       "detected_during": {
@@ -253,11 +286,12 @@
       ],
       "suggested_action": "Пересобрать пакет: node scripts/publisher.mjs /prepare-codex-topic DB-STRUCTURE → ... → /finalize-codex-run <runId>.",
       "created_at": "2026-11-11T11:10:55.378Z",
-      "resolved_at": null
+      "resolved_at": "2026-12-01T20:05:52.660Z",
+      "resolution": "02.12.2026: пакет найден в авторском архиве, проверен, исправлен и восстановлен; см. course/legacy-output-recovery-2026-12-02.md."
     },
     {
       "id": "GAP-0016",
-      "status": "open",
+      "status": "resolved",
       "severity": "minor",
       "type": "missing_lesson_package",
       "detected_during": {
@@ -270,7 +304,8 @@
       ],
       "suggested_action": "Пересобрать пакет: node scripts/publisher.mjs /prepare-codex-topic DB-PSQL → ... → /finalize-codex-run <runId>.",
       "created_at": "2026-11-11T11:10:55.388Z",
-      "resolved_at": null
+      "resolved_at": "2026-12-01T20:05:52.660Z",
+      "resolution": "02.12.2026: пакет найден в авторском архиве, проверен, исправлен и восстановлен; см. course/legacy-output-recovery-2026-12-02.md."
     }
   ]
 }
