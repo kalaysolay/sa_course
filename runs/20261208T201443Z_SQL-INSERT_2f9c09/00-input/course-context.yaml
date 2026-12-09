@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S02",
+  "topic": {
+    "id": "SQL-INSERT",
+    "slug": "insert",
+    "title": "INSERT",
+    "order": 1,
+    "course_order": 69,
+    "passport": "course/modules/M08-databases-advanced/sections/S02-data-change/topics/insert.yaml"
+  }
+}

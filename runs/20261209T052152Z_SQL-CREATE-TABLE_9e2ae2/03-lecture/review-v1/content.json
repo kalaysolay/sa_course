@@ -1,0 +1,16 @@
+{
+  "reviewer": "subject-and-coverage",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "REJECTED",
+  "summary": "SQL и покрытие LO корректны; при повторной проверке выявлено несоответствие сквозному кейсу, пропущенное в первом ревью.",
+  "issues": [
+    {
+      "id": "CONTENT-DOMAIN-ALIGNMENT",
+      "severity": "major",
+      "category": "domain_alignment",
+      "location": "Сквозной пример Compliance: client_code и проверяемый клиент",
+      "problem": "Пример смещён к внешним клиентам. Стиль курса задаёт внутреннюю систему сотрудников, обращений, подарков и деклараций.",
+      "requiredChange": "Привязать результат проверки к декларации сотрудника и заменить client_code на employee_code согласованно в тексте, SQL, схеме и стенде. Сохранить учебную семантику CREATE TABLE."
+    }
+  ]
+}

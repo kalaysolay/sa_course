@@ -1,0 +1,7 @@
+{
+  "reviewer": "content",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "Major исправлен: DELETE без WHERE пытается удалить все строки, но на стенде RESTRICT блокирует весь оператор. Остальные прогнозы согласованы с ID и связями; PostgreSQL, транзакции, RETURNING и источники изложены корректно. Learning ранее одобрен и повторно не запускался.",
+  "issues": []
+}

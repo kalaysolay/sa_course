@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S01",
+  "topic": {
+    "id": "SQL-AGGREGATES",
+    "slug": "aggregates",
+    "title": "Агрегатные функции",
+    "order": 1,
+    "course_order": 64,
+    "passport": "course/modules/M08-databases-advanced/sections/S01-analytics/topics/aggregates.yaml"
+  }
+}

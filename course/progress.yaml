@@ -1,13 +1,13 @@
 {
   "course_id": "system-analysis",
-  "updated_at": "2026-12-06T16:15:48.746Z",
+  "updated_at": "2026-12-09T05:34:23.164Z",
   "summary": {
     "total_topics": 98,
-    "completed": 68,
+    "completed": 84,
     "in_progress": 0,
     "blocked": 0,
     "needs_revision": 0,
-    "planned": 30
+    "planned": 14
   },
   "last_completed": {
     "topic_id": "REQ-CROSS-CONSISTENCY",
@@ -15,8 +15,8 @@
     "run_id": "20261205T195913Z_REQ-CROSS-CONSISTENCY_ad86f2"
   },
   "next_candidate": {
-    "topic_id": "SQL-IN",
-    "course_order": 57
+    "topic_id": "SQL-CONSTRAINTS",
+    "course_order": 73
   },
   "topics": {
     "PROF-ANALYST-TYPES": {
@@ -556,113 +556,129 @@
       "course_order": 57,
       "module_id": "M07",
       "title": "IN",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M07/SQL-IN/",
+      "run_id": "20261207T043046Z_SQL-IN_9c52f8"
     },
     "SQL-BETWEEN": {
       "course_order": 58,
       "module_id": "M07",
       "title": "BETWEEN",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M07/SQL-BETWEEN/",
+      "run_id": "20261207T061500Z_SQL-BETWEEN_860a5c"
     },
     "SQL-LIKE": {
       "course_order": 59,
       "module_id": "M07",
       "title": "LIKE",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M07/SQL-LIKE/",
+      "run_id": "20261207T111845Z_SQL-LIKE_da3c1c"
     },
     "SQL-ORDER-BY": {
       "course_order": 60,
       "module_id": "M07",
       "title": "Сортировка данных",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M07/SQL-ORDER-BY/",
+      "run_id": "20261207T131652Z_SQL-ORDER-BY_4aa92f"
     },
     "SQL-LIMIT": {
       "course_order": 61,
       "module_id": "M07",
       "title": "Ограничение выборки",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M07/SQL-LIMIT/",
+      "run_id": "20261207T150142Z_SQL-LIMIT_041f73"
     },
     "SQL-DISTINCT": {
       "course_order": 62,
       "module_id": "M07",
       "title": "Уникальные строки",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M07/SQL-DISTINCT/",
+      "run_id": "20261207T205816Z_SQL-DISTINCT_158490"
     },
     "SQL-JOIN-BASIC": {
       "course_order": 63,
       "module_id": "M07",
       "title": "Базовые JOIN",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M07/SQL-JOIN-BASIC/",
+      "run_id": "20261207T210114Z_SQL-JOIN-BASIC_564d05"
     },
     "SQL-AGGREGATES": {
       "course_order": 64,
       "module_id": "M08",
       "title": "Агрегатные функции",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-AGGREGATES/",
+      "run_id": "20261208T080127Z_SQL-AGGREGATES_f43967"
     },
     "SQL-GROUP-BY": {
       "course_order": 65,
       "module_id": "M08",
       "title": "GROUP BY",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-GROUP-BY/",
+      "run_id": "20261208T080200Z_SQL-GROUP-BY_a6d490"
     },
     "SQL-HAVING": {
       "course_order": 66,
       "module_id": "M08",
       "title": "HAVING",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-HAVING/",
+      "run_id": "20261208T150858Z_SQL-HAVING_faad63"
     },
     "SQL-JOIN-ADVANCED": {
       "course_order": 67,
       "module_id": "M08",
       "title": "Более сложные JOIN",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-JOIN-ADVANCED/",
+      "run_id": "20261208T155300Z_SQL-JOIN-ADVANCED_b8d035"
     },
     "SQL-CTE": {
       "course_order": 68,
       "module_id": "M08",
       "title": "Подзапросы / CTE — на необходимом аналитику уровне",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-CTE/",
+      "run_id": "20261208T161653Z_SQL-CTE_504e36"
     },
     "SQL-INSERT": {
       "course_order": 69,
       "module_id": "M08",
       "title": "INSERT",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-INSERT/",
+      "run_id": "20261208T201443Z_SQL-INSERT_2f9c09"
     },
     "SQL-UPDATE": {
       "course_order": 70,
       "module_id": "M08",
       "title": "UPDATE",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-UPDATE/",
+      "run_id": "20261208T203055Z_SQL-UPDATE_de812b"
     },
     "SQL-DELETE": {
       "course_order": 71,
       "module_id": "M08",
       "title": "DELETE",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-DELETE/",
+      "run_id": "20261209T043057Z_SQL-DELETE_3d10ef"
     },
     "SQL-CREATE-TABLE": {
       "course_order": 72,
       "module_id": "M08",
       "title": "CREATE TABLE",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-CREATE-TABLE/",
+      "run_id": "20261209T052152Z_SQL-CREATE-TABLE_9e2ae2"
     },
     "SQL-CONSTRAINTS": {
       "course_order": 73,

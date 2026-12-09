@@ -1,0 +1,37 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "A1",
+      "A3",
+      "A7",
+      "A9"
+    ],
+    "LO2": [
+      "A2",
+      "A3",
+      "A4",
+      "A7",
+      "A9"
+    ],
+    "LO3": [
+      "A3",
+      "A4",
+      "A5",
+      "A7",
+      "A9"
+    ],
+    "LO4": [
+      "A6",
+      "A9"
+    ],
+    "LO5": [
+      "A8",
+      "A9"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "reviewer": "subject-and-coverage",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "Major domain_alignment исправлен: сквозной пример — проверка декларации сотрудника, employee_code согласован в тексте, SQL и стенде. Семантика и 4 LO сохранены. Повторные 11 SQL-проверок в PGlite прошли; learning v1 не перезапускался.",
+  "issues": []
+}

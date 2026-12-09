@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S01",
+  "topic": {
+    "id": "SQL-JOIN-ADVANCED",
+    "slug": "advanced-join",
+    "title": "Более сложные JOIN",
+    "order": 4,
+    "course_order": 67,
+    "passport": "course/modules/M08-databases-advanced/sections/S01-analytics/topics/advanced-join.yaml"
+  }
+}

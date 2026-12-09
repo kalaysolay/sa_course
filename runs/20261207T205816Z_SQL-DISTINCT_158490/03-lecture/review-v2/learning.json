@@ -1,0 +1,7 @@
+{
+  "reviewer": "learning",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "Узкий повторный контроль: три одноколоночных результата заменены на fenced text; заголовок country и все 9/4/2 строки сохранены. Остальной текст не изменён, final.md побайтно совпадает с draft-v2.md. Методическая связность сохранена; preflight формата и ссылок APPROVED.",
+  "issues": []
+}

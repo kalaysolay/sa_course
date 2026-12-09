@@ -1,0 +1,15 @@
+{"ts":"2026-12-07T13:16:52.503Z","event":"RUN_CREATED","topicId":"SQL-ORDER-BY"}
+{"ts":"2026-12-07T13:16:52.507Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-07T13:16:52.512Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-07T13:16:52.519Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-07T13:16:52.520Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-07T13:16:52.524Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-07T13:16:52.525Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-07T13:27:11.139Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-07T13:27:11.143Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/SQL-ORDER-BY/","metrics":{"measuredAt":"2026-12-07T13:27:11.123Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":63770,"producedCodexOutputChars":70321,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-07T13:27:11.144Z","event":"STATE_CHANGED","status":"COMPLETED"}
+{"ts":"2026-12-07T13:29:17.452Z","event":"VIEWER_LAYOUT_CORRECTION","change":"Mermaid LR to TB for readable labels; SQL unchanged","review":"03-lecture/review-v2/learning.json"}
+{"ts":"2026-12-07T13:29:17.454Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-07T13:29:17.491Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-07T13:29:17.494Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/SQL-ORDER-BY/","metrics":{"measuredAt":"2026-12-07T13:29:17.488Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":64714,"producedCodexOutputChars":72517,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-07T13:29:17.495Z","event":"STATE_CHANGED","status":"COMPLETED"}

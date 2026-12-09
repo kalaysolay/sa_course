@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "manifest": "COMPLETED",
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "checkedFiles": [
+    "lecture.md",
+    "exercises.md",
+    "answers.md",
+    "sources.md",
+    "project/task.md"
+  ],
+  "localLinks": [
+    {
+      "file": "lecture.md",
+      "href": "assets/insert-lab.sql"
+    },
+    {
+      "file": "exercises.md",
+      "href": "assets/insert-lab.sql"
+    },
+    {
+      "file": "answers.md",
+      "href": "assets/insert-lab.sql"
+    }
+  ],
+  "assessmentItems": 9,
+  "coverage": {
+    "SQL-INSERT-LO1": [
+      "SQL-INSERT-K1",
+      "SQL-INSERT-A4",
+      "SQL-INSERT-P9"
+    ],
+    "SQL-INSERT-LO2": [
+      "SQL-INSERT-K2",
+      "SQL-INSERT-A4",
+      "SQL-INSERT-A5",
+      "SQL-INSERT-A8",
+      "SQL-INSERT-P9"
+    ],
+    "SQL-INSERT-LO3": [
+      "SQL-INSERT-A6",
+      "SQL-INSERT-P9"
+    ],
+    "SQL-INSERT-LO4": [
+      "SQL-INSERT-K3",
+      "SQL-INSERT-A4",
+      "SQL-INSERT-A5",
+      "SQL-INSERT-A6",
+      "SQL-INSERT-A7",
+      "SQL-INSERT-A8",
+      "SQL-INSERT-P9"
+    ]
+  },
+  "canonicalChanges": [],
+  "viewer": {
+    "root": "D:\\Projects\\sa_course\\output",
+    "lectureFound": true,
+    "sqlAssetHttp": 200
+  }
+}

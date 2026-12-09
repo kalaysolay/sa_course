@@ -1,0 +1,7 @@
+{
+  "reviewer": "methodology-and-editorial",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Связный сценарий Compliance ведёт от требования к структуре и проверке. Есть разбор SQL, ожидаемые результаты, объяснённая схема, ошибки и короткие чеклисты. Стиль курса соблюдён.",
+  "issues": []
+}

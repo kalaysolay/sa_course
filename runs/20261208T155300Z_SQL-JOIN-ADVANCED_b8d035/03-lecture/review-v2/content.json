@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "Major CONTENT-COMPLIANCE-CASE-SCOPE устранён: сотрудники, обращения, отметки и категории подарков/деклараций соответствуют внутреннему Compliance. Имена, SQL, схема, таблицы результатов и объяснения согласованы; пять LO сохранены. Новых major/critical нет.",
+  "issues": []
+}

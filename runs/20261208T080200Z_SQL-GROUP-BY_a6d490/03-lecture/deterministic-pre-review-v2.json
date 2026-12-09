@@ -1,0 +1,14 @@
+{
+  "artifact": "03-lecture/draft-v2.md",
+  "stage": "writer_revision_pre_review",
+  "resolvedIssue": "CONTENT-FIXTURE-LINK",
+  "format": "PASS",
+  "mustCoverLiteralAnchors": "PASS",
+  "localLinks": "PASS",
+  "onlyLectureChange": "assets/group-by-data.sql → assets/group-by-data.md",
+  "fixtureSqlExactMatch": true,
+  "originalSqlPreserved": true,
+  "formatIssues": [],
+  "missingMustCover": [],
+  "limits": "Детерминированная проверка пройдена. Требуется повторно только content-ревью; learning уже APPROVED и не перезапускался. Финальное открытие Markdown-материала во вьюере проверяет reviewer/orchestrator."
+}

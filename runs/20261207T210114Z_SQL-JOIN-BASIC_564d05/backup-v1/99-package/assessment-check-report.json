@@ -1,0 +1,48 @@
+{
+  "schema": "passed",
+  "dataset": "exact brief match",
+  "items": 8,
+  "markdown": "balanced fences; valid UTF-8 text",
+  "sql": {
+    "engine": "node:sqlite; portable SELECT result verification, not PostgreSQL dialect execution",
+    "queries": 9,
+    "expectedRows": "all match"
+  },
+  "review": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO1": [
+        "A1",
+        "A2",
+        "A7",
+        "A8"
+      ],
+      "LO2": [
+        "A1",
+        "A2",
+        "A7"
+      ],
+      "LO3": [
+        "A3",
+        "A5",
+        "A6",
+        "A8"
+      ],
+      "LO4": [
+        "A2",
+        "A3",
+        "A4",
+        "A7",
+        "A8"
+      ],
+      "LO5": [
+        "A5",
+        "A6"
+      ]
+    }
+  }
+}

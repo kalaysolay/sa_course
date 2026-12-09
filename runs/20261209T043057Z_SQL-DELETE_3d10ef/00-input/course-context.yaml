@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S02",
+  "topic": {
+    "id": "SQL-DELETE",
+    "slug": "delete",
+    "title": "DELETE",
+    "order": 3,
+    "course_order": 71,
+    "passport": "course/modules/M08-databases-advanced/sections/S02-data-change/topics/delete.yaml"
+  }
+}

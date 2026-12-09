@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S01",
+  "topic": {
+    "id": "SQL-HAVING",
+    "slug": "having",
+    "title": "HAVING",
+    "order": 3,
+    "course_order": 66,
+    "passport": "course/modules/M08-databases-advanced/sections/S01-analytics/topics/having.yaml"
+  }
+}

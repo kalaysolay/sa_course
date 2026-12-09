@@ -1,0 +1,27 @@
+{
+  "runId": "20261209T052152Z_SQL-CREATE-TABLE_9e2ae2",
+  "topicId": "SQL-CREATE-TABLE",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-09T05:21:52.922Z",
+  "updatedAt": "2026-12-09T05:34:23.166Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 2,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

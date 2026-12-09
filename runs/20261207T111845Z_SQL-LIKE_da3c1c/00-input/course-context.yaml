@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S03",
+  "topic": {
+    "id": "SQL-LIKE",
+    "slug": "like",
+    "title": "LIKE",
+    "order": 7,
+    "course_order": 59,
+    "passport": "course/modules/M07-databases-basic/sections/S03-basic-sql/topics/like.yaml"
+  }
+}

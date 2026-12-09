@@ -1,0 +1,82 @@
+{
+  "topicId": "SQL-GROUP-BY",
+  "fixture": "assets/group-by-data.md",
+  "studentInstructions": "Работайте с восемью учебными проверками Compliance из exercises.md; подготовка временной таблицы — assets/group-by-data.md. NULL означает незаписанное время, 0 — известное нулевое. SQL — PostgreSQL 18. Числа средних сравниваются по значению, не количеству дробных нулей.",
+  "items": [
+    {
+      "id":"Q1","type":"knowledge","learningOutcomes":["LO1"],
+      "prompt":"Для отчёта «количество проверок каждого типа в каждом статусе» закончите фразу «одна строка результата — …», назовите ключи и число строк на учебном наборе. Входит ли check_id в ключ?",
+      "expectedAnswer":"Одна существующая комбинация status и check_type; GROUP BY status, check_type; шесть строк. check_id в ключ не входит: нужны показатели категории, а не отдельной проверки.",
+      "explanation":"Совпадать должны оба ключа. Уникальный номер раздробил бы итог до восьми групп.",
+      "acceptanceCriteria":["Названы оба ключа","Указаны шесть существующих комбинаций","Объяснено исключение check_id"]
+    },
+    {
+      "id":"Q2","type":"knowledge","learningOutcomes":["LO3"],
+      "prompt":"Расположите по логическому смыслу SELECT, ORDER BY, FROM, GROUP BY/агрегаты, WHERE. На каком шаге исключаются проверки declaration при условии check_type = 'gift'? Является ли эта последовательность физическим планом?",
+      "expectedAnswer":"FROM → WHERE → GROUP BY/агрегаты → SELECT → ORDER BY. Declaration исключаются в WHERE до образования групп. Это модель смысла запроса, а не физический план.",
+      "explanation":"После WHERE агрегаты учитывают только оставшиеся строки.",
+      "acceptanceCriteria":["Правильный порядок пяти шагов","Фильтр помещён до группировки","Есть оговорка о физическом плане"]
+    },
+    {
+      "id":"Q3","type":"knowledge","learningOutcomes":["LO1","LO3"],
+      "prompt":"Нужен только список встречающихся статусов без показателей. Выберите DISTINCT или GROUP BY с COUNT и объясните выбор. Гарантирует ли GROUP BY алфавитный порядок?",
+      "expectedAnswer":"SELECT DISTINCT status FROM checks ORDER BY status; список closed, in_review, new. DISTINCT явно выражает получение разных значений. GROUP BY сам порядок не гарантирует; нужен ORDER BY.",
+      "explanation":"Список категорий и показатели категорий — разные вопросы; группировка без агрегатов тоже допустима для списка, но не обязательна.",
+      "acceptanceCriteria":["Выбран DISTINCT для списка","Не утверждается невозможность GROUP BY без агрегатов","Для гарантии порядка назван ORDER BY"]
+    },
+    {
+      "id":"Q4","type":"application","learningOutcomes":["LO2","LO4"],
+      "prompt":"Напишите отчёт по статусам: число проверок и сумма записанного времени, сортировка по статусу. Предскажите результат и сверку итогов.",
+      "sql":"SELECT status, COUNT(*) AS checks_count, SUM(work_minutes) AS recorded_minutes FROM checks GROUP BY status ORDER BY status;",
+      "expectedRows":[["closed",3,150],["in_review",3,50],["new",2,0]],
+      "expectedAnswer":"Три строки; сумма checks_count = 8, сумма известных минут = 200. NULL не доказывает отсутствие работы.",
+      "explanation":"Агрегаты вычисляются внутри каждой группы статуса.",
+      "acceptanceCriteria":["Ключ status и COUNT(*)","SUM(work_minutes) без подмены пропусков","Точный результат и сверка 8/200","Явный ORDER BY status"]
+    },
+    {
+      "id":"Q5","type":"application","learningOutcomes":["LO1","LO2"],
+      "prompt":"Расширьте Q4 до статуса и типа. Дайте число строк и полный результат. Объясните разницу NULL и 0 в сумме.",
+      "sql":"SELECT status, check_type, COUNT(*) AS checks_count, SUM(work_minutes) AS recorded_minutes FROM checks GROUP BY status, check_type ORDER BY status, check_type;",
+      "expectedRows":[["closed","declaration",2,110],["closed","gift",1,40],["in_review","declaration",1,null],["in_review","gift",2,50],["new","declaration",1,null],["new","gift",1,0]],
+      "expectedAnswer":"Шесть строк. NULL в сумме declaration у in_review/new означает отсутствие известных значений; 0 у new/gift получен из записанного нуля.",
+      "explanation":"Добавление check_type разделяет статус на существующие комбинации; две проверки gift/in_review остаются вместе.",
+      "acceptanceCriteria":["Оба ключа в GROUP BY и SELECT","Все шесть строк совпадают","NULL отличён от нуля","ORDER BY задаёт оба ключа"]
+    },
+    {
+      "id":"Q6","type":"application","learningOutcomes":["LO2","LO3","LO4"],
+      "prompt":"Оставьте только declaration, затем посчитайте количество и сумму минут по статусам. Какие номера участвуют? Что вернёт такой GROUP BY при замене фильтра на check_id < 0?",
+      "sql":"SELECT status, COUNT(*) AS checks_count, SUM(work_minutes) AS recorded_minutes FROM checks WHERE check_type = 'declaration' GROUP BY status ORDER BY status;",
+      "expectedRows":[["closed",2,110],["in_review",1,null],["new",1,null]],
+      "expectedAnswer":"Участвуют 102,105,107,108; результат из трёх строк. При WHERE check_id < 0 обычный GROUP BY status вернёт ноль строк, а не статусы с нулевыми показателями.",
+      "explanation":"Популяция определяется WHERE; из отсутствующих строк группы не образуются.",
+      "acceptanceCriteria":["Фильтр до GROUP BY","Верно перечислены четыре номера","Точные три строки","Пустой результат не спутан с нулевыми группами"]
+    },
+    {
+      "id":"Q7","type":"application","learningOutcomes":["LO1","LO4"],
+      "prompt":"Отчёт должен показывать число проверок по статусу. Исправьте SELECT status, check_id, COUNT(*) FROM checks GROUP BY status; Объясните, почему добавление check_id в GROUP BY меняет задачу. Дайте результат исправления.",
+      "sql":"SELECT status, COUNT(*) AS checks_count FROM checks GROUP BY status ORDER BY status;",
+      "expectedRows":[["closed",3],["in_review",3],["new",2]],
+      "expectedAnswer":"Убрать check_id из SELECT: для группы статуса нет единственного номера проверки. Добавление ID в ключ даст восемь групп с COUNT(*) = 1 вместо трёх статусов.",
+      "explanation":"Синтаксически допустимая детализация может противоречить вопросу отчёта.",
+      "acceptanceCriteria":["Убрана неоднозначность SELECT","Ключ остаётся status","Точный результат 3/3/2","Объяснены восемь единичных групп при добавлении ID"]
+    },
+    {
+      "id":"Q8","type":"application","learningOutcomes":["LO2","LO4"],
+      "prompt":"Владелец отчёта просит среднее время, а на вопрос о пропусках отвечает «считайте как обычно». Для in_review покажите COUNT(*), COUNT(work_minutes), AVG(work_minutes). Сформулируйте уточнение и объясните, можно ли молча считать пропуск нулём.",
+      "sql":"SELECT status, COUNT(*) AS checks_count, COUNT(work_minutes) AS checks_with_time, AVG(work_minutes) AS avg_recorded_minutes FROM checks WHERE status = 'in_review' GROUP BY status ORDER BY status;",
+      "expectedRows":[["in_review",3,2,25]],
+      "expectedAnswer":"3 проверки, 2 известных значения, среднее (20+30)/2 = 25. Уточнение: считать 25 по известным данным или около 16,67 при трактовке пропуска как нуля; что означает пропуск? До согласования показать полноту данных и не подменять NULL нулём.",
+      "explanation":"Ноль — известное значение, NULL — незаписанное; правило показателя требует согласования на конкретных числах.",
+      "acceptanceCriteria":["Верные 3/2/25 и знаменатель 2","Уточнение владельцу на примере 20,30,NULL","Нет молчаливой подмены NULL","Признана необходимость согласовать правило"]
+    },
+    {
+      "id":"Q9","type":"project_case","learningOutcomes":["LO1","LO2","LO3","LO4"],
+      "prompt":"Compliance нужна сводка закрытых проверок по типу: количество, сумма и среднее записанного времени. Сначала определите смысл строки, популяцию и единицы. Затем напишите SQL, полный ожидаемый результат и минимум четыре проверяемых критерия приёмки. Это учебное решение, отдельный канонический артефакт проекта не создавайте.",
+      "sql":"SELECT check_type, COUNT(*) AS checks_count, SUM(work_minutes) AS recorded_minutes, AVG(work_minutes) AS avg_recorded_minutes FROM checks WHERE status = 'closed' GROUP BY check_type ORDER BY check_type;",
+      "expectedRows":[["declaration",2,110,55],["gift",1,40,40]],
+      "expectedAnswer":"Одна строка — тип закрытой проверки; популяция 106,107,108; время в минутах, AVG по известным значениям. Две строки. Приёмка: только closed; одна строка на check_type; COUNT суммарно 3; сумма минут 150; средние 55/40; порядок declaration,gift.",
+      "explanation":"Запрос переводит бизнес-вопрос в фильтр, ключи и агрегаты, а проверяемые числа делают результат воспроизводимым.",
+      "acceptanceCriteria":["Определены популяция, смысл строки и единицы","WHERE status = 'closed' и GROUP BY check_type","Точные две строки без лишних ID/статусов","Явный порядок","Минимум четыре наблюдаемых критерия с проверяемыми числами"]
+    }
+  ]
+}

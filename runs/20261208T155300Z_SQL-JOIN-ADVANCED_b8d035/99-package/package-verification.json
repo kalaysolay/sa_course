@@ -1,0 +1,39 @@
+{
+  "runId": "20261208T155300Z_SQL-JOIN-ADVANCED_b8d035",
+  "output": "output/M08/SQL-JOIN-ADVANCED/",
+  "status": "PASSED",
+  "publisherFinalization": "COMPLETED",
+  "lectureReviews": {
+    "content": "APPROVED (review-v2, internal Compliance case corrected)",
+    "learning": "APPROVED (review-v1)"
+  },
+  "assessment": {
+    "items": 8,
+    "learningOutcomesCovered": 5,
+    "schemaAndCoverage": "APPROVED"
+  },
+  "sqlExecution": {
+    "engine": "SQLite via node:sqlite, foreign_keys=ON",
+    "dataFileSelects": 17,
+    "lectureSqlBlocks": 11,
+    "assessmentSqlAnswers": 12,
+    "verifiedBy": "lesson_writer agent with exact expected-result assertions",
+    "postgresqlRuntimeExecuted": false
+  },
+  "packageChecks": {
+    "markdownFences": "PASSED",
+    "replacementCharacters": "NONE",
+    "localLinksVerified": 6,
+    "canonicalProjectChanges": []
+  },
+  "viewer": {
+    "url": "http://127.0.0.1:5177/",
+    "root": "D:/Projects/sa_course/output",
+    "lecture67Opened": true,
+    "renderedTables": 11,
+    "renderedMermaidSvg": 1,
+    "visualInspection": "Text, tables and three-node internal data model inspected in browser",
+    "sqlAssetHttpStatus": 200,
+    "sqlAssetBytes": 9387
+  }
+}

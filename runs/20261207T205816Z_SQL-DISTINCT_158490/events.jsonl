@@ -1,0 +1,15 @@
+{"ts":"2026-12-07T20:58:16.183Z","event":"RUN_CREATED","topicId":"SQL-DISTINCT"}
+{"ts":"2026-12-07T20:58:16.187Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-07T20:58:16.193Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-07T20:58:16.201Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-07T20:58:16.202Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-07T20:58:16.208Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-07T20:58:16.209Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-07T21:08:44.690Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-07T21:08:44.692Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/SQL-DISTINCT/","metrics":{"measuredAt":"2026-12-07T21:08:44.683Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":64134,"producedCodexOutputChars":66390,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-07T21:08:44.693Z","event":"STATE_CHANGED","status":"COMPLETED"}
+{"ts":"2026-12-07T21:10:52.077Z","event":"VIEWER_FORMAT_CORRECTION","reason":"Three single-column result tables replaced with equivalent fenced text for viewer compatibility","originalDraft":"03-lecture/draft-v1.md","correctedDraft":"03-lecture/draft-v2.md"}
+{"ts":"2026-12-07T21:10:52.079Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-07T21:11:27.684Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-07T21:11:27.687Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/SQL-DISTINCT/","metrics":{"measuredAt":"2026-12-07T21:11:27.679Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":65024,"producedCodexOutputChars":66336,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-07T21:11:27.688Z","event":"STATE_CHANGED","status":"COMPLETED"}

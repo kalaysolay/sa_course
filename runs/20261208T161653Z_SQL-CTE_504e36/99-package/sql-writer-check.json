@@ -1,0 +1,203 @@
+{
+  "engine": "PostgreSQL 19.0 (PGlite 0.6.2) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "checks": [
+    {
+      "id": "lecture-block-1",
+      "passed": true,
+      "rows": [
+        {
+          "average_gift_amount": "6400.0000000000000000"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-2",
+      "passed": true,
+      "rows": [
+        {
+          "gift_id": 102,
+          "employee_id": 1,
+          "amount": "8000.00"
+        },
+        {
+          "gift_id": 104,
+          "employee_id": 3,
+          "amount": "15000.00"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-3",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "employee_name": "Айгуль"
+        },
+        {
+          "employee_id": 4,
+          "employee_name": "Данияр"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-4",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "employee_name": "Айгуль"
+        },
+        {
+          "employee_id": 4,
+          "employee_name": "Данияр"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-5",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "employee_name": "Айгуль"
+        },
+        {
+          "employee_id": 2,
+          "employee_name": "Борис"
+        },
+        {
+          "employee_id": 3,
+          "employee_name": "Вера"
+        },
+        {
+          "employee_id": 4,
+          "employee_name": "Данияр"
+        },
+        {
+          "employee_id": 5,
+          "employee_name": "Елена"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-6",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 2,
+          "employee_name": "Борис"
+        },
+        {
+          "employee_id": 3,
+          "employee_name": "Вера"
+        },
+        {
+          "employee_id": 5,
+          "employee_name": "Елена"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-7",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "total_amount": "12000.00"
+        },
+        {
+          "employee_id": 2,
+          "total_amount": "3000.00"
+        },
+        {
+          "employee_id": 3,
+          "total_amount": "15000.00"
+        },
+        {
+          "employee_id": 4,
+          "total_amount": "2000.00"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-8",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "total_amount": "12000.00"
+        },
+        {
+          "employee_id": 3,
+          "total_amount": "15000.00"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-9",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "total_amount": "12000.00"
+        },
+        {
+          "employee_id": 3,
+          "total_amount": "15000.00"
+        }
+      ]
+    },
+    {
+      "id": "lecture-block-10",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "employee_name": "Айгуль",
+          "total_amount": "12000.00"
+        }
+      ]
+    },
+    {
+      "id": "empty-scalar",
+      "passed": true,
+      "rows": [
+        {
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "empty-average",
+      "passed": true,
+      "rows": [
+        {
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "not-in-null",
+      "passed": true,
+      "rows": []
+    },
+    {
+      "id": "in-null-comparisons",
+      "passed": true,
+      "rows": [
+        {
+          "unknown": null,
+          "matched": false
+        }
+      ]
+    },
+    {
+      "id": "multirow-scalar",
+      "passed": true,
+      "expectedError": "21000",
+      "message": "more than one row returned by a subquery used as an expression"
+    }
+  ],
+  "passed": true
+}

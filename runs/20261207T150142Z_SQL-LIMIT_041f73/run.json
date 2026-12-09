@@ -1,0 +1,27 @@
+{
+  "runId": "20261207T150142Z_SQL-LIMIT_041f73",
+  "topicId": "SQL-LIMIT",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-07T15:01:42.454Z",
+  "updatedAt": "2026-12-07T15:11:57.905Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

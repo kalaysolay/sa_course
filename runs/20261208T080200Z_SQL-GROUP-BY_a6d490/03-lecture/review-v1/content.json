@@ -1,0 +1,14 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "REJECTED",
+  "summary": "Содержание и результаты SQL корректны; воспроизводимость во вьюере блокирует недоступная ссылка на fixture.",
+  "issues": [{
+    "id": "CONTENT-FIXTURE-LINK",
+    "severity": "major",
+    "category": "package_link_integrity",
+    "location": "Исходные проверки: assets/group-by-data.sql",
+    "problem": "Вьюер перенаправляет относительные ссылки .md через /api/asset; ссылка .sql остаётся /assets/group-by-data.sql и не открывает учебный набор.",
+    "requiredChange": "Добавить рядом Markdown-материал с тем же SQL fixture и заменить ссылку лекции на этот .md. Сохранить исходный .sql. Проверить открытие материала во вьюере; содержание лекции переписывать не нужно."
+  }]
+}

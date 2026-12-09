@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S03",
+  "topic": {
+    "id": "SQL-CREATE-TABLE",
+    "slug": "create-table",
+    "title": "CREATE TABLE",
+    "order": 1,
+    "course_order": 72,
+    "passport": "course/modules/M08-databases-advanced/sections/S03-ddl/topics/create-table.yaml"
+  }
+}

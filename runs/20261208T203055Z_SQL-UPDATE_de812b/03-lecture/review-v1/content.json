@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "SQL-семантика и результаты примеров корректны; LO1–LO4 и coverageDetails покрыты. Официальные источники PostgreSQL проверены; учебный кейс явно отделён от канонических правил Compliance.",
+  "issues": []
+}

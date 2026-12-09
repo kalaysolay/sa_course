@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "domain": "Проверки деклараций сотрудников во внутреннем Compliance",
+  "datasetColumn": "employee_name",
+  "items": 9,
+  "sqlAnswers": 8,
+  "guardedDangerousDemo": 1,
+  "schema": "passed",
+  "learningOutcomes": {
+    "LO1": [
+      "Q1",
+      "Q3",
+      "Q8",
+      "Q9"
+    ],
+    "LO2": [
+      "Q2",
+      "Q3",
+      "Q6",
+      "Q9"
+    ],
+    "LO3": [
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+    ],
+    "LO4": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q8",
+      "Q9"
+    ]
+  },
+  "completeStateCompared": true
+}

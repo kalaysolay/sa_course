@@ -1,0 +1,32 @@
+{
+  "topicId": "SQL-HAVING",
+  "status": "PASSED",
+  "runId": "20261208T150858Z_SQL-HAVING_faad63",
+  "checks": {
+    "finalizer": "COMPLETED",
+    "requiredFilesAndManifest": "PASSED",
+    "publishedMarkdownRelativeLinks": "PASSED",
+    "lectureUnchangedAfterReview": "PASSED",
+    "contentReview": "APPROVED",
+    "learningReview": "APPROVED",
+    "assessmentReview": "APPROVED",
+    "learningOutcomesCovered": 4,
+    "assessmentItems": 9,
+    "lectureAssetSqlSelectsExecuted": 8,
+    "assessmentSqlChecksPassed": 16,
+    "sqlEngine": "PostgreSQL via PGlite",
+    "viewerRoot": "D:/Projects/sa_course/output",
+    "viewerLessonDiscovered": "Лекция 66. HAVING",
+    "mermaidVisualInspection": "PASSED: six readable stages, matching counts 9 / 6 / 2,1,3 and retained employee groups 101,103",
+    "viewerSqlAttachment": "PASSED: browser link uses package asset route; HTTP 200 body equals published SQL file",
+    "viewerMarkdownRegressionTests": "7/7 PASSED",
+    "publisherIntegrationTests": "35/35 PASSED",
+    "trackerWriteAndReadback": "PASSED: План лекций, row 70"
+  },
+  "evidence": {
+    "lectureSql": "../03-lecture/writer-validation.json",
+    "assessmentSql": "../04-assessment/self-check.json",
+    "briefCompatibility": "../03-lecture/brief-compatibility-review.json",
+    "tracker": "tracker-update-report.md"
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "status": "PASSED",
+  "schema": "PASSED",
+  "itemCount": 9,
+  "coverageReview": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO1": [
+        "A1",
+        "A2",
+        "A4",
+        "A6",
+        "A9"
+      ],
+      "LO2": [
+        "A3",
+        "A9"
+      ],
+      "LO3": [
+        "A2",
+        "A3",
+        "A6",
+        "A7",
+        "A8",
+        "A9"
+      ],
+      "LO4": [
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A9"
+      ]
+    }
+  },
+  "links": "PASSED: package-relative links resolve after assembly",
+  "sqlEngine": "PostgreSQL 19.0 (PGlite 0.6.2) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "sqlChecks": [
+    {
+      "item": "A2",
+      "index": 0,
+      "actual": [
+        [
+          101,
+          2
+        ],
+        [
+          103,
+          3
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A3",
+      "index": 0,
+      "actual": [
+        [
+          101,
+          2
+        ],
+        [
+          103,
+          3
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A3",
+      "index": 1,
+      "actual": [
+        [
+          103,
+          3
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A3",
+      "index": 2,
+      "actual": [],
+      "status": "PASSED"
+    },
+    {
+      "item": "A4",
+      "index": 0,
+      "expectedError": "42803",
+      "actualError": "42803",
+      "status": "PASSED"
+    },
+    {
+      "item": "A4",
+      "index": 1,
+      "actual": [
+        [
+          101,
+          2
+        ],
+        [
+          103,
+          3
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A5",
+      "index": 0,
+      "expectedError": "42703",
+      "actualError": "42703",
+      "status": "PASSED"
+    },
+    {
+      "item": "A5",
+      "index": 1,
+      "actual": [
+        [
+          101,
+          2
+        ],
+        [
+          103,
+          3
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A6",
+      "index": 0,
+      "actual": [
+        [
+          101,
+          1
+        ],
+        [
+          102,
+          1
+        ],
+        [
+          103,
+          1
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A6",
+      "index": 1,
+      "actual": [],
+      "status": "PASSED"
+    },
+    {
+      "item": "A7",
+      "index": 0,
+      "actual": [
+        [
+          101,
+          2,
+          2,
+          70
+        ],
+        [
+          102,
+          1,
+          1,
+          90
+        ],
+        [
+          103,
+          3,
+          2,
+          70
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A7",
+      "index": 1,
+      "actual": [],
+      "status": "PASSED"
+    },
+    {
+      "item": "A7",
+      "index": 2,
+      "actual": [
+        [
+          103,
+          3
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A8",
+      "index": 0,
+      "actual": [],
+      "status": "PASSED"
+    },
+    {
+      "item": "A8",
+      "index": 1,
+      "actual": [
+        [
+          9
+        ]
+      ],
+      "status": "PASSED"
+    },
+    {
+      "item": "A9",
+      "index": 0,
+      "actual": [
+        [
+          101,
+          2,
+          2,
+          70
+        ],
+        [
+          103,
+          3,
+          2,
+          70
+        ]
+      ],
+      "status": "PASSED"
+    }
+  ]
+}

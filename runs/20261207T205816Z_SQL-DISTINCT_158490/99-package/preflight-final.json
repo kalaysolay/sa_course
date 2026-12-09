@@ -1,0 +1,40 @@
+{
+  "lectureFile": "03-lecture/final.md",
+  "briefSchema": "APPROVED",
+  "formatAndLinks": "APPROVED",
+  "assessment": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "LO1": [
+        "D62-01",
+        "D62-08"
+      ],
+      "LO2": [
+        "D62-02",
+        "D62-03",
+        "D62-06",
+        "D62-09"
+      ],
+      "LO3": [
+        "D62-04",
+        "D62-05",
+        "D62-08"
+      ],
+      "LO4": [
+        "D62-03",
+        "D62-07",
+        "D62-09"
+      ],
+      "LO5": [
+        "D62-05",
+        "D62-08",
+        "D62-09"
+      ]
+    }
+  },
+  "issues": []
+}

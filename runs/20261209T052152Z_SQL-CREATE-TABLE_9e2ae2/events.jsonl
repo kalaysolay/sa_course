@@ -1,0 +1,15 @@
+{"ts":"2026-12-09T05:21:52.923Z","event":"RUN_CREATED","topicId":"SQL-CREATE-TABLE"}
+{"ts":"2026-12-09T05:21:52.926Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-09T05:21:52.931Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-09T05:21:52.938Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-09T05:21:52.939Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-09T05:21:52.945Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-09T05:21:52.945Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-09T05:31:31.653Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-09T05:31:31.658Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-CREATE-TABLE/","metrics":{"measuredAt":"2026-12-09T05:31:31.648Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":69656,"producedCodexOutputChars":70434,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-09T05:31:31.659Z","event":"STATE_CHANGED","status":"COMPLETED"}
+{"ts":"2026-12-09T05:33:31.356Z","event":"POST_PACKAGE_REWORK","reason":"domain_alignment: internal employee declarations instead of external clients","review":"03-lecture/review-v1/content.json"}
+{"ts":"2026-12-09T05:33:31.358Z","event":"STATE_CHANGED","status":"LECTURE_REWORK"}
+{"ts":"2026-12-09T05:34:23.161Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-09T05:34:23.166Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-CREATE-TABLE/","metrics":{"measuredAt":"2026-12-09T05:34:23.157Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":70994,"producedCodexOutputChars":71260,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-09T05:34:23.166Z","event":"STATE_CHANGED","status":"COMPLETED"}

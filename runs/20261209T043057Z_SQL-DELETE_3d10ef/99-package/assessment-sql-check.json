@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "engine": "PGlite 0.6.2 (PostgreSQL)",
+  "items": 8,
+  "sqlAnswerBlocks": 4,
+  "checks": [
+    {
+      "name": "Q2 — SQL из answers.md",
+      "result": "PASS"
+    },
+    {
+      "name": "Q3 — SQL из answers.md",
+      "result": "PASS"
+    },
+    {
+      "name": "Q4 — SQL из answers.md",
+      "result": "PASS"
+    },
+    {
+      "name": "Q5 — SQL из answers.md",
+      "result": "PASS"
+    },
+    {
+      "name": "Q3 — контрпример широкого WHERE",
+      "result": "PASS"
+    },
+    {
+      "name": "Q6 — COMMIT и предел последующего ROLLBACK",
+      "result": "PASS"
+    },
+    {
+      "name": "Q7 — RESTRICT для 105 и без WHERE",
+      "result": "PASS"
+    }
+  ],
+  "coverage": {
+    "LO1": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q7"
+    ],
+    "LO2": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q8"
+    ],
+    "LO3": [
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6"
+    ],
+    "LO4": [
+      "Q7",
+      "Q8"
+    ]
+  },
+  "completeStateCompared": true
+}

@@ -1,0 +1,27 @@
+{
+  "topicId": "SQL-CREATE-TABLE",
+  "runId": "20261209T052152Z_SQL-CREATE-TABLE_9e2ae2",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO-01",
+    "LO-02",
+    "LO-03",
+    "LO-04"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

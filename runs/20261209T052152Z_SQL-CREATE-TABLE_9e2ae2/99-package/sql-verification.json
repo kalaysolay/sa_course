@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "runtime": "PostgreSQL 19.0 (PGlite 0.6.2) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "limitation": "Выполнено в PGlite 0.6.2 (PostgreSQL 19 WASM), а не в отдельном сервере PostgreSQL 18. Семантика сверена с официальной документацией PostgreSQL 18. Проверка рендера Mermaid выполняется оркестратором во вьюере.",
+  "checks": [
+    {
+      "name": "После CREATE таблица пуста",
+      "result": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "После INSERT одна строка",
+      "result": "PASS",
+      "actual": 1
+    },
+    {
+      "name": "Ведущие нули кода сотрудника сохранены",
+      "result": "PASS",
+      "actual": "000123"
+    },
+    {
+      "name": "Дата, признак и точное число записаны",
+      "result": "PASS",
+      "actual": [
+        "2026-12-09",
+        true,
+        "12.50"
+      ]
+    },
+    {
+      "name": "Имена, порядок и типы шести колонок",
+      "result": "PASS",
+      "actual": [
+        [
+          "check_id",
+          "integer"
+        ],
+        [
+          "employee_code",
+          "character varying"
+        ],
+        [
+          "checked_on",
+          "date"
+        ],
+        [
+          "is_flagged",
+          "boolean"
+        ],
+        [
+          "risk_score",
+          "numeric"
+        ],
+        [
+          "analyst_note",
+          "text"
+        ]
+      ]
+    },
+    {
+      "name": "Длина кода сотрудника и параметры numeric",
+      "result": "PASS",
+      "actual": [
+        [
+          "employee_code",
+          20,
+          null,
+          null
+        ],
+        [
+          "risk_score",
+          null,
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "name": "IF NOT EXISTS не заменил определение",
+      "result": "PASS",
+      "actual": [
+        6,
+        "integer"
+      ]
+    },
+    {
+      "name": "numeric(5,2) округляет лишний дробный разряд",
+      "result": "PASS",
+      "actual": "12.35"
+    },
+    {
+      "name": "numeric(5,2) отвергает переполнение целой части",
+      "result": "PASS",
+      "actual": "22003"
+    },
+    {
+      "name": "Обычный повторный CREATE сообщает существующий объект",
+      "result": "PASS",
+      "actual": "42P07"
+    },
+    {
+      "name": "Пропущенная запятая вызывает синтаксическую ошибку",
+      "result": "PASS",
+      "actual": "42601"
+    }
+  ]
+}

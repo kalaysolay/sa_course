@@ -1,0 +1,7 @@
+{
+  "reviewer": "content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Все LO и contentRequirements покрыты. SQL и арифметика корректны; NULL, пустой набор, DISTINCT и JOIN объяснены верно. Пять первичных источников PostgreSQL проверены. Scope соблюден.",
+  "issues": []
+}

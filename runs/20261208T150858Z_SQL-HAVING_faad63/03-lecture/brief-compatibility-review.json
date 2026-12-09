@@ -1,0 +1,16 @@
+{
+  "reviewer": "lean-subject-coverage-scope",
+  "artifact": "01-brief/lesson-brief-final.json",
+  "verdict": "APPROVED",
+  "summary": "Все девять прежних подробных требований сохранены в coverageRequirements буквально и в прежнем порядке. Девять mustCover служат текстовыми anchors для финализатора; coverageMap отдельно связывает требования 1–9 с соответствующими разделами. По ранее выполненному semantic-ревью карта честно отражает покрытие, требования не ослаблены.",
+  "checks": {
+    "detailedRequirementsPreserved": 9,
+    "requirementsOrderPreserved": true,
+    "anchorsPresentInLecture": 9,
+    "mappedSectionsExist": true,
+    "mapMatchesPreviouslyReviewedContent": true,
+    "finalEqualsReviewedDraft": true,
+    "contentAndLearningApprovalsUnchanged": true
+  },
+  "issues": []
+}

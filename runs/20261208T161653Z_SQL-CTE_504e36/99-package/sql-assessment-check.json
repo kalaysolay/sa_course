@@ -1,0 +1,220 @@
+{
+  "engine": "PostgreSQL 19.0 (PGlite 0.6.2) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "lessonDialect": "PostgreSQL 18",
+  "runtimeNote": "Проверен совместимый SELECT-синтаксис в PostgreSQL 19.0/PGlite; источники и диалект лекции — PostgreSQL 18.",
+  "passed": true,
+  "checkCount": 18,
+  "checks": [
+    {
+      "id": "CTE-02",
+      "passed": true,
+      "rows": [
+        {
+          "gift_id": 102,
+          "employee_id": 1,
+          "amount": 8000
+        },
+        {
+          "gift_id": 104,
+          "employee_id": 3,
+          "amount": 15000
+        }
+      ]
+    },
+    {
+      "id": "CTE-03",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "total_amount": 12000
+        },
+        {
+          "employee_id": 3,
+          "total_amount": 15000
+        }
+      ]
+    },
+    {
+      "id": "CTE-04",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "employee_name": "Айгуль"
+        },
+        {
+          "employee_id": 4,
+          "employee_name": "Данияр"
+        }
+      ]
+    },
+    {
+      "id": "CTE-05",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 2,
+          "employee_name": "Борис"
+        },
+        {
+          "employee_id": 3,
+          "employee_name": "Вера"
+        },
+        {
+          "employee_id": 5,
+          "employee_name": "Елена"
+        }
+      ]
+    },
+    {
+      "id": "CTE-06",
+      "passed": true,
+      "rows": [
+        {
+          "gift_id": 104,
+          "amount": 15000
+        }
+      ]
+    },
+    {
+      "id": "CTE-07",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "employee_name": "Айгуль",
+          "total_amount": 12000
+        }
+      ]
+    },
+    {
+      "id": "CTE-02-missing-inner-period",
+      "passed": true,
+      "rows": [
+        {
+          "gift_id": 104,
+          "employee_id": 3,
+          "amount": 15000
+        }
+      ]
+    },
+    {
+      "id": "CTE-03-original-from",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "total_amount": 12000
+        },
+        {
+          "employee_id": 3,
+          "total_amount": 15000
+        }
+      ]
+    },
+    {
+      "id": "CTE-04-uncorrelated",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "employee_name": "Айгуль"
+        },
+        {
+          "employee_id": 2,
+          "employee_name": "Борис"
+        },
+        {
+          "employee_id": 3,
+          "employee_name": "Вера"
+        },
+        {
+          "employee_id": 4,
+          "employee_name": "Данияр"
+        },
+        {
+          "employee_id": 5,
+          "employee_name": "Елена"
+        }
+      ]
+    },
+    {
+      "id": "CTE-05-not-in-null",
+      "passed": true,
+      "rows": []
+    },
+    {
+      "id": "CTE-06-multirow-scalar",
+      "passed": true,
+      "expectedError": "21000",
+      "message": "more than one row returned by a subquery used as an expression"
+    },
+    {
+      "id": "CTE-08-third-review",
+      "passed": true,
+      "rows": [
+        {
+          "employee_id": 1,
+          "employee_name": "Айгуль",
+          "total_amount": 12000
+        }
+      ]
+    },
+    {
+      "id": "CTE-08-empty-period",
+      "passed": true,
+      "rows": []
+    },
+    {
+      "id": "CTE-08-empty-average",
+      "passed": true,
+      "rows": [
+        {
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "CTE-08-period-boundaries",
+      "passed": true,
+      "rows": [
+        {
+          "gift_id": 101
+        },
+        {
+          "gift_id": 102
+        },
+        {
+          "gift_id": 103
+        },
+        {
+          "gift_id": 104
+        },
+        {
+          "gift_id": 105
+        }
+      ]
+    },
+    {
+      "id": "CTE-08-equal-threshold",
+      "passed": true,
+      "rows": []
+    },
+    {
+      "id": "CTE-03-scope-after-statement",
+      "passed": true,
+      "expectedError": "42P01",
+      "message": "relation \"employee_totals\" does not exist"
+    },
+    {
+      "id": "CTE-09-average-including-zero",
+      "passed": true,
+      "rows": [
+        {
+          "value": 6400
+        }
+      ]
+    }
+  ]
+}

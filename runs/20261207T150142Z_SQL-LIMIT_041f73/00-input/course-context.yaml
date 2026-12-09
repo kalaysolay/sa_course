@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S03",
+  "topic": {
+    "id": "SQL-LIMIT",
+    "slug": "limit",
+    "title": "Ограничение выборки",
+    "order": 9,
+    "course_order": 61,
+    "passport": "course/modules/M07-databases-basic/sections/S03-basic-sql/topics/limit.yaml"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "reviewer": "subject-coverage",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Все 4 LO и mustCover раскрыты. SQL, DEFAULT/NULL, identity, ограничения, INSERT SELECT, RETURNING и отмена транзакции согласованы с проверенными источниками PostgreSQL и учебным стендом. Выдуманных фактов production-проекта нет.",
+  "issues": []
+}

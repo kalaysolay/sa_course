@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "CONTEXT-INTERNAL-COMPLIANCE устранён: обращения сотрудников и внутренние проверки согласованы в тексте, SQL, таблицах, Mermaid, brief и source pack. employee_name и Анна/Борис/Вера/Глеб используются последовательно. Ключи, число строк и семантика JOIN сохранены. Внешнего клиентского/KYC-контекста нет.",
+  "issues": []
+}

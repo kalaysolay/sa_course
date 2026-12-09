@@ -1,0 +1,27 @@
+{
+  "topicId": "SQL-INSERT",
+  "runId": "20261208T201443Z_SQL-INSERT_2f9c09",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "SQL-INSERT-LO1",
+    "SQL-INSERT-LO2",
+    "SQL-INSERT-LO3",
+    "SQL-INSERT-LO4"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

@@ -1,0 +1,143 @@
+{
+  "topicId": "SQL-LIKE",
+  "title": "Практика к уроку 59. LIKE",
+  "dialect": "PostgreSQL; сравнение COLLATE \"C\" как в лекции",
+  "dataset": {
+    "table": "compliance_requests",
+    "description": "Те же учебные обращения Compliance, что в лекции; не каноническая схема проекта. subject — тема, reference_code — служебный код. Порядок строк не проверяется.",
+    "columns": {"request_id":"Идентификатор обращения", "subject":"TEXT; допускается NULL — тема неизвестна", "reference_code":"TEXT — служебный код"},
+    "rows": [
+      {"request_id":101,"subject":"Фрод: подарок","reference_code":"CMP-1"},
+      {"request_id":102,"subject":"Проверка: Фрод","reference_code":"CMP-12"},
+      {"request_id":103,"subject":"Фрод","reference_code":"CMP-"},
+      {"request_id":104,"subject":"фрод: подарок","reference_code":"cmp-1"},
+      {"request_id":105,"subject":"Декларация подарка","reference_code":"CMP_A"},
+      {"request_id":106,"subject":"","reference_code":"CMPXA"},
+      {"request_id":107,"subject":null,"reference_code":"CMP-B"},
+      {"request_id":108,"subject":"Риск 10%","reference_code":"CMP--"},
+      {"request_id":109,"subject":"Проверка Фрода","reference_code":"CMP_12"},
+      {"request_id":110,"subject":"АнтиФрод: тест","reference_code":"CMP-7"}
+    ]
+  },
+  "items": [
+    {
+      "id":"EX-1",
+      "type":"sql_exercise",
+      "learningOutcomes":["LO-1"],
+      "task":"Составьте четыре запроса по subject: тема целиком равна Фрод; начинается с Фрод; заканчивается на Фрод; содержит Фрод в любом месте. Для точного значения выберите понятный оператор. Назовите request_id для каждого запроса и объясните судьбу 102,109,110 в поиске фрагмента.",
+      "checks":[
+        {"name":"Точное значение","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" = 'Фрод';","expectedRequestIds":[103]},
+        {"name":"Начало","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" LIKE 'Фрод%';","expectedRequestIds":[101,103]},
+        {"name":"Конец","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" LIKE '%Фрод';","expectedRequestIds":[102,103]},
+        {"name":"Фрагмент","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" LIKE '%Фрод%';","expectedRequestIds":[101,102,103,109,110]}
+      ],
+      "expectedResult":"Точное значение:103; начало:101,103; конец:102,103; фрагмент:101,102,103,109,110.",
+      "explanation":"Шаблон сопоставляется со всей строкой. Процент разрешает любые символы со своей стороны. Для точного значения яснее =; LIKE без специальных знаков здесь дал бы тот же результат. Поиск фрагмента не распознаёт границы слов: Фрода и АнтиФрод содержат нужные символы.",
+      "acceptanceCriteria":["Даны четыре полных запроса с объявленным сравнением","Названы четыре точных набора id без требования порядка","Объяснено, что LIKE не ищет слово по смыслу","Точное равенство выражено = или обоснован эквивалентный LIKE без шаблонных знаков"]
+    },
+    {
+      "id":"EX-2",
+      "type":"result_prediction",
+      "learningOutcomes":["LO-2"],
+      "task":"Предскажите наборы id для reference_code COLLATE \"C\" LIKE 'CMP-%' и LIKE 'CMP-_'. Разберите 102,103,107,108. Верно ли, что второй фильтр проверяет одну цифру после дефиса?",
+      "checks":[
+        {"name":"Любое продолжение","answerSql":"SELECT request_id FROM compliance_requests WHERE reference_code COLLATE \"C\" LIKE 'CMP-%';","expectedRequestIds":[101,102,103,107,108,110]},
+        {"name":"Один символ","answerSql":"SELECT request_id FROM compliance_requests WHERE reference_code COLLATE \"C\" LIKE 'CMP-_';","expectedRequestIds":[101,107,108,110]}
+      ],
+      "expectedResult":"CMP-%:101,102,103,107,108,110; CMP-_:101,107,108,110. Проверка одной цифры не выполнена.",
+      "explanation":"% допускает ноль символов у103 и два у102; _ требует ровно один. У107 после дефиса B, у108 дефис: оба проходят _. Следовательно, нельзя подтвердить требование о цифре таким фильтром.",
+      "acceptanceCriteria":["Названы два точных набора","Объяснена нулевая длина %","Строки 107 и108 опровергают обещание одной цифры","Не предлагается не изученный синтаксис проверки цифр"]
+    },
+    {
+      "id":"EX-3",
+      "type":"debugging",
+      "learningOutcomes":["LO-2"],
+      "task":"Нужны коды, начинающиеся с буквального CMP_. Автор написал LIKE 'CMP_%'. Назовите ошибочный результат и исправьте фильтр через ESCAPE '!'. Затем найдите темы с буквальным %. Назовите id и расшифруйте все части обоих исправленных шаблонов.",
+      "originalRequestIds":[101,102,103,105,106,107,108,109,110],
+      "checks":[
+        {"name":"Буквальное подчёркивание","answerSql":"SELECT request_id FROM compliance_requests WHERE reference_code COLLATE \"C\" LIKE 'CMP!_%' ESCAPE '!';","expectedRequestIds":[105,109]},
+        {"name":"Буквальный процент","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" LIKE '%!%%' ESCAPE '!';","expectedRequestIds":[108]}
+      ],
+      "expectedResult":"До исправления:101,102,103,105,106,107,108,109,110. После:105,109. Буквальный процент:108.",
+      "explanation":"В ошибочном шаблоне _ допускает любой один символ, включая дефис и X. В CMP!_% часть !_ требует именно подчёркивание, последний % разрешает продолжение. В %!%% крайние % допускают окружение, а !% — буквальный процент.",
+      "acceptanceCriteria":["Указан точный исходный результат","Использованы ESCAPE '!' и нужные шаблоны","105 и109 выбраны,106 исключён","Для процента выбран только108","Различены escape-символ и искомый буквальный знак"]
+    },
+    {
+      "id":"EX-4",
+      "type":"sql_exercise",
+      "learningOutcomes":["LO-3"],
+      "task":"Для кодов требуется cmp- и ровно один любой символ после дефиса, регистр латинских букв несущественен. Сравните запросы с LIKE и ILIKE при COLLATE \"C\" и шаблоне 'cmp-_'. Назовите id. Можно ли обещать такой же синтаксис и результат для любого русского поиска в любой СУБД?",
+      "checks":[
+        {"name":"LIKE","answerSql":"SELECT request_id FROM compliance_requests WHERE reference_code COLLATE \"C\" LIKE 'cmp-_';","expectedRequestIds":[104]},
+        {"name":"ILIKE","answerSql":"SELECT request_id FROM compliance_requests WHERE reference_code COLLATE \"C\" ILIKE 'cmp-_';","expectedRequestIds":[101,104,107,108,110]}
+      ],
+      "expectedResult":"LIKE:104. ILIKE:101,104,107,108,110. Универсальное обещание неверно.",
+      "explanation":"Обычное сравнение примера различает CMP и cmp. ILIKE не учитывает регистр латинских букв, но _ остаётся одним любым символом. Это расширение PostgreSQL; языковое поведение зависит от локали, русский поиск проверяют на рабочей базе.",
+      "acceptanceCriteria":["Даны точные наборы LIKE и ILIKE","Не выбраны102 и103 с неправильной длиной","Объяснено неизменное значение _","Указаны PostgreSQL и зависимость языковых правил"]
+    },
+    {
+      "id":"EX-5",
+      "type":"sql_exercise",
+      "learningOutcomes":["LO-3"],
+      "task":"Найдите известные темы без последовательности Фрод с заглавной Ф. Затем расширьте фильтр: неизвестные темы тоже нужны. Запишите запросы, наборы id и объясните различие пустой строки106, неизвестной темы107 и маленькой ф у104.",
+      "checks":[
+        {"name":"Известные темы без совпадения","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" NOT LIKE '%Фрод%';","expectedRequestIds":[104,105,106,108]},
+        {"name":"Также неизвестные темы","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" NOT LIKE '%Фрод%' OR subject IS NULL;","expectedRequestIds":[104,105,106,107,108]}
+      ],
+      "expectedResult":"NOT LIKE:104,105,106,108. С OR IS NULL:104,105,106,107,108.",
+      "explanation":"104 содержит другой регистр;106 — известный текст без совпадения. Для107 и LIKE, и NOT LIKE дают неизвестно, поэтому WHERE её исключает. IS NULL добавляет107 намеренно; = NULL для этого не подходит.",
+      "acceptanceCriteria":["Верны оба запроса и оба набора","NULL не объявлен пустой строкой","Неизвестное не превращено в true через NOT LIKE","104 объяснён регистром,106 отсутствием символов"]
+    },
+    {
+      "id":"EX-6",
+      "type":"result_prediction",
+      "learningOutcomes":["LO-2","LO-3"],
+      "task":"Предскажите наборы id для subject COLLATE \"C\" LIKE '%' и LIKE '_'. Объясните106 и107. Почему утверждение '%' выбирает вообще все обращения неточно?",
+      "checks":[
+        {"name":"Ноль или больше символов","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" LIKE '%';","expectedRequestIds":[101,102,103,104,105,106,108,109,110]},
+        {"name":"Ровно один символ","answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" LIKE '_';","expectedRequestIds":[]}
+      ],
+      "expectedResult":"%:101,102,103,104,105,106,108,109,110; _:пустой результат.",
+      "explanation":"Пустая тема106 подходит к %, но не к обязательному одному символу _. Среди остальных известных тем нет односимвольной. NULL у107 не соответствует ни одному шаблону с истинным результатом, поэтому универсальное обещание неверно.",
+      "acceptanceCriteria":["Для % исключён только107","Для _ назван пустой результат","Объяснены различия %, _, пустой строки и NULL"]
+    },
+    {
+      "id":"EX-7",
+      "type":"debugging",
+      "learningOutcomes":["LO-1","LO-4"],
+      "task":"Уже согласовано: искать точную последовательность Фрод в любом месте subject с учётом регистра; вхождения внутри слова подходят, NULL исключается. Реализован фильтр LIKE 'Фрод%'. Назовите фактические id, пропущенные подходящие id и исправленный запрос с результатом. Выберите тест, который отличит исправление от старого поведения, и отрицательный тест.",
+      "originalRequestIds":[101,103],
+      "lostRequestIds":[102,109,110],
+      "answerSql":"SELECT request_id FROM compliance_requests WHERE subject COLLATE \"C\" LIKE '%Фрод%';",
+      "expectedRequestIds":[101,102,103,109,110],
+      "expectedResult":"Исходный:101,103; пропущены102,109,110; исправленный:101,102,103,109,110.",
+      "explanation":"Процент до Фрод разрешает начальный текст. Полезный тест102 раньше не проходил, теперь должен пройти. Отрицательный104 проверяет регистр;107 проверяет исключение неизвестного. Один тест101 недостаточен, поскольку его возвращали оба запроса.",
+      "acceptanceCriteria":["Названы исходный, потерянный и правильный наборы","Исправлен именно шаблон, регистр сохранён","Положительный тест отличает старый и новый фильтр","Есть отрицательный тест с объяснением"]
+    },
+    {
+      "id":"EX-8",
+      "type":"project_case",
+      "learningOutcomes":["LO-1","LO-3","LO-4"],
+      "task":"Комплаенс-офицер просит 'все обращения про фрод, неизвестные тоже' и на уточнение отвечает 'ну обычный поиск, вы же понимаете'. Предложите следующее действие с конкретными спорными строками. Затем используйте подтверждённые учебные условия: поиск в subject точной последовательности Фрод с заглавной Ф в любом месте; вхождения внутри слова подходят; неизвестные темы включаются. Напишите проверяемое требование, запрос, точный результат и короткий набор приёмочных примеров. Не создавайте канонический документ проекта.",
+      "answerSql":"SELECT request_id, subject FROM compliance_requests WHERE subject COLLATE \"C\" LIKE '%Фрод%' OR subject IS NULL;",
+      "expectedRequestIds":[101,102,103,107,109,110],
+      "expectedResult":"После подтверждения условий:101,102,103,107,109,110. Решение — учебный кейс внутри Lesson Package.",
+      "explanation":"Нельзя выбирать значение слова про за заказчика. Показать101/102 для места совпадения,104 для регистра,109/110 для вхождений внутри слова,106/107 для пустого и неизвестного. После подтверждения OR IS NULL добавляет107; пустая106 не содержит искомого текста и не неизвестна, поэтому исключается.",
+      "acceptanceCriteria":["Предложено согласовать выбор на конкретных строках и зафиксировать решение","До SQL уточнены поле, место, регистр, буквальный текст или шаблон и политика NULL","Допущения отделены от данных подтверждённых условий","Требование не обещает смысловой поиск или границы слова","SQL содержит LIKE '%Фрод%' и OR subject IS NULL","Точный набор101,102,103,107,109,110;104 и106 исключены","Есть приёмочные примеры с ожидаемым включением и исключением"]
+    }
+  ],
+  "coverage": {
+    "LO-1":["EX-1","EX-7","EX-8"],
+    "LO-2":["EX-2","EX-3","EX-6"],
+    "LO-3":["EX-4","EX-5","EX-6","EX-8"],
+    "LO-4":["EX-7","EX-8"]
+  },
+  "selfCheck": {
+    "itemCount":8,
+    "datasetMatch":"Все10 строк и поля совпадают с финальной лекцией; пустая строка и NULL представлены отдельно.",
+    "sqlScope":"Только SELECT/FROM/WHERE, =, LIKE/NOT LIKE/ILIKE, COLLATE C, ESCAPE, OR, IS NULL — всё объяснено в лекции. CTE/VALUES в контрольном SQL предназначены автору, не студенту.",
+    "observableCriteria":"У каждого задания есть объяснение, ожидаемый набор id и проверяемые критерии; порядок строк не требуется.",
+    "projectCase":"EX-8 включает уклончивый ответ заказчика, способ согласования на примерах и наблюдаемый результат.",
+    "canonicalArtifacts":"Не требуются; только учебные материалы Lesson Package."
+  }
+}

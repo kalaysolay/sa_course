@@ -1,0 +1,85 @@
+{
+  "topicId": "SQL-AGGREGATES",
+  "title": "Практика 64. Агрегатные функции",
+  "dialect": "PostgreSQL",
+  "fixture": {
+    "table": "compliance_checks",
+    "columns": ["check_id", "application_id", "status", "duration_minutes"],
+    "rows": [[101,"A-10","completed",10],[102,"A-10","completed",20],[103,"A-20","running",null],[104,"A-30","completed",0],[105,"A-40","completed",20],[106,"A-50","running",null]],
+    "semantics": "Одна строка — одна учебная проверка. NULL — неизвестная длительность, 0 — известная длительность меньше минуты по учебному правилу. completed — завершена, running — идет. Это не каноническая схема проекта."
+  },
+  "items": [
+    {
+      "id": "A64-01", "type": "short_answer", "learningOutcomes": ["LO1","LO2"],
+      "prompt": "Что вернет SELECT COUNT(*) AS checks_count FROM compliance_checks: сколько строк, какое значение и что обозначает одна строка результата? Меняет ли AS исходную таблицу?",
+      "answer": "Одна строка результата, checks_count=6 — количество проверок в выбранном наборе. AS задает имя столбца результата, исходную таблицу не меняет.",
+      "explanation": "Агрегат сворачивает набор исходных строк в общий итог; строка результата уже не представляет отдельную проверку.",
+      "acceptanceCriteria": ["Указаны одна строка и 6 проверок", "Различены единица исходных данных и итог", "AS объяснен как подпись результата"]
+    },
+    {
+      "id": "A64-02", "type": "sql", "learningOutcomes": ["LO2","LO3"],
+      "prompt": "Одним запросом получите количество проверок, количество известных длительностей и количество различных заявок, представленных в таблице. Объясните, почему значения отличаются.",
+      "answerSql": "SELECT COUNT(*) AS checks_count, COUNT(duration_minutes) AS measured_checks_count, COUNT(DISTINCT application_id) AS applications_count FROM compliance_checks;",
+      "expectedResult": {"checks_count":6,"measured_checks_count":4,"applications_count":5},
+      "explanation": "COUNT(*) учитывает все строки. COUNT(duration_minutes) пропускает два NULL, но учитывает 0. DISTINCT учитывает A-10 один раз. Заявки без проверок эта таблица не показывает.",
+      "acceptanceCriteria": ["Использованы три подходящих варианта COUNT", "Получены 6, 4, 5", "Объяснены NULL, ноль и повтор заявки A-10"]
+    },
+    {
+      "id": "A64-03", "type": "sql", "learningOutcomes": ["LO2","LO3"],
+      "prompt": "Получите сумму, среднее, минимум и максимум известных длительностей по всей таблице. Покажите ручной расчет среднего и единицы результатов.",
+      "answerSql": "SELECT SUM(duration_minutes) AS total_duration_minutes, AVG(duration_minutes) AS average_duration_minutes, MIN(duration_minutes) AS shortest_duration_minutes, MAX(duration_minutes) AS longest_duration_minutes FROM compliance_checks;",
+      "expectedResult": {"total_duration_minutes":50,"average_duration_minutes":12.5,"shortest_duration_minutes":0,"longest_duration_minutes":20},
+      "explanation": "Известны четыре значения 10,20,0,20: сумма 50 минут, среднее 50/4=12.5 минуты на измеренную проверку. NULL не входит в знаменатель; ноль входит.",
+      "acceptanceCriteria": ["Получены 50, 12.5, 0, 20", "Знаменатель среднего равен 4", "Единицы и смысл среднего подписаны"]
+    },
+    {
+      "id": "A64-04", "type": "interpretation", "learningOutcomes": ["LO1","LO3"],
+      "prompt": "Для одного агрегатного запроса с COUNT(*), COUNT(duration_minutes), SUM, AVG, MIN, MAX предскажите две строки итогов: при WHERE status='running' и при WHERE status='failed'. Статус failed означает неудачное завершение, таких строк нет. Чем отличаются состояния данных?",
+      "answerSql": "SELECT COUNT(*) AS checks_count, COUNT(duration_minutes) AS measured_checks_count, SUM(duration_minutes) AS total_duration_minutes, AVG(duration_minutes) AS average_duration_minutes, MIN(duration_minutes) AS shortest_duration_minutes, MAX(duration_minutes) AS longest_duration_minutes FROM compliance_checks WHERE status = 'running';",
+      "expectedResult": {"running":[2,0,null,null,null,null],"failed":[0,0,null,null,null,null],"resultRowsPerQuery":1},
+      "explanation": "В running проверки существуют, но измерений нет; в failed нет самих проверок. COUNT(*) различает эти случаи. SUM пустого набора не становится нулем.",
+      "acceptanceCriteria": ["Для каждого запроса указана одна строка результата", "Все шесть показателей предсказаны верно", "Пояснено различие отсутствующих строк и неизвестных измерений"]
+    },
+    {
+      "id": "A64-05", "type": "sql", "learningOutcomes": ["LO1","LO2","LO4"],
+      "prompt": "Нужны число и суммарная длительность только завершенных проверок. Напишите запрос. Объясните логический порядок WHERE и агрегирования и почему по сравнению со всей таблицей количество изменится, а сумма — нет.",
+      "answerSql": "SELECT COUNT(*) AS completed_checks_count, SUM(duration_minutes) AS total_duration_minutes FROM compliance_checks WHERE status = 'completed';",
+      "expectedResult": {"completed_checks_count":4,"total_duration_minutes":50},
+      "explanation": "WHERE сначала оставляет четыре строки completed. У двух исключенных running длительность NULL, поэтому они и раньше не участвовали в SUM.",
+      "acceptanceCriteria": ["Фильтр status='completed' применен к исходным строкам", "Получены 4 проверки и 50 минут", "Объяснена неизменность суммы"]
+    },
+    {
+      "id": "A64-06", "type": "diagnosis", "learningOutcomes": ["LO3","LO4"],
+      "prompt": "Аналитик добавил WHERE duration_minutes > 0 к расчету AVG, чтобы убрать пустые значения. Что изменится на наших данных? Затем он предлагает WHERE AVG(duration_minutes) > 15 на том же уровне запроса. Почему это некорректно?",
+      "answerSql": "SELECT COUNT(*) AS checks_count, AVG(duration_minutes) AS average_duration_minutes FROM compliance_checks WHERE duration_minutes > 0;",
+      "expectedResult": {"checks_count":3,"average_duration_minutes":16.666666666666668},
+      "explanation": "Фильтр исключит не только NULL, но и известный 0. Получится среднее положительных длительностей: 50/3, примерно 16.67, вместо 50/4=12.5. AVG и без фильтра пропускает NULL. Агрегат текущего уровня нельзя использовать в WHERE: отбор строк предшествует вычислению среднего.",
+      "acceptanceCriteria": ["Названы три значения 10,20,20 и расчет 50/3", "Показано изменение смысла показателя", "Объяснен запрет агрегата текущего уровня в WHERE без введения новых конструкций"]
+    },
+    {
+      "id": "A64-07", "type": "diagnosis", "learningOutcomes": ["LO1","LO2"],
+      "prompt": "Можно ли узнать номер самой долгой проверки запросом SELECT check_id, MAX(duration_minutes) FROM compliance_checks? Объясните поведение PostgreSQL и предложите корректный запрос только для максимального значения. Сколько проверок в fixture имеют этот максимум?",
+      "answerSql": "SELECT MAX(duration_minutes) AS longest_duration_minutes FROM compliance_checks;",
+      "expectedResult": {"longest_duration_minutes":20,"checksWithMaximum":[102,105]},
+      "explanation": "PostgreSQL отклонит смешение обычного check_id с общей агрегацией. MAX возвращает значение, не запись. Максимум 20 встречается у двух проверок, поэтому даже значение не определяет единственный номер. Поиск строк отдельным SQL-приемом здесь не требуется.",
+      "acceptanceCriteria": ["Ошибочный запрос не выдан за работающий", "MAX объяснен как значение, а не строка", "Корректный агрегат возвращает 20, по таблице найдены 102 и 105"]
+    },
+    {
+      "id": "A64-08", "type": "diagnosis", "learningOutcomes": ["LO2","LO3","LO4"],
+      "prompt": "После JOIN с событиями получены пары (101,10,E-1),(101,10,E-2),(102,20,E-3): check_id,duration_minutes,event_id. Найдите COUNT(*), COUNT(DISTINCT check_id), SUM(duration_minutes). Коллега отвечает: запрос выполняется, все верно. Как проверить и объяснить проблему? Почему SUM(DISTINCT duration_minutes) не универсальное исправление?",
+      "answerSql": "SELECT COUNT(*) AS joined_rows_count, COUNT(DISTINCT c.check_id) AS checks_count, SUM(c.duration_minutes) AS total_duration_minutes FROM compliance_checks c JOIN check_events e ON e.check_id = c.check_id;",
+      "expectedResult": {"joined_rows_count":3,"checks_count":2,"total_duration_minutes":40,"correctSumOfTheseTwoChecks":30,"sumDistinctOnAllOriginalChecks":30},
+      "explanation": "Одна строка соединения — пара проверка-событие. Проверка101 повторяется и дает 10 дважды. Показать строки101 до/после JOIN, согласовать единицу учета; если события не нужны для метрики, считать по таблице проверок. SUM(DISTINCT duration_minutes) по исходным данным сожмет две разные проверки по20 в одно значение и даст30 вместо50.",
+      "acceptanceCriteria": ["Получены 3 строки, 2 проверки, сумма40 вместо30", "Предложена конкретная проверка строк до и после JOIN при ответе коллеги без объяснения", "Показан контрпример для SUM(DISTINCT) на исходном fixture"]
+    },
+    {
+      "id": "A64-09", "type": "project_case", "learningOutcomes": ["LO1","LO2","LO3","LO4"],
+      "prompt": "Подготовьте учебную сводку Compliance только по completed: число проверок, число представленных заявок, число известных измерений, сумма, среднее, минимум, максимум длительности. Дайте один запрос, строку ожидаемого результата и понятную подпись. Опишите поведение при отсутствии строк и при неизвестных измерениях, а также две проверки перед передачей отчета.",
+      "answerSql": "SELECT COUNT(*) AS checks_count, COUNT(DISTINCT application_id) AS applications_count, COUNT(duration_minutes) AS measured_checks_count, SUM(duration_minutes) AS total_duration_minutes, AVG(duration_minutes) AS average_duration_minutes, MIN(duration_minutes) AS shortest_duration_minutes, MAX(duration_minutes) AS longest_duration_minutes FROM compliance_checks WHERE status = 'completed';",
+      "expectedResult": {"checks_count":4,"applications_count":3,"measured_checks_count":4,"total_duration_minutes":50,"average_duration_minutes":12.5,"shortest_duration_minutes":0,"longest_duration_minutes":20},
+      "explanation": "Четыре завершенные проверки относятся к трем заявкам; все четыре длительности известны, включая0. Общая длительность50 минут, среднее12.5 минуты на измеренную проверку, диапазон0–20. При пустом входе все COUNT=0, четыре остальные метрики=NULL; при существующих строках с одними неизвестными длительностями COUNT(*)>0, COUNT(duration_minutes)=0 и метрики=NULL. Число заявок при этом определяется фактическими application_id. Суммарная длительность проверок не равна автоматически календарному ожиданию заявки.",
+      "acceptanceCriteria": ["Одна строка итогов и семь верных значений", "WHERE ограничивает выборку completed; ноль сохранен", "Подпись указывает выборку, единицы, знаменатель и отличие проверок от заявок", "Различены пустой вход и отсутствие известных измерений", "Проверены единица учета после JOIN и политика NULL; canonical не меняется"]
+    }
+  ],
+  "coverage": {"LO1":["A64-01","A64-04","A64-05","A64-07","A64-09"],"LO2":["A64-01","A64-02","A64-03","A64-05","A64-07","A64-08","A64-09"],"LO3":["A64-02","A64-03","A64-04","A64-06","A64-08","A64-09"],"LO4":["A64-05","A64-06","A64-08","A64-09"]}
+}

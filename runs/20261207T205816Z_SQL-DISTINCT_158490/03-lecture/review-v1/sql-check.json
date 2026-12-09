@@ -1,0 +1,163 @@
+{
+  "verdict": "APPROVED",
+  "engine": "Node.js node:sqlite, in-memory database",
+  "scope": "Точные результаты 6 SQL-блоков, самопроверка, DISTINCT *, NULL, неизменность 9 исходных строк.",
+  "limitation": "Это проверка результатов на SQLite, не исполнение PostgreSQL. Правила PostgreSQL сверены с официальной документацией; PostgreSQL-ограничение ORDER BY по невыбранному полю в SQLite не тестируется.",
+  "visualModel": "Смысл и числа Mermaid сверены: 9 обращений → 4 подходящих → 4 значения → 3 уникальные страны → KZ,RU,UZ → KZ,RU. Визуальный рендер проверяет оркестратор во вьюере.",
+  "checks": [
+    {
+      "block": 1,
+      "sql": "SELECT country\nFROM compliance_requests\nORDER BY request_id;",
+      "result": [
+        [
+          "KZ"
+        ],
+        [
+          "KZ"
+        ],
+        [
+          "KZ"
+        ],
+        [
+          "RU"
+        ],
+        [
+          "RU"
+        ],
+        [
+          "UZ"
+        ],
+        [
+          "UZ"
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "block": 2,
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests\nORDER BY country ASC NULLS LAST;",
+      "result": [
+        [
+          "KZ"
+        ],
+        [
+          "RU"
+        ],
+        [
+          "UZ"
+        ],
+        [
+          null
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "block": 3,
+      "sql": "SELECT DISTINCT country, status\nFROM compliance_requests\nORDER BY country ASC NULLS LAST, status ASC;",
+      "result": [
+        [
+          "KZ",
+          "CLOSED"
+        ],
+        [
+          "KZ",
+          "OPEN"
+        ],
+        [
+          "RU",
+          "CLOSED"
+        ],
+        [
+          "RU",
+          "OPEN"
+        ],
+        [
+          "UZ",
+          "CLOSED"
+        ],
+        [
+          "UZ",
+          "OPEN"
+        ],
+        [
+          null,
+          "OPEN"
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "block": 4,
+      "sql": "SELECT DISTINCT request_id, country\nFROM compliance_requests\nORDER BY request_id;",
+      "result": [
+        [
+          601,
+          "KZ"
+        ],
+        [
+          602,
+          "KZ"
+        ],
+        [
+          603,
+          "KZ"
+        ],
+        [
+          604,
+          "RU"
+        ],
+        [
+          605,
+          "RU"
+        ],
+        [
+          606,
+          "UZ"
+        ],
+        [
+          607,
+          "UZ"
+        ],
+        [
+          608,
+          null
+        ],
+        [
+          609,
+          null
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "block": 5,
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests\nWHERE country IS NULL;",
+      "result": [
+        [
+          null
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "block": 6,
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests\nWHERE status = 'OPEN'\n  AND country IS NOT NULL\nORDER BY country ASC\nLIMIT 2;",
+      "result": [
+        [
+          "KZ"
+        ],
+        [
+          "RU"
+        ]
+      ],
+      "verdict": "APPROVED"
+    }
+  ]
+}

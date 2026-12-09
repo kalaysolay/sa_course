@@ -1,0 +1,113 @@
+{
+  "topicId": "SQL-INSERT",
+  "title": "Практика 69. INSERT",
+  "setup": "Каждое задание независимо. Для каждого исполняемого сценария — новое соединение с учебной PostgreSQL, только секция Подготовка из assets/insert-lab.sql, включая её COMMIT. Заявок и заданий 0, сотрудники 101 и 102 существуют. Все команды одного сценария выполняются в одном соединении; не выполнять основной сценарий файла до задания. Ошибочные сценарии требуют ROLLBACK после ошибки. Identity не проверяется по заранее угаданному числу.",
+  "items": [
+    {
+      "id": "SQL-INSERT-K1",
+      "type": "knowledge",
+      "learningOutcomes": ["SQL-INSERT-LO1"],
+      "prompt": "Нужно добавить заявку с номером K69-001, контрагентом Каппа, сотрудником 101. В запросе INSERT INTO insert_requests (counterparty, request_code, employee_id) VALUES ('K69-001', 'Каппа', 101) перепутаны два значения. Объясните результат, исправьте запрос и скажите, заменит ли INSERT существующую заявку.",
+      "expectedAnswer": "Значения сопоставляются слева направо: counterparty получит K69-001, request_code — Каппа. Оба текстовые, поэтому типы могут не обнаружить ошибку. Исправление: VALUES ('Каппа', 'K69-001', 101) либо перестановка списка столбцов. INSERT добавляет новую строку, не исправляет существующую.",
+      "explanation": "Явный список столбцов делает соответствие проверяемым; он не исправляет ошибку порядка автоматически.",
+      "acceptanceCriteria": ["Названы оба фактически записываемых значения.", "Исправление сохраняет правильную позицию employee_id.", "Добавление отличено от изменения существующей строки."]
+    },
+    {
+      "id": "SQL-INSERT-K2",
+      "type": "knowledge",
+      "learningOutcomes": ["SQL-INSERT-LO2"],
+      "prompt": "На чистом стенде рассмотрите независимо: status пропущен; status=DEFAULT; status=NULL; comment=NULL; comment=''. Предскажите результат, если остальные обязательные поля корректны, и объясните отличие NULL от значения по умолчанию.",
+      "expectedAnswer": "Пропуск status и DEFAULT дают new. Явный NULL в status вызывает NOT NULL, не заменяется на new. В comment разрешён NULL; пустая строка тоже допустима, но является текстовым значением, а не отсутствием значения.",
+      "explanation": "Default выбирает значение по правилу столбца; NULL задаёт отсутствие значения и затем проверяется ограничениями.",
+      "acceptanceCriteria": ["Правильно предсказаны все пять вариантов.", "Не обещана подстановка default вместо явного NULL.", "Пустая строка отделена от NULL."]
+    },
+    {
+      "id": "SQL-INSERT-K3",
+      "type": "knowledge",
+      "learningOutcomes": ["SQL-INSERT-LO4"],
+      "prompt": "После BEGIN вставили заявку и увидели её id через RETURNING. Затем выполнили ROLLBACK. Осталась ли заявка? Доказывал ли RETURNING фиксацию? Можно ли ожидать, что следующий id совпадёт с отменённым, и брать MAX(id) вместо RETURNING?",
+      "expectedAnswer": "Заявка отменена. RETURNING показал значения вставленной строки внутри открытой транзакции, но не был COMMIT. Следующий id не обязан совпасть, пропуски допустимы. MAX(id) может относиться к чужой вставке; нужный id получают из RETURNING своей команды.",
+      "explanation": "Наблюдение результата команды и фиксация транзакции — разные события.",
+      "acceptanceCriteria": ["Указано отсутствие заявки после ROLLBACK.", "RETURNING не приравнен к COMMIT.", "Нет требования непрерывности id и поиска своего id через MAX."]
+    },
+    {
+      "id": "SQL-INSERT-A4",
+      "type": "application",
+      "learningOutcomes": ["SQL-INSERT-LO1", "SQL-INSERT-LO2", "SQL-INSERT-LO4"],
+      "prompt": "На чистом стенде добавьте заявку EX69-004 сотрудника 102 для контрагента Сигма. Статус пусть выберет база, комментарий отсутствует. Получите id и статус, проверьте строку SELECT и отмените изменения.",
+      "expectedAnswer": "BEGIN; INSERT с явными request_code, employee_id, counterparty и RETURNING request_id, request_code, status, comment; SELECT по request_code; ROLLBACK. До отмены одна строка, status=new, comment=NULL; после отмены 0 заявок.",
+      "explanation": "Пропущены identity и столбцы с подходящим default/допустимым NULL. Проверяется бизнес-номер и фактически возвращённый id.",
+      "acceptanceCriteria": ["Одна правильная строка до отмены, сотрудник 102.", "Возвращены фактический id, new и NULL; id не рассчитан вручную.", "После ROLLBACK заявок 0."],
+      "solutionSql": "BEGIN; INSERT INTO insert_requests (request_code, employee_id, counterparty) VALUES ('EX69-004', 102, 'Сигма') RETURNING request_id, request_code, status, comment; SELECT request_code, employee_id, counterparty, status, comment FROM insert_requests WHERE request_code='EX69-004'; ROLLBACK; SELECT COUNT(*)::int AS after_rollback FROM insert_requests;"
+    },
+    {
+      "id": "SQL-INSERT-A5",
+      "type": "application",
+      "learningOutcomes": ["SQL-INSERT-LO2", "SQL-INSERT-LO4"],
+      "prompt": "Одним INSERT добавьте EX69-005A: сотрудник 101, Тета, начальный статус по умолчанию, без комментария; EX69-005B: сотрудник 102, Йота, in_review, комментарий Передана офицеру. Используйте общий список из пяти столбцов, DEFAULT и NULL, получите результат и отмените изменения.",
+      "expectedAnswer": "Две группы VALUES по пять значений. Первая содержит DEFAULT и NULL, вторая явные in_review и комментарий. RETURNING содержит две строки; проверочный SELECT с ORDER BY request_code показывает ожидаемые значения. ROLLBACK отменяет обе.",
+      "explanation": "Список столбцов общий для всех строк; значения по умолчанию выбираются отдельно для каждой строки.",
+      "acceptanceCriteria": ["Выполнен один INSERT с двумя строками и пятью значениями в каждой.", "A=new/NULL, B=in_review/Передана офицеру.", "После отмены строк 0; порядок RETURNING не используется как гарантия."],
+      "solutionSql": "BEGIN; INSERT INTO insert_requests (request_code, employee_id, counterparty, status, comment) VALUES ('EX69-005A',101,'Тета',DEFAULT,NULL),('EX69-005B',102,'Йота','in_review','Передана офицеру') RETURNING request_code,status,comment; SELECT request_code,status,comment FROM insert_requests ORDER BY request_code; ROLLBACK; SELECT COUNT(*)::int AS after_rollback FROM insert_requests;"
+    },
+    {
+      "id": "SQL-INSERT-A6",
+      "type": "application",
+      "learningOutcomes": ["SQL-INSERT-LO3", "SQL-INSERT-LO4"],
+      "prompt": "На чистом стенде внутри BEGIN создайте исходные заявки EX69-006A (101, Лотос, new), EX69-006B (102, Вектор, new), EX69-006C (101, Фокус, in_review). Для new создайте задания через INSERT SELECT: сначала покажите источник, затем вставьте и проверьте через JOIN. Также предскажите и проверьте вставку с фильтром status='closed'. Завершите ROLLBACK.",
+      "expectedAnswer": "Источник new содержит A и B. INSERT INTO insert_review_tasks (request_id) SELECT request_id FROM insert_requests WHERE status='new' RETURNING ... создаёт 2 задания queued. Все 3 исходные заявки остаются. Источник status=closed пуст, вторая вставка добавляет 0 строк без ошибки. После ROLLBACK заявок и заданий 0.",
+      "explanation": "Результат SELECT задаёт число новых строк; он не перемещает исходные строки. Фильтр с отсутствующим статусом допустим для чтения и возвращает пустой набор.",
+      "acceptanceCriteria": ["Предварительный SELECT показывает именно A и B.", "Созданы 2 задания queued, заявок остаётся 3.", "Пустой источник добавляет 0 строк без ошибки.", "После отмены обе таблицы пусты."],
+      "solutionSql": "BEGIN; INSERT INTO insert_requests (request_code,employee_id,counterparty,status) VALUES ('EX69-006A',101,'Лотос','new'),('EX69-006B',102,'Вектор','new'),('EX69-006C',101,'Фокус','in_review'); SELECT request_id,request_code FROM insert_requests WHERE status='new' ORDER BY request_code; INSERT INTO insert_review_tasks (request_id) SELECT request_id FROM insert_requests WHERE status='new' RETURNING task_id,request_id,task_status; SELECT r.request_code,t.task_status FROM insert_review_tasks t JOIN insert_requests r ON r.request_id=t.request_id ORDER BY r.request_code; INSERT INTO insert_review_tasks (request_id) SELECT request_id FROM insert_requests WHERE status='closed' RETURNING task_id; SELECT COUNT(*)::int AS request_count FROM insert_requests; SELECT COUNT(*)::int AS task_count FROM insert_review_tasks; ROLLBACK; SELECT COUNT(*)::int AS requests_after FROM insert_requests; SELECT COUNT(*)::int AS tasks_after FROM insert_review_tasks;"
+    },
+    {
+      "id": "SQL-INSERT-A7",
+      "type": "application",
+      "learningOutcomes": ["SQL-INSERT-LO4"],
+      "prompt": "Диагностируйте пять независимых отказов: повтор employee_id=101; повтор уже существующего request_code; пропуск counterparty; employee_id=999; status=draft. Для каждого назовите ограничение и проверяемое исправление. Коллега просит просто отключить ограничения: что ответите и какие данные запросите?",
+      "expectedAnswer": "Соответственно PRIMARY KEY, UNIQUE, NOT NULL, FOREIGN KEY, CHECK. Проверяют личность сотрудника, факт предыдущей заявки/правило повтора, обязательное название, существование/правильность сотрудника, словарь статусов. Ограничения не отключают ради прохождения запроса; запрашивают конкретный запрос, значения, точную ошибку, нужный бизнес-результат, сверяют правило и данные.",
+      "explanation": "Ошибка указывает на нарушенное правило. Нужно найти причину в данных или согласовать изменение требования, а не скрыть нарушение.",
+      "acceptanceCriteria": ["Все пять отказов сопоставлены правильным ограничениям.", "Для каждого есть конкретная проверка или исправление данных.", "Предложено рабочее действие в ответ на давление отключить проверку."],
+      "errorCases": [
+        {"name":"primary_key","sql":"INSERT INTO insert_employees (employee_id,full_name) VALUES (101,'Другой сотрудник');","sqlstate":"23505"},
+        {"name":"unique_code","prepareSql":"INSERT INTO insert_requests (request_code,employee_id,counterparty) VALUES ('EX69-007',101,'Омега');","sql":"INSERT INTO insert_requests (request_code,employee_id,counterparty) VALUES ('EX69-007',101,'Омега');","sqlstate":"23505"},
+        {"name":"not_null","sql":"INSERT INTO insert_requests (request_code,employee_id) VALUES ('ERR69-007N',101);","sqlstate":"23502"},
+        {"name":"foreign_key","sql":"INSERT INTO insert_requests (request_code,employee_id,counterparty) VALUES ('ERR69-007F',999,'Омега');","sqlstate":"23503"},
+        {"name":"check","sql":"INSERT INTO insert_requests (request_code,employee_id,counterparty,status) VALUES ('ERR69-007C',101,'Омега','draft');","sqlstate":"23514"}
+      ]
+    },
+    {
+      "id": "SQL-INSERT-A8",
+      "type": "application",
+      "learningOutcomes": ["SQL-INSERT-LO2", "SQL-INSERT-LO4"],
+      "prompt": "На чистом стенде BEGIN; одним INSERT добавляют EX69-008A сотрудника 101 и EX69-008B сотрудника 999, оба с контрагентом Проверка. Предскажите результат, выполните команду и ROLLBACK, затем проверьте число строк. В отдельной чистой транзакции исправьте 999 на 102 и повторите как одну многострочную вставку; проверьте и отмените.",
+      "expectedAnswer": "Первая команда целиком отклонена FOREIGN KEY, частичной строки A нет. После ошибки нужен ROLLBACK перед дальнейшими запросами; SELECT после отмены показывает 0. Исправленная команда создаёт 2 строки, обе new; после её ROLLBACK снова 0.",
+      "explanation": "Атомарность обычного INSERT не позволяет сохранить только правильную часть одной команды. Пустое состояние после ROLLBACK дополняется проверкой атомарности самой команды отдельным исполняемым self-check.",
+      "acceptanceCriteria": ["Не обещано частичное сохранение A.", "Ошибка названа FOREIGN KEY, дальнейшая работа начинается после ROLLBACK.", "Исправленная команда создаёт 2 строки с правильными сотрудниками и отменяется."],
+      "errorCases": [{"name":"multirow_foreign_key","sql":"INSERT INTO insert_requests (request_code,employee_id,counterparty) VALUES ('EX69-008A',101,'Проверка'),('EX69-008B',999,'Проверка');","sqlstate":"23503"}],
+      "solutionSql": "BEGIN; INSERT INTO insert_requests (request_code,employee_id,counterparty) VALUES ('EX69-008A',101,'Проверка'),('EX69-008B',102,'Проверка') RETURNING request_code,employee_id,status; SELECT request_code,employee_id,status FROM insert_requests ORDER BY request_code; ROLLBACK; SELECT COUNT(*)::int AS after_rollback FROM insert_requests;"
+    },
+    {
+      "id": "SQL-INSERT-P9",
+      "type": "project_case",
+      "learningOutcomes": ["SQL-INSERT-LO1", "SQL-INSERT-LO2", "SQL-INSERT-LO3", "SQL-INSERT-LO4"],
+      "prompt": "Compliance готовит учебную загрузку: P69-A (101, Омега, начальный статус, без комментария), P69-B (102, Лямбда, начальный статус, без комментария), P69-C (101, Му, in_review, Передана офицеру). На чистом стенде в одной отменяемой транзакции добавьте заявки, проверьте их, создайте задания только для новых, проверьте бизнес-номера и число записей. Затем отмените всё. Составьте короткий порядок действий на случай потерянного ответа и повторного запуска: что проверять, какие ограничения защищают, почему предварительного SELECT недостаточно?",
+      "expectedAnswer": "До отмены 3 заявки, 2 new; задания queued только для P69-A и P69-B. После ROLLBACK 0/0. Повтор загрузки заявок с теми же кодами нарушит UNIQUE request_code, повтор создания заданий для тех же заявок — UNIQUE request_id. Без подобных ограничений повтор мог бы добавить дубликаты. При потерянном ответе выясняют состояние транзакции и ищут по бизнес-номерам, не отправляют команду вслепую. Предварительный SELECT не гарантирует отсутствие параллельной вставки. Не использовать MAX(id)+1, ON CONFLICT и изменение canonical.",
+      "explanation": "Кейс объединяет корректное добавление, выбор источника, наблюдаемую проверку и осмысленное отношение к повтору. Решение остаётся учебным материалом пакета.",
+      "acceptanceCriteria": ["3 заявки с правильными сотрудниками и статусами, id выдаёт база.", "До INSERT SELECT зафиксированы ожидаемые коды P69-A/P69-B и число 2.", "Через JOIN показаны 2 задания queued; C исключена, исходных заявок 3.", "После ROLLBACK 0 заявок и 0 заданий.", "Порядок повторного запуска учитывает бизнес-ключи, ограничения, состояние транзакции и конкуренцию."],
+      "solutionSql": "BEGIN; INSERT INTO insert_requests (request_code,employee_id,counterparty,status,comment) VALUES ('P69-A',101,'Омега',DEFAULT,NULL),('P69-B',102,'Лямбда',DEFAULT,NULL),('P69-C',101,'Му','in_review','Передана офицеру') RETURNING request_id,request_code,status; SELECT request_code,employee_id,counterparty,status,comment FROM insert_requests ORDER BY request_code; SELECT request_id,request_code FROM insert_requests WHERE status='new' ORDER BY request_code; INSERT INTO insert_review_tasks (request_id) SELECT request_id FROM insert_requests WHERE status='new' RETURNING task_id,request_id,task_status; SELECT r.request_code,t.task_status FROM insert_review_tasks t JOIN insert_requests r ON r.request_id=t.request_id ORDER BY r.request_code; SELECT COUNT(*)::int AS request_count FROM insert_requests; SELECT COUNT(*)::int AS task_count FROM insert_review_tasks; ROLLBACK; SELECT COUNT(*)::int AS requests_after FROM insert_requests; SELECT COUNT(*)::int AS tasks_after FROM insert_review_tasks;"
+    }
+  ],
+  "selfCheck": {
+    "status": "PASS",
+    "itemCount": 9,
+    "types": {"knowledge":3,"application":5,"project_case":1},
+    "coverage": {
+      "SQL-INSERT-LO1":["SQL-INSERT-K1","SQL-INSERT-A4","SQL-INSERT-P9"],
+      "SQL-INSERT-LO2":["SQL-INSERT-K2","SQL-INSERT-A4","SQL-INSERT-A5","SQL-INSERT-A8","SQL-INSERT-P9"],
+      "SQL-INSERT-LO3":["SQL-INSERT-A6","SQL-INSERT-P9"],
+      "SQL-INSERT-LO4":["SQL-INSERT-K3","SQL-INSERT-A4","SQL-INSERT-A5","SQL-INSERT-A6","SQL-INSERT-A7","SQL-INSERT-A8","SQL-INSERT-P9"]
+    },
+    "notes": ["У всех заданий есть ответ, объяснение и наблюдаемые критерии.","Сценарии независимы и используют явную подготовку.","Фиксированный номер identity не требуется.","Канонические документы проекта не меняются."]
+  }
+}

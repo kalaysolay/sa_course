@@ -1,0 +1,22 @@
+{
+  "verdict": "APPROVED",
+  "manifestStatus": "COMPLETED",
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "packageLinks": "APPROVED",
+  "markdownFences": "APPROVED",
+  "writerSqlChecks": 15,
+  "assessmentSqlChecks": 18,
+  "viewer": {
+    "root": "D:\\Projects\\sa_course\\output",
+    "lectureFound": true,
+    "assetHttpStatus": 200,
+    "visualReview": "Lecture, readable Mermaid model, exercises and answers checked in browser"
+  },
+  "canonicalProjectChanges": []
+}

@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "SQL, результаты на учебных данных, границы LIMIT и OFFSET корректны. Порядок при равных датах разобран; источники PostgreSQL подтверждают утверждения. Все LO и границы темы соблюдены.",
+  "issues": []
+}

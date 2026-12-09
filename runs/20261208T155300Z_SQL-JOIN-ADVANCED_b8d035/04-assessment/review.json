@@ -1,0 +1,39 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "A1",
+      "A8"
+    ],
+    "LO2": [
+      "A2",
+      "A3",
+      "A8"
+    ],
+    "LO3": [
+      "A4"
+    ],
+    "LO4": [
+      "A5"
+    ],
+    "LO5": [
+      "A6",
+      "A7",
+      "A8"
+    ]
+  },
+  "verification": {
+    "schema": "APPROVED",
+    "itemCount": 8,
+    "learningOutcomesCovered": 5,
+    "sqlEngine": "SQLite via node:sqlite",
+    "sqlQueriesChecked": 12,
+    "answerSqlMatchesStructuredAssessment": true,
+    "packageLinksChecked": 5,
+    "postgresqlRuntimeTested": false
+  }
+}

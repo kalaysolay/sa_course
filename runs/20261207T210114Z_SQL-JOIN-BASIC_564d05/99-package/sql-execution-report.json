@@ -1,0 +1,395 @@
+{
+  "engine": "node:sqlite; portable SELECT result verification",
+  "dataset": {
+    "requests": [
+      {
+        "request_id": 101,
+        "employee_name": "Анна"
+      },
+      {
+        "request_id": 102,
+        "employee_name": "Борис"
+      },
+      {
+        "request_id": 103,
+        "employee_name": "Вера"
+      },
+      {
+        "request_id": 104,
+        "employee_name": "Глеб"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": 501,
+        "request_id": 101,
+        "result": "passed"
+      },
+      {
+        "check_id": 502,
+        "request_id": 101,
+        "result": "failed"
+      },
+      {
+        "check_id": 503,
+        "request_id": 102,
+        "result": "passed"
+      }
+    ],
+    "constraints": "request_id в requests уникален; check_id уникален и NOT NULL; checks.request_id ссылается на requests.request_id; у заявки допустимо 0..много проверок; passed=пройдена, failed=не пройдена."
+  },
+  "files": [
+    {
+      "file": "03-lecture/final.md",
+      "queries": [
+        {
+          "block": 1,
+          "query": "SELECT r.request_id, r.employee_name, c.check_id, c.result\nFROM requests AS r\nINNER JOIN checks AS c\n    ON r.request_id = c.request_id\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 501,
+              "result": "passed"
+            },
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 502,
+              "result": "failed"
+            },
+            {
+              "request_id": 102,
+              "employee_name": "Борис",
+              "check_id": 503,
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "query": "SELECT r.request_id, r.employee_name, c.check_id, c.result\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 501,
+              "result": "passed"
+            },
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 502,
+              "result": "failed"
+            },
+            {
+              "request_id": 102,
+              "employee_name": "Борис",
+              "check_id": 503,
+              "result": "passed"
+            },
+            {
+              "request_id": 103,
+              "employee_name": "Вера",
+              "check_id": null,
+              "result": null
+            },
+            {
+              "request_id": 104,
+              "employee_name": "Глеб",
+              "check_id": null,
+              "result": null
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "query": "SELECT r.request_id, r.employee_name, c.check_id, c.result\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\n   AND c.result = 'passed'\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 501,
+              "result": "passed"
+            },
+            {
+              "request_id": 102,
+              "employee_name": "Борис",
+              "check_id": 503,
+              "result": "passed"
+            },
+            {
+              "request_id": 103,
+              "employee_name": "Вера",
+              "check_id": null,
+              "result": null
+            },
+            {
+              "request_id": 104,
+              "employee_name": "Глеб",
+              "check_id": null,
+              "result": null
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "query": "SELECT r.request_id, r.employee_name, c.check_id, c.result\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\nWHERE c.result = 'passed'\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 501,
+              "result": "passed"
+            },
+            {
+              "request_id": 102,
+              "employee_name": "Борис",
+              "check_id": 503,
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "block": 5,
+          "query": "SELECT r.request_id, r.employee_name\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\nWHERE c.check_id IS NULL\nORDER BY r.request_id;",
+          "rows": [
+            {
+              "request_id": 103,
+              "employee_name": "Вера"
+            },
+            {
+              "request_id": 104,
+              "employee_name": "Глеб"
+            }
+          ]
+        },
+        {
+          "block": 6,
+          "query": "SELECT r.request_id, c.check_id\nFROM requests AS r\nINNER JOIN checks AS c\n    ON r.request_id = c.check_id\nORDER BY r.request_id, c.check_id;",
+          "rows": []
+        },
+        {
+          "block": 7,
+          "query": "SELECT r.request_id, c.check_id\nFROM requests AS r\nINNER JOIN checks AS c\n    ON TRUE\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "check_id": 501
+            },
+            {
+              "request_id": 101,
+              "check_id": 502
+            },
+            {
+              "request_id": 101,
+              "check_id": 503
+            },
+            {
+              "request_id": 102,
+              "check_id": 501
+            },
+            {
+              "request_id": 102,
+              "check_id": 502
+            },
+            {
+              "request_id": 102,
+              "check_id": 503
+            },
+            {
+              "request_id": 103,
+              "check_id": 501
+            },
+            {
+              "request_id": 103,
+              "check_id": 502
+            },
+            {
+              "request_id": 103,
+              "check_id": 503
+            },
+            {
+              "request_id": 104,
+              "check_id": 501
+            },
+            {
+              "request_id": 104,
+              "check_id": 502
+            },
+            {
+              "request_id": 104,
+              "check_id": 503
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-assessment/exercises.md",
+      "queries": [
+        {
+          "block": 1,
+          "query": "SELECT DISTINCT r.request_id\nFROM requests AS r\nINNER JOIN checks AS c\n    ON r.request_id = c.request_id\nORDER BY r.request_id;",
+          "rows": [
+            {
+              "request_id": 101
+            },
+            {
+              "request_id": 102
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "query": "SELECT r.request_id, c.check_id, c.result\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\n   AND c.result = 'passed'\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "check_id": 501,
+              "result": "passed"
+            },
+            {
+              "request_id": 102,
+              "check_id": 503,
+              "result": "passed"
+            },
+            {
+              "request_id": 103,
+              "check_id": null,
+              "result": null
+            },
+            {
+              "request_id": 104,
+              "check_id": null,
+              "result": null
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "query": "SELECT r.request_id, c.check_id, c.result\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\nWHERE c.result = 'passed'\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "check_id": 501,
+              "result": "passed"
+            },
+            {
+              "request_id": 102,
+              "check_id": 503,
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "query": "SELECT r.request_id, r.employee_name\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\nWHERE c.check_id = NULL\nORDER BY r.request_id;",
+          "rows": []
+        },
+        {
+          "block": 5,
+          "query": "SELECT r.request_id, c.check_id\nFROM requests AS r\nINNER JOIN checks AS c\n    ON r.request_id = c.check_id\nORDER BY r.request_id, c.check_id;",
+          "rows": []
+        }
+      ]
+    },
+    {
+      "file": "04-assessment/answers.md",
+      "queries": [
+        {
+          "block": 1,
+          "query": "SELECT r.request_id, r.employee_name, c.check_id, c.result\nFROM requests AS r\nINNER JOIN checks AS c\n    ON r.request_id = c.request_id\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 501,
+              "result": "passed"
+            },
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 502,
+              "result": "failed"
+            },
+            {
+              "request_id": 102,
+              "employee_name": "Борис",
+              "check_id": 503,
+              "result": "passed"
+            }
+          ]
+        },
+        {
+          "block": 2,
+          "query": "SELECT r.request_id, r.employee_name, c.check_id, c.result\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 501,
+              "result": "passed"
+            },
+            {
+              "request_id": 101,
+              "employee_name": "Анна",
+              "check_id": 502,
+              "result": "failed"
+            },
+            {
+              "request_id": 102,
+              "employee_name": "Борис",
+              "check_id": 503,
+              "result": "passed"
+            },
+            {
+              "request_id": 103,
+              "employee_name": "Вера",
+              "check_id": null,
+              "result": null
+            },
+            {
+              "request_id": 104,
+              "employee_name": "Глеб",
+              "check_id": null,
+              "result": null
+            }
+          ]
+        },
+        {
+          "block": 3,
+          "query": "SELECT r.request_id, r.employee_name\nFROM requests AS r\nLEFT JOIN checks AS c\n    ON r.request_id = c.request_id\nWHERE c.check_id IS NULL\nORDER BY r.request_id;",
+          "rows": [
+            {
+              "request_id": 103,
+              "employee_name": "Вера"
+            },
+            {
+              "request_id": 104,
+              "employee_name": "Глеб"
+            }
+          ]
+        },
+        {
+          "block": 4,
+          "query": "SELECT r.request_id, c.check_id\nFROM requests AS r\nINNER JOIN checks AS c\n    ON r.request_id = c.request_id\nORDER BY r.request_id, c.check_id;",
+          "rows": [
+            {
+              "request_id": 101,
+              "check_id": 501
+            },
+            {
+              "request_id": 101,
+              "check_id": 502
+            },
+            {
+              "request_id": 102,
+              "check_id": 503
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

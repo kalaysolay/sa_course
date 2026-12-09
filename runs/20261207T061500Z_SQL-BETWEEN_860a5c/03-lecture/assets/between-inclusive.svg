@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="270" viewBox="0 0 960 270" role="img" aria-labelledby="title desc">
+  <title id="title">BETWEEN 40 AND 70: обе границы включены</title>
+  <desc id="desc">Схема диапазона, не в масштабе. Значения 40, 55 и 70 показаны закрашенными точками внутри синего отрезка. Значения 39 и 71 показаны пустыми точками снаружи. Нижняя граница 40 и верхняя 70 включены.</desc>
+  <rect width="960" height="270" rx="16" fill="#f6f8fc"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#172b4d">
+    <text x="480" y="34" font-size="23" font-weight="700">BETWEEN 40 AND 70: обе границы включены</text>
+    <text x="280" y="78" font-size="16">нижняя граница</text>
+    <text x="680" y="78" font-size="16">верхняя граница</text>
+    <rect x="280" y="94" width="400" height="52" rx="8" fill="#dceafa"/>
+    <line x1="80" y1="120" x2="880" y2="120" stroke="#7b879b" stroke-width="3"/>
+    <line x1="280" y1="120" x2="680" y2="120" stroke="#1b5fad" stroke-width="9"/>
+    <g stroke="#64748b" stroke-width="3" fill="#f6f8fc">
+      <circle cx="100" cy="120" r="10"/>
+      <circle cx="860" cy="120" r="10"/>
+    </g>
+    <g fill="#1b5fad" stroke="#ffffff" stroke-width="2">
+      <circle cx="280" cy="120" r="12"/>
+      <circle cx="480" cy="120" r="10"/>
+      <circle cx="680" cy="120" r="12"/>
+    </g>
+    <g font-size="23" font-weight="700">
+      <text x="100" y="177">39</text>
+      <text x="280" y="177">40</text>
+      <text x="480" y="177">55</text>
+      <text x="680" y="177">70</text>
+      <text x="860" y="177">71</text>
+    </g>
+    <g font-size="16">
+      <text x="100" y="203">исключено</text>
+      <text x="280" y="203">включено</text>
+      <text x="480" y="203">включено</text>
+      <text x="680" y="203">включено</text>
+      <text x="860" y="203">исключено</text>
+    </g>
+    <text x="480" y="246" font-size="16" fill="#475569">Входит весь диапазон от 40 до 70. Расстояния показаны условно.</text>
+  </g>
+</svg>

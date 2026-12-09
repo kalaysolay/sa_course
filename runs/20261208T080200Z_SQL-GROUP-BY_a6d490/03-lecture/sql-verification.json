@@ -1,0 +1,57 @@
+{
+  "engine": "PostgreSQL 16.15",
+  "sourceDocumentation": "PostgreSQL 18; проверена используемая базовая семантика",
+  "isolation": "В каждой сессии BEGIN, только TEMP TABLE checks, ROLLBACK. При ожидаемой ошибке соединение закрывается с откатом.",
+  "results": [
+    {
+      "check": "lecture-block-1",
+      "result": "PASS",
+      "output": "closed|3|150\nin_review|3|50\nnew|2|0"
+    },
+    {
+      "check": "lecture-block-2",
+      "result": "PASS",
+      "output": "closed|declaration|2|110\nclosed|gift|1|40\nin_review|declaration|1|NULL\nin_review|gift|2|50\nnew|declaration|1|NULL\nnew|gift|1|0"
+    },
+    {
+      "check": "lecture-block-3",
+      "result": "PASS",
+      "expectedError": true
+    },
+    {
+      "check": "lecture-block-4",
+      "result": "PASS",
+      "output": "closed|1|40\nin_review|2|50\nnew|1|0"
+    },
+    {
+      "check": "lecture-block-5",
+      "result": "PASS",
+      "output": "closed|3|3|50\nin_review|3|2|25\nnew|2|1|0"
+    },
+    {
+      "check": "lecture-block-6",
+      "result": "PASS",
+      "output": "closed\nin_review\nnew"
+    },
+    {
+      "check": "empty-grouped",
+      "result": "PASS",
+      "output": ""
+    },
+    {
+      "check": "empty-total",
+      "result": "PASS",
+      "output": "0"
+    },
+    {
+      "check": "whole-total",
+      "result": "PASS",
+      "output": "8|200"
+    },
+    {
+      "check": "id-fragments-groups",
+      "result": "PASS",
+      "output": "1\n1\n1\n1\n1\n1\n1\n1"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S02",
+  "topic": {
+    "id": "SQL-UPDATE",
+    "slug": "update",
+    "title": "UPDATE",
+    "order": 2,
+    "course_order": 70,
+    "passport": "course/modules/M08-databases-advanced/sections/S02-data-change/topics/update.yaml"
+  }
+}

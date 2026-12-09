@@ -1,0 +1,65 @@
+{
+  "status": "PASSED",
+  "packageCopies": [
+    {
+      "file": "lecture.md",
+      "identical": true
+    },
+    {
+      "file": "exercises.md",
+      "identical": true
+    },
+    {
+      "file": "answers.md",
+      "identical": true
+    },
+    {
+      "file": "sources.md",
+      "identical": true
+    },
+    {
+      "file": "project/task.md",
+      "identical": true
+    }
+  ],
+  "sqlBlocks": 16,
+  "sqlErrors": 0,
+  "lectureCounts": [
+    3,
+    5,
+    4,
+    2,
+    2,
+    0,
+    12
+  ],
+  "assessmentItems": 8,
+  "learningOutcomes": 5,
+  "contextFinding": "CONTEXT-INTERNAL-COMPLIANCE resolved; content review-v2 APPROVED; learning review-v1 remains APPROVED",
+  "viewer": {
+    "url": "http://127.0.0.1:5177",
+    "root": "D:/Projects/sa_course/output",
+    "lecture": "Лекция 63. Базовые JOIN",
+    "diagram": "Mermaid SVG rendered: 4 requests, 3 checks, 3 valid edges; all labels present",
+    "materials": [
+      "exercises.md opened: 8 tasks",
+      "answers.md opened: 8 answers and coverage map"
+    ],
+    "note": "В узкой панели in-app браузера схема масштабируется; метки проверены также по SVG/AX."
+  },
+  "tracker": {
+    "sheet": "План лекций",
+    "row": 67,
+    "status": "Готово",
+    "nativeValuesAndValidation": "verified",
+    "googleRenderedPreview": "requires browser sign-in; API verification used"
+  },
+  "lesson62": {
+    "status": "completed",
+    "runId": "20261207T205816Z_SQL-DISTINCT_158490"
+  },
+  "lesson63": {
+    "status": "completed",
+    "runId": "20261207T210114Z_SQL-JOIN-BASIC_564d05"
+  }
+}

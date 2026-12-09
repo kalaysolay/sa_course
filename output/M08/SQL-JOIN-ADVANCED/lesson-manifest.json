@@ -1,0 +1,28 @@
+{
+  "topicId": "SQL-JOIN-ADVANCED",
+  "runId": "20261208T155300Z_SQL-JOIN-ADVANCED_b8d035",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "LO1",
+    "LO2",
+    "LO3",
+    "LO4",
+    "LO5"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

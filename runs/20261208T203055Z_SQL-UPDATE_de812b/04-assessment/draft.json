@@ -1,0 +1,271 @@
+{
+  "topicId": "SQL-UPDATE",
+  "title": "Практика 70. UPDATE",
+  "setup": {
+    "dialect": "PostgreSQL",
+    "asset": "assets/update-lab.sql",
+    "instructions": "Все задания относятся к проверкам деклараций сотрудников во внутренней системе Compliance. Выполните весь SQL-стенд в отдельном учебном подключении. Перед каждым заданием снова выполните файл, чтобы получить пять исходных строк. Если открыт предыдущий учебный блок, сначала завершите его командой ROLLBACK. Внутри задания команды идут последовательно без сброса. Все SQL-примеры выполняются в том же подключении, поскольку таблица временная. Порядок строк RETURNING не проверяется: сопоставляйте строки по check_id.",
+    "initialState": [
+      {
+        "check_id": 101,
+        "employee_name": "Нурлан Садыков",
+        "status": "new",
+        "assigned_to": null,
+        "attempts": 0,
+        "review_note": null
+      },
+      {
+        "check_id": 102,
+        "employee_name": "Мария Ким",
+        "status": "new",
+        "assigned_to": null,
+        "attempts": 1,
+        "review_note": "Не хватает документа"
+      },
+      {
+        "check_id": 103,
+        "employee_name": "Илья Орлов",
+        "status": "in_review",
+        "assigned_to": "Алия",
+        "attempts": 2,
+        "review_note": null
+      },
+      {
+        "check_id": 104,
+        "employee_name": "Нурлан Садыков",
+        "status": "closed",
+        "assigned_to": "Дана",
+        "attempts": 1,
+        "review_note": "Проверка завершена"
+      },
+      {
+        "check_id": 105,
+        "employee_name": "Елена Волкова",
+        "status": "new",
+        "assigned_to": "Дана",
+        "attempts": 0,
+        "review_note": null
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "Q1",
+      "type": "short_answer",
+      "title": "Изменить или добавить",
+      "learningOutcomes": [
+        "LO1"
+      ],
+      "prompt": "Проверка №101 уже существует. Согласовано назначить её Алие, не создавая новую проверку. Какую команду выбираете — INSERT или UPDATE — и почему? Назовите отдельно таблицу, изменяемое поле с новым значением и условие выбора строки. Объясните разницу знака = в SET и WHERE.",
+      "answer": {
+        "explanation": "Нужен UPDATE: существующая проверка сохраняет номер, меняется её ответственный. INSERT предназначен для добавления строки и не выражает эту задачу.",
+        "sql": null,
+        "expectedResult": "Таблица compliance_checks; поле assigned_to получает текст 'Алия'; выбор по check_id = 101. В SET знак = задаёт новое значение, в WHERE сравнивает прежние данные с условием.",
+        "criteria": [
+          "Выбран UPDATE с объяснением, что строка уже существует.",
+          "Разделены имя таблицы, присваивание assigned_to = 'Алия' и отбор check_id = 101.",
+          "Названы разные роли знака =: присваивание и сравнение."
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "type": "sql_write",
+      "title": "Исправить заметку одной проверки",
+      "learningOutcomes": [
+        "LO2"
+      ],
+      "prompt": "Для новой проверки №102 согласовано заменить review_note на текст «Документ получен». Напишите UPDATE с проверкой прежнего статуса new и RETURNING для номера, заметки, статуса и attempts. Укажите ожидаемые значения и какие остальные строки должны сохраниться.",
+      "answer": {
+        "explanation": "Номер выбирает одну проверку, а условие status = 'new' фиксирует ожидаемое прежнее состояние. Меняется только заметка, потому что другие поля не перечислены в SET.",
+        "sql": "UPDATE compliance_checks\nSET review_note = 'Документ получен'\nWHERE check_id = 102 AND status = 'new'\nRETURNING check_id, review_note, status, attempts;",
+        "expectedResult": "Одна строка: check_id=102, review_note=Документ получен, status=new, attempts=1. assigned_to остаётся NULL; employee_name остаётся Мария Ким. №101, 103, 104, 105 полностью сохраняются.",
+        "criteria": [
+          "Обновляется review_note только у №102 при прежнем status=new.",
+          "Текст взят в одинарные кавычки; возвращаются четыре требуемые колонки.",
+          "Указаны одна строка, новый текст, прежние status=new и attempts=1; остальные записи не изменяются."
+        ]
+      }
+    },
+    {
+      "id": "Q3",
+      "type": "predict_result",
+      "title": "Два поля и повторный запуск",
+      "learningOutcomes": [
+        "LO1",
+        "LO2",
+        "LO4"
+      ],
+      "prompt": "После сброса выполнен запрос:\n\n```sql\nUPDATE compliance_checks\nSET assigned_to = 'Алия', status = 'in_review'\nWHERE check_id = 101 AND status = 'new'\nRETURNING check_id, status, assigned_to, attempts, review_note;\n```\n\nПредскажите строку результата. Затем без сброса тот же запрос запустили ещё раз: сколько строк он обновит и почему? Объясните роль запятой между присваиваниями.",
+      "answer": {
+        "explanation": "Первый запрос выбирает №101 по прежнему status=new и меняет два поля. Второй раз номер существует, но прежний статус уже in_review, поэтому условие целиком не выполняется. Запятая разделяет два присваивания в SET.",
+        "sql": "UPDATE compliance_checks\nSET assigned_to = 'Алия', status = 'in_review'\nWHERE check_id = 101 AND status = 'new'\nRETURNING check_id, status, assigned_to, attempts, review_note;\n\nUPDATE compliance_checks\nSET assigned_to = 'Алия', status = 'in_review'\nWHERE check_id = 101 AND status = 'new'\nRETURNING check_id, status, assigned_to, attempts, review_note;",
+        "expectedResult": "Первый запуск: №101, status=in_review, assigned_to=Алия, attempts=0, review_note=NULL; UPDATE 1. Второй запуск: пустой RETURNING, UPDATE 0. Остальные четыре проверки не меняются.",
+        "criteria": [
+          "Правильно названы оба новых значения и сохранённые attempts=0, review_note=NULL.",
+          "Для повторного запуска указаны ноль строк и несовпадение прежнего статуса.",
+          "Запятая объяснена как разделитель присваиваний, а AND — как соединение условий."
+        ]
+      }
+    },
+    {
+      "id": "Q4",
+      "type": "sql_write",
+      "title": "Выбранная группа",
+      "learningOutcomes": [
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "Нужно передать Алие новые проверки, у которых ответственный отсутствует или указан как Дана, и прибавить им по одной попытке обработки. Сначала напишите SELECT выбранных номеров, ответственных и attempts. Затем UPDATE с тем же условием и RETURNING этих колонок. Назовите ожидаемые номера и новые счётчики; статус менять не нужно.",
+      "answer": {
+        "explanation": "Скобки объединяют альтернативы ответственного, а status=new ограничивает обе альтернативы. IS NULL выбирает отсутствие значения. Прибавление использует прежний счётчик каждой выбранной строки.",
+        "sql": "SELECT check_id, assigned_to, attempts\nFROM compliance_checks\nWHERE status = 'new'\n  AND (assigned_to IS NULL OR assigned_to = 'Дана')\nORDER BY check_id;\n\nUPDATE compliance_checks\nSET assigned_to = 'Алия', attempts = attempts + 1\nWHERE status = 'new'\n  AND (assigned_to IS NULL OR assigned_to = 'Дана')\nRETURNING check_id, assigned_to, attempts;",
+        "expectedResult": "До: №101 NULL/0; №102 NULL/1; №105 Дана/0. После: №101 Алия/1; №102 Алия/2; №105 Алия/1. Три обновлённые строки, у всех status=new. №103 и №104 не меняются.",
+        "criteria": [
+          "В SELECT и UPDATE одинаковое условие с IS NULL и скобками вокруг OR.",
+          "Выбраны ровно №101,102,105, без закрытой №104.",
+          "Счётчики равны 1,2,1 соответственно; статусы сохранены."
+        ]
+      }
+    },
+    {
+      "id": "Q5",
+      "type": "predict_result",
+      "title": "Счётчик и постоянное значение",
+      "learningOutcomes": [
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "После сброса команду `UPDATE compliance_checks SET attempts = attempts + 1 WHERE check_id = 103 RETURNING check_id, attempts;` выполнили дважды подряд. Каким будет результат каждого запуска? В этом же наборе дважды назначили Дану проверке №105 командой `UPDATE compliance_checks SET assigned_to = 'Дана' WHERE check_id = 105;`. Изменится ли имя и каким будет число обновлённых строк? Объясните, почему повторное выполнение не подходит для проверки того, сработал ли первый запуск.",
+      "answer": {
+        "explanation": "У №103 прибавление каждый раз использует текущее значение: две попытки превращаются в три, затем в четыре. У №105 значение Дана уже было и остаётся прежним, но строка подходит под WHERE и учитывается как обновлённая.",
+        "sql": "UPDATE compliance_checks SET attempts = attempts + 1 WHERE check_id = 103 RETURNING check_id, attempts;\nUPDATE compliance_checks SET attempts = attempts + 1 WHERE check_id = 103 RETURNING check_id, attempts;\nUPDATE compliance_checks SET assigned_to = 'Дана' WHERE check_id = 105;\nUPDATE compliance_checks SET assigned_to = 'Дана' WHERE check_id = 105;",
+        "expectedResult": "Первый результат счётчика: №103/3; второй: №103/4. Оба обновления №105 дают UPDATE 1, хотя assigned_to остаётся Дана. У №105 attempts остаётся 0. Для проверки нужен RETURNING или SELECT, а не повтор изменения.",
+        "criteria": [
+          "Предсказаны последовательные значения 3 и 4.",
+          "Имя Дана остаётся прежним; каждый запуск для №105 считает одну обновлённую строку.",
+          "Объяснён риск повторной регистрации действия и предложен SELECT или RETURNING для проверки."
+        ]
+      }
+    },
+    {
+      "id": "Q6",
+      "type": "debug_sql",
+      "title": "Пропущенное условие",
+      "learningOutcomes": [
+        "LO2",
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "В учебном сценарии согласовано закрыть только проверку №101 из состояния new. Вместо адресного изменения подготовили следующий опыт с откатом:\n\n```sql\nBEGIN;\nUPDATE compliance_checks\nSET status = 'closed'\nRETURNING check_id, status;\nROLLBACK;\n```\n\nНе исполняя запрос, назовите результат RETURNING и количество обновлённых строк до отката. Что будет после ROLLBACK? Напишите исправленный адресный UPDATE с RETURNING. Почему выбор только по employee_name = 'Нурлан Садыков' не заменяет выбор №101?",
+      "answer": {
+        "explanation": "Без WHERE выбираются все пять строк, включая №104, у которой closed уже было. Откат открытого блока отменяет изменения. Имя сотрудника повторяется у №101 и №104, поэтому для одной проверки нужен уникальный номер.",
+        "sql": "UPDATE compliance_checks\nSET status = 'closed'\nWHERE check_id = 101 AND status = 'new'\nRETURNING check_id, status;",
+        "expectedResult": "Ошибочный опыт до отката: №101–105 со status=closed, UPDATE 5. После отката статусы по №101–105 снова new,new,in_review,closed,new. Исправление возвращает только №101/closed, UPDATE 1; прочие проверки сохраняются. Условие по employee_name без номера выбрало бы №101 и №104.",
+        "criteria": [
+          "Для отсутствующего WHERE указаны пять номеров и UPDATE 5, включая прежний closed.",
+          "После отката правильно восстановлены исходные статусы.",
+          "Исправление ограничено check_id=101 и прежним status=new; объяснена неоднозначность имени сотрудника."
+        ]
+      }
+    },
+    {
+      "id": "Q7",
+      "type": "debug_sql",
+      "title": "Отсутствующий ответственный и скобки",
+      "learningOutcomes": [
+        "LO3"
+      ],
+      "prompt": "Нужно выбрать новые проверки без ответственного или назначенные Дане. Коллега предлагает условие `status = 'new' AND assigned_to = NULL OR assigned_to = 'Дана'`. Исправьте две ошибки в условии и запишите SELECT номеров. Затем используйте исправленное условие в UPDATE, который меняет только assigned_to на Алию и возвращает номер, статус и ответственного. Какие проверки должны попасть в результат?",
+      "answer": {
+        "explanation": "Для отсутствующего значения требуется IS NULL. Скобки нужны, чтобы требование new относилось и к отсутствующему ответственному, и к Дане. Без такой группировки закрытая №104 могла бы попасть через альтернативу с Даной.",
+        "sql": "SELECT check_id\nFROM compliance_checks\nWHERE status = 'new'\n  AND (assigned_to IS NULL OR assigned_to = 'Дана')\nORDER BY check_id;\n\nUPDATE compliance_checks\nSET assigned_to = 'Алия'\nWHERE status = 'new'\n  AND (assigned_to IS NULL OR assigned_to = 'Дана')\nRETURNING check_id, status, assigned_to;",
+        "expectedResult": "SELECT выбирает №101,102,105. UPDATE возвращает эти же три номера, у каждого status=new и assigned_to=Алия. attempts остаются 0,1,0 соответственно; №103 и №104 сохраняются.",
+        "criteria": [
+          "Использовано IS NULL вместо = NULL.",
+          "Обе альтернативы ответственного заключены в скобки после AND.",
+          "Выбраны ровно №101,102,105 и сохранены статусы со счётчиками."
+        ]
+      }
+    },
+    {
+      "id": "Q8",
+      "type": "interpret_result",
+      "title": "Ноль строк без ошибки",
+      "learningOutcomes": [
+        "LO1",
+        "LO4"
+      ],
+      "prompt": "После сброса выполнено:\n\n```sql\nUPDATE compliance_checks\nSET assigned_to = 'Алия'\nWHERE check_id = 999\nRETURNING check_id, assigned_to;\n```\n\nРезультат пуст, сообщение — UPDATE 0. Это ошибка SQL? Возникла ли новая проверка? Доказывает ли сообщение, что рабочая задача выполнена? Напишите SELECT для проверки существования номера и укажите следующий шаг аналитика.",
+      "answer": {
+        "explanation": "Условию не соответствует ни одна строка: №999 в исходном наборе отсутствует. UPDATE не добавляет строку. Нужно сопоставить ожидаемый номер с задачей и данными, а не считать отсутствие ошибки подтверждением результата.",
+        "sql": "UPDATE compliance_checks\nSET assigned_to = 'Алия'\nWHERE check_id = 999\nRETURNING check_id, assigned_to;\n\nSELECT check_id, status, assigned_to\nFROM compliance_checks\nWHERE check_id = 999;",
+        "expectedResult": "Оба результата пустые; UPDATE 0 не является ошибкой SQL. В таблице остаётся пять исходных строк. Далее уточняем номер и ожидание существующей проверки; не добавляем дубликат автоматически.",
+        "criteria": [
+          "Правильно объяснены ноль совпадений, отсутствие SQL-ошибки и отсутствие новой строки.",
+          "SELECT проверяет именно check_id=999.",
+          "Предложено уточнить данные задачи и номер, а не автоматически повторять UPDATE или добавлять запись."
+        ]
+      }
+    },
+    {
+      "id": "Q9",
+      "type": "project_case",
+      "title": "Уточнить задачу и проверить с откатом",
+      "learningOutcomes": [
+        "LO1",
+        "LO2",
+        "LO4"
+      ],
+      "prompt": "Коллега просит: «Закрой старые проверки деклараций, там всё понятно», а на просьбу дать номера отвечает: «Посмотри сам». Как действовать до получения критерия? Назовите хотя бы два уточнения и объясните, почему нельзя просто составить массовый UPDATE. Затем для учебного опыта получено отдельное точное решение: передать только новую проверку №102 Дане и перевести её в in_review. Закрывать другие проверки не требуется. Напишите полный цикл BEGIN → предварительный SELECT с тем же условием → UPDATE RETURNING → SELECT результата → ROLLBACK → SELECT после отката. Назовите ожидаемые значения до, внутри блока и после него. Объясните, отменил бы обычный ROLLBACK изменения после COMMIT и защищает ли предварительный SELECT от параллельных правок.",
+      "answer": {
+        "explanation": "Неопределённое слово «старые» не даёт воспроизводимого отбора, а техническая возможность обновления не подтверждает допустимость закрытия. Нужно получить согласованные номера или точный критерий отбора и правило перехода статуса. До этого изменение не запускают; при отсутствии ответа фиксируют открытый вопрос и передают его ответственному за решение. После уточнения учебный блок проверяет одну строку и завершается откатом без сохранения.",
+        "sql": "BEGIN;\n\nSELECT check_id, status, assigned_to, attempts, review_note\nFROM compliance_checks\nWHERE check_id = 102 AND status = 'new';\n\nUPDATE compliance_checks\nSET assigned_to = 'Дана', status = 'in_review'\nWHERE check_id = 102 AND status = 'new'\nRETURNING check_id, status, assigned_to, attempts, review_note;\n\nSELECT check_id, status, assigned_to, attempts, review_note\nFROM compliance_checks\nWHERE check_id = 102;\n\nROLLBACK;\n\nSELECT check_id, status, assigned_to, attempts, review_note\nFROM compliance_checks\nWHERE check_id = 102;",
+        "expectedResult": "До: №102/new/NULL/1/Не хватает документа. UPDATE и SELECT внутри блока: №102/in_review/Дана/1/Не хватает документа, одна обновлённая строка. После ROLLBACK: №102/new/NULL/1/Не хватает документа. Все пять строк совпадают с исходным набором. После COMMIT обычный ROLLBACK прежнее состояние не вернул бы. Предварительный SELECT не резервирует строки и не защищает от параллельных изменений.",
+        "criteria": [
+          "До изменения запрошены точный отбор и допустимый переход статуса; при уклончивом ответе вопрос зафиксирован и адресован ответственному.",
+          "BEGIN стоит до изменения, SELECT и UPDATE имеют одинаковые условия по №102 и new.",
+          "SET содержит два присваивания через запятую; показаны RETURNING и проверка результата по номеру без прежнего статуса.",
+          "ROLLBACK выполнен до фиксации; после него восстановлены исходные значения №102 и сохранены остальные строки.",
+          "Правильно названы ограничения отката после COMMIT и предварительного SELECT при параллельной работе."
+        ]
+      }
+    }
+  ],
+  "coverage": {
+    "LO1": [
+      "Q1",
+      "Q3",
+      "Q8",
+      "Q9"
+    ],
+    "LO2": [
+      "Q2",
+      "Q3",
+      "Q6",
+      "Q9"
+    ],
+    "LO3": [
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7"
+    ],
+    "LO4": [
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q8",
+      "Q9"
+    ]
+  },
+  "selfCheck": {
+    "itemCount": 9,
+    "allLearningOutcomesCovered": true,
+    "projectCaseIncluded": true,
+    "eachItemHasAnswerExplanationAndCriteria": true,
+    "independentResetPerItem": true,
+    "scope": "Только базовый UPDATE, проверка результата и минимальный учебный откат. Канонический проект не меняется."
+  }
+}

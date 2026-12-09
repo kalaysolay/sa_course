@@ -1,0 +1,103 @@
+{
+  "topicId": "SQL-LIMIT",
+  "dataset": {
+    "table": "compliance_requests",
+    "kind": "Учебный фиксированный набор лекции; канонические документы проекта не изменяются",
+    "columns": ["request_id", "status", "created_at"],
+    "rows": [
+      [501,"OPEN","2026-12-06 16:40:00"],
+      [502,"OPEN","2026-12-07 09:00:00"],
+      [503,"CLOSED","2026-12-07 09:15:00"],
+      [504,"OPEN","2026-12-07 09:30:00"],
+      [505,"OPEN","2026-12-07 09:30:00"],
+      [506,"CLOSED","2026-12-07 09:45:00"],
+      [507,"OPEN","2026-12-07 10:00:00"],
+      [508,"OPEN","2026-12-07 10:00:00"]
+    ],
+    "assumptions": ["request_id уникален", "Все значения заполнены", "Набор неизменен, кроме явно заданной ситуации Q08", "SQL-диалект PostgreSQL"]
+  },
+  "items": [
+    {
+      "id":"SQL-LIMIT-Q01","type":"single_choice","difficulty":"basic","learningOutcomes":["SQL-LIMIT-LO1"],
+      "question":"Основной запрос оставляет OPEN и сортирует created_at DESC, request_id DESC. Сколько строк получится с LIMIT 20, с LIMIT 0 и при WHERE status = 'WAITING' LIMIT 3 соответственно?",
+      "options":[{"id":"A","text":"20, 0, 3"},{"id":"B","text":"6, 0, 0"},{"id":"C","text":"8, 0, 0"},{"id":"D","text":"6, 6, 3"}],
+      "correct":["B"],"explanation":"Открытых обращений шесть. LIMIT задаёт максимум, не добавляет недостающие строки. Нулевой лимит ничего не возвращает; WAITING не проходит ни одна строка.",
+      "acceptanceCriteria":["Выбран B", "Различены пустой результат из-за LIMIT 0 и пустой результат из-за фильтра"]
+    },
+    {
+      "id":"SQL-LIMIT-Q02","type":"single_choice","difficulty":"basic","learningOutcomes":["SQL-LIMIT-LO3"],
+      "question":"Запрос SELECT request_id FROM compliance_requests WHERE status = 'OPEN' LIMIT 3 несколько раз вернул одинаковые ID. Что можно гарантировать этим запросом?",
+      "options":[{"id":"A","text":"Он всегда возвращает три самых новых обращения"},{"id":"B","text":"Вернёт не более трёх OPEN; конкретный состав без ORDER BY не гарантирован"},{"id":"C","text":"Он выбирает случайные строки с одинаковой вероятностью"},{"id":"D","text":"Он всегда возвращает строки в порядке добавления"}],
+      "correct":["B"],"explanation":"Лимит ограничивает размер, но не задаёт порядок. Несколько совпавших результатов наблюдения не становятся гарантией, а отсутствие сортировки не делает выбор случайным.",
+      "acceptanceCriteria":["Выбран B", "Повторяемость наблюдения не названа гарантией"]
+    },
+    {
+      "id":"SQL-LIMIT-Q03","type":"single_choice","difficulty":"basic","learningOutcomes":["SQL-LIMIT-LO5"],
+      "question":"Разработчик говорит: «LIMIT 3 означает, что база прочитает ровно три строки, а файл будет полным отчётом всех OPEN». Какая оценка верна?",
+      "options":[{"id":"A","text":"Оба утверждения верны"},{"id":"B","text":"Ограничен размер выдачи; объём обработки и полнота всех OPEN этим не гарантированы"},{"id":"C","text":"Полнота гарантирована, скорость — нет"},{"id":"D","text":"Скорость гарантирована, полнота — нет"}],
+      "correct":["B"],"explanation":"Для поиска и сортировки может обрабатываться больше строк. В наборе шесть OPEN, поэтому выдача трёх пропускает ещё три и не выполняет требование полного отчёта.",
+      "acceptanceCriteria":["Выбран B", "Различены размер ответа, скорость и полнота"]
+    },
+    {
+      "id":"SQL-LIMIT-Q04","type":"sql_application","difficulty":"application","learningOutcomes":["SQL-LIMIT-LO1","SQL-LIMIT-LO2"],
+      "task":"Получите не более пяти последних CLOSED. Сортировка: created_at по убыванию, затем request_id по убыванию. Верните request_id, status, created_at и предскажите ID по порядку.",
+      "expectedResult":"506, 503: всего две строки",
+      "solutionSql":"SELECT request_id, status, created_at FROM compliance_requests WHERE status = 'CLOSED' ORDER BY created_at DESC, request_id DESC LIMIT 5;",
+      "expectedIds":[506,503],
+      "explanation":"Фильтр оставляет только два закрытых обращения. Позднее из них 506. Лимит пять допускает вернуть обе строки, но не создаёт три новые.",
+      "acceptanceCriteria":["Фильтр CLOSED", "Оба ключа DESC", "LIMIT 5 после ORDER BY", "ID 506,503 в этом порядке", "Объяснено, почему строк меньше пяти"]
+    },
+    {
+      "id":"SQL-LIMIT-Q05","type":"sql_application","difficulty":"application","learningOutcomes":["SQL-LIMIT-LO2","SQL-LIMIT-LO3"],
+      "task":"Исправьте SELECT request_id FROM compliance_requests WHERE status = 'OPEN' ORDER BY created_at DESC LIMIT 3. При равном времени первым должен быть больший ID. Какие две строки претендуют на третье место до исправления? Запишите исправленный SQL и итоговые ID.",
+      "expectedResult":"До исправления третьим может быть 504 или 505; после исправления 508, 507, 505",
+      "solutionSql":"SELECT request_id FROM compliance_requests WHERE status = 'OPEN' ORDER BY created_at DESC, request_id DESC LIMIT 3;",
+      "expectedIds":[508,507,505],
+      "explanation":"У 504 и 505 одинаковое время 09:30; у 507 и 508 время 10:00. Уникальный ID завершает порядок и выбирает 505 третьим. Гарантия относится к фиксированным данным.",
+      "acceptanceCriteria":["Названы 504 и 505", "Добавлен request_id DESC", "Назван правильный порядок 508,507,505", "Гарантия не распространена на неизменность данных между запросами"]
+    },
+    {
+      "id":"SQL-LIMIT-Q06","type":"sql_application","difficulty":"application","learningOutcomes":["SQL-LIMIT-LO2","SQL-LIMIT-LO4"],
+      "task":"Определите ID для SELECT request_id FROM compliance_requests WHERE status = 'OPEN' ORDER BY created_at DESC, request_id DESC LIMIT 3 OFFSET 2. Какие строки пропущены? Почему это не вторая страница при размере страницы три?",
+      "expectedResult":"Пропущены 508,507; возвращены 505,504,502. Для второй страницы нужен OFFSET 3",
+      "solutionSql":"SELECT request_id FROM compliance_requests WHERE status = 'OPEN' ORDER BY created_at DESC, request_id DESC LIMIT 3 OFFSET 2;",
+      "expectedIds":[505,504,502],
+      "explanation":"OFFSET — число пропускаемых строк. После двух пропусков LIMIT отсчитывает три возвращаемые строки. Номер страницы в OFFSET не записывается напрямую.",
+      "acceptanceCriteria":["Названы два пропущенных ID", "Ответ 505,504,502", "Для второй страницы указан OFFSET 3"]
+    },
+    {
+      "id":"SQL-LIMIT-Q07","type":"sql_application","difficulty":"application","learningOutcomes":["SQL-LIMIT-LO1","SQL-LIMIT-LO2","SQL-LIMIT-LO4"],
+      "task":"Размер страницы два. Получите третью страницу OPEN по created_at DESC, request_id DESC. Страницы нумеруются с единицы. Выведите request_id; назовите ID третьей страницы и результат четвёртой.",
+      "expectedResult":"OFFSET 4: третья страница 502,501; OFFSET 6: четвёртая пуста",
+      "solutionSql":"SELECT request_id FROM compliance_requests WHERE status = 'OPEN' ORDER BY created_at DESC, request_id DESC LIMIT 2 OFFSET 4;",
+      "expectedIds":[502,501],
+      "explanation":"Перед третьей страницей две порции по две строки: (3−1)×2=4. Перед четвёртой пропускаются все шесть OPEN, поэтому возвращать нечего.",
+      "acceptanceCriteria":["Расчёт (3−1)×2=4", "LIMIT 2 OFFSET 4", "ID 502,501", "Четвёртая страница пуста"]
+    },
+    {
+      "id":"SQL-LIMIT-Q08","type":"scenario_analysis","difficulty":"application","learningOutcomes":["SQL-LIMIT-LO3","SQL-LIMIT-LO4"],
+      "task":"Офицер получил первую страницу размера три: 508,507,505. После этого добавилось OPEN 509 с created_at='2026-12-07 10:05:00'. При прежнем ORDER BY created_at DESC, request_id DESC вторая страница запрошена с LIMIT 3 OFFSET 3. Определите ID, повтор и причину. Нужно ли удалить уникальный ключ, чтобы это исправить?",
+      "expectedResult":"505,504,502; повтор 505. Новая строка сдвинула границу; удалять ключ не следует, он обеспечивает порядок в каждом состоянии, но не фиксирует данные",
+      "solutionSql":"SELECT request_id FROM compliance_requests WHERE status = 'OPEN' ORDER BY created_at DESC, request_id DESC LIMIT 3 OFFSET 3;",
+      "datasetChange":{"insert":[509,"OPEN","2026-12-07 10:05:00"]},
+      "expectedIds":[505,504,502],
+      "explanation":"Новый полный порядок: 509,508,507,505,504,502,501. После пропуска трёх строк снова встречается 505. Причина — изменение набора между запросами, а не ошибка уникального ключа.",
+      "acceptanceCriteria":["Назван новый полный порядок или верный результат", "Отмечен повтор 505", "Причина связана со сдвигом данных", "Уникальный ключ сохранён"]
+    },
+    {
+      "id":"SQL-LIMIT-Q09","type":"requirements_application","difficulty":"application","learningOutcomes":["SQL-LIMIT-LO5"],
+      "task":"Владелец процесса просит: «Покажите несколько самых актуальных обращений, вы сами знаете как». На уточнение отвечает: «Как обычно». Напишите конкретный вариант требования для согласования и одно сообщение владельцу. Для упражнения предложите три последних OPEN по времени создания, при равном времени больший ID. Укажите нехватку строк, пустой список, следующую страницу и границу полноты. Считайте правило предложением, пока оно не подтверждено.",
+      "expectedResult":"Проверяемое предложение содержит фильтр OPEN, created_at DESC, request_id DESC, максимум три, возврат всех при нехватке, пустой список при отсутствии, следующую страницу с OFFSET 3 и прежними фильтром/порядком; оговорены возможные сдвиги и отличие от полной выгрузки. В сообщении задан конкретный вопрос о created_at вместо обновления; согласование не выдано за факт.",
+      "explanation":"Конкретный вариант с последствиями легче подтвердить или исправить, чем расплывчатую формулировку. До ответа это открытый вопрос. Скорость проверяется отдельно; порция рабочего списка не является полным отчётом.",
+      "acceptanceCriteria":["Фильтр, поле времени, направления и уникальный ключ явны", "Размер задан максимумом три", "Нехватка и отсутствие строк описаны", "Порция и полный отчёт различены", "Изменения между страницами учтены", "Есть конкретное действие при уклончивом ответе", "До подтверждения правило названо предложением"]
+    }
+  ],
+  "coverage": {
+    "SQL-LIMIT-LO1":["SQL-LIMIT-Q01","SQL-LIMIT-Q04","SQL-LIMIT-Q07"],
+    "SQL-LIMIT-LO2":["SQL-LIMIT-Q04","SQL-LIMIT-Q05","SQL-LIMIT-Q06","SQL-LIMIT-Q07"],
+    "SQL-LIMIT-LO3":["SQL-LIMIT-Q02","SQL-LIMIT-Q05","SQL-LIMIT-Q08"],
+    "SQL-LIMIT-LO4":["SQL-LIMIT-Q06","SQL-LIMIT-Q07","SQL-LIMIT-Q08"],
+    "SQL-LIMIT-LO5":["SQL-LIMIT-Q03","SQL-LIMIT-Q09"]
+  },
+  "selfCheck": {"itemCount":9,"knowledgeItems":3,"applicationItems":6,"allLearningOutcomesCovered":true,"canonicalArtifactsChanged":false,"answersProvided":true,"observableCriteriaProvided":true}
+}

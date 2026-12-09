@@ -1,0 +1,12 @@
+{
+  "module": "M07",
+  "section": "M07-S03",
+  "topic": {
+    "id": "SQL-BETWEEN",
+    "slug": "between",
+    "title": "BETWEEN",
+    "order": 6,
+    "course_order": 58,
+    "passport": "course/modules/M07-databases-basic/sections/S03-basic-sql/topics/between.yaml"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "engine": "PGlite 0.6.2 (встроенный PostgreSQL)",
+  "reproduce": "node runs/20261208T201443Z_SQL-INSERT_2f9c09/99-package/verify-assessment-sql.mjs",
+  "checks": [
+    "Схема assessment и детерминированная проверка покрытия: APPROVED.",
+    "9 заданий: 3 knowledge, 5 application, 1 project_case.",
+    "Исполняемые решения A4, A5, A6, A8 и P9 выполнены с проверкой значений и количеств до и после ROLLBACK.",
+    "A7: PRIMARY KEY/UNIQUE — 23505, NOT NULL — 23502, FOREIGN KEY — 23503, CHECK — 23514.",
+    "A8: ошибка второй строки отклоняет весь INSERT; после отдельной неуспешной команды частичных строк 0.",
+    "P9: повтор заявок и повтор заданий отклонены UNIQUE; после отказов осталось 3 заявки и 2 задания.",
+    "A6: INSERT SELECT из пустой выборки добавляет 0 строк без ошибки; исходные заявки остаются."
+  ],
+  "limits": "Проверен PGlite; отдельный сервер PostgreSQL и конкретный SQL-клиент не запускались."
+}

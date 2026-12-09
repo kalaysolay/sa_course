@@ -1,0 +1,18 @@
+{
+  "status": "PASSED",
+  "engine": "PostgreSQL 16.15",
+  "container": "course-lesson60-sql-check (isolated, temporary, no project data)",
+  "lecture": "03-lecture\\draft-v1.md",
+  "queries": 7,
+  "fixtureRows": 8,
+  "finalOrder": [
+    104,
+    106,
+    101,
+    102,
+    107,
+    105,
+    108
+  ],
+  "note": "Документация источников закреплена на PostgreSQL 18; фактическая проверка базового синтаксиса выполнена на доступном PostgreSQL 16. Неоднозначные равенства проверены по группам, без выдуманной гарантии порядка."
+}

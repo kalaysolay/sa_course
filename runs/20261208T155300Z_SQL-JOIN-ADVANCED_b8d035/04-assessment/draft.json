@@ -1,0 +1,108 @@
+{
+  "topicId": "SQL-JOIN-ADVANCED",
+  "title": "Практика 67. Более сложные JOIN",
+  "dataFile": "assets/advanced-join-data.sql",
+  "items": [
+    {
+      "id": "A1",
+      "type": "sql_trace",
+      "learningOutcomes": ["LO1"],
+      "prompt": "Соедините employees с compliance_requests через INNER JOIN, затем добавьте INNER JOIN request_flags. Покажите промежуточные и итоговые строки, объясните смысл строки и судьбу обращения 103.",
+      "answer": "После первого JOIN: Марина–101, Марина–102, Данияр–103. После второго: Марина–101–1001, Марина–101–1002, Марина–102–1003. Одна строка сначала означает обращение, затем отметку обращения. Обращение 103 теряется из-за отсутствия отметки.",
+      "explanation": "Две отметки обращения 101 создают две пары; INNER JOIN удаляет строки без пары. Одинаковое число строк до и после не означает одинаковую детализацию.",
+      "acceptanceCriteria": ["Оба условия ON используют соответствующие ключи.", "Промежуточные и итоговые строки совпадают с эталоном.", "Объяснены повтор 101 и исчезновение 103."],
+      "sqlExamples": [
+        {"query": "SELECT e.employee_name, r.request_id FROM employees AS e INNER JOIN compliance_requests AS r ON r.employee_id = e.employee_id ORDER BY r.request_id;", "expectedRows": [["Марина",101],["Марина",102],["Данияр",103]]},
+        {"query": "SELECT e.employee_name, r.request_id, f.flag_id FROM employees AS e INNER JOIN compliance_requests AS r ON r.employee_id = e.employee_id INNER JOIN request_flags AS f ON f.request_id = r.request_id ORDER BY r.request_id, f.flag_id;", "expectedRows": [["Марина",101,1001],["Марина",101,1002],["Марина",102,1003]]}
+      ]
+    },
+    {
+      "id": "A2",
+      "type": "debug_sql",
+      "learningOutcomes": ["LO2"],
+      "prompt": "Отчёт должен сохранить всех сотрудников, их обращения и отметки при наличии. В цепочке LEFT JOIN compliance_requests затем INNER JOIN request_flags найдите потерянные строки и исправьте запрос.",
+      "answer": "Потеряны Данияр с обращением 103 и Ольга без обращений. Последний INNER JOIN заменяется на LEFT JOIN. Получается пять строк.",
+      "explanation": "Последний INNER JOIN заново требует подходящую отметку и удаляет строки, сохранённые первым LEFT JOIN.",
+      "acceptanceCriteria": ["Сохранены все три сотрудника.", "У 103 есть строка с NULL в flag_id.", "У Ольги NULL в request_id и flag_id.", "101 остаётся двумя строками с разными flag_id."],
+      "sqlExamples": [
+        {"query": "SELECT e.employee_name, r.request_id, f.flag_id FROM employees AS e LEFT JOIN compliance_requests AS r ON r.employee_id = e.employee_id LEFT JOIN request_flags AS f ON f.request_id = r.request_id ORDER BY e.employee_id, r.request_id, f.flag_id;", "expectedRows": [["Марина",101,1001],["Марина",101,1002],["Марина",102,1003],["Данияр",103,null],["Ольга",null,null]]}
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "debug_sql",
+      "learningOutcomes": ["LO2"],
+      "prompt": "Нужны все обращения и только подтверждённые отметки рядом. Исправьте LEFT JOIN с фильтром f.status='confirmed' в WHERE. Объясните результат варианта WHERE f.status='confirmed' OR f.flag_id IS NULL.",
+      "answer": "Условие состояния переносится в ON. Исправленный результат: 101–1001–confirmed, 102–NULL–NULL, 103–NULL–NULL. Вариант с OR оставляет 101 и 103, но теряет 102.",
+      "explanation": "У 102 в нефильтрованном JOIN нашлась отклонённая отметка 1003. После WHERE строка удаляется, новая NULL-строка не создаётся.",
+      "acceptanceCriteria": ["Статус ограничивает подходящую пару в ON.", "102 и 103 сохранены в исправленном запросе.", "Потеря 102 в варианте OR объяснена существующей неподходящей отметкой."],
+      "sqlExamples": [
+        {"query": "SELECT r.request_id, f.flag_id, f.status FROM compliance_requests AS r LEFT JOIN request_flags AS f ON f.request_id = r.request_id AND f.status = 'confirmed' ORDER BY r.request_id, f.flag_id;", "expectedRows": [[101,1001,"confirmed"],[102,null,null],[103,null,null]]},
+        {"query": "SELECT r.request_id, f.flag_id, f.status FROM compliance_requests AS r LEFT JOIN request_flags AS f ON f.request_id = r.request_id WHERE f.status = 'confirmed' OR f.flag_id IS NULL ORDER BY r.request_id, f.flag_id;", "expectedRows": [[101,1001,"confirmed"],[103,null,null]]}
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "sql_write",
+      "learningOutcomes": ["LO3"],
+      "prompt": "Напишите два запроса: обращения без отметок вообще и обращения без подтверждённых отметок. Объясните выбор flag_id для IS NULL и почему необязательное пояснение к отметке не подходит.",
+      "answer": "Без отметок вообще: 103. Без подтверждённых отметок: 102 и 103. Во втором запросе фильтр confirmed находится в ON, проверка f.flag_id IS NULL — в WHERE.",
+      "explanation": "flag_id обязателен в реальной строке справа; NULL после LEFT JOIN указывает на отсутствие подходящей пары. Необязательное пояснение может отсутствовать и при существующей отметке.",
+      "acceptanceCriteria": ["Два вопроса дали разные ожидаемые наборы.", "Использован IS NULL, а не = NULL.", "Проверяется обязательный ключ правой таблицы.", "Нет CTE или подзапросов."],
+      "sqlExamples": [
+        {"query": "SELECT r.request_id FROM compliance_requests AS r LEFT JOIN request_flags AS f ON f.request_id = r.request_id WHERE f.flag_id IS NULL ORDER BY r.request_id;", "expectedRows": [[103]]},
+        {"query": "SELECT r.request_id FROM compliance_requests AS r LEFT JOIN request_flags AS f ON f.request_id = r.request_id AND f.status = 'confirmed' WHERE f.flag_id IS NULL ORDER BY r.request_id;", "expectedRows": [[102],[103]]}
+      ]
+    },
+    {
+      "id": "A5",
+      "type": "sql_write",
+      "learningOutcomes": ["LO4"],
+      "prompt": "Из analysts выведите каждого внутреннего комплаенс-офицера и его руководителя; сохраните Ирину. Назовите роли двух псевдонимов и объясните ошибку manager.analyst_id=a.analyst_id.",
+      "answer": "Ирина–NULL, Алия–Ирина, Павел–Ирина. a — текущий офицер; manager — руководитель. Соединение: manager.analyst_id=a.manager_id. Сравнение одинаковых analyst_id соединяет человека с самим собой.",
+      "explanation": "Self join — обычный JOIN одной таблицы в разных ролях; LEFT JOIN сохраняет верхний уровень без руководителя.",
+      "acceptanceCriteria": ["Два разных псевдонима одной таблицы.", "Связь построена по manager_id текущего офицера.", "Ирина сохранена с NULL руководителя.", "Объяснена ошибка соединения каждого человека с собой."],
+      "sqlExamples": [
+        {"query": "SELECT a.analyst_name, manager.analyst_name AS manager_name FROM analysts AS a LEFT JOIN analysts AS manager ON manager.analyst_id = a.manager_id ORDER BY a.analyst_id;", "expectedRows": [["Ирина",null],["Алия","Ирина"],["Павел","Ирина"]]}
+      ]
+    },
+    {
+      "id": "A6",
+      "type": "diagnose_cardinality",
+      "learningOutcomes": ["LO5"],
+      "prompt": "Для обращения 101 соедините request_flags и request_comments независимо по request_id. Сколько строк, разных отметок и разных комментариев получится? Если отчёту нужны только отметки, предложите исправление. Объясните ограничения SELECT DISTINCT и SUM(DISTINCT amount).",
+      "answer": "Шесть строк, две разные отметки и три разных комментария. Каждая отметка образует пару с каждым комментарием. Для отчёта по отметкам удалите ненужную ветвь комментариев. COUNT(DISTINCT f.flag_id) отвечает отдельному вопросу о числе уникальных отметок; DISTINCT строк и сумм не являются универсальным исправлением.",
+      "explanation": "Детализация стала парой отметка–комментарий, поэтому 2×3=6. Две разные сущности со значением amount=100 дают SUM(DISTINCT amount)=100 вместо суммы 200.",
+      "acceptanceCriteria": ["Названы числа 6, 2 и 3 и смысл строки-пары.", "Предложено убрать ненужную ветвь.", "SELECT DISTINCT трёх выбранных ключей не удаляет шесть разных пар.", "Риск SUM(DISTINCT amount) объяснён равными суммами разных записей."],
+      "sqlExamples": [
+        {"query": "SELECT COUNT(*) AS result_rows, COUNT(DISTINCT f.flag_id) AS unique_flags, COUNT(DISTINCT co.comment_id) AS unique_comments FROM compliance_requests AS r INNER JOIN request_flags AS f ON f.request_id = r.request_id INNER JOIN request_comments AS co ON co.request_id = r.request_id WHERE r.request_id = 101;", "expectedRows": [[6,2,3]]}
+      ]
+    },
+    {
+      "id": "A7",
+      "type": "debug_sql",
+      "learningOutcomes": ["LO5"],
+      "prompt": "request_codes соединён с category_codes только по code_id. Для обращения 101 объясните ложную категорию и исправьте ON, учитывая составной ключ source_name+code_id.",
+      "answer": "По code_id=1 находятся Подарок и Декларация. Декларация ложная: обращение ссылается на gifts, а не declarations. Добавьте равенство source_name через AND; останется 101–Подарок.",
+      "explanation": "Код уникален только внутри раздела справочника, поэтому одно равенство не определяет нужную запись.",
+      "acceptanceCriteria": ["Названа ложная категория Декларация.", "В ON проверяются обе части ключа.", "Результат содержит ровно 101–Подарок.", "DISTINCT не используется для маскировки неверной связи."],
+      "sqlExamples": [
+        {"query": "SELECT rc.request_id, cat.code_title FROM request_codes AS rc INNER JOIN category_codes AS cat ON cat.source_name = rc.source_name AND cat.code_id = rc.code_id ORDER BY rc.request_id, cat.code_title;", "expectedRows": [[101,"Подарок"]]}
+      ]
+    },
+    {
+      "id": "A8",
+      "type": "project_case",
+      "learningOutcomes": ["LO1","LO2","LO5"],
+      "prompt": "Подготовьте учебный отчёт внутреннего Compliance: одна строка на существующее обращение, request_id, имя подавшего сотрудника и число всех отметок. Сохраните нулевые количества. Для диагностики рядом выведите COUNT(*) и поясните его отличие от COUNT(f.flag_id). Затем оставьте через HAVING обращения минимум с двумя отметками. Добавьте три коротких контрольных наблюдения.",
+      "answer": "Основной отчёт: 101–Марина–2–2, 102–Марина–1–1, 103–Данияр–1–0 (последние два поля: result_rows, flag_count). HAVING оставляет 101–Марина–2. Контроль: три существующих обращения, 103 имеет ноль отметок, Ольга без обращения не образует строку отчёта.",
+      "explanation": "INNER JOIN с обязательным сотрудником и LEFT JOIN с необязательными отметками дают нужную основу. После GROUP BY одна строка соответствует обращению. COUNT(*) у 103 равен 1 из-за сохранённой строки с NULL справа, COUNT(f.flag_id) равен 0.",
+      "acceptanceCriteria": ["Гранулярность — одно существующее обращение.", "Сотрудник соединён по employee_id, отметки — по request_id.", "В основном отчёте ровно три строки и правильные количества.", "Для 103 сохранён ноль отметок.", "HAVING использует COUNT(f.flag_id), результат — 101 с количеством 2.", "Есть три наблюдения о граничных случаях.", "Канонические файлы проекта не меняются."],
+      "sqlExamples": [
+        {"query": "SELECT r.request_id, e.employee_name, COUNT(*) AS result_rows, COUNT(f.flag_id) AS flag_count FROM compliance_requests AS r INNER JOIN employees AS e ON e.employee_id = r.employee_id LEFT JOIN request_flags AS f ON f.request_id = r.request_id GROUP BY r.request_id, e.employee_name ORDER BY r.request_id;", "expectedRows": [[101,"Марина",2,2],[102,"Марина",1,1],[103,"Данияр",1,0]]},
+        {"query": "SELECT r.request_id, e.employee_name, COUNT(f.flag_id) AS flag_count FROM compliance_requests AS r INNER JOIN employees AS e ON e.employee_id = r.employee_id LEFT JOIN request_flags AS f ON f.request_id = r.request_id GROUP BY r.request_id, e.employee_name HAVING COUNT(f.flag_id) >= 2 ORDER BY r.request_id;", "expectedRows": [[101,"Марина",2]]}
+      ]
+    }
+  ],
+  "coverage": {"LO1":["A1","A8"],"LO2":["A2","A3","A8"],"LO3":["A4"],"LO4":["A5"],"LO5":["A6","A7","A8"]}
+}

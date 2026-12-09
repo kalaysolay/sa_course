@@ -1,0 +1,7 @@
+{
+  "reviewer": "subject-reviewer+coverage",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Все 4 LO покрыты. Шаблоны, ESCAPE, регистр, ASCII ILIKE, NULL и наборы ID корректны; оговорки PostgreSQL точны. Три первичных источника повторно проверены. Данные Compliance явно учебные.",
+  "issues": []
+}

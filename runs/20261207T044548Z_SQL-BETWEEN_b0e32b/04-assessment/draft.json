@@ -1,0 +1,136 @@
+{
+  "topicId": "SQL-BETWEEN",
+  "title": "Практика к уроку 58. BETWEEN",
+  "dialect": "PostgreSQL",
+  "dataset": {
+    "table": "compliance_requests",
+    "description": "Учебные обращения Compliance, не каноническая схема проекта. Пороги риска условны. Даты и время согласованы в одном местном времени.",
+    "columns": {
+      "request_id": "Идентификатор обращения",
+      "risk_score": "INTEGER, допускается NULL — балл ещё неизвестен",
+      "submitted_on": "DATE — дата регистрации",
+      "submitted_at": "TIMESTAMP WITHOUT TIME ZONE — дата и время регистрации"
+    },
+    "rows": [
+      {"request_id":101,"risk_score":19,"submitted_on":"2026-10-31","submitted_at":"2026-10-31 23:59:59"},
+      {"request_id":102,"risk_score":20,"submitted_on":"2026-11-01","submitted_at":"2026-11-01 00:00:00"},
+      {"request_id":103,"risk_score":35,"submitted_on":"2026-11-15","submitted_at":"2026-11-15 12:00:00"},
+      {"request_id":104,"risk_score":50,"submitted_on":"2026-11-30","submitted_at":"2026-11-30 00:00:00"},
+      {"request_id":105,"risk_score":51,"submitted_on":"2026-11-30","submitted_at":"2026-11-30 15:00:00"},
+      {"request_id":106,"risk_score":null,"submitted_on":"2026-11-30","submitted_at":"2026-11-30 23:59:59.500000"},
+      {"request_id":107,"risk_score":35,"submitted_on":"2026-12-01","submitted_at":"2026-12-01 00:00:00"},
+      {"request_id":108,"risk_score":null,"submitted_on":"2026-12-01","submitted_at":"2026-12-01 09:00:00"}
+    ]
+  },
+  "items": [
+    {
+      "id":"EX-1",
+      "type":"sql_exercise",
+      "learningOutcomes":["LO-1","LO-2"],
+      "task":"Для risk_score BETWEEN 20 AND 50 перечислите request_id, разверните условие в два сравнения и сравните результат с IN (20, 50). Объясните границы и строки с NULL.",
+      "answerSql":"SELECT request_id FROM compliance_requests WHERE risk_score >= 20 AND risk_score <= 50;",
+      "expectedRequestIds":[102,103,104,107],
+      "comparisonRequestIds":[102,104],
+      "expectedResult":"BETWEEN и два сравнения: 102,103,104,107. IN (20,50): 102,104. Обе границы BETWEEN включены.",
+      "explanation":"AND требует пройти обе проверки. Значения 20 и 50 включены, 35 внутри диапазона, 19 и 51 снаружи. NULL не даёт истинного результата и не проходит WHERE.",
+      "acceptanceCriteria":["Назван точный набор BETWEEN без требования порядка","Использованы >=20 AND <=50","IN выбирает только 102 и 104","Объяснены включённые края и неизвестный балл"]
+    },
+    {
+      "id":"EX-2",
+      "type":"result_prediction",
+      "learningOutcomes":["LO-1"],
+      "task":"Предскажите результаты risk_score BETWEEN 20 AND 20 и risk_score BETWEEN 50 AND 20. Объясните их через сравнения.",
+      "expectedRequestIds":[102],
+      "reversedRequestIds":[],
+      "expectedResult":"Одинаковые границы: только 102. Обратные границы: ни одной строки.",
+      "explanation":">=20 AND <=20 требует ровно 20. >=50 AND <=20 невозможно для известного числа. Обычный BETWEEN не переставляет границы; NULL не проходит WHERE.",
+      "acceptanceCriteria":["Для одинаковых границ указан только 102","Для обратных границ указан пустой результат","Нет предположения об автоматической перестановке границ"]
+    },
+    {
+      "id":"EX-3",
+      "type":"sql_exercise",
+      "learningOutcomes":["LO-2"],
+      "task":"Напишите запрос известных баллов вне диапазона [20,50] через NOT BETWEEN, затем через сравнения. Назовите request_id и объясните, почему между сравнениями нужен OR, а NULL не выбран.",
+      "answerSql":"SELECT request_id FROM compliance_requests WHERE risk_score NOT BETWEEN 20 AND 50;",
+      "equivalentSql":"SELECT request_id FROM compliance_requests WHERE risk_score < 20 OR risk_score > 50;",
+      "expectedRequestIds":[101,105],
+      "expectedResult":"101,105; эквивалентное условие risk_score < 20 OR risk_score > 50.",
+      "explanation":"Достаточно находиться по одну из сторон диапазона. AND потребовал бы невозможного одновременного выполнения. При неизвестном балле и известных границах NOT BETWEEN даёт неизвестно; WHERE сохраняет только true.",
+      "acceptanceCriteria":["Оба запроса дают только 101 и 105","Края 20 и 50 не выбраны","В развёрнутом условии OR","Неизвестность не трактуется как ложь проверки диапазона"]
+    },
+    {
+      "id":"EX-4",
+      "type":"sql_exercise",
+      "learningOutcomes":["LO-2"],
+      "task":"Расширьте EX-3: нужны баллы вне диапазона и обращения, у которых балл ещё не определён. Используйте IS NULL, назовите request_id и объясните, почему = NULL не подходит.",
+      "answerSql":"SELECT request_id FROM compliance_requests WHERE risk_score NOT BETWEEN 20 AND 50 OR risk_score IS NULL;",
+      "expectedRequestIds":[101,105,106,108],
+      "expectedResult":"101,105,106,108.",
+      "explanation":"IS NULL намеренно включает неизвестные баллы. Обычное сравнение = NULL не устанавливает равенство и не даёт true. NULL не заменяется нулём.",
+      "acceptanceCriteria":["Использованы NOT BETWEEN и OR IS NULL","Названы четыре точных id","Нет = NULL или подмены неизвестного нулём"]
+    },
+    {
+      "id":"EX-5",
+      "type":"sql_exercise",
+      "learningOutcomes":["LO-3"],
+      "task":"Отберите все обращения ноября 2026 по submitted_on типа DATE, не ограничивая балл. Используйте BETWEEN и типизированные даты, назовите request_id и объясните включение 30 ноября.",
+      "answerSql":"SELECT request_id FROM compliance_requests WHERE submitted_on BETWEEN DATE '2026-11-01' AND DATE '2026-11-30';",
+      "expectedRequestIds":[102,103,104,105,106],
+      "expectedResult":"102,103,104,105,106.",
+      "explanation":"DATE не содержит времени. Все три обращения 30 ноября имеют подходящую календарную дату; неизвестный балл не мешает, потому что его здесь не проверяют.",
+      "acceptanceCriteria":["Фильтр по submitted_on","Обе даты записаны DATE-литералами","Названы пять точных id","Балл не ограничен дополнительным условием"]
+    },
+    {
+      "id":"EX-6",
+      "type":"debugging",
+      "learningOutcomes":["LO-3"],
+      "task":"Запрос за ноябрь использует submitted_at BETWEEN TIMESTAMP '2026-11-01 00:00:00' AND TIMESTAMP '2026-11-30 00:00:00'. Назовите фактические id и потерянные ноябрьские строки. Исправьте запрос полуоткрытым периодом. Проверьте последний день в полночь, днём, с дробной секундой и начало декабря; объясните, почему 23:59:59 не универсальное исправление.",
+      "originalRequestIds":[102,103,104],
+      "lostRequestIds":[105,106],
+      "answerSql":"SELECT request_id FROM compliance_requests WHERE submitted_at >= TIMESTAMP '2026-11-01 00:00:00' AND submitted_at < TIMESTAMP '2026-12-01 00:00:00';",
+      "expectedRequestIds":[102,103,104,105,106],
+      "expectedResult":"До исправления 102,103,104; потеряны 105,106. После исправления 102,103,104,105,106. 107 исключён.",
+      "explanation":"Верхняя граница исходного запроса — начало 30 ноября. Полуоткрытый период включает весь последний день, включая 23:59:59.500000, и исключает начало декабря. Граница 23:59:59 пропустила бы более поздние дробные секунды.",
+      "acceptanceCriteria":["Различены DATE и TIMESTAMP","Названы исходные id и две потерянные строки","Исправление использует >=1 ноября и <1 декабря","Разобраны 104,105,106,107","Не предлагается универсальный конец дня 23:59:59"]
+    },
+    {
+      "id":"EX-7",
+      "type":"debugging",
+      "learningOutcomes":["LO-3"],
+      "task":"Соседние отчёты заданы BETWEEN: ноябрь от TIMESTAMP '2026-11-01 00:00:00' до TIMESTAMP '2026-12-01 00:00:00', декабрь от TIMESTAMP '2026-12-01 00:00:00' до TIMESTAMP '2027-01-01 00:00:00'. Назовите id в обоих исходных отчётах, общую строку и исправленные полуоткрытые условия с результатами.",
+      "originalNovemberRequestIds":[102,103,104,105,106,107],
+      "originalDecemberRequestIds":[107,108],
+      "overlapRequestIds":[107],
+      "answerSql":"SELECT request_id FROM compliance_requests WHERE submitted_at >= TIMESTAMP '2026-11-01 00:00:00' AND submitted_at < TIMESTAMP '2026-12-01 00:00:00';",
+      "decemberSql":"SELECT request_id FROM compliance_requests WHERE submitted_at >= TIMESTAMP '2026-12-01 00:00:00' AND submitted_at < TIMESTAMP '2027-01-01 00:00:00';",
+      "expectedRequestIds":[102,103,104,105,106],
+      "decemberRequestIds":[107,108],
+      "expectedResult":"Исходный ноябрь 102..107, исходный декабрь 107,108: пересечение 107. Исправленный ноябрь 102..106; декабрь 107,108; пересечения нет.",
+      "explanation":"BETWEEN включает обе границы, поэтому общий момент был включён дважды. После замены верхних границ на < полночь 1 декабря принадлежит только декабрю.",
+      "acceptanceCriteria":["Назван общий id107 и причина двойного включения","Исправлены оба условия до >=начала AND <следующего начала","Указаны точные наборы после исправления"]
+    },
+    {
+      "id":"EX-8",
+      "type":"project_case",
+      "learningOutcomes":["LO-2","LO-3","LO-4"],
+      "task":"Заказчик просит 'риски от 20 до 50 за ноябрь', но на уточнения отвечает 'обычный ноябрь, вы же понимаете'. Предложите конкретное следующее действие и вопросы с пограничными примерами. Для SQL используйте затем подтверждённые условия: регистрация по submitted_at, ноябрь 2026 в согласованном местном времени, 20 и 50 включены, неизвестные баллы тоже нужны, неизвестный балл не отменяет ограничение периода. Напишите проверяемое требование, запрос и ожидаемые request_id; объясните скобки и исключение 108.",
+      "answerSql":"SELECT request_id, risk_score, submitted_at FROM compliance_requests WHERE (risk_score BETWEEN 20 AND 50 OR risk_score IS NULL) AND submitted_at >= TIMESTAMP '2026-11-01 00:00:00' AND submitted_at < TIMESTAMP '2026-12-01 00:00:00';",
+      "expectedRequestIds":[102,103,104,106],
+      "expectedResult":"Уточнения через конкретные строки и фиксацию решения. После подтверждения условий: 102,103,104,106.",
+      "explanation":"Не выбирать смысл за заказчика. Показать баллы 20/50, NULL у106 и границу декабря у107/108. Скобки объединяют допустимые баллы до применения периода; 108 исключён как декабрьский даже при NULL.",
+      "acceptanceCriteria":["Предложено показать конкретные строки вместо повторного общего вопроса","Уточнены поле, тип, год/время, края и политика NULL","Допущения отделены от подтверждённых условий","Требование проверяемо на строках","Запрос содержит скобки и полуоткрытый период","Точный результат 102,103,104,106, id108 исключён"]
+    }
+  ],
+  "coverage": {
+    "LO-1":["EX-1","EX-2"],
+    "LO-2":["EX-1","EX-3","EX-4","EX-8"],
+    "LO-3":["EX-5","EX-6","EX-7","EX-8"],
+    "LO-4":["EX-8"]
+  },
+  "selfCheck": {
+    "itemCount":8,
+    "sqlScope":"Только SELECT/FROM/WHERE, BETWEEN/NOT BETWEEN, IN, сравнения, AND/OR, скобки, IS NULL, DATE/TIMESTAMP — всё объяснено в лекции.",
+    "projectCase":"EX-8 включает сопротивление заказчика и наблюдаемые критерии результата.",
+    "canonicalArtifacts":"Не создаются; только учебные материалы Lesson Package."
+  }
+}

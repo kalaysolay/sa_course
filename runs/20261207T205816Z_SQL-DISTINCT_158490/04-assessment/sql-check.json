@@ -1,0 +1,199 @@
+{
+  "verdict": "APPROVED",
+  "engine": "Node.js node:sqlite, in-memory database",
+  "limitation": "Проверены строки ответов на SQLite. Это не запуск PostgreSQL; PostgreSQL-правила взяты из одобренной лекции.",
+  "checks": [
+    {
+      "id": "D62-02",
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests;",
+      "result": [
+        [
+          "KZ"
+        ],
+        [
+          "RU"
+        ],
+        [
+          "UZ"
+        ],
+        [
+          null
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-03",
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests\nWHERE country IS NOT NULL\nORDER BY country ASC;",
+      "result": [
+        [
+          "KZ"
+        ],
+        [
+          "RU"
+        ],
+        [
+          "UZ"
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-04",
+      "sql": "SELECT DISTINCT country, status\nFROM compliance_requests\nWHERE country = 'KZ'\nORDER BY country ASC, status ASC;",
+      "result": [
+        [
+          "KZ",
+          "CLOSED"
+        ],
+        [
+          "KZ",
+          "OPEN"
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-05",
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests;",
+      "result": [
+        [
+          "KZ"
+        ],
+        [
+          "RU"
+        ],
+        [
+          "UZ"
+        ],
+        [
+          null
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-05-diagnostic",
+      "sql": "SELECT DISTINCT request_id, country FROM compliance_requests ORDER BY request_id;",
+      "result": [
+        [
+          601,
+          "KZ"
+        ],
+        [
+          602,
+          "KZ"
+        ],
+        [
+          603,
+          "KZ"
+        ],
+        [
+          604,
+          "RU"
+        ],
+        [
+          605,
+          "RU"
+        ],
+        [
+          606,
+          "UZ"
+        ],
+        [
+          607,
+          "UZ"
+        ],
+        [
+          608,
+          null
+        ],
+        [
+          609,
+          null
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-06-А",
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests\nWHERE country = NULL;",
+      "result": [],
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-06-Б",
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests\nWHERE country IS NULL;",
+      "result": [
+        [
+          null
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-07",
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests\nWHERE status = 'OPEN'\n  AND country IS NOT NULL\nORDER BY country ASC\nLIMIT 2;",
+      "result": [
+        [
+          "KZ"
+        ],
+        [
+          "RU"
+        ]
+      ],
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-08",
+      "sql": "SELECT DISTINCT * FROM compliance_requests;",
+      "resultRowCount": 9,
+      "verdict": "APPROVED"
+    },
+    {
+      "id": "D62-09",
+      "sql": "SELECT DISTINCT country\nFROM compliance_requests\nWHERE status = 'OPEN'\n  AND country IS NOT NULL\nORDER BY country ASC;",
+      "result": [
+        [
+          "KZ"
+        ],
+        [
+          "RU"
+        ],
+        [
+          "UZ"
+        ]
+      ],
+      "verdict": "APPROVED"
+    }
+  ],
+  "fixtureUnchanged": true,
+  "itemCount": 9,
+  "coverage": {
+    "LO1": [
+      "D62-01",
+      "D62-08"
+    ],
+    "LO2": [
+      "D62-02",
+      "D62-03",
+      "D62-06",
+      "D62-09"
+    ],
+    "LO3": [
+      "D62-04",
+      "D62-05",
+      "D62-08"
+    ],
+    "LO4": [
+      "D62-03",
+      "D62-07",
+      "D62-09"
+    ],
+    "LO5": [
+      "D62-05",
+      "D62-08",
+      "D62-09"
+    ]
+  }
+}

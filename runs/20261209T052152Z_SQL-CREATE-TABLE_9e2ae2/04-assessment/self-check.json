@@ -1,0 +1,77 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO-01": [
+      "L72-01",
+      "L72-06",
+      "L72-07"
+    ],
+    "LO-02": [
+      "L72-02",
+      "L72-05",
+      "L72-06",
+      "L72-07"
+    ],
+    "LO-03": [
+      "L72-03",
+      "L72-04",
+      "L72-06"
+    ],
+    "LO-04": [
+      "L72-05",
+      "L72-08",
+      "L72-09"
+    ]
+  },
+  "schema": "PASS",
+  "itemCount": 9,
+  "semanticSelfCheck": {
+    "criteriaAndExplanations": "PASS",
+    "projectCase": "PASS",
+    "theme": "Внутренний Compliance: декларации сотрудников и рассмотрение подарков",
+    "scope": "CREATE TABLE и базовые типы; синтаксис ограничений не требуется",
+    "issues": []
+  },
+  "sqlVerification": {
+    "runtime": "PostgreSQL 19.0 (PGlite 0.6.2) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+    "environment": "PGlite 0.6.2, изолированная база в памяти; это не отдельный сервер PostgreSQL 18",
+    "checks": [
+      {
+        "name": "L72-02: определение создаёт две колонки",
+        "result": "PASS"
+      },
+      {
+        "name": "L72-05: исправленный SQL выполняется и создаёт три колонки, включая employee_code",
+        "result": "PASS"
+      },
+      {
+        "name": "L72-06: самостоятельное CREATE и SELECT дают 0 строк",
+        "result": "PASS"
+      },
+      {
+        "name": "L72-07: одна запись, ведущие нули, точная сумма и boolean сохранены",
+        "result": "PASS"
+      },
+      {
+        "name": "L72-08: порядок, длина varchar и precision/scale совпадают с требованиями",
+        "result": "PASS"
+      },
+      {
+        "name": "L72-09: IF NOT EXISTS не изменяет существующие шесть колонок",
+        "result": "PASS"
+      },
+      {
+        "name": "L72-09: повторное обычное CREATE отклонено с duplicate_table",
+        "result": "PASS"
+      },
+      {
+        "name": "L72-04: точность, округление, отрицательное число и переполнение подтверждены",
+        "result": "PASS"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content-coverage",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "LO1–LO5 и must-cover раскрыты. Границы, IN, AND/OR, date/timestamp и NULL объяснены корректно; наборы id согласованы с данными. Официальные источники проверены. Примеры явно учебные, scope соблюдён.",
+  "issues": []
+}

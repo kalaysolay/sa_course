@@ -1,0 +1,25 @@
+{
+  "reviewer": "assessment-author+self-check",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Схема, deterministicAssessmentReview и дополнительные проверки пройдены: 8 заданий покрывают 4 LO, все 10 строк совпадают с финальной лекцией. Для каждого задания даны объяснения и наблюдаемые критерии.",
+  "issues": [],
+  "coverage": {
+    "LO-1": ["EX-1", "EX-7", "EX-8"],
+    "LO-2": ["EX-2", "EX-3", "EX-6"],
+    "LO-3": ["EX-4", "EX-5", "EX-6", "EX-8"],
+    "LO-4": ["EX-7", "EX-8"]
+  },
+  "checks": {
+    "schema": "APPROVED: validateBySchemaName assessment.schema.json",
+    "coverage": "APPROVED: deterministicAssessmentReview, issues=[]",
+    "itemCount": 8,
+    "dataset": "10 строк соответствуют final.md, включая пустую строку и NULL",
+    "explanationsAndCriteria": "8 из 8",
+    "markdown": "Все EX-1…EX-8 есть в заданиях и ответах; кодовые блоки закрыты",
+    "projectCase": "EX-8: уклончивый ответ заказчика, согласование на примерах, требование, SQL, результат и приёмочные примеры",
+    "sqlScope": "Студенту не требуется SQL за пределами лекции. sql-verification.sql предназначен автору и не изменяет данные.",
+    "sqlExecution": "Оркестратор сообщил об успешной проверке матрицы на PostgreSQL 16.15; новые наборы EX3/EX4/EX8 совпали. Остальные условия проверены ранее вместе с лекцией.",
+    "canonicalArtifacts": "Не создаются и не меняются; 05-project/task.md — русская входная страница к учебному кейсу EX-8"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "lecture": "03-lecture/draft-v2.md",
+  "domain": "Проверки деклараций сотрудников во внутреннем Compliance",
+  "datasetColumn": "employee_name",
+  "sqlBlocks": 7,
+  "checks": [
+    "single-row",
+    "group",
+    "repeated-increment",
+    "zero-match",
+    "transaction-rollback",
+    "no-WHERE-rollback",
+    "same-value-count",
+    "reset"
+  ]
+}

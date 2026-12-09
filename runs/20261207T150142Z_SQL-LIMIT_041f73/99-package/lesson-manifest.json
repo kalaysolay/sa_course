@@ -1,0 +1,28 @@
+{
+  "topicId": "SQL-LIMIT",
+  "runId": "20261207T150142Z_SQL-LIMIT_041f73",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "SQL-LIMIT-LO1",
+    "SQL-LIMIT-LO2",
+    "SQL-LIMIT-LO3",
+    "SQL-LIMIT-LO4",
+    "SQL-LIMIT-LO5"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

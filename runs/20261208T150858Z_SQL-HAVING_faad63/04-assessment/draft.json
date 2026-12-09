@@ -1,0 +1,389 @@
+{
+  "topicId": "SQL-HAVING",
+  "dataset": "assets/having-data.sql",
+  "estimatedMinutes": 40,
+  "items": [
+    {
+      "id": "A1",
+      "type": "short_answer",
+      "title": "Уровень условия",
+      "learningOutcomes": [
+        "LO1"
+      ],
+      "prompt": "В отчёте нужны сотрудники, у которых не менее двух обращений ожидают проверки. Где проверять состояние needs_review, а где — количество обращений? Объясните, что проверяется для одной строки и что — для группы.",
+      "answer": "Состояние обращения проверяем в WHERE status = 'needs_review'. Количество проверяем в HAVING COUNT(*) >= 2 после группировки по employee_id. WHERE определяет, какие обращения считаем; HAVING определяет, какие полученные группы показываем.",
+      "explanation": "Если сначала считать все обращения сотрудника, закрытые тоже изменят показатель. Оба условия нужны и решают разные части требования.",
+      "criteria": [
+        "Условие по состоянию отнесено к WHERE.",
+        "Условие по количеству отнесено к HAVING.",
+        "Названа группа — сотрудник — и объяснена последовательность."
+      ]
+    },
+    {
+      "id": "A2",
+      "type": "result_prediction",
+      "title": "Строки и группы",
+      "learningOutcomes": [
+        "LO1",
+        "LO3"
+      ],
+      "prompt": "Не выполняя запрос ниже, выпишите номера обращений после WHERE, группы с количеством до HAVING и конечные строки. Почему сотрудники 104 и 102 исчезают на разных этапах?",
+      "promptSql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;",
+      "answer": "После WHERE: request_id 1, 2, 4, 6, 7, 8. До HAVING: (101, 2), (102, 1), (103, 3). Итог: (101, 2), (103, 3). У 104 не осталось строк после WHERE; у 102 возникла группа, но количество 1 не прошло порог 2.",
+      "explanation": "Отсутствующая группа и существующая группа, исключённая по показателю, — разные причины отсутствия сотрудника в отчёте.",
+      "criteria": [
+        "Все шесть request_id указаны без закрытых обращений.",
+        "Названы все три промежуточные группы.",
+        "Правильно объяснены причины отсутствия 102 и 104."
+      ],
+      "checks": [
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;",
+          "expected": [
+            [
+              101,
+              2
+            ],
+            [
+              103,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "type": "sql",
+      "title": "Ровно на границе",
+      "learningOutcomes": [
+        "LO2",
+        "LO3"
+      ],
+      "prompt": "Напишите три запроса с подсчётом обращений needs_review по сотруднику: «не менее двух», «больше двух», «не менее четырёх». Верните employee_id и review_count, отсортируйте по employee_id. Предскажите результаты и назовите строку, проверяющую знак равенства.",
+      "answer": "Для «не менее двух» используем >= 2: (101, 2), (103, 3). Для «больше двух» — > 2: (103, 3). Для «не менее четырёх» — >= 4: пустой результат. Сотрудник 101 с двумя обращениями проверяет включение границы.",
+      "answerSql": [
+        "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;",
+        "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) > 2\nORDER BY employee_id;",
+        "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 4\nORDER BY employee_id;"
+      ],
+      "explanation": "Пустой результат третьего запроса корректен: после отбора по состоянию ни у одного сотрудника нет четырёх обращений.",
+      "criteria": [
+        "Состав исходных строк одинаков во всех запросах.",
+        "Верно выбраны три оператора сравнения.",
+        "Итоги совпали, пустой результат объяснён."
+      ],
+      "checks": [
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;",
+          "expected": [
+            [
+              101,
+              2
+            ],
+            [
+              103,
+              3
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) > 2\nORDER BY employee_id;",
+          "expected": [
+            [
+              103,
+              3
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 4\nORDER BY employee_id;",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "type": "debug_sql",
+      "title": "Агрегат в WHERE",
+      "learningOutcomes": [
+        "LO1",
+        "LO4"
+      ],
+      "prompt": "Запрос намеренно содержит ошибку PostgreSQL. Исправьте его для требования «не менее двух обращений needs_review» и объясните причину ошибки. Назовите ожидаемые строки.",
+      "promptSql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review' AND COUNT(*) >= 2\nGROUP BY employee_id;",
+      "answer": "Убираем COUNT(*) >= 2 из WHERE и добавляем HAVING COUNT(*) >= 2 после GROUP BY. Итог: (101, 2), (103, 3). WHERE отбирает исходные строки; агрегат группы этого же уровня запроса ещё не является доступным условием такого отбора.",
+      "answerSql": [
+        "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;"
+      ],
+      "explanation": "Исправление должно сохранить WHERE по состоянию. Удаление всего WHERE включило бы закрытые обращения и изменило задачу.",
+      "criteria": [
+        "Агрегат удалён из WHERE.",
+        "Состояние осталось в WHERE; порог стоит в HAVING.",
+        "Дана причина ошибки и правильный результат."
+      ],
+      "checks": [
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review' AND COUNT(*) >= 2\nGROUP BY employee_id;",
+          "error": "42803"
+        },
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;",
+          "expected": [
+            [
+              101,
+              2
+            ],
+            [
+              103,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "type": "debug_sql",
+      "title": "Выходной алиас",
+      "learningOutcomes": [
+        "LO4"
+      ],
+      "prompt": "Почему PostgreSQL отклоняет этот запрос на нашей таблице? Исправьте только проблемное условие, сохранив понятное имя столбца результата. Правило ответа относится к PostgreSQL.",
+      "promptSql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING review_count >= 2\nORDER BY employee_id;",
+      "answer": "review_count — выходной алиас SELECT, а не исходный столбец. В PostgreSQL он недоступен в HAVING. Заменяем условие на HAVING COUNT(*) >= 2; AS review_count сохраняем. Итог: (101, 2), (103, 3).",
+      "answerSql": [
+        "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;"
+      ],
+      "explanation": "Разрешение выходных алиасов в ORDER BY PostgreSQL не означает такого же разрешения в HAVING. Не переносим эту особенность автоматически на другие диалекты.",
+      "criteria": [
+        "Верно объяснено происхождение review_count.",
+        "В HAVING повторён COUNT(*), имя результата сохранено.",
+        "Нет обобщения на все СУБД."
+      ],
+      "checks": [
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING review_count >= 2\nORDER BY employee_id;",
+          "error": "42703"
+        },
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;",
+          "expected": [
+            [
+              101,
+              2
+            ],
+            [
+              103,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "type": "sql_analysis",
+      "title": "Запрос работает, смысл изменился",
+      "learningOutcomes": [
+        "LO1",
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "Разработчик предложил этот запрос вместо отчёта о сотрудниках минимум с двумя обращениями needs_review. Он выполняется. Соответствует ли требованию? Рассчитайте результат. Что получится, если к нему добавить HAVING COUNT(*) >= 2?",
+      "promptSql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review' AND risk_score >= 80\nGROUP BY employee_id\nORDER BY employee_id;",
+      "answer": "Требованию не соответствует. Условие risk_score >= 80 оставляет только обращения 1, 4 и 6. Результат: (101, 1), (102, 1), (103, 1). С добавлением HAVING COUNT(*) >= 2 результат пустой. Для исходного требования убираем условие по баллу и используем обычный запрос с HAVING.",
+      "answerSql": [
+        "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;"
+      ],
+      "explanation": "Подмена отбора групп отбором исходных обращений меняет сам показатель. Корректный синтаксис не гарантирует соответствия бизнес-вопросу.",
+      "criteria": [
+        "Названы три выбранных обращения и три количества 1.",
+        "Указан пустой результат после добавления HAVING.",
+        "Исправление возвращает исходное требование без фильтра по баллу."
+      ],
+      "checks": [
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review' AND risk_score >= 80\nGROUP BY employee_id\nORDER BY employee_id;",
+          "expected": [
+            [
+              101,
+              1
+            ],
+            [
+              102,
+              1
+            ],
+            [
+              103,
+              1
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review' AND risk_score >= 80\nGROUP BY employee_id\nHAVING COUNT(*) >= 2\nORDER BY employee_id;",
+          "expected": []
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "type": "debug_sql",
+      "title": "Обращения и заполненные баллы",
+      "learningOutcomes": [
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "Для сотрудника 103 среди обращений needs_review известны баллы 90 и 50, ещё один балл — NULL. Чему равны COUNT(*), COUNT(risk_score) и AVG(risk_score)? Коллега ищет сотрудников минимум с тремя обращениями через HAVING COUNT(risk_score) >= 3. Объясните ошибку, исправьте условие и назовите результат.",
+      "answer": "Для 103: COUNT(*) = 3, COUNT(risk_score) = 2, AVG(risk_score) = (90 + 50) / 2 = 70. Неверное условие не вернёт никого. Для количества обращений нужно HAVING COUNT(*) >= 3: результат (103, 3). NULL не является нулевым баллом и не входит в знаменатель AVG.",
+      "answerSql": [
+        "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 3\nORDER BY employee_id;"
+      ],
+      "explanation": "COUNT(столбец) измеряет заполненность столбца. При одной строке на обращение COUNT(*) измеряет обращения независимо от заполненности балла.",
+      "criteria": [
+        "Правильно названы 3, 2 и 70 с делением на два.",
+        "Объяснена разница показателей.",
+        "Исправленный запрос возвращает 103 с количеством 3."
+      ],
+      "checks": [
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count,\n       COUNT(risk_score) AS scored_count, AVG(risk_score) AS average_known_score\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nORDER BY employee_id;",
+          "expected": [
+            [
+              101,
+              2,
+              2,
+              70
+            ],
+            [
+              102,
+              1,
+              1,
+              90
+            ],
+            [
+              103,
+              3,
+              2,
+              70
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(risk_score) >= 3\nORDER BY employee_id;",
+          "expected": []
+        },
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 3\nORDER BY employee_id;",
+          "expected": [
+            [
+              103,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "type": "result_prediction",
+      "title": "Группа с нулём",
+      "learningOutcomes": [
+        "LO3"
+      ],
+      "prompt": "Коллега хочет найти сотрудников без обращений на проверке и выполняет запрос ниже. Появится ли сотрудник 104 с нулём? Объясните результат без написания нового запроса с JOIN. Сколько строк останется в исходной таблице после этого SELECT?",
+      "promptSql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) = 0\nORDER BY employee_id;",
+      "answer": "Результат пустой. После WHERE группы есть только у 101, 102 и 103; в каждой хотя бы одна строка. Группы 104 нет, поэтому HAVING COUNT(*) = 0 её не восстановит. В исходной таблице по-прежнему 9 строк: SELECT с HAVING их не удаляет.",
+      "explanation": "Обычная группировка оставшихся строк не создаёт записи о сотрудниках, для которых ни одна строка не прошла WHERE. Поиск отсутствующих связанных записей требует отдельного приёма, который здесь не требуется.",
+      "criteria": [
+        "Предсказан пустой результат без строки (104, 0).",
+        "Объяснено отсутствие группы после WHERE.",
+        "Указаны 9 неизменённых исходных строк."
+      ],
+      "checks": [
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) = 0\nORDER BY employee_id;",
+          "expected": []
+        },
+        {
+          "sql": "SELECT COUNT(*) AS source_count FROM compliance_requests;",
+          "expected": [
+            [
+              9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "type": "project_case",
+      "title": "Условие отчёта Compliance",
+      "learningOutcomes": [
+        "LO1",
+        "LO2",
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "Комплаенс-офицер просит учебный отчёт: учитывать только обращения needs_review; одна строка отчёта — сотрудник. Показывать сотрудников минимум с двумя такими обращениями и средним известным баллом не ниже 70. Вернуть employee_id, количество всех выбранных обращений review_count, количество заполненных баллов scored_count и средний известный балл average_known_score; сортировка по employee_id. Напишите SQL, ожидаемые строки и краткое пояснение, почему NULL не уменьшает review_count. Порог задан только для упражнения, выводов о нарушениях не делаем.",
+      "answer": "Получаем (101, 2, 2, 70) и (103, 3, 2, 70). WHERE выбирает нужные состояния; GROUP BY задаёт строку отчёта; HAVING одновременно проверяет количество и средний балл. COUNT(*) учитывает и обращение 103 с неизвестным баллом; AVG учитывает только два известных значения. Граница 70 включается.",
+      "answerSql": [
+        "SELECT employee_id, COUNT(*) AS review_count,\n       COUNT(risk_score) AS scored_count, AVG(risk_score) AS average_known_score\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2 AND AVG(risk_score) >= 70\nORDER BY employee_id;"
+      ],
+      "explanation": "Это проверяемое описание отчёта: определены исходные строки, единица результата, показатели и границы. Канонический проектный артефакт не требуется; сохраняем учебный SQL в материалах урока.",
+      "criteria": [
+        "Есть WHERE по needs_review и GROUP BY employee_id.",
+        "Оба порога стоят в HAVING с >=, без выходных алиасов.",
+        "Все четыре столбца и две ожидаемые строки верны.",
+        "NULL учитывается в количестве обращений и исключается из среднего."
+      ],
+      "checks": [
+        {
+          "sql": "SELECT employee_id, COUNT(*) AS review_count,\n       COUNT(risk_score) AS scored_count, AVG(risk_score) AS average_known_score\nFROM compliance_requests\nWHERE status = 'needs_review'\nGROUP BY employee_id\nHAVING COUNT(*) >= 2 AND AVG(risk_score) >= 70\nORDER BY employee_id;",
+          "expected": [
+            [
+              101,
+              2,
+              2,
+              70
+            ],
+            [
+              103,
+              3,
+              2,
+              70
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "LO1": [
+      "A1",
+      "A2",
+      "A4",
+      "A6",
+      "A9"
+    ],
+    "LO2": [
+      "A3",
+      "A9"
+    ],
+    "LO3": [
+      "A2",
+      "A3",
+      "A6",
+      "A7",
+      "A8",
+      "A9"
+    ],
+    "LO4": [
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A9"
+    ]
+  }
+}

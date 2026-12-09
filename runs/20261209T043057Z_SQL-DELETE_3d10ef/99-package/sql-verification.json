@@ -1,0 +1,43 @@
+{
+  "engine": "PGlite 0.6.2 (PostgreSQL)",
+  "lecture": "03-lecture/draft-v2.md",
+  "sqlBlocks": 5,
+  "scenarios": [
+    {
+      "name": "DELETE по ID: удаляется только 101",
+      "result": "PASS"
+    },
+    {
+      "name": "Предварительный SELECT возвращает 101/102 без изменения данных",
+      "result": "PASS"
+    },
+    {
+      "name": "Составное условие DELETE: удаляются 101/102",
+      "result": "PASS"
+    },
+    {
+      "name": "Слишком широкий DRAFT захватывает рабочую 103",
+      "result": "PASS"
+    },
+    {
+      "name": "Нулевой результат не ошибка: неизвестный ID 999",
+      "result": "PASS"
+    },
+    {
+      "name": "Без WHERE RESTRICT отменяет весь оператор, все шесть строк сохранены",
+      "result": "PASS"
+    },
+    {
+      "name": "Основной прогон: RETURNING 101/102, остаток 103–106, ROLLBACK возвращает шесть",
+      "result": "PASS"
+    },
+    {
+      "name": "Альтернативный COMMIT сохраняет удаление; последующий ROLLBACK его не возвращает",
+      "result": "PASS"
+    },
+    {
+      "name": "Удаление 105 отдельно также блокируется внешним ключом",
+      "result": "PASS"
+    }
+  ]
+}

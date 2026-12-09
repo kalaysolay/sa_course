@@ -1,0 +1,42 @@
+{
+  "verdict": "APPROVED",
+  "schemaRequiredFields": "APPROVED",
+  "itemCount": 9,
+  "uniqueIds": true,
+  "allItemsHaveAnswersExplanationsCriteria": true,
+  "projectCase": "CTE-07",
+  "coverage": {
+    "LO1": [
+      "CTE-01",
+      "CTE-02",
+      "CTE-06"
+    ],
+    "LO2": [
+      "CTE-02",
+      "CTE-03",
+      "CTE-07"
+    ],
+    "LO3": [
+      "CTE-04",
+      "CTE-05",
+      "CTE-07"
+    ],
+    "LO4": [
+      "CTE-03",
+      "CTE-07",
+      "CTE-08"
+    ],
+    "LO5": [
+      "CTE-04",
+      "CTE-05",
+      "CTE-06"
+    ],
+    "LO6": [
+      "CTE-02",
+      "CTE-07",
+      "CTE-08",
+      "CTE-09"
+    ]
+  },
+  "issues": []
+}

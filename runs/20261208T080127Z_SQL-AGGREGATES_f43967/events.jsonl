@@ -1,0 +1,10 @@
+{"ts":"2026-12-08T08:01:27.503Z","event":"RUN_CREATED","topicId":"SQL-AGGREGATES"}
+{"ts":"2026-12-08T08:01:27.506Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-08T08:01:27.510Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-08T08:01:27.517Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-08T08:01:27.518Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-08T08:01:27.523Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-08T08:01:27.524Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-08T08:13:43.377Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-08T08:13:43.379Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-AGGREGATES/","metrics":{"measuredAt":"2026-12-08T08:13:43.372Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":64017,"producedCodexOutputChars":68406,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-08T08:13:43.380Z","event":"STATE_CHANGED","status":"COMPLETED"}

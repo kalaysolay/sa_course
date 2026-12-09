@@ -1,0 +1,27 @@
+{
+  "status": "PASSED",
+  "engine": "node:sqlite (in-memory), Node.js v24.22.3",
+  "scope": "Smoke-test общей SQL-семантики LIMIT/OFFSET; это не интеграционный тест PostgreSQL.",
+  "source": "03-lecture/draft-v1.md",
+  "fixtureRows": 8,
+  "sqlBlocksExecuted": 7,
+  "totalChecks": 13,
+  "cases": [
+    {"name":"draft_sql_1_latest_three","actualIds":[508,507,505],"expectedIds":[508,507,505],"passed":true},
+    {"name":"draft_sql_2_no_order","actualIds":[501,502,504],"rowCount":3,"assertion":"Проверены число строк и статус OPEN; конкретный порядок и состав не гарантируются.","passed":true},
+    {"name":"draft_sql_3_incomplete_order","actualIds":[507,508,504],"assertion":"Первые две строки — 507 и 508 в любом взаимном порядке; третья — 504 либо 505.","passed":true},
+    {"name":"draft_sql_4_earliest_one","actualIds":[501],"expectedIds":[501],"passed":true},
+    {"name":"draft_sql_5_empty_filter","actualIds":[],"expectedIds":[],"passed":true},
+    {"name":"draft_sql_6_second_page","actualIds":[504,502,501],"expectedIds":[504,502,501],"passed":true},
+    {"name":"draft_sql_7_earliest_two","actualIds":[501,502],"expectedIds":[501,502],"passed":true},
+    {"name":"prose_limit_zero","actualIds":[],"expectedIds":[],"passed":true},
+    {"name":"prose_limit_exceeds_matches","actualIds":[508,507,505,504,502,501],"expectedIds":[508,507,505,504,502,501],"passed":true},
+    {"name":"prose_first_page_offset_zero","actualIds":[508,507,505],"expectedIds":[508,507,505],"passed":true},
+    {"name":"prose_third_page_offset_six","actualIds":[],"expectedIds":[],"passed":true},
+    {"name":"prose_offset_two_is_row_count","actualIds":[505,504,502],"expectedIds":[505,504,502],"passed":true},
+    {"name":"prose_insertion_shifts_second_page","actualIds":[505,504,502],"expectedIds":[505,504,502],"passed":true}
+  ],
+  "readOnlyQueriesPreservedFixture": true,
+  "isolatedMutation": "Только в памяти добавлена учебная строка 509 для проверки сдвига второй страницы. Существующие БД и схемы проекта не затрагивались.",
+  "discrepancies": []
+}

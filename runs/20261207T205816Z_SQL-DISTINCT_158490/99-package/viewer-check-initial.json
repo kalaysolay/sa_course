@@ -1,0 +1,14 @@
+{
+  "verdict": "REQUIRES_FORMAT_FIX",
+  "viewer": "http://127.0.0.1:5177/",
+  "outputRoot": "D:/Projects/sa_course/output",
+  "lesson": "M07/SQL-DISTINCT/lecture.md",
+  "issues": [
+    {
+      "category": "single_column_table_rendering",
+      "problem": "Three country-only result tables render as raw pipe-delimited paragraphs in this viewer.",
+      "requiredChange": "Preserve all values and replace only these result tables with fenced text output blocks."
+    }
+  ],
+  "diagram": "SVG rendered with six nodes; visual inspection pending after format correction."
+}

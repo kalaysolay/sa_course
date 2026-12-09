@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "LO1–LO5 покрыты. Ключи, множественность, INNER/LEFT, NULL, ON/WHERE и границы DISTINCT объяснены корректно; результаты совпадают с датасетом. Все пять официальных источников повторно проверены. Границы темы соблюдены.",
+  "issues": []
+}

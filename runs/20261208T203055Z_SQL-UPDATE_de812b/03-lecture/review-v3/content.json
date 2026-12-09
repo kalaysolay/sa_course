@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "CONTENT-COMPLIANCE-DOMAIN устранён: лекция и стенд согласованно описывают проверки деклараций сотрудников внутреннего Compliance. Поля, имена и результаты совпадают; набор явно самостоятельный и не приписан уроку INSERT. SQL-семантика сохранена.",
+  "issues": []
+}

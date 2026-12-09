@@ -1,0 +1,7 @@
+{
+  "reviewer": "content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "LO-1–LO-4 и границы темы покрыты. Результаты всех запросов сверены с восемью строками; BETWEEN, NOT BETWEEN, NULL, DATE и TIMESTAMP объяснены корректно. Официальные источники подтверждают утверждения. Учебная модель отделена от канона Compliance.",
+  "issues": []
+}

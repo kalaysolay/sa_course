@@ -1,0 +1,22 @@
+{
+  "artifact": "03-lecture/draft-v1.md",
+  "stage": "writer_pre_review",
+  "format": "PASS",
+  "mustCoverLiteralAnchors": "PASS",
+  "localLinks": "PASS",
+  "formatIssues": [],
+  "missingMustCover": [],
+  "chars": 15879,
+  "sqlBlocks": 6,
+  "mermaidBlocks": 1,
+  "markdownFences": 14,
+  "fixture": "03-lecture/assets/group-by-data.sql",
+  "coverage": {
+    "LO1": "От строк к группам; Первый запрос; Два ключа и детализация",
+    "LO2": "Исходные проверки; Первый запрос; Два ключа и детализация; Известные значения и среднее",
+    "LO3": "Фильтр до группировки; явный ORDER BY во всех исполняемых запросах с заданным порядком",
+    "LO4": "Лишний столбец в SELECT; Известные значения и среднее; Проверка отчёта"
+  },
+  "coverageRequirements": "Все 12 требований рассмотрены автором: единый набор из 8 строк, ручной расчёт, Mermaid, 1/2 ключа, неверный SELECT и ID, WHERE и пустой вход, COUNT/NULL/AVG, DISTINCT, граница HAVING, 2 вопроса с ответами, 6 пунктов чеклиста.",
+  "limits": "Это проверка формата и авторский self-check, не semantic approval. Независимая проверка выполнения SQL и визуального рендера Mermaid ещё требуется. Намеренно неверный SQL отмечен комментарием -- Ошибка. Примеры не обращаются к файлам урока 64 и не утверждают его готовность."
+}

@@ -1,0 +1,10 @@
+{"ts":"2026-12-07T06:15:00.661Z","event":"RUN_CREATED","topicId":"SQL-BETWEEN"}
+{"ts":"2026-12-07T06:15:00.665Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-07T06:15:00.670Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-07T06:15:00.678Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-07T06:15:00.679Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-07T06:15:00.684Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-07T06:15:00.685Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-07T06:28:00.864Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-07T06:28:00.867Z","event":"CODEX_RUN_FINALIZED","output":"output/M07/SQL-BETWEEN/","metrics":{"measuredAt":"2026-12-07T06:28:00.860Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":60636,"producedCodexOutputChars":60512,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-07T06:28:00.868Z","event":"STATE_CHANGED","status":"COMPLETED"}
