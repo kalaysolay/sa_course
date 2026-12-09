@@ -40,6 +40,7 @@ compliance_project_example/
 analystgym/backend/.gradle/
 analystgym/backend/**/build/
 analystgym/backend/app/src/main/resources/static/
+analystgym/local-course-demo/
 
 # Пакеты текущих и будущих модулей переходят в новый checkout вместе с прогрессом.
 !output/M[0-9][0-9]/

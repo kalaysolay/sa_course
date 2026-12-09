@@ -103,7 +103,7 @@ window.CourseLessons = (function () {
     }
     const selected = document.blocks.filter(block => {
       if (view === 'tests') return block.type === 'quiz';
-      if (view === 'practice') return block.type.startsWith('lab.');
+      if (view === 'practice') return block.section === 'practice' || block.type.startsWith('lab.');
       return block.section === view;
     });
     const empty = { lecture: 'В лекции пока нет блоков.', tests: 'В уроке нет тестов.', practice: 'В уроке нет практики.', materials: 'К уроку не добавлены материалы.' };

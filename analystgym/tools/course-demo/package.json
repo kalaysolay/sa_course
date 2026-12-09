@@ -1,0 +1,7 @@
+{
+  "name": "analystgym-local-course-demo",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node demo.mjs start", "verify": "node demo.mjs verify", "stop": "node demo.mjs stop" },
+  "dependencies": { "@resvg/resvg-js": "2.6.2" }
+}
