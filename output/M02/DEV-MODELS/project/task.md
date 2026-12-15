@@ -1,5 +1,5 @@
-# Project Task
+# Проектная практика
 
-No canonical Compliance project artifact is created in this introductory lesson.
+Сравните, как меняется работа аналитика при разных моделях разработки.
 
-The lesson uses the Compliance case to explain how development process models affect analytical work. Practical project artifacts will continue in later requirements and modeling modules.
+Откройте [практику урока](../exercises.md) и сверяйте результаты по [ответам](../answers.md).

@@ -1,5 +1,5 @@
-# Project Task
+# Проектная практика
 
-No canonical Compliance project artifact is created in this introductory lesson.
+Потренируйтесь выделять требования из описания задачи Compliance.
 
-The lesson uses the Compliance case to introduce the idea of requirements and prepares learners for practical artifact creation in the upcoming requirements lessons.
+Откройте [практику урока](../exercises.md) и сверяйте результаты по [ответам](../answers.md).

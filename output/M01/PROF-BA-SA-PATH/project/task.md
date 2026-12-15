@@ -1,5 +1,5 @@
-# Project Task
+# Проектная практика
 
-No canonical Compliance project artifacts are created or changed for this lesson.
+Разложите запрос по этапам анализа и свяжите роли, процессы, требования и системные решения.
 
-The topic is a foundation route-map lesson. The Compliance project is used to show how the course will move from business problem to users, processes, requirements, models, data, interfaces and system specification.
+Откройте [практику урока](../exercises.md) и сверяйте результаты по [ответам](../answers.md).

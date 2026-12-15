@@ -197,8 +197,8 @@ export class Orchestrator {
     }
     if (!exists(path.join(runDir, '05-project', 'task.md'))) {
       writeText(path.join(runDir, '05-project', 'task.md'), projectArtifacts.length
-        ? '# Project Task\n\nSee the approved project artifacts in this lesson package.\n'
-        : '# Project Task\n\nNo separate project artifact is required; use the assessment project case.\n');
+        ? '# Проектная практика\n\nОткройте согласованные проектные материалы в пакете урока.\n'
+        : '# Проектная практика\n\nВыполните проектный кейс в [практике урока](../exercises.md) и проверьте результат по [ответам](../answers.md).\n');
     }
 
     const outputDir = path.join(this.root, 'output', module.id, topic.id);
@@ -623,8 +623,8 @@ export class Orchestrator {
     writeText(
       projectTaskPath,
       change.changes.length
-        ? `# Project Task\n\nPrepare the proposed analyst artifact changes for this lesson.\n`
-        : '# Project Task\n\nNo analyst artifact change is required for this lesson. Use the lesson-package exercise only; do not change the canonical project documentation.\n'
+        ? '# Проектная практика\n\nПодготовьте предложенные изменения в аналитических материалах урока.\n'
+        : '# Проектная практика\n\nВыполните задание из пакета урока.\n'
     );
     let projectApproved = false;
     let projectReview = null;
@@ -650,7 +650,7 @@ export class Orchestrator {
           this.agent.projectArtifact({ brief, change: item, revision: projectRevision, fixture: options.fixture })
         ));
         proposedArtifacts[item.artifact] = proposed;
-        writeText(projectTaskPath, `# Project Task\n\nCreate proposed artifact: ${item.artifact}\n`);
+        writeText(projectTaskPath, `# Проектная практика\n\nПодготовьте учебную версию артефакта \`${item.artifact}\`.\n`);
         writeText(path.join(runDir, '05-project', 'proposed', item.artifact), proposed);
         writeText(path.join(runDir, '05-project', 'diff', item.artifact.replace(/[\\/]/g, '__') + `.v${projectRevision}.diff`), proposed.split('\n').map(line => `+${line}`).join('\n'));
       }

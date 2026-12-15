@@ -1,5 +1,5 @@
-# Project Task
+# Проектная практика
 
-No canonical Compliance project artifact is created in this introductory lesson.
+Составьте карту команды Compliance и определите, с кем аналитику нужно согласовать решения.
 
-The lesson uses the Compliance case to explain team roles and interaction points. Practical project artifacts will continue in later requirements and modeling modules.
+Откройте [практику урока](../exercises.md) и сверяйте результаты по [ответам](../answers.md).

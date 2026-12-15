@@ -1,5 +1,5 @@
-# Project Task
+# Проектная практика
 
-No canonical Compliance project artifacts are created or changed for this lesson.
+Выберите подходящие артефакты для ситуации Compliance и объясните, какой риск снимает каждый из них.
 
-The topic closes module 1 and uses the Compliance project only as an overview map of future analytical artifacts: notes, stakeholders, requirements, scenarios, diagrams, data artifacts, API-contract overview and system specification.
+Откройте [практику урока](../exercises.md) и сверяйте результаты по [ответам](../answers.md).

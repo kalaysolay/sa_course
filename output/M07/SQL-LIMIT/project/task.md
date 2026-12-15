@@ -1,3 +1,3 @@
-# Project Task
+# Проектная практика
 
-No separate project artifact is required; use the assessment project case.
+Выполните проектный кейс в [практике урока](../exercises.md) и проверьте результат по [ответам](../answers.md).

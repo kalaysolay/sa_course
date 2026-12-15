@@ -1,4 +1,4 @@
-# Answers
+# Ответы
 
 ## PROF-ANALYST-TYPES-Q01
 

@@ -1,5 +1,5 @@
-# Project Task
+# Проектная практика
 
-No canonical Compliance project artifact is created in this introductory lesson.
+Распишите, какие решения и артефакты нужны команде Compliance на этапах жизненного цикла.
 
-The lesson uses the Compliance case to explain where analytical work appears across the software development lifecycle. Practical project artifacts will continue in later requirements and modeling modules.
+Откройте [практику урока](../exercises.md) и сверяйте результаты по [ответам](../answers.md).

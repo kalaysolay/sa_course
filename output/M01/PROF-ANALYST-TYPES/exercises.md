@@ -1,4 +1,4 @@
-# Exercises
+# Практика
 
 ## PROF-ANALYST-TYPES-Q01
 

@@ -1,5 +1,5 @@
-# Project Task
+# Проектная практика
 
-No canonical Compliance project artifact is created in this introductory lesson.
+Разделите функциональные требования и требования к качеству работы Compliance.
 
-The lesson uses the Compliance case to distinguish functional and nonfunctional requirements before later lessons begin producing more detailed requirements artifacts.
+Откройте [практику урока](../exercises.md) и сверяйте результаты по [ответам](../answers.md).

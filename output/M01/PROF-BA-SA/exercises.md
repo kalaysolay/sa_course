@@ -1,4 +1,4 @@
-# Exercises
+# Практика
 
 ## PROF-BA-SA-Q01
 

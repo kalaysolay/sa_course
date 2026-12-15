@@ -1,5 +1,5 @@
-# Project Task
+# Проектная практика
 
-No canonical Compliance project artifacts are created or changed for this lesson.
+Потренируйтесь задавать вопросы к сырому запросу, структурировать заметки и фиксировать договорённости на примере Compliance.
 
-The topic is a foundation lesson about analyst competencies. The Compliance project is used only as an example context for questions, structuring, assumption checks, simple process/data modeling and written agreement practice.
+Откройте [практику урока](../exercises.md) и сверяйте результаты по [ответам](../answers.md).
