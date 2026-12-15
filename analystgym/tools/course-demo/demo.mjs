@@ -164,26 +164,43 @@ async function attachExisting() {
   await assemble();
 }
 
-function packages() {
+function packages(moduleId) {
   const curriculum = JSON.parse(read(path.join(root, 'course/curriculum.yaml')));
-  return curriculum.modules.map(module => ({ ...module, topics: module.sections.flatMap(section => section.topics)
+  const modules = curriculum.modules.filter(module => !moduleId || module.id === moduleId);
+  const ready = modules.map(module => ({ ...module, topics: module.sections.flatMap(section => section.topics)
     .filter(topic => {
       const directory = path.join(root, 'output', module.id, topic.id);
       const manifest = path.join(directory, 'lesson-manifest.json');
       return fs.existsSync(manifest) && JSON.parse(read(manifest)).status === 'COMPLETED' && fs.existsSync(path.join(directory, 'lecture.md'));
     }).sort((a, b) => a.course_order - b.course_order) })).filter(module => module.topics.length);
+  if (!ready.length) throw new Error(`Нет готовых уроков для ${moduleId || 'курса'} в программе.`);
+  return ready;
 }
 
-async function assemble() {
+async function assemble(moduleId) {
+  const modules = packages(moduleId);
+  if (state.pendingModule && state.pendingModule !== moduleId) {
+    throw new Error(`Сначала завершите обновление модуля ${state.pendingModule}.`);
+  }
   const author = await new Client().login(config.DEMO_AUTHOR_EMAIL, config.DEMO_AUTHOR_PASSWORD);
-  const modules = packages();
   let draft = (await author.request('GET', '/api/admin/courses')).find(course => course.slug === slug);
+  if (moduleId && !draft?.currentReleaseId) throw new Error('Выборочное обновление доступно для опубликованного курса.');
   if (!draft) draft = await author.request('POST', '/api/admin/courses', { slug, title: 'Системный анализ — демо курса',
     description: 'Готовые лекции и упражнения курса на сквозном проекте Compliance. Практика выполняется самостоятельно; отметка о прочтении сохраняется в аккаунте.',
     audience: 'Аналитики, которые изучают требования, архитектуру, интеграции и SQL.',
     outcomes: ['Разбирать работу аналитика и требования к системе', 'Моделировать процессы и интеграции', 'Работать с данными и SQL на учебных примерах'] });
   if (state.courseId && state.courseId !== draft.id) throw new Error('Состояние импорта относится к другой базе.');
   if (state.draftVersion != null && draft.version !== state.draftVersion) throw new Error('Черновик изменён в редакторе. Автоматический импорт остановлен, чтобы сохранить ваши правки.');
+  if (state.releaseId && state.releaseId !== draft.currentReleaseId) throw new Error('Текущий релиз изменился после импорта. Сверьте состояние курса перед обновлением.');
+  if (moduleId) {
+    const { title, topics } = modules[0];
+    const target = draft.modules.find(module => module.title === title);
+    if (target?.lessons.length !== topics.length || topics.some((topic, index) => target.lessons[index].title !== topic.title)) {
+      throw new Error(`${moduleId}: выборочное обновление требует уже импортированной программы модуля.`);
+    }
+    if (!state.pendingModule && state.publishedVersion !== draft.version) throw new Error('В курсе есть неопубликованные изменения. Завершите полный импорт перед обновлением модуля.');
+    state.pendingModule = moduleId;
+  }
   state.courseId = draft.id;
   const track = version => { state.draftVersion = version; draft.version = version; save(); };
   track(draft.version);
@@ -273,17 +290,14 @@ async function assemble() {
     const release = await author.request('POST', coursePath + '/releases', { expectedDraftVersion: draft.version, preflightId: preflight.id });
     state.releaseId = release.id; state.publishedVersion = draft.version; save();
   }
+  delete state.pendingModule;
   state.url = `${base}/course.html?id=${slug}`; save();
   console.log(`Готово: ${Object.keys(state.lessons).length} уроков. ${state.url}`);
   console.log(`Реквизиты входа: ${envFile}`);
 }
 
-async function verify() {
-  const moduleFlag = process.argv.indexOf('--module', 3);
-  const moduleId = moduleFlag === -1 ? undefined : process.argv[moduleFlag + 1];
-  const expected = packages().filter(module => moduleFlag === -1 || module.id === moduleId);
-  if (!expected.length) throw new Error(`Нет готовых уроков для ${moduleId || '--module'} в программе курса.`);
-
+async function verify(moduleId) {
+  const expected = packages(moduleId);
   const student = await new Client().login(config.DEMO_STUDENT_EMAIL, config.DEMO_STUDENT_PASSWORD);
   const author = await new Client().login(config.DEMO_AUTHOR_EMAIL, config.DEMO_AUTHOR_PASSWORD);
   const overview = await student.request('GET', '/api/courses/' + slug);
@@ -365,10 +379,15 @@ function stop() {
 }
 
 try {
+  const moduleFlag = process.argv.indexOf('--module', 3);
+  const moduleId = moduleFlag === -1 ? undefined : process.argv[moduleFlag + 1];
+  if (moduleFlag !== -1 && (!['import', 'verify'].includes(command) || !/^M\d{2}$/.test(moduleId ?? ''))) {
+    throw new Error('Использование: demo.mjs import|verify --module M03');
+  }
   if (['start', 'attach'].includes(command)) await attachExisting();
   else if (command === 'standalone') await start();
-  else if (command === 'verify') await verify();
-  else if (command === 'import') await assemble();
+  else if (command === 'verify') await verify(moduleId);
+  else if (command === 'import') await assemble(moduleId);
   else if (command === 'stop') stop();
   else throw new Error('Команды: attach | import | verify | standalone | stop');
 } catch (error) { console.error(error.message); process.exitCode = 1; }
