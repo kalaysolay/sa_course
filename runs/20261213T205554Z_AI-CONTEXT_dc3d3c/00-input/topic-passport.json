@@ -1,0 +1,58 @@
+{
+  "id": "AI-CONTEXT",
+  "title": "Что дать модели",
+  "course_order": 94,
+  "purpose": "Подобрать фрагменты под вопрос и указать, что из них можно установить.",
+  "learning_outcomes": [
+    {
+      "id": "LO1",
+      "text": "подобрать фрагменты под вопрос и указать, что из них можно установить"
+    }
+  ],
+  "scope": {
+    "include": [
+      "Языковая модель, контекст и его ограниченный объём",
+      "Опись источников INDEX, DECL и COM: версия, локатор, статус и применимость",
+      "Граница выводов о создании декларации после тайм-аута"
+    ],
+    "exclude": [
+      "Сравнение промптов и проверка ревью",
+      "Инструменты, MCP, skills и агенты"
+    ]
+  },
+  "prerequisites": {
+    "topics": [
+      "REQ-CROSS-CONSISTENCY",
+      "INT-API-DESIGN"
+    ]
+  },
+  "previous_topics": [
+    "REQ-CROSS-CONSISTENCY"
+  ],
+  "next_topics": [
+    "AI-PROMPT"
+  ],
+  "project": {
+    "stage": "course_foundation",
+    "case": "Учебные материалы Compliance по спецификации M10. Результат сдачи входит в студенческий отчёт.",
+    "expected_artifacts": []
+  },
+  "author_notes": [
+    "Z1. Опись контекста и короткий ответ сотруднику о тайм-ауте по DECL.",
+    "Проверить применимость проектного контракта и учебного выпуска, два локатора §8 и статус planned матрицы. Различить сохранение результата и чтение по известному идентификатору. Указать неизвестный исход, условия повтора и открытый поиск по intentId."
+  ],
+  "sources": {
+    "primary": [
+      "SRC-OPENAI-FOUNDATION-MODELS",
+      "SRC-OPENAI-PROMPT-ENGINEERING",
+      "REF-COMPLIANCE-DECL-CONTRACT"
+    ],
+    "secondary": [
+      "REF-M10-SPEC"
+    ],
+    "examples": [
+      "REF-COMPLIANCE-CROSS-CONSISTENCY"
+    ],
+    "allow_external_research": true
+  }
+}

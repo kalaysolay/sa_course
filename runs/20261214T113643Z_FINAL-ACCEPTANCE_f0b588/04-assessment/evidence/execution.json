@@ -1,0 +1,77 @@
+{
+  "contract": "M11/1.0",
+  "date": "2026-12-14",
+  "node": "v24.24.0",
+  "inputs": {
+    "README.md": {
+      "origin": "course\\modules\\M11-final-project\\lab\\README.md",
+      "sha256": "4c23ac592539dd123a79ad23316ba523365e8fdbce7e6f4d8c74d24db2b67bf6"
+    },
+    "provider.mjs": {
+      "origin": "course\\modules\\M11-final-project\\lab\\provider.mjs",
+      "sha256": "05818653c7dc9576afeab1fd5a42ca08088a34dc979822f7852e222a67f70bf3"
+    },
+    "acceptance.mjs": {
+      "origin": "course\\modules\\M11-final-project\\lab\\acceptance.mjs",
+      "sha256": "606826259b63a44a2c77cba8e39fde59b9df980b4fdf76a451628445f2ac7930"
+    },
+    "candidate.mjs": {
+      "origin": "course\\modules\\M11-final-project\\lab\\candidate.mjs",
+      "sha256": "d3a301e0aa2729f03ce3c26f8c64a459d69f7119f7668e8d66a78784f2257922"
+    },
+    "author/reference.mjs": {
+      "origin": "course\\modules\\M11-final-project\\lab\\author\\reference.mjs",
+      "sha256": "2ff1f86a78af84342805a26420fe3a496e22d44ed0fc56d34481911c43c0f837"
+    }
+  },
+  "runs": {
+    "candidate": {
+      "command": "node acceptance.mjs ./candidate.mjs",
+      "exitCode": 1,
+      "snapshot": "d3a301e0aa2729f03ce3c26f8c64a459d69f7119f7668e8d66a78784f2257922",
+      "stdout": "candidate.stdout.txt",
+      "stderr": "candidate.stderr.txt",
+      "scenarios": {
+        "A01": "PASS",
+        "A02": "FAIL",
+        "A03": "FAIL",
+        "A04": "FAIL",
+        "A05": "PASS",
+        "A06": "PASS",
+        "A07": "PASS",
+        "A08": "PASS"
+      }
+    },
+    "reference": {
+      "command": "node acceptance.mjs ./author/reference.mjs",
+      "exitCode": 0,
+      "snapshot": "2ff1f86a78af84342805a26420fe3a496e22d44ed0fc56d34481911c43c0f837",
+      "stdout": "reference.stdout.txt",
+      "stderr": "reference.stderr.txt",
+      "scenarios": {
+        "A01": "PASS",
+        "A02": "PASS",
+        "A03": "PASS",
+        "A04": "PASS",
+        "A05": "PASS",
+        "A06": "PASS",
+        "A07": "PASS",
+        "A08": "PASS"
+      }
+    }
+  },
+  "probeSource": "runs/20261214T111841Z_FINAL-IMPLEMENTATION-AMBIGUITIES_4b033c/04-assessment/evidence/trace-a02-a04.mjs",
+  "probeHash": "6f523710a2694563d0169f762a1e2c200eee611885150264bfa0034ce04c5562",
+  "probes": {
+    "candidate": {
+      "command": "node trace-a02-a04.mjs ./candidate.mjs",
+      "exitCode": 0,
+      "output": "trace-candidate.json"
+    },
+    "reference": {
+      "command": "node trace-a02-a04.mjs ./author/reference.mjs",
+      "exitCode": 0,
+      "output": "trace-reference.json"
+    }
+  }
+}

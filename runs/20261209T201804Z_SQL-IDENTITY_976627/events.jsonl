@@ -1,0 +1,10 @@
+{"ts":"2026-12-09T20:18:04.282Z","event":"RUN_CREATED","topicId":"SQL-IDENTITY"}
+{"ts":"2026-12-09T20:18:04.296Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-09T20:18:04.303Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-09T20:18:04.322Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-09T20:18:04.323Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-09T20:18:04.336Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-09T20:18:04.338Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-09T20:30:52.539Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-09T20:30:52.543Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-IDENTITY/","metrics":{"measuredAt":"2026-12-09T20:30:52.532Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":73740,"producedCodexOutputChars":74669,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-09T20:30:52.544Z","event":"STATE_CHANGED","status":"COMPLETED"}

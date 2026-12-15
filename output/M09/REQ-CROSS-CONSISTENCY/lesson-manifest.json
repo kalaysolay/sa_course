@@ -13,7 +13,9 @@
     "lecture": "lecture.md",
     "exercises": "exercises.md",
     "answers": "answers.md",
-    "sources": "sources.md"
+    "sources": "sources.md",
+    "projectTask": "project/task.md",
+    "specification": "specification.md"
   },
   "projectChanges": [],
   "reviews": {

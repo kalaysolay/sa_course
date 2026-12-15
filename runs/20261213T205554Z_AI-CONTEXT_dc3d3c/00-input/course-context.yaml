@@ -1,0 +1,12 @@
+{
+  "module": "M10",
+  "section": "M10-S01",
+  "topic": {
+    "id": "AI-CONTEXT",
+    "slug": "ai-context",
+    "title": "Что дать модели",
+    "order": 1,
+    "course_order": 94,
+    "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-context.yaml"
+  }
+}

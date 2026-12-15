@@ -1,23 +1,20 @@
 {
   "course_id": "system-analysis",
-  "updated_at": "2026-12-09T05:34:23.164Z",
+  "updated_at": "2026-12-14T20:29:28.571Z",
   "summary": {
-    "total_topics": 98,
-    "completed": 84,
+    "total_topics": 103,
+    "completed": 103,
     "in_progress": 0,
     "blocked": 0,
     "needs_revision": 0,
-    "planned": 14
+    "planned": 0
   },
   "last_completed": {
-    "topic_id": "REQ-CROSS-CONSISTENCY",
-    "course_order": 93,
-    "run_id": "20261205T195913Z_REQ-CROSS-CONSISTENCY_ad86f2"
+    "topic_id": "FINAL-ACCEPTANCE",
+    "course_order": 103,
+    "run_id": "20261214T113643Z_FINAL-ACCEPTANCE_f0b588"
   },
-  "next_candidate": {
-    "topic_id": "SQL-CONSTRAINTS",
-    "course_order": 73
-  },
+  "next_candidate": null,
   "topics": {
     "PROF-ANALYST-TYPES": {
       "course_order": 1,
@@ -684,64 +681,73 @@
       "course_order": 73,
       "module_id": "M08",
       "title": "Основные ограничения полей",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-CONSTRAINTS/",
+      "run_id": "20261209T185531Z_SQL-CONSTRAINTS_965b09"
     },
     "SQL-ALTER-TABLE": {
       "course_order": 74,
       "module_id": "M08",
       "title": "ALTER TABLE",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-ALTER-TABLE/",
+      "run_id": "20261209T195655Z_SQL-ALTER-TABLE_686ed0"
     },
     "SQL-IDENTITY": {
       "course_order": 75,
       "module_id": "M08",
       "title": "Identity / sequence / автоинкремент",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-IDENTITY/",
+      "run_id": "20261209T201804Z_SQL-IDENTITY_976627"
     },
     "SQL-INDEXES": {
       "course_order": 76,
       "module_id": "M08",
       "title": "Индексы — концептуально",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/SQL-INDEXES/",
+      "run_id": "20261210T034818Z_SQL-INDEXES_9fddb1"
     },
     "DB-TRANSACTION": {
       "course_order": 77,
       "module_id": "M08",
       "title": "Что такое транзакция",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/DB-TRANSACTION/",
+      "run_id": "20261210T091102Z_DB-TRANSACTION_09820f"
     },
     "DB-ACID": {
       "course_order": 78,
       "module_id": "M08",
       "title": "ACID",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/DB-ACID/",
+      "run_id": "20261212T193021Z_DB-ACID_7444f3"
     },
     "DB-COMMIT-ROLLBACK": {
       "course_order": 79,
       "module_id": "M08",
       "title": "COMMIT / ROLLBACK",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/DB-COMMIT-ROLLBACK/",
+      "run_id": "20261212T200601Z_DB-COMMIT-ROLLBACK_5f121a"
     },
     "DB-ISOLATION": {
       "course_order": 80,
       "module_id": "M08",
       "title": "Изоляция — базовая модель",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/DB-ISOLATION/",
+      "run_id": "20261213T043534Z_DB-ISOLATION_05715f"
     },
     "DB-LOCKS": {
       "course_order": 81,
       "module_id": "M08",
       "title": "Блокировки — концептуально",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M08/DB-LOCKS/",
+      "run_id": "20261213T044324Z_DB-LOCKS_792de2"
     },
     "REQ-QUALITY-ATOMICITY": {
       "course_order": 82,
@@ -839,40 +845,85 @@
       "output": "output/M09/REQ-CROSS-CONSISTENCY/",
       "run_id": "20261205T195913Z_REQ-CROSS-CONSISTENCY_ad86f2"
     },
-    "AI-PLACEHOLDER": {
+    "AI-CONTEXT": {
       "course_order": 94,
       "module_id": "M10",
-      "title": "LLM, prompts, tools, skills, MCP, агенты, review",
-      "status": "planned",
-      "output": null
+      "title": "Что дать модели",
+      "status": "completed",
+      "output": "output/M10/AI-CONTEXT/",
+      "run_id": "20261213T205554Z_AI-CONTEXT_dc3d3c"
+    },
+    "AI-PROMPT": {
+      "course_order": 95,
+      "module_id": "M10",
+      "title": "Как задать вопрос модели",
+      "status": "completed",
+      "output": "output/M10/AI-PROMPT/",
+      "run_id": "20261213T210721Z_AI-PROMPT_92df22"
+    },
+    "AI-REVIEW": {
+      "course_order": 96,
+      "module_id": "M10",
+      "title": "Как проверить ревью",
+      "status": "completed",
+      "output": "output/M10/AI-REVIEW/",
+      "run_id": "20261214T045551Z_AI-REVIEW_a42eba"
+    },
+    "AI-MCP-READ": {
+      "course_order": 97,
+      "module_id": "M10",
+      "title": "Как получить свидетельство через MCP",
+      "status": "completed",
+      "output": "output/M10/AI-MCP-READ/",
+      "run_id": "20261214T053833Z_AI-MCP-READ_54386f"
+    },
+    "AI-REVIEW-SKILL": {
+      "course_order": 98,
+      "module_id": "M10",
+      "title": "Повторяемая инструкция (skill)",
+      "status": "completed",
+      "output": "output/M10/AI-REVIEW-SKILL/",
+      "run_id": "20261214T054935Z_AI-REVIEW-SKILL_aee1eb"
+    },
+    "AI-SUPERVISED-AGENT": {
+      "course_order": 99,
+      "module_id": "M10",
+      "title": "Как поручить ревью агенту",
+      "status": "completed",
+      "output": "output/M10/AI-SUPERVISED-AGENT/",
+      "run_id": "20261214T071452Z_AI-SUPERVISED-AGENT_f3f1ad"
     },
     "FINAL-SPEC-PACKAGE": {
-      "course_order": 95,
+      "course_order": 100,
       "module_id": "M11",
       "title": "Подготовка итогового пакета спецификации Compliance",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M11/FINAL-SPEC-PACKAGE/",
+      "run_id": "20261214T104657Z_FINAL-SPEC-PACKAGE_f907e9"
     },
     "FINAL-CODING-AGENTS": {
-      "course_order": 96,
+      "course_order": 101,
       "module_id": "M11",
       "title": "Передача спецификации coding agents",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M11/FINAL-CODING-AGENTS/",
+      "run_id": "20261214T110629Z_FINAL-CODING-AGENTS_7ff700"
     },
     "FINAL-IMPLEMENTATION-AMBIGUITIES": {
-      "course_order": 97,
+      "course_order": 102,
       "module_id": "M11",
       "title": "Разбор неоднозначностей и ошибок реализации",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M11/FINAL-IMPLEMENTATION-AMBIGUITIES/",
+      "run_id": "20261214T111841Z_FINAL-IMPLEMENTATION-AMBIGUITIES_4b033c"
     },
     "FINAL-ACCEPTANCE": {
-      "course_order": 98,
+      "course_order": 103,
       "module_id": "M11",
       "title": "Приёмка результата относительно требований",
-      "status": "planned",
-      "output": null
+      "status": "completed",
+      "output": "output/M11/FINAL-ACCEPTANCE/",
+      "run_id": "20261214T113643Z_FINAL-ACCEPTANCE_f0b588"
     }
   }
 }

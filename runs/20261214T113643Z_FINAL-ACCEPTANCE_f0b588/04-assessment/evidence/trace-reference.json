@@ -1,0 +1,201 @@
+{
+  "node": "v24.24.0",
+  "candidate": "./author/reference.mjs",
+  "sha256": "2ff1f86a78af84342805a26420fe3a496e22d44ed0fc56d34481911c43c0f837",
+  "A02": {
+    "initialCount": 0,
+    "first": {
+      "input": {
+        "actor": "EMP-ANON-001",
+        "correlationId": "C02",
+        "declaration": {
+          "intentId": "INTENT-EXAMPLE-001",
+          "employeeRef": "EMP-ANON-001",
+          "giftCategory": "OTHER",
+          "giftDate": "2026-08-20",
+          "amount": {
+            "value": "125.00",
+            "currency": "KZT"
+          }
+        }
+      },
+      "response": {
+        "ok": true,
+        "declarationId": "DECL-1",
+        "status": "SUBMITTED",
+        "createdAt": "2026-12-14T11:42:08.986Z",
+        "correlationId": "C02"
+      },
+      "count": 1
+    },
+    "repeated": {
+      "input": {
+        "actor": "EMP-ANON-001",
+        "declaration": {
+          "amount": {
+            "value": "125.00",
+            "currency": "KZT"
+          },
+          "giftDate": "2026-08-20",
+          "giftCategory": "OTHER",
+          "employeeRef": "EMP-ANON-001",
+          "intentId": "INTENT-EXAMPLE-001",
+          "description": ""
+        },
+        "correlationId": "C03"
+      },
+      "response": {
+        "ok": true,
+        "declarationId": "DECL-1",
+        "status": "SUBMITTED",
+        "createdAt": "2026-12-14T11:42:08.986Z",
+        "correlationId": "C03"
+      },
+      "count": 1
+    }
+  },
+  "A03": {
+    "initialCount": 0,
+    "hidden": {
+      "input": {
+        "actor": "EMP-ANON-001",
+        "correlationId": "C04",
+        "declaration": {
+          "intentId": "INTENT-EXAMPLE-001",
+          "employeeRef": "EMP-ANON-001",
+          "giftCategory": "OTHER",
+          "giftDate": "2026-08-20",
+          "amount": {
+            "value": "125.00",
+            "currency": "KZT"
+          }
+        }
+      },
+      "response": {
+        "ok": true,
+        "declarationId": "DECL-1",
+        "status": "SUBMITTED",
+        "createdAt": "2026-12-14T11:42:08.986Z",
+        "correlationId": "C04"
+      },
+      "count": 1
+    },
+    "portal": {
+      "ok": false,
+      "code": "UNKNOWN_OUTCOME",
+      "correlationId": "C04"
+    },
+    "recovered": {
+      "input": {
+        "actor": "EMP-ANON-001",
+        "correlationId": "C05",
+        "declaration": {
+          "intentId": "INTENT-EXAMPLE-001",
+          "employeeRef": "EMP-ANON-001",
+          "giftCategory": "OTHER",
+          "giftDate": "2026-08-20",
+          "amount": {
+            "value": "125.00",
+            "currency": "KZT"
+          }
+        }
+      },
+      "response": {
+        "ok": true,
+        "declarationId": "DECL-1",
+        "status": "SUBMITTED",
+        "createdAt": "2026-12-14T11:42:08.986Z",
+        "correlationId": "C05"
+      },
+      "count": 1
+    },
+    "read": {
+      "input": {
+        "actor": "EMP-ANON-001",
+        "declarationId": "DECL-1",
+        "correlationId": "R03"
+      },
+      "response": {
+        "ok": true,
+        "declarationId": "DECL-1",
+        "status": "SUBMITTED",
+        "createdAt": "2026-12-14T11:42:08.986Z",
+        "correlationId": "R03"
+      },
+      "count": 1
+    }
+  },
+  "A04": {
+    "initialCount": 0,
+    "created": {
+      "input": {
+        "actor": "EMP-ANON-001",
+        "correlationId": "C06",
+        "declaration": {
+          "intentId": "INTENT-EXAMPLE-001",
+          "employeeRef": "EMP-ANON-001",
+          "giftCategory": "OTHER",
+          "giftDate": "2026-08-20",
+          "amount": {
+            "value": "125.00",
+            "currency": "KZT"
+          }
+        }
+      },
+      "response": {
+        "ok": true,
+        "declarationId": "DECL-1",
+        "status": "SUBMITTED",
+        "createdAt": "2026-12-14T11:42:08.986Z",
+        "correlationId": "C06"
+      },
+      "count": 1
+    },
+    "changed": {
+      "input": {
+        "actor": "EMP-ANON-001",
+        "correlationId": "C07",
+        "declaration": {
+          "intentId": "INTENT-EXAMPLE-001",
+          "employeeRef": "EMP-ANON-001",
+          "giftCategory": "OTHER",
+          "giftDate": "2026-08-20",
+          "amount": {
+            "value": "126.00",
+            "currency": "KZT"
+          }
+        }
+      },
+      "response": {
+        "ok": false,
+        "code": "INTENT_CONFLICT",
+        "correlationId": "C07"
+      },
+      "count": 1
+    },
+    "original": {
+      "input": {
+        "actor": "EMP-ANON-001",
+        "correlationId": "C08",
+        "declaration": {
+          "intentId": "INTENT-EXAMPLE-001",
+          "employeeRef": "EMP-ANON-001",
+          "giftCategory": "OTHER",
+          "giftDate": "2026-08-20",
+          "amount": {
+            "value": "125.00",
+            "currency": "KZT"
+          }
+        }
+      },
+      "response": {
+        "ok": true,
+        "declarationId": "DECL-1",
+        "status": "SUBMITTED",
+        "createdAt": "2026-12-14T11:42:08.986Z",
+        "correlationId": "C08"
+      },
+      "count": 1
+    }
+  }
+}

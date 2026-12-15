@@ -1,0 +1,10 @@
+{"ts":"2026-12-13T21:07:21.589Z","event":"RUN_CREATED","topicId":"AI-PROMPT"}
+{"ts":"2026-12-13T21:07:21.593Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-13T21:07:21.599Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-13T21:07:21.604Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-13T21:07:21.605Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-13T21:07:21.611Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-13T21:07:21.612Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-13T21:16:11.029Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-13T21:16:11.032Z","event":"CODEX_RUN_FINALIZED","output":"output/M10/AI-PROMPT/","metrics":{"measuredAt":"2026-12-13T21:16:11.020Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":51632,"producedCodexOutputChars":40767,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-13T21:16:11.032Z","event":"STATE_CHANGED","status":"COMPLETED"}

@@ -1,0 +1,212 @@
+node --version
+node acceptance.mjs ./service.mjs
+
+v24.24.0
+✖ A01. Владелец создаёт и читает декларацию (5.4434ms)
+✖ A02. Технический повтор возвращает исходный результат (0.5508ms)
+✖ A03. Потеря ответа и повтор заканчиваются чтением одной декларации (1.5431ms)
+✖ A04. Изменение суммы при том же намерении даёт конфликт без записи (0.3537ms)
+✖ A05. Чужая и отсутствующая декларации дают одинаковый отказ (0.4916ms)
+✖ A06. Некорректный ввод отклоняется без резервирования намерения (1.3596ms)
+✖ A07. Создание от чужого имени запрещено, намерения субъектов независимы (0.5541ms)
+✖ A08. Новый intentId с теми же данными создаёт вторую декларацию (0.3856ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22.8702
+
+✖ failing tests:
+
+test at acceptance.mjs:39:1
+✖ A01. Владелец создаёт и читает декларацию (5.4434ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at expectCreated (file:///<папка-лаборатории>/acceptance.mjs:27:10)
+      at TestContext.<anonymous> (file:///<папка-лаборатории>/acceptance.mjs:42:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:53:1
+✖ A02. Технический повтор возвращает исходный результат (0.5508ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at expectCreated (file:///<папка-лаборатории>/acceptance.mjs:27:10)
+      at TestContext.<anonymous> (file:///<папка-лаборатории>/acceptance.mjs:57:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:65:1
+✖ A03. Потеря ответа и повтор заканчиваются чтением одной декларации (1.5431ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at expectCreated (file:///<папка-лаборатории>/acceptance.mjs:27:10)
+      at TestContext.<anonymous> (file:///<папка-лаборатории>/acceptance.mjs:72:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:81:1
+✖ A04. Изменение суммы при том же намерении даёт конфликт без записи (0.3537ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at expectCreated (file:///<папка-лаборатории>/acceptance.mjs:27:10)
+      at TestContext.<anonymous> (file:///<папка-лаборатории>/acceptance.mjs:84:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:93:1
+✖ A05. Чужая и отсутствующая декларации дают одинаковый отказ (0.4916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at expectCreated (file:///<папка-лаборатории>/acceptance.mjs:27:10)
+      at TestContext.<anonymous> (file:///<папка-лаборатории>/acceptance.mjs:96:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:114:1
+✖ A06. Некорректный ввод отклоняется без резервирования намерения (1.3596ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 'NOT_IMPLEMENTED',
+  -   code: 'VALIDATION_FAILED',
+      correlationId: 'BAD-1',
+      ok: false
+    }
+  
+      at expectError (file:///<папка-лаборатории>/acceptance.mjs:36:10)
+      at file:///<папка-лаборатории>/acceptance.mjs:123:5
+      at Array.forEach (<anonymous>)
+      at TestContext.<anonymous> (file:///<папка-лаборатории>/acceptance.mjs:121:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:130:1
+✖ A07. Создание от чужого имени запрещено, намерения субъектов независимы (0.5541ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 'NOT_IMPLEMENTED',
+  -   code: 'FORBIDDEN',
+      correlationId: 'C11',
+      ok: false
+    }
+  
+      at expectError (file:///<папка-лаборатории>/acceptance.mjs:36:10)
+      at TestContext.<anonymous> (file:///<папка-лаборатории>/acceptance.mjs:132:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:143:1
+✖ A08. Новый intentId с теми же данными создаёт вторую декларацию (0.3856ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at expectCreated (file:///<папка-лаборатории>/acceptance.mjs:27:10)
+      at TestContext.<anonymous> (file:///<папка-лаборатории>/acceptance.mjs:147:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT=1
+

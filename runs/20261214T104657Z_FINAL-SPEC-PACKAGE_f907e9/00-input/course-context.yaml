@@ -1,0 +1,12 @@
+{
+  "module": "M11",
+  "section": "M11-S01",
+  "topic": {
+    "id": "FINAL-SPEC-PACKAGE",
+    "slug": "final-spec-package",
+    "title": "Подготовка итогового пакета спецификации Compliance",
+    "order": 1,
+    "course_order": 100,
+    "passport": "course/modules/M11-final-project/sections/S01-spec-handoff/topics/final-spec-package.yaml"
+  }
+}

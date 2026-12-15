@@ -1,0 +1,10 @@
+{"ts":"2026-12-10T03:48:18.953Z","event":"RUN_CREATED","topicId":"SQL-INDEXES"}
+{"ts":"2026-12-10T03:48:18.960Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-10T03:48:18.968Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-10T03:48:18.979Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-10T03:48:18.980Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-10T03:48:18.989Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-10T03:48:18.990Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-10T03:59:11.848Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-10T03:59:11.853Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-INDEXES/","metrics":{"measuredAt":"2026-12-10T03:59:11.841Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":69639,"producedCodexOutputChars":74585,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-10T03:59:11.855Z","event":"STATE_CHANGED","status":"COMPLETED"}

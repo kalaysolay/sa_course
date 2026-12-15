@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "LO1–LO4 и границы брифа закрыты. Модель поиска, B-tree, ограничения и EXPLAIN согласованы с источниками PostgreSQL 18. Примеры внутренней Compliance-системы явно учебные; гарантий ускорения и выдуманных замеров нет.",
+  "issues": []
+}

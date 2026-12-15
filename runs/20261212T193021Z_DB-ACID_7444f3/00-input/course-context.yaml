@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S04",
+  "topic": {
+    "id": "DB-ACID",
+    "slug": "acid",
+    "title": "ACID",
+    "order": 2,
+    "course_order": 78,
+    "passport": "course/modules/M08-databases-advanced/sections/S04-transactions/topics/acid.yaml"
+  }
+}

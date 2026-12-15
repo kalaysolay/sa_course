@@ -1113,23 +1113,61 @@
       "sections": [
         {
           "id": "M10-S01",
-          "slug": "S01-placeholder",
-          "title": "Содержание проектируется после основной части курса",
+          "slug": "S01-ai-practice",
+          "title": "Работа аналитика с AI",
           "order": 1,
           "topics": [
             {
-              "id": "AI-PLACEHOLDER",
-              "slug": "ai-placeholder",
-              "title": "LLM, prompts, tools, skills, MCP, агенты, review",
+              "id": "AI-CONTEXT",
+              "slug": "ai-context",
+              "title": "Что дать модели",
               "order": 1,
               "course_order": 94,
-              "status": "placeholder",
-              "passport": "course/modules/M10-ai/sections/S01-placeholder/topics/ai-placeholder.yaml"
+              "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-context.yaml"
+            },
+            {
+              "id": "AI-PROMPT",
+              "slug": "ai-prompt",
+              "title": "Как задать вопрос модели",
+              "order": 2,
+              "course_order": 95,
+              "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-prompt.yaml"
+            },
+            {
+              "id": "AI-REVIEW",
+              "slug": "ai-review",
+              "title": "Как проверить ревью",
+              "order": 3,
+              "course_order": 96,
+              "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-review.yaml"
+            },
+            {
+              "id": "AI-MCP-READ",
+              "slug": "ai-mcp-read",
+              "title": "Как получить свидетельство через MCP",
+              "order": 4,
+              "course_order": 97,
+              "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-mcp-read.yaml"
+            },
+            {
+              "id": "AI-REVIEW-SKILL",
+              "slug": "ai-review-skill",
+              "title": "Повторяемая инструкция (skill)",
+              "order": 5,
+              "course_order": 98,
+              "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-review-skill.yaml"
+            },
+            {
+              "id": "AI-SUPERVISED-AGENT",
+              "slug": "ai-supervised-agent",
+              "title": "Как поручить ревью агенту",
+              "order": 6,
+              "course_order": 99,
+              "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-supervised-agent.yaml"
             }
           ]
         }
-      ],
-      "status": "PLACEHOLDER"
+      ]
     },
     {
       "id": "M11",
@@ -1148,7 +1186,7 @@
               "slug": "final-spec-package",
               "title": "Подготовка итогового пакета спецификации Compliance",
               "order": 1,
-              "course_order": 95,
+              "course_order": 100,
               "passport": "course/modules/M11-final-project/sections/S01-spec-handoff/topics/final-spec-package.yaml"
             },
             {
@@ -1156,7 +1194,7 @@
               "slug": "coding-agents-handoff",
               "title": "Передача спецификации coding agents",
               "order": 2,
-              "course_order": 96,
+              "course_order": 101,
               "passport": "course/modules/M11-final-project/sections/S01-spec-handoff/topics/coding-agents-handoff.yaml"
             },
             {
@@ -1164,7 +1202,7 @@
               "slug": "implementation-ambiguities",
               "title": "Разбор неоднозначностей и ошибок реализации",
               "order": 3,
-              "course_order": 97,
+              "course_order": 102,
               "passport": "course/modules/M11-final-project/sections/S01-spec-handoff/topics/implementation-ambiguities.yaml"
             },
             {
@@ -1172,7 +1210,7 @@
               "slug": "acceptance",
               "title": "Приёмка результата относительно требований",
               "order": 4,
-              "course_order": 98,
+              "course_order": 103,
               "passport": "course/modules/M11-final-project/sections/S01-spec-handoff/topics/acceptance.yaml"
             }
           ]

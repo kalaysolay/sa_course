@@ -1,0 +1,7 @@
+{
+  "reviewer": "lean-content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Пять LO покрыты. Семантика NOT NULL, UNIQUE, PK, FK, CHECK и DEFAULT согласована с официальными источниками PostgreSQL 18. NULL-ловушки разобраны верно; правила Compliance обозначены учебными, границы темы соблюдены.",
+  "issues": []
+}

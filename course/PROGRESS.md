@@ -1,12 +1,12 @@
 # Course Progress
 
-Готово: 84 / 98 тем.
+Готово: 103 / 103 тем.
 
 Последняя готовая тема:
-93. REQ-CROSS-CONSISTENCY
+103. FINAL-ACCEPTANCE
 
 Следующая:
-73. SQL-CONSTRAINTS
+нет
 
 Открытые GAP:
 - см. course/gap-registry.yaml

@@ -1,0 +1,10 @@
+{"ts":"2026-12-14T11:06:29.261Z","event":"RUN_CREATED","topicId":"FINAL-CODING-AGENTS"}
+{"ts":"2026-12-14T11:06:29.267Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-14T11:06:29.275Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-14T11:06:29.283Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-14T11:06:29.284Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-14T11:06:29.291Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-14T11:06:29.292Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-14T11:14:04.635Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-14T11:14:04.642Z","event":"CODEX_RUN_FINALIZED","output":"output/M11/FINAL-CODING-AGENTS/","metrics":{"measuredAt":"2026-12-14T11:14:04.625Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":55031,"producedCodexOutputChars":41680,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-14T11:14:04.643Z","event":"STATE_CHANGED","status":"COMPLETED"}

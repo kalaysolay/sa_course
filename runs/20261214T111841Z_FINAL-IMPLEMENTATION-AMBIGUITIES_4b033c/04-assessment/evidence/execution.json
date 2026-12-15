@@ -1,0 +1,45 @@
+{
+  "node": "v24.24.0",
+  "contract": "M11/1.0",
+  "workingDirectory": "C:\\Users\\homepc\\AppData\\Local\\Temp\\sa-course-m11-102-PvjKDI",
+  "initialFiles": [
+    "README.md",
+    "provider.mjs",
+    "acceptance.mjs",
+    "candidate.mjs"
+  ],
+  "unchangedInputs": {
+    "README.md": "4c23ac592539dd123a79ad23316ba523365e8fdbce7e6f4d8c74d24db2b67bf6",
+    "provider.mjs": "05818653c7dc9576afeab1fd5a42ca08088a34dc979822f7852e222a67f70bf3",
+    "acceptance.mjs": "606826259b63a44a2c77cba8e39fde59b9df980b4fdf76a451628445f2ac7930",
+    "candidate.mjs": "d3a301e0aa2729f03ce3c26f8c64a459d69f7119f7668e8d66a78784f2257922"
+  },
+  "correctedCandidate": "fa22ae57d97ed761f25dad0a51193812763f8e793d55ca551763a14d7959557a",
+  "commands": [
+    {
+      "command": "node acceptance.mjs ./candidate.mjs",
+      "code": 1,
+      "evidence": "before.txt"
+    },
+    {
+      "command": "node D:\\Projects\\sa_course\\runs\\20261214T111841Z_FINAL-IMPLEMENTATION-AMBIGUITIES_4b033c\\04-assessment\\evidence\\trace-a02-a04.mjs ./candidate.mjs",
+      "code": 0,
+      "evidence": "trace-before.json"
+    },
+    {
+      "command": "node D:\\Projects\\sa_course\\runs\\20261214T111841Z_FINAL-IMPLEMENTATION-AMBIGUITIES_4b033c\\04-assessment\\evidence\\trace-a02-a04.mjs ./candidate-fixed.mjs",
+      "code": 0,
+      "evidence": "trace-after.json"
+    },
+    {
+      "command": "node --test-name-pattern=^A0[234] acceptance.mjs ./candidate-fixed.mjs",
+      "code": 0,
+      "evidence": "recheck-a02-a04.txt"
+    },
+    {
+      "command": "node acceptance.mjs ./candidate-fixed.mjs",
+      "code": 0,
+      "evidence": "after.txt"
+    }
+  ]
+}

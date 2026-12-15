@@ -110,7 +110,14 @@ function localAssetUrl(baseId, href) {
 
 function inlineMarkdown(text, baseId) {
   let html = escapeHtml(text);
-  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // Код сохраняем отдельно, чтобы звёздочки SQL не становились курсивом.
+  const codeSpans = [];
+  let codeMarker = '\u0000code';
+  while (html.includes(codeMarker)) codeMarker += '_';
+  html = html.replace(/`([^`]+)`/g, (_, code) => {
+    codeSpans.push(`<code>${code}</code>`);
+    return `${codeMarker}${codeSpans.length - 1}\u0000`;
+  });
   html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, href) => {
@@ -122,12 +129,16 @@ function inlineMarkdown(text, baseId) {
   });
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
     const safeHref = isSafeUrl(href) ? href : '#';
-    const relativeMarkdown = /^[^/#][^?#]*\.md$/i.test(safeHref)
+    const relativeFile = /^[^/#?][^?#]*$/.test(safeHref)
       && !/^[a-z][a-z0-9+.-]*:/i.test(safeHref);
-    const url = relativeMarkdown ? assetUrl(baseId, safeHref) : safeHref;
+    const url = relativeFile ? assetUrl(baseId, safeHref) : safeHref;
+    const filename = basename(safeHref);
+    if (relativeFile && (/\.py$/i.test(filename) || filename === 'SKILL.md')) {
+      return `<a href="${escapeHtml(url)}" download="${escapeHtml(filename)}">${label}</a>`;
+    }
     return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${label}</a>`;
   });
-  return html;
+  return html.replace(new RegExp(`${codeMarker}(\\d+)\\u0000`, 'g'), (_, index) => codeSpans[Number(index)]);
 }
 
 function parseTable(lines, start, baseId) {

@@ -1,0 +1,57 @@
+{
+  "id": "FINAL-CODING-AGENTS",
+  "title": "Передача спецификации coding agents",
+  "course_order": 101,
+  "purpose": "Передать агенту договор M11/1.0 и проверить полученную реализацию в изолированной учебной среде.",
+  "learning_outcomes": [
+    {
+      "id": "LO11-2",
+      "text": "передать ограниченное поручение и получить воспроизводимый кандидат"
+    }
+  ],
+  "scope": {
+    "include": [
+      "Версия входа, разрешённые операции, формат результата и условие остановки",
+      "Реализация в локальной копии service.mjs и независимый прогон A01–A08",
+      "Происхождение результата и подтверждение командой, выводом и снимком кода"
+    ],
+    "exclude": [
+      "Доступ к данным компании, публикация результатов и самостоятельный выбор агентом бизнес-правил"
+    ]
+  },
+  "prerequisites": {
+    "topics": [
+      "FINAL-SPEC-PACKAGE"
+    ]
+  },
+  "previous_topics": [
+    "FINAL-SPEC-PACKAGE"
+  ],
+  "next_topics": [
+    "FINAL-IMPLEMENTATION-AMBIGUITIES"
+  ],
+  "project": {
+    "stage": "final_project",
+    "case": "Передача учебного среза деклараций исполнителю. Студент сдаёт поручение, кандидат и протокол собственного запуска.",
+    "expected_artifacts": []
+  },
+  "author_notes": [
+    "Использовать docs/M11-spec.md и docs/M11-agent-plan.md. Выдать README.md, service.mjs, provider.mjs и acceptance.mjs.",
+    "Сверить технические права среды с текстом поручения. При недоступности агента допустить помеченное ручное исполнение или разбор учебного кандидата.",
+    "Учебные задания входят в assessment. Изменение канонических документов Compliance в выпуск не входит."
+  ],
+  "sources": {
+    "primary": [
+      "REF-M11-SPEC",
+      "REF-M11-LAB",
+      "SRC-OPENAI-CODEX-SANDBOX",
+      "SRC-NODE20-TEST-RUNNER"
+    ],
+    "secondary": [
+      "REF-M10-SPEC",
+      "REF-M11-PRODUCTION-PLAN"
+    ],
+    "examples": [],
+    "allow_external_research": true
+  }
+}

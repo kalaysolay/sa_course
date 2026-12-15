@@ -1,0 +1,53 @@
+{
+  "id": "AI-PROMPT",
+  "title": "Как задать вопрос модели",
+  "course_order": 95,
+  "purpose": "Проверить, как изменение запроса влияет на выводы из одного интервью.",
+  "learning_outcomes": [
+    {
+      "id": "LO2",
+      "text": "проверить, как изменение запроса влияет на выводы из одного интервью"
+    }
+  ],
+  "scope": {
+    "include": [
+      "Карточка INT и два запроса P1/P2 в отдельных контекстах",
+      "Разметка ответов по репликам I1–I6"
+    ],
+    "exclude": [
+      "Проверка согласованности требований, API и данных"
+    ]
+  },
+  "prerequisites": {
+    "topics": [
+      "AI-CONTEXT",
+      "REQ-ELICITATION"
+    ]
+  },
+  "previous_topics": [
+    "AI-CONTEXT"
+  ],
+  "next_topics": [
+    "AI-REVIEW"
+  ],
+  "project": {
+    "stage": "course_foundation",
+    "case": "Учебные материалы Compliance по спецификации M10. Результат сдачи входит в студенческий отчёт.",
+    "expected_artifacts": []
+  },
+  "author_notes": [
+    "Z2. Сравнение двух ответов на одном интервью с исходными запросами, репликами I1–I6 и вопросом владельцу.",
+    "Для каждой подтверждённой детали предъявить реплику, различить напоминание и срок закрытия, видимость для офицера и видимость для сотрудника."
+  ],
+  "sources": {
+    "primary": [
+      "SRC-OPENAI-FOUNDATION-MODELS",
+      "SRC-OPENAI-PROMPT-ENGINEERING"
+    ],
+    "secondary": [
+      "REF-M10-SPEC"
+    ],
+    "examples": [],
+    "allow_external_research": true
+  }
+}

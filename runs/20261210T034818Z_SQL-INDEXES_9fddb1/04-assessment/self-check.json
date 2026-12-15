@@ -1,0 +1,42 @@
+{
+  "reviewer": "deterministic-assessment",
+  "artifact": "04-assessment/draft.json",
+  "verdict": "APPROVED",
+  "summary": "Assessment schema and LO coverage checks passed.",
+  "issues": [],
+  "coverage": {
+    "LO1": [
+      "A1",
+      "A2"
+    ],
+    "LO2": [
+      "A2",
+      "A3",
+      "A4",
+      "A6",
+      "A8",
+      "A9"
+    ],
+    "LO3": [
+      "A2",
+      "A5",
+      "A6"
+    ],
+    "LO4": [
+      "A7",
+      "A8",
+      "A9"
+    ]
+  },
+  "schema": "PASS",
+  "itemCount": 9,
+  "checks": {
+    "uniqueIds": "PASS",
+    "answersExplanationsCriteria": "PASS",
+    "validLearningOutcomeReferences": "PASS",
+    "declaredCoverageMatchesItems": "PASS",
+    "markdownFencesAndItemCount": "PASS",
+    "frictionCase": "A9: конкретизация сведений, ответственный и срок",
+    "databaseExecutionRequired": false
+  }
+}

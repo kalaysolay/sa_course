@@ -1,0 +1,10 @@
+{"ts":"2026-12-12T19:30:21.404Z","event":"RUN_CREATED","topicId":"DB-ACID"}
+{"ts":"2026-12-12T19:30:21.409Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-12T19:30:21.413Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-12T19:30:21.420Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-12T19:30:21.421Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-12T19:30:21.426Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-12T19:30:21.427Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-12T19:36:10.180Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-12T19:36:10.184Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/DB-ACID/","metrics":{"measuredAt":"2026-12-12T19:36:10.173Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":46082,"producedCodexOutputChars":45102,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-12T19:36:10.185Z","event":"STATE_CHANGED","status":"COMPLETED"}

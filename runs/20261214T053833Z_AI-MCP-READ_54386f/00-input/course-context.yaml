@@ -1,0 +1,12 @@
+{
+  "module": "M10",
+  "section": "M10-S01",
+  "topic": {
+    "id": "AI-MCP-READ",
+    "slug": "ai-mcp-read",
+    "title": "Как получить свидетельство через MCP",
+    "order": 4,
+    "course_order": 97,
+    "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-mcp-read.yaml"
+  }
+}

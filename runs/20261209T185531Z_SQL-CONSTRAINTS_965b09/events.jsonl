@@ -1,0 +1,15 @@
+{"ts":"2026-12-09T18:55:31.977Z","event":"RUN_CREATED","topicId":"SQL-CONSTRAINTS"}
+{"ts":"2026-12-09T18:55:31.984Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-09T18:55:31.992Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-09T18:55:32.005Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-09T18:55:32.006Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-09T18:55:32.016Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-09T18:55:32.017Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-09T19:06:22.928Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-09T19:06:22.932Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-CONSTRAINTS/","metrics":{"measuredAt":"2026-12-09T19:06:22.922Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":72280,"producedCodexOutputChars":78431,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-09T19:06:22.933Z","event":"STATE_CHANGED","status":"COMPLETED"}
+{"ts":"2026-12-09T19:08:41.958Z","event":"VISUAL_REVIEW_REWORK","issue":"VIS-01","scope":"diagrams only","failedPerspective":"learning"}
+{"ts":"2026-12-09T19:08:41.960Z","event":"STATE_CHANGED","status":"LECTURE_REWORK"}
+{"ts":"2026-12-09T19:10:41.089Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-09T19:10:41.094Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-CONSTRAINTS/","metrics":{"measuredAt":"2026-12-09T19:10:41.083Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":73343,"producedCodexOutputChars":80019,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-09T19:10:41.095Z","event":"STATE_CHANGED","status":"COMPLETED"}

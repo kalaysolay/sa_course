@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S03",
+  "topic": {
+    "id": "SQL-IDENTITY",
+    "slug": "identity-sequence",
+    "title": "Identity / sequence / автоинкремент",
+    "order": 4,
+    "course_order": 75,
+    "passport": "course/modules/M08-databases-advanced/sections/S03-ddl/topics/identity-sequence.yaml"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "reviewer": "orchestrator-visual-check",
+  "artifact": "03-lecture/final.md",
+  "verdict": "REJECTED",
+  "summary": "В стандартной узкой панели вьюера обе горизонтальные схемы масштабируются до нечитаемых подписей.",
+  "issues": [{
+    "id": "VIS-01",
+    "severity": "major",
+    "category": "diagram_readability",
+    "location": "Два Mermaid-блока flowchart LR",
+    "problem": "Вьюер при ширине 303px показывает схему около 250px шириной; подписи узлов слишком мелкие.",
+    "requiredChange": "Вертикальная компоновка и переносы длинных подписей; повторная проверка реального рендера."
+  }]
+}

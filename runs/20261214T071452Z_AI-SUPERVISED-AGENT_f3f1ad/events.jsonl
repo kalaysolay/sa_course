@@ -1,0 +1,10 @@
+{"ts":"2026-12-14T07:14:52.089Z","event":"RUN_CREATED","topicId":"AI-SUPERVISED-AGENT"}
+{"ts":"2026-12-14T07:14:52.094Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-14T07:14:52.100Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-14T07:14:52.108Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-14T07:14:52.109Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-14T07:14:52.117Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-14T07:14:52.118Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-14T07:24:16.726Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-14T07:24:16.730Z","event":"CODEX_RUN_FINALIZED","output":"output/M10/AI-SUPERVISED-AGENT/","metrics":{"measuredAt":"2026-12-14T07:24:16.719Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":50290,"producedCodexOutputChars":48440,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-14T07:24:16.732Z","event":"STATE_CHANGED","status":"COMPLETED"}

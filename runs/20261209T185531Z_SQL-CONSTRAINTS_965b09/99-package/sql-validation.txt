@@ -1,0 +1,32 @@
+PostgreSQL 16.15; TEMP tables; BEGIN/ROLLBACK
+BEGIN
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ declaration_id | registration_no | amount  |   status   | reviewer_id | external_ref 
+----------------+-----------------+---------+------------+-------------+--------------
+            101 | G-2026-001      | 5000.00 | registered |             | 
+            102 | G-2026-002      |    0.00 | registered |             | 
+(2 rows)
+
+UPDATE 1
+DO
+DO
+DO
+DO
+DO
+DO
+CREATE TABLE
+INSERT 0 2
+DO
+ROLLBACK
+NOTICE:  PASS duplicate-registration
+NOTICE:  PASS missing-employee
+NOTICE:  PASS negative-amount
+NOTICE:  PASS explicit-null-status
+NOTICE:  PASS invalid-status
+NOTICE:  PASS pk-does-not-generate-id
+NOTICE:  PASS CHECK NULL, UNIQUE NULL, NOT NULL empty string, DEFAULT, nullable FK, rejected UPDATE
+Exit: 0

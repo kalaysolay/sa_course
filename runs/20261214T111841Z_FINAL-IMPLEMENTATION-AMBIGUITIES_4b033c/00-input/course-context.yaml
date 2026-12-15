@@ -1,0 +1,12 @@
+{
+  "module": "M11",
+  "section": "M11-S01",
+  "topic": {
+    "id": "FINAL-IMPLEMENTATION-AMBIGUITIES",
+    "slug": "implementation-ambiguities",
+    "title": "Разбор неоднозначностей и ошибок реализации",
+    "order": 3,
+    "course_order": 102,
+    "passport": "course/modules/M11-final-project/sections/S01-spec-handoff/topics/implementation-ambiguities.yaml"
+  }
+}

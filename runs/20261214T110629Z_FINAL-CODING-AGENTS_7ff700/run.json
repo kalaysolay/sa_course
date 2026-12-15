@@ -1,0 +1,27 @@
+{
+  "runId": "20261214T110629Z_FINAL-CODING-AGENTS_7ff700",
+  "topicId": "FINAL-CODING-AGENTS",
+  "status": "COMPLETED",
+  "startedAt": "2026-12-14T11:06:29.260Z",
+  "updatedAt": "2026-12-14T11:14:04.642Z",
+  "workflowVersion": "0.4-lean",
+  "adapter": {
+    "name": "CodexAppAdapter",
+    "version": "0.3-task-packets",
+    "externalApiRequired": false
+  },
+  "promptVersions": {
+    "methodologist": "stakeholders-iteration-2",
+    "contentCritic": "stakeholders-iteration-2",
+    "writer": "stakeholders-iteration-2",
+    "reviewPanel": "stakeholders-iteration-3",
+    "assessment": "stakeholders-iteration-4",
+    "projectArtifacts": "stakeholders-iteration-5"
+  },
+  "revision": {
+    "lecture": 0,
+    "assessment": 0,
+    "projectArtifacts": 0
+  },
+  "errors": []
+}

@@ -1,0 +1,94 @@
+{
+  "topicId": "SQL-CONSTRAINTS",
+  "title": "Практика 73. Основные ограничения полей",
+  "dialect": "PostgreSQL 18",
+  "canonicalProjectChanges": false,
+  "items": [
+    {
+      "id": "Q1",
+      "type": "knowledge",
+      "learningOutcomes": ["SQL-CONSTRAINTS-LO1"],
+      "question": "Форма запрещает отрицательную сумму подарка, но импорт сохраняет -100. Почему тип numeric и проверка формы не защитили данные? Где закрепить общее правило?",
+      "answer": "numeric допускает отрицательные числа; импорт обходит форму. Правило суммы закрепляют CHECK (amount >= 0) в БД; если сумма обязательна, отдельно NOT NULL. Форма сохраняет удобную обратную связь пользователю.",
+      "explanation": "Тип определяет класс значений, ограничение уточняет допустимость, а проверка формы действует только на свой путь ввода.",
+      "acceptanceCriteria": ["Названы обе причины ошибки", "Предложен CHECK, обязательность выделена отдельно", "Объяснена польза проверки формы"]
+    },
+    {
+      "id": "Q2",
+      "type": "knowledge",
+      "learningOutcomes": ["SQL-CONSTRAINTS-LO2", "SQL-CONSTRAINTS-LO3"],
+      "question": "Сопоставьте требования к декларации с NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK и DEFAULT. Отдельно объясните имя CONSTRAINT.",
+      "answer": {"идентификатор строки": "PRIMARY KEY", "автор обязателен": "NOT NULL", "автор существует в employees": "FOREIGN KEY", "номер не повторяется": "UNIQUE", "сумма неотрицательна": "CHECK", "пропущенный статус получает registered": "DEFAULT", "имя CONSTRAINT": "Имя правила для диагностики, не столбец"},
+      "explanation": "Одно требование может требовать нескольких конструкций: обязательный существующий автор — NOT NULL плюс FOREIGN KEY. DEFAULT подставляет значение, но не проверяет его допустимость. PRIMARY KEY не генерирует ID.",
+      "acceptanceCriteria": ["Все шесть соответствий верны", "DEFAULT отделён от ограничений допустимости", "Имя ограничения не принято за столбец"]
+    },
+    {
+      "id": "Q3",
+      "type": "knowledge",
+      "learningOutcomes": ["SQL-CONSTRAINTS-LO2", "SQL-CONSTRAINTS-LO4"],
+      "question": "Исправьте утверждения: NOT NULL запрещает пустую строку; CHECK (amount >= 0) запрещает NULL; обычный UNIQUE запрещает второй NULL; DEFAULT заменяет явный NULL; PRIMARY KEY автоматически выдаёт ID; необязательный одиночный FK требует известный ID даже при NULL.",
+      "answer": ["NOT NULL запрещает NULL, но допускает пустую строку и пробелы", "CHECK пропускает неизвестный результат при NULL; нужен отдельный NOT NULL", "Обычный UNIQUE PostgreSQL допускает несколько NULL", "Явный NULL не запускает DEFAULT", "PRIMARY KEY обеспечивает уникальность и обязательность, генерация ID настраивается отдельно", "Одиночный FK без NOT NULL допускает NULL; известное значение обязано ссылаться на существующую строку"],
+      "explanation": "Семантика отсутствующего значения отличается от пустого текста и от пропуска столбца. Ответ относится к обычным конструкциям PostgreSQL из лекции.",
+      "acceptanceCriteria": ["Исправлены все шесть утверждений", "Явно различены NULL, пустой текст и пропущенный столбец"]
+    },
+    {
+      "id": "Q4",
+      "type": "application",
+      "learningOutcomes": ["SQL-CONSTRAINTS-LO2", "SQL-CONSTRAINTS-LO3", "SQL-CONSTRAINTS-LO4"],
+      "question": "Для восьми независимых запросов к подготовленным TEMP-таблицам предскажите успех или отказ, назовите правило и сохранённое состояние. Запросы и полная подготовка приведены в exercises.md.",
+      "answer": {"A": "Успех: status registered, reviewer_id и external_ref NULL", "B": "Отказ: NOT NULL status; DEFAULT не заменяет явный NULL", "C": "Отказ: uq_practice_gifts_no", "D": "Отказ: fk_practice_gifts_employee", "E": "Отказ: ck_practice_gifts_amount; прежняя сумма 5000", "F": "Успех: amount 0", "G": "Успех: второй external_ref NULL допустим обычным UNIQUE", "H": "Отказ: fk_practice_gifts_reviewer, сотрудника 999 нет"},
+      "explanation": "Каждый запрос рассматривается на исходных данных, отдельно от остальных. NULL допустим у необязательного FK, но известный отсутствующий ID — нет.",
+      "acceptanceCriteria": ["Все восемь результатов обоснованы правилом", "В A названа подстановка DEFAULT", "В E указано отсутствие изменения", "В G объяснена семантика обычного UNIQUE"]
+    },
+    {
+      "id": "Q5",
+      "type": "application",
+      "learningOutcomes": ["SQL-CONSTRAINTS-LO2", "SQL-CONSTRAINTS-LO3", "SQL-CONSTRAINTS-LO4"],
+      "question": "Исправьте учебный CREATE TABLE для обязательного существующего автора, обязательной неотрицательной суммы и статуса registered/reviewing/closed с подстановкой registered. Добавьте имена FK и CHECK. ALTER TABLE не используйте.",
+      "answer": "CREATE TEMP TABLE fixed_gifts (declaration_id integer PRIMARY KEY, employee_id integer NOT NULL, amount numeric(12,2) NOT NULL, status text NOT NULL DEFAULT 'registered', CONSTRAINT fk_fixed_author FOREIGN KEY (employee_id) REFERENCES practice_employees(employee_id), CONSTRAINT ck_fixed_amount CHECK (amount >= 0), CONSTRAINT ck_fixed_status CHECK (status IN ('registered','reviewing','closed')));",
+      "explanation": "Исходные CHECK и DEFAULT не обеспечивают обязательность; число автора само по себе не подтверждает существование сотрудника. Список статусов требует отдельной проверки.",
+      "acceptanceCriteria": ["Сохранён PRIMARY KEY", "Автор NOT NULL и FK", "Сумма NOT NULL и CHECK >= 0", "Статус NOT NULL, DEFAULT и CHECK", "FK и CHECK именованы"]
+    },
+    {
+      "id": "Q6",
+      "type": "application",
+      "learningOutcomes": ["SQL-CONSTRAINTS-LO2", "SQL-CONSTRAINTS-LO3", "SQL-CONSTRAINTS-LO4", "SQL-CONSTRAINTS-LO5"],
+      "question": "Номер декларации уникален внутри года. Сравните UNIQUE(registration_no) и UNIQUE(registration_year, registration_no) для пар (2026,15), (2027,15), (2026,15). Год и номер обязательны. Запишите подходящие определения и тесты.",
+      "answer": "registration_year integer NOT NULL, registration_no text NOT NULL, CONSTRAINT uq_year_no UNIQUE (registration_year, registration_no). Первые две пары допустимы, третья повторяет первую и отклоняется. UNIQUE(registration_no) ошибочно отклонит вторую пару. Отдельная уникальность года также не нужна.",
+      "explanation": "Составное ограничение сравнивает пары; каждый отдельный столбец может повторяться. Обязательность закрепляется отдельно.",
+      "acceptanceCriteria": ["Выбрана уникальная пара", "Год и номер обязательны", "Разрешён одинаковый номер в разных годах", "Запрещена повторная пара"]
+    },
+    {
+      "id": "Q7",
+      "type": "analysis",
+      "learningOutcomes": ["SQL-CONSTRAINTS-LO1", "SQL-CONSTRAINTS-LO5"],
+      "question": "На уточнение уникальности владелец процесса отвечает: «Делайте как обычно, без дублей», от встречи отказывается. Разработчик предлагает глобальный UNIQUE. Как получить решение и что зафиксировать, пока его нет?",
+      "answer": "Отправить два коротких примера с выбором допустимо/запрещено: номер 15 в разных годах; номер 15 у разных подразделений в одном году. Запросить явное решение по области уникальности у владельца; при недоступности согласовать ответственного/эскалацию по рабочему процессу. Зафиксировать открытый вопрос, владельца, срок/следующий шаг и влияние: глобальный UNIQUE может отклонить допустимые записи. Не выдавать техническое предположение за согласованное правило.",
+      "explanation": "Техническое ограничение должно выражать согласованное бизнес-правило. Короткие проверяемые случаи снижают нагрузку на занятого участника и делают неопределённость видимой.",
+      "acceptanceCriteria": ["Есть конкретные примеры с выбором", "Указан владелец решения и следующий шаг", "Назван риск преждевременного UNIQUE", "Неопределённость зафиксирована, а не скрыта"]
+    },
+    {
+      "id": "Q8",
+      "type": "project_case",
+      "learningOutcomes": ["SQL-CONSTRAINTS-LO1", "SQL-CONSTRAINTS-LO2", "SQL-CONSTRAINTS-LO3", "SQL-CONSTRAINTS-LO4", "SQL-CONSTRAINTS-LO5"],
+      "question": "Спроектируйте учебный реестр подарков practice_registry по требованиям из exercises.md: ключ записи, обязательный существующий автор, номер уникален внутри года, обязательная неотрицательная сумма, допустимый статус и подстановка. Подготовьте позитивные/негативные тесты и границы ответственности БД.",
+      "answer": "Эталонный CREATE TEMP TABLE practice_registry, восемь тестов и ограничения ответственности приведены в answers.md, раздел 8. Ключ: PRIMARY KEY(record_id), NOT NULL для автора/года/номера/суммы/статуса, FK автора, UNIQUE(registration_year,registration_no), CHECK(amount>=0), DEFAULT registered и CHECK допустимых статусов.",
+      "explanation": "Задание соединяет формализацию требований, DDL и наблюдаемые результаты. FK не проверяет право действовать от чужого имени; CHECK набора статусов не проверяет переходы процесса. Смысл непустого номера требует отдельного согласования.",
+      "acceptanceCriteria": ["Созданы только учебные TEMP-таблицы", "Все шесть правил выражены корректно", "FK, UNIQUE и CHECK именованы", "Есть успешная и ошибочная проверка уникальности", "Есть NULL, DEFAULT, нулевая и отрицательная сумма, отсутствующий автор", "Названы две границы защиты БД и вопрос о пустом номере"]
+    }
+  ],
+  "coverage": {
+    "SQL-CONSTRAINTS-LO1": ["Q1", "Q7", "Q8"],
+    "SQL-CONSTRAINTS-LO2": ["Q2", "Q3", "Q4", "Q5", "Q6", "Q8"],
+    "SQL-CONSTRAINTS-LO3": ["Q2", "Q4", "Q5", "Q6", "Q8"],
+    "SQL-CONSTRAINTS-LO4": ["Q3", "Q4", "Q5", "Q6", "Q8"],
+    "SQL-CONSTRAINTS-LO5": ["Q6", "Q7", "Q8"]
+  },
+  "selfCheck": {
+    "knowledgeItems": 3,
+    "applicationItems": 3,
+    "projectCaseItems": 1,
+    "totalItems": 8,
+    "criteria": "Ответы, пояснения и наблюдаемые критерии есть у каждого задания; все LO покрыты. Условие каждого SQL-сценария задаёт исходное состояние. Сопротивление согласованию включено в Q7. Практика не меняет canonical project."
+  }
+}

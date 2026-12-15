@@ -1,0 +1,28 @@
+{
+  "topicId": "SQL-CONSTRAINTS",
+  "runId": "20261209T185531Z_SQL-CONSTRAINTS_965b09",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "SQL-CONSTRAINTS-LO1",
+    "SQL-CONSTRAINTS-LO2",
+    "SQL-CONSTRAINTS-LO3",
+    "SQL-CONSTRAINTS-LO4",
+    "SQL-CONSTRAINTS-LO5"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

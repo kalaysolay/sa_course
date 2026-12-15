@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S04",
+  "topic": {
+    "id": "DB-ISOLATION",
+    "slug": "isolation",
+    "title": "Изоляция — базовая модель",
+    "order": 4,
+    "course_order": 80,
+    "passport": "course/modules/M08-databases-advanced/sections/S04-transactions/topics/isolation.yaml"
+  }
+}

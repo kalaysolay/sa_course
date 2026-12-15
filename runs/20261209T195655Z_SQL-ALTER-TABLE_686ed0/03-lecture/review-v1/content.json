@@ -1,0 +1,7 @@
+{
+  "reviewer": "content",
+  "artifact": "03-lecture/draft-v1.md",
+  "verdict": "APPROVED",
+  "summary": "Все LO и обязательные команды покрыты. Поведение DEFAULT, NULL, ограничений и зависимостей объяснено корректно; источники PostgreSQL проверены. Сквозной учебный кейс Compliance последователен.",
+  "issues": []
+}

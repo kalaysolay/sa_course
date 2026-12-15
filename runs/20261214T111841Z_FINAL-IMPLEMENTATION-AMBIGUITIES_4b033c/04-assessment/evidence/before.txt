@@ -1,0 +1,108 @@
+✔ A01. Владелец создаёт и читает декларацию (7.1061ms)
+✖ A02. Технический повтор возвращает исходный результат (3.0529ms)
+✖ A03. Потеря ответа и повтор заканчиваются чтением одной декларации (1.0703ms)
+✖ A04. Изменение суммы при том же намерении даёт конфликт без записи (1.0419ms)
+✔ A05. Чужая и отсутствующая декларации дают одинаковый отказ (0.6034ms)
+✔ A06. Некорректный ввод отклоняется без резервирования намерения (0.7711ms)
+✔ A07. Создание от чужого имени запрещено, намерения субъектов независимы (0.5204ms)
+✔ A08. Новый intentId с теми же данными создаёт вторую декларацию (0.4164ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30.0929
+
+✖ failing tests:
+
+test at acceptance.mjs:53:1
+✖ A02. Технический повтор возвращает исходный результат (3.0529ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      correlationId: 'C03',
+      createdAt: '2026-12-14T11:25:32.603Z',
+  +   declarationId: 'DECL-2',
+  -   declarationId: 'DECL-1',
+      ok: true,
+      status: 'SUBMITTED'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/homepc/AppData/Local/Temp/sa-course-m11-102-PvjKDI/acceptance.mjs:61:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:65:1
+✖ A03. Потеря ответа и повтор заканчиваются чтением одной декларации (1.0703ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      correlationId: 'R03',
+  +   createdAt: '2026-12-14T11:25:32.607Z',
+  +   declarationId: 'DECL-2',
+  -   createdAt: '2026-12-14T11:25:32.606Z',
+  -   declarationId: 'DECL-1',
+      ok: true,
+      status: 'SUBMITTED'
+    }
+  
+      at TestContext.<anonymous> (file:///C:/Users/homepc/AppData/Local/Temp/sa-course-m11-102-PvjKDI/acceptance.mjs:75:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at acceptance.mjs:81:1
+✖ A04. Изменение суммы при том же намерении даёт конфликт без записи (1.0419ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  -   code: 'INTENT_CONFLICT',
+      correlationId: 'C07',
+  +   createdAt: '2026-12-14T11:25:32.608Z',
+  +   declarationId: 'DECL-2',
+  +   ok: true,
+  +   status: 'SUBMITTED'
+  -   ok: false
+    }
+  
+      at expectError (file:///C:/Users/homepc/AppData/Local/Temp/sa-course-m11-102-PvjKDI/acceptance.mjs:36:10)
+      at TestContext.<anonymous> (file:///C:/Users/homepc/AppData/Local/Temp/sa-course-m11-102-PvjKDI/acceptance.mjs:88:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

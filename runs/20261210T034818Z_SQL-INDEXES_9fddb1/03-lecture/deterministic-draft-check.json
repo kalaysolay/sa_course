@@ -1,0 +1,10 @@
+{
+  "status": "PASSED",
+  "briefSchema": "PASSED",
+  "format": [],
+  "mustCover": 10,
+  "localLinks": 0,
+  "mermaidBlocks": 1,
+  "mermaidStatus": "browser_required: Zs.addHook is not a function",
+  "lectureChars": 17598
+}

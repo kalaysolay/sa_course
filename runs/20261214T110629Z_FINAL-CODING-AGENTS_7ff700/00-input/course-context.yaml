@@ -1,0 +1,12 @@
+{
+  "module": "M11",
+  "section": "M11-S01",
+  "topic": {
+    "id": "FINAL-CODING-AGENTS",
+    "slug": "coding-agents-handoff",
+    "title": "Передача спецификации coding agents",
+    "order": 2,
+    "course_order": 101,
+    "passport": "course/modules/M11-final-project/sections/S01-spec-handoff/topics/coding-agents-handoff.yaml"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "AI-MCP-READ",
+  "title": "Как получить свидетельство через MCP",
+  "course_order": 97,
+  "purpose": "Выполнить чтение инструментом и проверить ответ по данным.",
+  "learning_outcomes": [
+    {
+      "id": "LO4",
+      "text": "выполнить чтение инструментом и проверить ответ по данным"
+    }
+  ],
+  "scope": {
+    "include": [
+      "Схема клиент → сервер MCP → снимок → строки",
+      "Карточка JOIN, снимок L63 и вызов read_registry"
+    ],
+    "exclude": [
+      "Изменение данных и проектирование производственной интеграции"
+    ]
+  },
+  "prerequisites": {
+    "topics": [
+      "AI-REVIEW",
+      "SQL-JOIN-BASIC"
+    ]
+  },
+  "previous_topics": [
+    "AI-REVIEW"
+  ],
+  "next_topics": [
+    "AI-REVIEW-SKILL"
+  ],
+  "project": {
+    "stage": "course_foundation",
+    "case": "Учебные материалы Compliance по спецификации M10. Результат сдачи входит в студенческий отчёт.",
+    "expected_artifacts": []
+  },
+  "author_notes": [
+    "Z4. Протокол вызова read_registry со snapshot L63, фактический ответ и сверка строк.",
+    "Проверить обе строки заявки 101 и по одной для 102–104, объяснить пустые поля у 103/104 и failed у 101. По протоколу можно повторить чтение."
+  ],
+  "sources": {
+    "primary": [
+      "SRC-OPENAI-FUNCTION-CALLING",
+      "SRC-MCP-ARCHITECTURE-2025-11-25",
+      "SRC-MCP-LIFECYCLE-2025-11-25",
+      "SRC-MCP-TRANSPORTS-2025-11-25",
+      "SRC-MCP-TOOLS-2025-11-25",
+      "SRC-MCP-PYTHON-SDK-1260"
+    ],
+    "secondary": [
+      "REF-M10-SPEC"
+    ],
+    "examples": [],
+    "allow_external_research": true
+  }
+}

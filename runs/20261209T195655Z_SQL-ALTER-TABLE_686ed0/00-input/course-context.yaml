@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S03",
+  "topic": {
+    "id": "SQL-ALTER-TABLE",
+    "slug": "alter-table",
+    "title": "ALTER TABLE",
+    "order": 3,
+    "course_order": 74,
+    "passport": "course/modules/M08-databases-advanced/sections/S03-ddl/topics/alter-table.yaml"
+  }
+}

@@ -1,14 +1,22 @@
 {
   "id": "FINAL-CODING-AGENTS",
   "title": "Передача спецификации coding agents",
-  "course_order": 96,
-  "purpose": "Задать базовое понимание темы «Передача спецификации coding agents» в логике курса системного анализа.",
+  "course_order": 101,
+  "purpose": "Передать агенту договор M11/1.0 и проверить полученную реализацию в изолированной учебной среде.",
+  "learning_outcomes": [
+    {
+      "id": "LO11-2",
+      "text": "передать ограниченное поручение и получить воспроизводимый кандидат"
+    }
+  ],
   "scope": {
     "include": [
-      "Передача спецификации coding agents"
+      "Версия входа, разрешённые операции, формат результата и условие остановки",
+      "Реализация в локальной копии service.mjs и независимый прогон A01–A08",
+      "Происхождение результата и подтверждение командой, выводом и снимком кода"
     ],
     "exclude": [
-      "углубление за пределы базового уровня курса"
+      "Доступ к данным компании, публикация результатов и самостоятельный выбор агентом бизнес-правил"
     ]
   },
   "prerequisites": {
@@ -23,17 +31,25 @@
     "FINAL-IMPLEMENTATION-AMBIGUITIES"
   ],
   "project": {
-    "stage": "course_foundation",
-    "case": "Связать тему со сквозным проектом Compliance, если это методически уместно.",
+    "stage": "final_project",
+    "case": "Передача учебного среза деклараций исполнителю. Студент сдаёт поручение, кандидат и протокол собственного запуска.",
     "expected_artifacts": []
   },
   "author_notes": [
-    "Seed passport. Требует авторского уточнения перед production-quality выпуском."
+    "Использовать docs/M11-spec.md и docs/M11-agent-plan.md. Выдать README.md, service.mjs, provider.mjs и acceptance.mjs.",
+    "Сверить технические права среды с текстом поручения. При недоступности агента допустить помеченное ручное исполнение или разбор учебного кандидата.",
+    "Учебные задания входят в assessment. Изменение канонических документов Compliance в выпуск не входит."
   ],
   "sources": {
-    "primary": [],
+    "primary": [
+      "REF-M11-SPEC",
+      "REF-M11-LAB",
+      "SRC-OPENAI-CODEX-SANDBOX",
+      "SRC-NODE20-TEST-RUNNER"
+    ],
     "secondary": [
-      "SRC-AUTHOR-MATERIALS"
+      "REF-M10-SPEC",
+      "REF-M11-PRODUCTION-PLAN"
     ],
     "examples": [],
     "allow_external_research": true

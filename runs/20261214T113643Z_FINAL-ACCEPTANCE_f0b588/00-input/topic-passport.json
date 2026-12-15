@@ -1,0 +1,54 @@
+{
+  "id": "FINAL-ACCEPTANCE",
+  "title": "Приёмка результата относительно требований",
+  "course_order": 103,
+  "purpose": "Принять результат M11/1.0 или вернуть его на доработку на основании проверенных свидетельств.",
+  "learning_outcomes": [
+    {
+      "id": "LO11-4",
+      "text": "вынести решение о приёмке по трассировке и свидетельствам запуска"
+    }
+  ],
+  "scope": {
+    "include": [
+      "Матрица DECL-01–06 ↔ A01–A08, проверка одной версии реализации",
+      "Независимый прогон, чтение сохранённого результата и решение о приёмке",
+      "Критерии зачёта финального проекта и границы доказанной готовности"
+    ],
+    "exclude": [
+      "Сертификация рабочей системы, проверка нагрузки и приёмка всего Compliance"
+    ]
+  },
+  "prerequisites": {
+    "topics": [
+      "FINAL-IMPLEMENTATION-AMBIGUITIES"
+    ]
+  },
+  "previous_topics": [
+    "FINAL-IMPLEMENTATION-AMBIGUITIES"
+  ],
+  "next_topics": [],
+  "project": {
+    "stage": "final_project",
+    "case": "Самостоятельная приёмка кандидата M11/1.0 с доказательствами по восьми сценариям.",
+    "expected_artifacts": []
+  },
+  "author_notes": [
+    "Использовать docs/M11-spec.md и docs/M11-agent-plan.md. Выдать карточку договора и стенд приёмки.",
+    "Показать отдельно зачёт работы аналитика по К1–К4 и приёмку реализации по A01–A08. Доказательный отказ засчитывает К4.",
+    "Учебные задания входят в assessment. Изменение канонических документов Compliance в выпуск не входит."
+  ],
+  "sources": {
+    "primary": [
+      "REF-M11-SPEC",
+      "REF-M11-LAB",
+      "SRC-NODE20-TEST-RUNNER"
+    ],
+    "secondary": [
+      "REF-COMPLIANCE-DECL-CONTRACT",
+      "REF-M11-PRODUCTION-PLAN"
+    ],
+    "examples": [],
+    "allow_external_research": true
+  }
+}

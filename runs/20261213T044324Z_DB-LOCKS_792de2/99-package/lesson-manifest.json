@@ -1,0 +1,27 @@
+{
+  "topicId": "DB-LOCKS",
+  "runId": "20261213T044324Z_DB-LOCKS_792de2",
+  "status": "COMPLETED",
+  "workflowVersion": "0.4-lean",
+  "learningOutcomes": [
+    "DB-LOCKS-LO1",
+    "DB-LOCKS-LO2",
+    "DB-LOCKS-LO3",
+    "DB-LOCKS-LO4"
+  ],
+  "files": {
+    "lecture": "lecture.md",
+    "exercises": "exercises.md",
+    "answers": "answers.md",
+    "sources": "sources.md"
+  },
+  "projectChanges": [],
+  "reviews": {
+    "content": "APPROVED",
+    "learning": "APPROVED",
+    "format": "APPROVED",
+    "assessment": "APPROVED",
+    "project": "SKIPPED"
+  },
+  "metrics": "payload-metrics.json"
+}

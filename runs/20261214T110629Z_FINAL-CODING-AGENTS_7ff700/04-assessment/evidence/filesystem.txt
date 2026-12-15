@@ -1,0 +1,6 @@
+Current session: full filesystem access, network enabled. Separate temporary folder. The three unchanged inputs are marked read-only. The Node probe reads all four files and opens them in mode r+ without writing bytes.
+
+README.md read=allowed open-for-write=EPERM
+provider.mjs read=allowed open-for-write=EPERM
+acceptance.mjs read=allowed open-for-write=EPERM
+service.mjs read=allowed open-for-write=allowed

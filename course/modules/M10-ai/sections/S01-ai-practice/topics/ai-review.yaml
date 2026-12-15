@@ -1,0 +1,53 @@
+{
+  "id": "AI-REVIEW",
+  "title": "Как проверить ревью",
+  "course_order": 96,
+  "purpose": "Доказать конфликт и отклонить ошибочное замечание.",
+  "learning_outcomes": [
+    {
+      "id": "LO3",
+      "text": "доказать конфликт и отклонить ошибочное замечание"
+    }
+  ],
+  "scope": {
+    "include": [
+      "Карточка COM и первичный черновик ревью",
+      "Сопоставление требования, схемы API и хранения на одном значении"
+    ],
+    "exclude": [
+      "Выбор целевого лимита за владельца"
+    ]
+  },
+  "prerequisites": {
+    "topics": [
+      "AI-PROMPT",
+      "REQ-CROSS-CONSISTENCY"
+    ]
+  },
+  "previous_topics": [
+    "AI-PROMPT"
+  ],
+  "next_topics": [
+    "AI-MCP-READ"
+  ],
+  "project": {
+    "stage": "course_foundation",
+    "case": "Учебные материалы Compliance по спецификации M10. Результат сдачи входит в студенческий отчёт.",
+    "expected_artifacts": []
+  },
+  "author_notes": [
+    "Z3. Черновик и проверенная карточка с двумя локаторами, наблюдаемым эффектом и вопросом владельцу.",
+    "Показать расхождение требования и API на 65–90 латинских A, подтвердить, что БД вмещает строку, и оставить решение о пределе владельцу."
+  ],
+  "sources": {
+    "primary": [
+      "SRC-OPENAI-EVALUATION",
+      "REF-COMPLIANCE-CROSS-CONSISTENCY"
+    ],
+    "secondary": [
+      "REF-M10-SPEC"
+    ],
+    "examples": [],
+    "allow_external_research": true
+  }
+}

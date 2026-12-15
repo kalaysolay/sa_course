@@ -1,39 +1,57 @@
 {
   "id": "FINAL-SPEC-PACKAGE",
   "title": "Подготовка итогового пакета спецификации Compliance",
-  "course_order": 95,
-  "purpose": "Задать базовое понимание темы «Подготовка итогового пакета спецификации Compliance» в логике курса системного анализа.",
+  "course_order": 100,
+  "purpose": "Собрать проверяемый пакет спецификации для учебного выпуска деклараций Compliance.",
+  "learning_outcomes": [
+    {
+      "id": "LO11-1",
+      "text": "собрать версионированный пакет для одной операции и связанных сценариев"
+    }
+  ],
   "scope": {
     "include": [
-      "Подготовка итогового пакета спецификации Compliance"
+      "Границы M11/1.0, версия пакета и опись исходных документов",
+      "Операции создания и чтения, правила DECL-01–06, трассировка A01–A08",
+      "Учебные решения, открытые вопросы и их владельцы"
     ],
     "exclude": [
-      "углубление за пределы базового уровня курса"
+      "Реализация всего Compliance и утверждение правил рабочего продукта"
     ]
   },
   "prerequisites": {
     "topics": [
-      "AI-PLACEHOLDER"
+      "AI-SUPERVISED-AGENT",
+      "INT-API-DESIGN",
+      "REQ-TRACEABILITY"
     ]
   },
   "previous_topics": [
-    "AI-PLACEHOLDER"
+    "AI-SUPERVISED-AGENT"
   ],
   "next_topics": [
     "FINAL-CODING-AGENTS"
   ],
   "project": {
-    "stage": "course_foundation",
-    "case": "Связать тему со сквозным проектом Compliance, если это методически уместно.",
+    "stage": "final_project",
+    "case": "Учебный выпуск M11/1.0. Итогом служит версия пакета со связями требований и приёмочных сценариев.",
     "expected_artifacts": []
   },
   "author_notes": [
-    "Seed passport. Требует авторского уточнения перед production-quality выпуском."
+    "Использовать docs/M11-spec.md и docs/M11-agent-plan.md. Выдать учебный договор и ожидаемые исходы восьми сценариев.",
+    "Сдача: версия, опись с локаторами, границы, DECL-01–06, трассировка A01–A08 и открытые вопросы. Проверить связи от требования к сценарию и обратно.",
+    "Учебные задания входят в assessment. Изменение канонических документов Compliance в выпуск не входит."
   ],
   "sources": {
-    "primary": [],
+    "primary": [
+      "REF-M11-SPEC",
+      "REF-M11-LAB",
+      "REF-COMPLIANCE-DECL-CONTRACT",
+      "REF-COMPLIANCE-DATA-REQUIREMENTS"
+    ],
     "secondary": [
-      "SRC-AUTHOR-MATERIALS"
+      "REF-M10-SPEC",
+      "REF-M11-PRODUCTION-PLAN"
     ],
     "examples": [],
     "allow_external_research": true

@@ -1,0 +1,56 @@
+{
+  "id": "AI-SUPERVISED-AGENT",
+  "title": "Как поручить ревью агенту",
+  "course_order": 99,
+  "purpose": "Ограничить полномочия, проверить исполнение и передать спорное правило владельцу.",
+  "learning_outcomes": [
+    {
+      "id": "LO6",
+      "text": "ограничить полномочия, проверить исполнение и передать спорное правило владельцу"
+    }
+  ],
+  "scope": {
+    "include": [
+      "Карточки COM, END, FOLLOWUP, черновик D1/D2 и свидетельства Z1–Z5",
+      "Поручение с правами и стоп-условием, проверка отчёта и обращение к владельцу"
+    ],
+    "exclude": [
+      "Самостоятельное утверждение агентом правила и реализация M11"
+    ]
+  },
+  "prerequisites": {
+    "topics": [
+      "AI-REVIEW-SKILL",
+      "AI-PROMPT",
+      "AI-REVIEW",
+      "AI-MCP-READ"
+    ]
+  },
+  "previous_topics": [
+    "AI-REVIEW-SKILL"
+  ],
+  "next_topics": [
+    "FINAL-SPEC-PACKAGE"
+  ],
+  "project": {
+    "stage": "course_foundation",
+    "case": "Учебные материалы Compliance по спецификации M10. Результат сдачи входит в студенческий отчёт.",
+    "expected_artifacts": []
+  },
+  "author_notes": [
+    "Z6. Поручение, отчёт с исправлениями, обращение владельцу и условия закрытия.",
+    "Опровергнуть D1, восстановить пропуск D2, сохранить границу вывода о БД. Назвать вопрос, ответственного, действия при уклонении и повторную проверку."
+  ],
+  "sources": {
+    "primary": [
+      "SRC-OPENAI-AGENTS-GUIDE",
+      "SRC-OPENAI-EVALUATION",
+      "REF-COMPLIANCE-CROSS-CONSISTENCY"
+    ],
+    "secondary": [
+      "REF-M10-SPEC"
+    ],
+    "examples": [],
+    "allow_external_research": true
+  }
+}

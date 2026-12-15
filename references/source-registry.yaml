@@ -301,6 +301,252 @@
       },
       "verified_at": "2026-12-02",
       "notes": "Дополнение FILES/SOAP: конкретные основания и границы применения приведены в source pack соответствующего урока."
+    },
+    {
+      "id": "SRC-OPENAI-FOUNDATION-MODELS",
+      "type": "official_documentation",
+      "title": "How ChatGPT and our foundation models are developed",
+      "publisher": "OpenAI",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://openai.com/policies/how-chatgpt-and-our-foundation-models-are-developed/"
+      },
+      "verified_at": "2026-12-14",
+      "notes": "What is ChatGPT and how does it work? Обучение на закономерностях и вариативность ответа."
+    },
+    {
+      "id": "SRC-OPENAI-PROMPT-ENGINEERING",
+      "type": "official_documentation",
+      "title": "Prompt engineering",
+      "publisher": "OpenAI",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
+      },
+      "verified_at": "2026-12-14",
+      "notes": "Planning for the context window, Message formatting with Markdown and XML, Include relevant context information."
+    },
+    {
+      "id": "SRC-OPENAI-EVALUATION",
+      "type": "official_documentation",
+      "title": "Evaluation best practices",
+      "publisher": "OpenAI",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "Human evals, LLM-as-a-judge and model graders. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "SRC-OPENAI-FUNCTION-CALLING",
+      "type": "official_documentation",
+      "title": "Function calling",
+      "publisher": "OpenAI",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://developers.openai.com/api/docs/guides/function-calling"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "The tool calling flow. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "SRC-MCP-ARCHITECTURE-2025-11-25",
+      "type": "official_documentation",
+      "title": "MCP Architecture",
+      "publisher": "Model Context Protocol",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/architecture"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "Редакция 2025-11-25, Core Components. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "SRC-MCP-LIFECYCLE-2025-11-25",
+      "type": "official_documentation",
+      "title": "MCP Lifecycle",
+      "publisher": "Model Context Protocol",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "Редакция 2025-11-25, Initialization. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "SRC-MCP-TRANSPORTS-2025-11-25",
+      "type": "official_documentation",
+      "title": "MCP Transports",
+      "publisher": "Model Context Protocol",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "Редакция 2025-11-25, stdio. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "SRC-MCP-TOOLS-2025-11-25",
+      "type": "official_documentation",
+      "title": "MCP Tools",
+      "publisher": "Model Context Protocol",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "Редакция 2025-11-25, Protocol Messages, Tool Definition, Tool Result. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "SRC-MCP-PYTHON-SDK-1260",
+      "type": "official_documentation",
+      "title": "MCP Python SDK 1.26.0",
+      "publisher": "Model Context Protocol",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://pypi.org/project/mcp/1.26.0/"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "Tools и Writing MCP Clients. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "SRC-AGENT-SKILLS-SPEC",
+      "type": "official_documentation",
+      "title": "Agent Skills Specification",
+      "publisher": "Agent Skills",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://agentskills.io/specification"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "Directory structure, SKILL.md format, Body content. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "SRC-OPENAI-AGENTS-GUIDE",
+      "type": "official_documentation",
+      "title": "A practical guide to building agents",
+      "publisher": "OpenAI",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf"
+      },
+      "verified_at": "2026-12-13",
+      "notes": "Agent design foundations, с. 7, и Plan for human intervention, с. 31. Дата сверки в спецификации M10."
+    },
+    {
+      "id": "REF-M10-SPEC",
+      "type": "author_material",
+      "title": "Спецификация модуля M10",
+      "availability": "available",
+      "location": {
+        "type": "local_file",
+        "path": "docs/M10-spec.md"
+      },
+      "notes": "Карта уроков, комплект студента, задания, предметный ключ и первичные источники."
+    },
+    {
+      "id": "REF-COMPLIANCE-DECL-CONTRACT",
+      "type": "author_material",
+      "title": "API-контракт Compliance",
+      "availability": "available",
+      "location": {
+        "type": "local_file",
+        "path": "project/compliance/system-analysis/api-contract.md"
+      },
+      "notes": "Операции 1 и 2 и раздел «Тайм-аут, повтор и восстановление»."
+    },
+    {
+      "id": "REF-COMPLIANCE-CROSS-CONSISTENCY",
+      "type": "author_material",
+      "title": "Учебный выпуск Compliance 3.0",
+      "availability": "available",
+      "location": {
+        "type": "local_file",
+        "path": "output/M09/REQ-CROSS-CONSISTENCY/exercises.md"
+      },
+      "notes": "Задания 4, 6 и 7. Учебные условия COM, END и FOLLOWUP."
+    },
+    {
+      "id": "REF-COMPLIANCE-DATA-REQUIREMENTS",
+      "type": "author_material",
+      "title": "Требования к данным и базе данных Compliance",
+      "availability": "available",
+      "location": {
+        "type": "local_file",
+        "path": "project/compliance/data/database-requirements.md"
+      },
+      "notes": "§3–5, требования-кандидаты DBR-INT-002 и DBR-ACCESS-001."
+    },
+    {
+      "id": "REF-M11-SPEC",
+      "type": "author_material",
+      "title": "Спецификация модуля М11",
+      "availability": "available",
+      "location": {
+        "type": "local_file",
+        "path": "docs/M11-spec.md"
+      },
+      "notes": "Границы проекта M11/1.0, результаты, задания 100–103, ключи и рубрика."
+    },
+    {
+      "id": "REF-M11-PRODUCTION-PLAN",
+      "type": "author_material",
+      "title": "План подготовки и выпуска М11",
+      "availability": "available",
+      "location": {
+        "type": "local_file",
+        "path": "docs/M11-agent-plan.md"
+      },
+      "notes": "Производство по одному уроку, карта материалов для вьюера и результаты проверки эталонного стенда."
+    },
+    {
+      "id": "REF-M11-LAB",
+      "type": "author_material",
+      "title": "Учебный договор деклараций M11/1.0",
+      "availability": "available",
+      "location": {
+        "type": "local_file",
+        "path": "course/modules/M11-final-project/lab/README.md"
+      },
+      "notes": "Договор операций DECL-01–06, рабочая среда, синтетические данные и команда прогона."
+    },
+    {
+      "id": "SRC-OPENAI-CODEX-SANDBOX",
+      "type": "official_documentation",
+      "title": "ChatGPT Learn — Sandbox",
+      "publisher": "OpenAI",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://learn.chatgpt.com/docs/sandboxing"
+      },
+      "verified_at": "2026-12-14",
+      "notes": "Границы среды исполнения, правки файлов, сеть и отдельный механизм подтверждений."
+    },
+    {
+      "id": "SRC-NODE20-TEST-RUNNER",
+      "type": "official_documentation",
+      "title": "Node.js 20 — Test runner",
+      "publisher": "Node.js",
+      "availability": "available",
+      "location": {
+        "type": "web_url",
+        "url": "https://nodejs.org/docs/latest-v20.x/api/test.html"
+      },
+      "verified_at": "2026-12-14",
+      "notes": "Встроенный node:test для запуска синхронных проверок, используемых в стенде."
     }
   ]
 }

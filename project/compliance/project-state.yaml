@@ -1,6 +1,6 @@
 {
   "project_id": "compliance",
-  "current_stage": "system_analysis_modeling",
+  "current_stage": "part_one_specification_complete",
   "completed_artifacts": [
     "business-analysis/analyst-first-day-notes.md",
     "business-analysis/stakeholders.md",
@@ -23,7 +23,6 @@
     "requirements/requests.md",
     "requirements/gifts.md",
     "requirements/declarations.md",
-    "requirements/dashboards.md",
-    "requirements/traceability-matrix.md"
+    "requirements/dashboards.md"
   ]
 }

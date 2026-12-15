@@ -1,0 +1,12 @@
+{
+  "module": "M11",
+  "section": "M11-S01",
+  "topic": {
+    "id": "FINAL-ACCEPTANCE",
+    "slug": "acceptance",
+    "title": "Приёмка результата относительно требований",
+    "order": 4,
+    "course_order": 103,
+    "passport": "course/modules/M11-final-project/sections/S01-spec-handoff/topics/acceptance.yaml"
+  }
+}

@@ -1,0 +1,14 @@
+BEGIN
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+INSERT 0 1
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+ record_id |   status   
+-----------+------------
+         1 | registered
+(1 row)
+
+ROLLBACK

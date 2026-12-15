@@ -1,0 +1,12 @@
+{
+  "module": "M10",
+  "section": "M10-S01",
+  "topic": {
+    "id": "AI-PROMPT",
+    "slug": "ai-prompt",
+    "title": "Как задать вопрос модели",
+    "order": 2,
+    "course_order": 95,
+    "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-prompt.yaml"
+  }
+}

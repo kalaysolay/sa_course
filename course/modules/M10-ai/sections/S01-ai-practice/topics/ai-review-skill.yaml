@@ -1,0 +1,53 @@
+{
+  "id": "AI-REVIEW-SKILL",
+  "title": "Повторяемая инструкция (skill)",
+  "course_order": 98,
+  "purpose": "Применить один порядок проверки к двум разным фрагментам.",
+  "learning_outcomes": [
+    {
+      "id": "LO5",
+      "text": "применить один порядок проверки к двум разным фрагментам"
+    }
+  ],
+  "scope": {
+    "include": [
+      "Шаблон skill: вход, порядок сверки, формат и условие остановки",
+      "Применение к COM и END"
+    ],
+    "exclude": [
+      "Поручение агенту и изменение продуктовых документов"
+    ]
+  },
+  "prerequisites": {
+    "topics": [
+      "AI-MCP-READ",
+      "AI-REVIEW"
+    ]
+  },
+  "previous_topics": [
+    "AI-MCP-READ"
+  ],
+  "next_topics": [
+    "AI-SUPERVISED-AGENT"
+  ],
+  "project": {
+    "stage": "course_foundation",
+    "case": "Учебные материалы Compliance по спецификации M10. Результат сдачи входит в студенческий отчёт.",
+    "expected_artifacts": []
+  },
+  "author_notes": [
+    "Z5. Одна редакция инструкции и два результата её применения.",
+    "Проверить локаторы и контрпример для обоих кейсов, оба разрешённых пути завершения и область применимости поля БД в END. При пробеле задать вопрос."
+  ],
+  "sources": {
+    "primary": [
+      "SRC-AGENT-SKILLS-SPEC",
+      "REF-COMPLIANCE-CROSS-CONSISTENCY"
+    ],
+    "secondary": [
+      "REF-M10-SPEC"
+    ],
+    "examples": [],
+    "allow_external_research": true
+  }
+}

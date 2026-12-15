@@ -1,0 +1,68 @@
+[
+  {
+    "id": "REF-M11-SPEC",
+    "type": "author_material",
+    "title": "Спецификация модуля М11",
+    "availability": "available",
+    "location": {
+      "type": "local_file",
+      "path": "docs/M11-spec.md"
+    },
+    "notes": "Границы проекта M11/1.0, результаты, задания 100–103, ключи и рубрика."
+  },
+  {
+    "id": "REF-M11-LAB",
+    "type": "author_material",
+    "title": "Учебный договор деклараций M11/1.0",
+    "availability": "available",
+    "location": {
+      "type": "local_file",
+      "path": "course/modules/M11-final-project/lab/README.md"
+    },
+    "notes": "Договор операций DECL-01–06, рабочая среда, синтетические данные и команда прогона."
+  },
+  {
+    "id": "REF-COMPLIANCE-DECL-CONTRACT",
+    "type": "author_material",
+    "title": "API-контракт Compliance",
+    "availability": "available",
+    "location": {
+      "type": "local_file",
+      "path": "project/compliance/system-analysis/api-contract.md"
+    },
+    "notes": "Операции 1 и 2 и раздел «Тайм-аут, повтор и восстановление»."
+  },
+  {
+    "id": "REF-M10-SPEC",
+    "type": "author_material",
+    "title": "Спецификация модуля M10",
+    "availability": "available",
+    "location": {
+      "type": "local_file",
+      "path": "docs/M10-spec.md"
+    },
+    "notes": "Карта уроков, комплект студента, задания, предметный ключ и первичные источники."
+  },
+  {
+    "id": "REF-COMPLIANCE-CROSS-CONSISTENCY",
+    "type": "author_material",
+    "title": "Учебный выпуск Compliance 3.0",
+    "availability": "available",
+    "location": {
+      "type": "local_file",
+      "path": "output/M09/REQ-CROSS-CONSISTENCY/exercises.md"
+    },
+    "notes": "Задания 4, 6 и 7. Учебные условия COM, END и FOLLOWUP."
+  },
+  {
+    "id": "REF-M11-PRODUCTION-PLAN",
+    "type": "author_material",
+    "title": "План подготовки и выпуска М11",
+    "availability": "available",
+    "location": {
+      "type": "local_file",
+      "path": "docs/M11-agent-plan.md"
+    },
+    "notes": "Производство по одному уроку, карта материалов для вьюера и результаты проверки эталонного стенда."
+  }
+]

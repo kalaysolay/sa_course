@@ -1,0 +1,51 @@
+{
+  "schema": "PASS",
+  "counts": {
+    "knowledge": 3,
+    "application": 3,
+    "project_case": 1
+  },
+  "total": 8,
+  "review": {
+    "reviewer": "deterministic-assessment",
+    "artifact": "04-assessment/draft.json",
+    "verdict": "APPROVED",
+    "summary": "Assessment schema and LO coverage checks passed.",
+    "issues": [],
+    "coverage": {
+      "SQL-CONSTRAINTS-LO1": [
+        "Q1",
+        "Q7",
+        "Q8"
+      ],
+      "SQL-CONSTRAINTS-LO2": [
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q8"
+      ],
+      "SQL-CONSTRAINTS-LO3": [
+        "Q2",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q8"
+      ],
+      "SQL-CONSTRAINTS-LO4": [
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q8"
+      ],
+      "SQL-CONSTRAINTS-LO5": [
+        "Q6",
+        "Q7",
+        "Q8"
+      ]
+    }
+  },
+  "extraIssues": []
+}

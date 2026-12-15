@@ -1,0 +1,13 @@
+{"ts":"2026-12-09T19:56:55.633Z","event":"RUN_CREATED","topicId":"SQL-ALTER-TABLE"}
+{"ts":"2026-12-09T19:56:55.639Z","event":"STATE_CHANGED","status":"TOPIC_RESOLVED"}
+{"ts":"2026-12-09T19:56:55.645Z","event":"STATE_CHANGED","status":"PROGRESS_CHECKED"}
+{"ts":"2026-12-09T19:56:55.655Z","event":"SOURCE_PREFLIGHT","policy":"block_and_register_major_gap","missingPrimary":[],"severity":"minor","blocking":false}
+{"ts":"2026-12-09T19:56:55.656Z","event":"STATE_CHANGED","status":"CONTEXT_READY"}
+{"ts":"2026-12-09T19:56:55.665Z","event":"CODEX_TASKS_CREATED","taskDir":"codex-tasks","taskCount":5}
+{"ts":"2026-12-09T19:56:55.666Z","event":"STATE_CHANGED","status":"CODEX_TASKS_READY"}
+{"ts":"2026-12-09T20:06:48.421Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-09T20:06:48.429Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-ALTER-TABLE/","metrics":{"measuredAt":"2026-12-09T20:06:48.400Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":59110,"producedCodexOutputChars":69833,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-09T20:06:48.430Z","event":"STATE_CHANGED","status":"COMPLETED"}
+{"ts":"2026-12-09T20:12:55.279Z","event":"STATE_CHANGED","status":"PACKAGE_READY"}
+{"ts":"2026-12-09T20:12:55.287Z","event":"CODEX_RUN_FINALIZED","output":"output/M08/SQL-ALTER-TABLE/","metrics":{"measuredAt":"2026-12-09T20:12:55.273Z","stageCount":0,"payloadInputChars":0,"payloadOutputChars":0,"plannedCodexInputChars":61878,"producedCodexOutputChars":73188,"exactUsageAvailable":false,"exactUsage":{"inputTokens":0,"outputTokens":0,"totalTokens":0,"cachedInputTokens":0,"reasoningTokens":0}}}
+{"ts":"2026-12-09T20:12:55.288Z","event":"STATE_CHANGED","status":"COMPLETED"}

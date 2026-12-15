@@ -1,0 +1,7 @@
+{
+  "reviewer": "learning",
+  "artifact": "03-lecture/draft-v2.md",
+  "verdict": "APPROVED",
+  "summary": "Major LEARNING-CASE-SCOPE устранён: сквозной кейс посвящён проверкам деклараций сотрудников во внутренней Compliance; оценка риска явно учебная. Связные объяснения, результаты SQL, модель до/после и чеклист сохранены. Проверена только перспектива learning.",
+  "issues": []
+}

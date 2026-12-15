@@ -1,0 +1,24 @@
+{
+  "runtime": "Windows-11-10.0.28000-SP0 3.12.14 1.26.0 2.14.4 2.16.4 3.53.1",
+  "exitCode": 0,
+  "stdout": [
+    "2025-11-25 compliance-l63 1.26.0",
+    "[('read_registry', {'properties': {'snapshot': {'const': 'L63', 'title': 'Snapshot', 'type': 'string'}}, 'required': ['snapshot'], 'title': 'read_registryArguments', 'type': 'object'})]",
+    "{\"content\":[{\"type\":\"text\",\"text\":\"[[101, \\\"Анна\\\", 501, \\\"passed\\\"], [101, \\\"Анна\\\", 502, \\\"failed\\\"], [102, \\\"Борис\\\", 503, \\\"passed\\\"], [103, \\\"Вера\\\", null, null], [104, \\\"Глеб\\\", null, null]]\"}],\"structuredContent\":{\"result\":\"[[101, \\\"Анна\\\", 501, \\\"passed\\\"], [101, \\\"Анна\\\", 502, \\\"failed\\\"], [102, \\\"Борис\\\", 503, \\\"passed\\\"], [103, \\\"Вера\\\", null, null], [104, \\\"Глеб\\\", null, null]]\"},\"isError\":false}"
+  ],
+  "stderr": [
+    "<venv>\\Lib\\site-packages\\pydantic_settings\\sources\\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.",
+    "  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)",
+    "<venv>\\Lib\\site-packages\\pydantic_settings\\sources\\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.",
+    "  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)",
+    "Processing request of type ListToolsRequest",
+    "Processing request of type CallToolRequest"
+  ],
+  "verifiedFields": [
+    "request_id",
+    "employee_name",
+    "check_id",
+    "result"
+  ],
+  "verifiedRows": 5
+}

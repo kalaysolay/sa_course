@@ -1,0 +1,12 @@
+{
+  "module": "M10",
+  "section": "M10-S01",
+  "topic": {
+    "id": "AI-SUPERVISED-AGENT",
+    "slug": "ai-supervised-agent",
+    "title": "Как поручить ревью агенту",
+    "order": 6,
+    "course_order": 99,
+    "passport": "course/modules/M10-ai/sections/S01-ai-practice/topics/ai-supervised-agent.yaml"
+  }
+}

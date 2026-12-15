@@ -1,0 +1,12 @@
+{
+  "module": "M08",
+  "section": "M08-S03",
+  "topic": {
+    "id": "SQL-INDEXES",
+    "slug": "indexes",
+    "title": "Индексы — концептуально",
+    "order": 5,
+    "course_order": 76,
+    "passport": "course/modules/M08-databases-advanced/sections/S03-ddl/topics/indexes.yaml"
+  }
+}

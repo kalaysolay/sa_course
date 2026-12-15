@@ -1,0 +1,211 @@
+{
+  "topicId": "SQL-ALTER-TABLE",
+  "title": "Практика 74. ALTER TABLE",
+  "dialect": "PostgreSQL",
+  "instructions": "Задания независимы. Для каждого SQL-задания откройте новое подключение PostgreSQL и выполните общий исходный набор; дополнительные условия указаны в задании. Не запускайте задания подряд в одной изменённой таблице. TEMP TABLE существует только в текущем подключении. Ожидаемые ошибки обсуждаются отдельно; не добавляйте их в общий выполняемый скрипт. Кейс — проверки деклараций сотрудников во внутренней Compliance. Имена сотрудников вымышлены. risk_score — условная учебная шкала для упражнений SQL, а не корпоративная политика.",
+  "setupSql": "CREATE TEMP TABLE compliance_check (\n    check_id integer PRIMARY KEY,\n    employee_name varchar(80) NOT NULL,\n    source_name varchar(20) NOT NULL,\n    risk_score integer NOT NULL,\n    CONSTRAINT compliance_check_risk_nonnegative\n        CHECK (risk_score >= 0)\n);\n\nINSERT INTO compliance_check\n    (check_id, employee_name, source_name, risk_score)\nVALUES\n    (101, 'Алия Нурова', 'Декларация', 20),\n    (102, 'Тимур Соколов', 'Уточнение', 75);",
+  "items": [
+    {
+      "id": "A74-01",
+      "type": "short_answer",
+      "title": "Структура или данные",
+      "learningOutcomes": [
+        "LO1"
+      ],
+      "prompt": "Комплаенс-офицер просит добавить поле комментария, а в проверке 102 заменить источник «Уточнение» на «Декларация». Какие действия относятся к структуре, а какие — к данным? Почему одного UPDATE недостаточно?",
+      "expectedResult": "Для создания поля нужен ALTER TABLE, для замены источника конкретной проверки — UPDATE с WHERE check_id = 102.",
+      "answer": "ALTER TABLE compliance_check ADD COLUMN review_note text;\nUPDATE compliance_check SET source_name = 'Декларация' WHERE check_id = 102;",
+      "explanation": "UPDATE работает с уже существующими столбцами. ALTER TABLE создаёт место для нового значения; сам комментарий за проверяющего команда не пишет.",
+      "acceptanceCriteria": [
+        "Правильно разделены изменение структуры и изменение значения.",
+        "Объяснено, почему UPDATE не создаёт столбец.",
+        "При записи UPDATE изменение ограничено проверкой 102."
+      ]
+    },
+    {
+      "id": "A74-02",
+      "type": "sql",
+      "title": "Новый столбец в заполненной таблице",
+      "learningOutcomes": [
+        "LO2"
+      ],
+      "prompt": "На исходной таблице добавьте необязательный столбец review_note типа text без значения по умолчанию. Покажите check_id и review_note для обеих строк. Что окажется в новом поле?",
+      "expectedResult": "Сохранятся строки 101 и 102; у обеих review_note = NULL.",
+      "answer": "ALTER TABLE compliance_check ADD COLUMN review_note text;\nSELECT check_id, review_note FROM compliance_check ORDER BY check_id;",
+      "explanation": "Добавление столбца не удаляет строки. Без DEFAULT у старых строк новое поле получает NULL. Это отсутствие значения, а не пустая строка.",
+      "acceptanceCriteria": [
+        "Использован ADD COLUMN с типом text без NOT NULL и DEFAULT.",
+        "Сохранены обе исходные строки.",
+        "Верно предсказан NULL в каждой строке."
+      ]
+    },
+    {
+      "id": "A74-03",
+      "type": "short_answer",
+      "title": "Когда срабатывает DEFAULT",
+      "learningOutcomes": [
+        "LO3"
+      ],
+      "prompt": "После исходного набора выполните приведённый SQL. Предскажите review_note в строках 101–104. Затем объясните, заменит ли DROP DEFAULT уже записанный текст или NULL.",
+      "setup": "ALTER TABLE compliance_check ADD COLUMN review_note text;\nALTER TABLE compliance_check ALTER COLUMN review_note SET DEFAULT 'Ожидает комментария';\nINSERT INTO compliance_check (check_id, employee_name, source_name, risk_score)\nVALUES (103, 'Дана Иманова', 'Уточнение', 30);\nINSERT INTO compliance_check (check_id, employee_name, source_name, risk_score, review_note)\nVALUES (104, 'Илья Орлов', 'Декларация', 50, NULL);\nALTER TABLE compliance_check ALTER COLUMN review_note DROP DEFAULT;",
+      "expectedResult": "101 = NULL; 102 = NULL; 103 = «Ожидает комментария»; 104 = NULL. DROP DEFAULT не изменяет эти значения.",
+      "answer": "SELECT check_id, review_note FROM compliance_check ORDER BY check_id;",
+      "explanation": "SET DEFAULT после добавления поля задаёт правило для будущей записи, в которой значение пропущено. Явно переданный NULL не заменяется. Снятие DEFAULT убирает правило подстановки, сохраняя уже записанные данные.",
+      "acceptanceCriteria": [
+        "Верно названы все четыре значения.",
+        "Различены пропуск поля и явный NULL.",
+        "Объяснено отсутствие изменения старых данных при SET/DROP DEFAULT."
+      ]
+    },
+    {
+      "id": "A74-04",
+      "type": "sql",
+      "title": "Переименование с сохранением значений",
+      "learningOutcomes": [
+        "LO2"
+      ],
+      "prompt": "После исходного набора выполните подготовку ниже. Переименуйте review_note в reviewer_note, а таблицу — в declaration_check. Напишите запрос, который подтвердит сохранение двух строк и комментариев. Почему вариант DROP COLUMN + ADD COLUMN неприемлем для переименования?",
+      "setup": "ALTER TABLE compliance_check ADD COLUMN review_note text;\nUPDATE compliance_check SET review_note = 'Подтверждено проверяющим';",
+      "expectedResult": "В declaration_check две строки с reviewer_note = «Подтверждено проверяющим»; старые имена больше не используются в проверочном запросе.",
+      "answer": "ALTER TABLE compliance_check RENAME COLUMN review_note TO reviewer_note;\nALTER TABLE compliance_check RENAME TO declaration_check;\nSELECT check_id, reviewer_note FROM declaration_check ORDER BY check_id;",
+      "explanation": "RENAME меняет имя, сохраняя значения. DROP COLUMN уничтожает столбец вместе с его данными. Внешние запросы приложения со старыми именами нужно изменить согласованно.",
+      "acceptanceCriteria": [
+        "Использованы RENAME COLUMN и RENAME TO.",
+        "Проверочный запрос использует новые имена.",
+        "Описана потеря значений при DROP + ADD и необходимость обновить внешние запросы."
+      ]
+    },
+    {
+      "id": "A74-05",
+      "type": "sql",
+      "title": "Более длинное название источника",
+      "learningOutcomes": [
+        "LO2",
+        "LO4"
+      ],
+      "prompt": "В исходной таблице source_name имеет тип varchar(20). Нужно разрешить до 120 символов. Запишите изменение и проверку сохранности старых значений. Будет ли это основанием считать безопасным любое преобразование типа, например текстового кода в integer?",
+      "expectedResult": "source_name получает тип varchar(120), «Декларация» и «Уточнение» сохраняются. Для другого преобразования требуется отдельная проверка совместимости значений.",
+      "answer": "ALTER TABLE compliance_check ALTER COLUMN source_name TYPE varchar(120);\nSELECT check_id, source_name FROM compliance_check ORDER BY check_id;",
+      "explanation": "Исходные короткие строки помещаются в увеличенный предел. Из этого не следует, что текст с буквами можно без проверки преобразовать в число.",
+      "acceptanceCriteria": [
+        "Использован ALTER COLUMN source_name TYPE varchar(120).",
+        "Проверены обе исходные строки и значения.",
+        "Отмечена необходимость проверить данные перед иным преобразованием типа."
+      ]
+    },
+    {
+      "id": "A74-06",
+      "type": "sql",
+      "title": "Почему NOT NULL пока не работает",
+      "learningOutcomes": [
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "После исходного набора добавьте review_note text. В обеих строках будет NULL. Коллега предлагает немедленно выполнить SET NOT NULL. Объясните результат. По условиям задания получены подтверждённые комментарии: для 101 — «Уточнения не требуются», для 102 — «Сведения о подарке требуют уточнения». Запишите заполнение, проверку NULL и установку обязательности. Затем отдельной командой покажите, как её снять, если это решение согласовано.",
+      "expectedResult": "Немедленный SET NOT NULL отклоняется. После осмысленного заполнения missing_notes = 0, обязательность можно установить; DROP NOT NULL снимает её, сохраняя комментарии.",
+      "answer": "ALTER TABLE compliance_check ADD COLUMN review_note text;\nUPDATE compliance_check SET review_note = 'Уточнения не требуются' WHERE check_id = 101;\nUPDATE compliance_check SET review_note = 'Сведения о подарке требуют уточнения' WHERE check_id = 102;\nSELECT COUNT(*) AS missing_notes FROM compliance_check WHERE review_note IS NULL;\nALTER TABLE compliance_check ALTER COLUMN review_note SET NOT NULL;\n-- Отдельное согласованное снятие обязательности:\nALTER TABLE compliance_check ALTER COLUMN review_note DROP NOT NULL;",
+      "explanation": "NOT NULL проверяет существующие строки и не заполняет их автоматически. После снятия обязательности записанные значения остаются. Даже установленный NOT NULL сам по себе не запрещает пустой или бессодержательный текст.",
+      "acceptanceCriteria": [
+        "Названа причина ошибки при раннем SET NOT NULL.",
+        "Использованы именно подтверждённые комментарии и адресные UPDATE.",
+        "Проверка NULL выполнена до установки правила и даёт 0.",
+        "Корректно написаны SET NOT NULL и DROP NOT NULL."
+      ]
+    },
+    {
+      "id": "A74-07",
+      "type": "sql",
+      "title": "Новое ограничение и неподходящие данные",
+      "learningOutcomes": [
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "После исходного набора добавьте строку из подготовки. В условной учебной шкале допустима оценка риска от 0 до 100 включительно. Найдите мешающую строку и объясните, что произойдёт при немедленном ADD CONSTRAINT. Только после проверки сотрудник подтвердил, что у 103 была ошибка ввода: правильная оценка — 90. Исправьте её и замените старое правило более полным. Сначала должно успешно добавиться новое ограничение, затем удалиться старое.",
+      "setup": "INSERT INTO compliance_check (check_id, employee_name, source_name, risk_score)\nVALUES (103, 'Дана Иманова', 'Уточнение', 150);",
+      "expectedResult": "Проверка сначала находит 103 со значением 150. После подтверждённого исправления на 90 ADD CONSTRAINT проходит; итоговый CHECK допускает только 0..100, а исходное правило удалено.",
+      "answer": "SELECT check_id, risk_score FROM compliance_check\nWHERE risk_score < 0 OR risk_score > 100;\n-- Выполнять после подтверждения правильного значения:\nUPDATE compliance_check SET risk_score = 90 WHERE check_id = 103;\nSELECT check_id, risk_score FROM compliance_check\nWHERE risk_score < 0 OR risk_score > 100;\nALTER TABLE compliance_check ADD CONSTRAINT compliance_check_risk_range\n    CHECK (risk_score BETWEEN 0 AND 100);\nALTER TABLE compliance_check DROP CONSTRAINT compliance_check_risk_nonnegative;",
+      "explanation": "ADD CONSTRAINT не исправляет 150, а отклоняет новое правило из-за нарушения. Пока новое правило не добавлено, старое сохраняет силу. Значение 90 взято из подтверждения, а не выбрано для обхода проверки.",
+      "acceptanceCriteria": [
+        "Найдена строка 103 и объяснён отказ ADD CONSTRAINT.",
+        "Исправление имеет предметное основание, не применяется механическое ограничение 150 до 100.",
+        "Обе границы диапазона включены.",
+        "Новое именованное правило добавлено до удаления старого."
+      ]
+    },
+    {
+      "id": "A74-08",
+      "type": "short_answer",
+      "title": "Удаление поля и CASCADE",
+      "learningOutcomes": [
+        "LO2",
+        "LO4"
+      ],
+      "prompt": "В отдельной учебной таблице есть import_hint с сохранёнными подсказками. Удаление поля заблокировано: от него зависит представление отчёта. Коллега предлагает просто добавить CASCADE. Какие последствия нужно выяснить и согласовать? Напишите обычную команду удаления поля для случая, когда зависимости разобраны, а содержимое подтверждённо больше не нужно. Запускать её на исходном наборе задания не требуется.",
+      "expectedResult": "Нельзя применять CASCADE вслепую: могут удалиться зависимые объекты, включая представление. Нужно проверить необходимость подсказок, зависимости, изменение отчёта и восстановление данных.",
+      "answer": "ALTER TABLE compliance_check DROP COLUMN import_hint;",
+      "explanation": "DROP COLUMN уничтожает поле и его значения. CASCADE разрешает удаление зависимых объектов, но не переписывает отчёт. Анализ должен закончиться согласованным решением для каждого нужного объекта.",
+      "acceptanceCriteria": [
+        "Указана потеря значений удаляемого столбца.",
+        "Указан риск удаления представления и нарушения отчёта.",
+        "Предложено выяснить зависимости и согласовать судьбу данных/отчёта.",
+        "Написан DROP COLUMN без безосновательного CASCADE."
+      ]
+    },
+    {
+      "id": "A74-09",
+      "type": "project_case",
+      "title": "Обязательный комментарий в Compliance",
+      "learningOutcomes": [
+        "LO1",
+        "LO2",
+        "LO3",
+        "LO4"
+      ],
+      "prompt": "Работайте с новым исходным набором. Для каждой проверки теперь нужен комментарий reviewer_note; поле source_name должно принимать до 120 символов. Ответственный сначала говорит: «Поставьте всем “ОК”, главное — заполнить». Составьте краткий ответ и план, который сохраняет смысл исторических данных. После уточнения он подтверждает: для 101 — «Декларация проверена, уточнения не требуются», для 102 — «Сведения о подарке требуют уточнения». На этих подтверждениях напишите SQL и условия приёмки. Внешний запрос приложения пока читает только старые поля; опишите, какое изменение приложения нужно согласовать до требования обязательного комментария для новых записей.",
+      "expectedResult": "План отделяет DDL от заполнения данных, не придумывает подтверждений, добавляет reviewer_note text без DEFAULT, заполняет 2 подтверждённых значения, проверяет NULL, задаёт NOT NULL, расширяет source_name; приложение начинает передавать комментарий. Две исходные проверки сохранены.",
+      "answer": "ALTER TABLE compliance_check ADD COLUMN reviewer_note text;\nALTER TABLE compliance_check ALTER COLUMN source_name TYPE varchar(120);\nUPDATE compliance_check SET reviewer_note = 'Декларация проверена, уточнения не требуются' WHERE check_id = 101;\nUPDATE compliance_check SET reviewer_note = 'Сведения о подарке требуют уточнения' WHERE check_id = 102;\nSELECT COUNT(*) AS missing_notes FROM compliance_check WHERE reviewer_note IS NULL;\nALTER TABLE compliance_check ALTER COLUMN reviewer_note SET NOT NULL;\nSELECT check_id, employee_name, source_name, risk_score, reviewer_note\nFROM compliance_check ORDER BY check_id;",
+      "explanation": "Слова «ОК» не доказывают, что прошлые проверки разобраны. Аналитик запрашивает владельца и основание заполнения; при отсутствии подтверждений согласует обработку исторических записей, а не выдумывает комментарии. Новые записи приложения должны передавать комментарий: после NOT NULL и без DEFAULT пропуск поля будет отклонён. На рабочей базе порядок выпуска и параллельные записи требуют отдельного согласования.",
+      "acceptanceCriteria": [
+        "Есть уважительный ответ, почему массовое «ОК» искажает смысл, и запрос подтверждений.",
+        "SQL выполняется на исходном наборе и сохраняет 101/102 и их прежние значения.",
+        "reviewer_note добавлен без подменяющего подтверждение DEFAULT; заполнен заданными текстами.",
+        "До SET NOT NULL проверено отсутствие NULL; source_name расширен до 120.",
+        "В приёмке есть две сохранённые строки, точные комментарии и отклонение NULL; не приписана NOT NULL проверка содержательности.",
+        "Указана необходимость изменить вставки приложения и согласовать порядок выпуска/проверку результата."
+      ]
+    }
+  ],
+  "coverage": {
+    "LO1": [
+      "A74-01",
+      "A74-09"
+    ],
+    "LO2": [
+      "A74-02",
+      "A74-04",
+      "A74-05",
+      "A74-08",
+      "A74-09"
+    ],
+    "LO3": [
+      "A74-03",
+      "A74-06",
+      "A74-07",
+      "A74-09"
+    ],
+    "LO4": [
+      "A74-05",
+      "A74-06",
+      "A74-07",
+      "A74-08",
+      "A74-09"
+    ]
+  },
+  "selfCheck": {
+    "itemCount": 9,
+    "allLearningOutcomesCovered": true,
+    "projectCaseIncluded": true,
+    "notes": "Есть чтение результата, команды изменения структуры, исправление данных перед правилом и мини-кейс при сопротивлении ответственного."
+  }
+}
+

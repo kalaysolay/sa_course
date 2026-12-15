@@ -1,0 +1,91 @@
+[
+  {
+    "id": "SRC-OPENAI-FUNCTION-CALLING",
+    "type": "official_documentation",
+    "title": "Function calling",
+    "publisher": "OpenAI",
+    "availability": "available",
+    "location": {
+      "type": "web_url",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling"
+    },
+    "verified_at": "2026-12-13",
+    "notes": "The tool calling flow. Дата сверки в спецификации M10."
+  },
+  {
+    "id": "SRC-MCP-ARCHITECTURE-2025-11-25",
+    "type": "official_documentation",
+    "title": "MCP Architecture",
+    "publisher": "Model Context Protocol",
+    "availability": "available",
+    "location": {
+      "type": "web_url",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/architecture"
+    },
+    "verified_at": "2026-12-13",
+    "notes": "Редакция 2025-11-25, Core Components. Дата сверки в спецификации M10."
+  },
+  {
+    "id": "SRC-MCP-LIFECYCLE-2025-11-25",
+    "type": "official_documentation",
+    "title": "MCP Lifecycle",
+    "publisher": "Model Context Protocol",
+    "availability": "available",
+    "location": {
+      "type": "web_url",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle"
+    },
+    "verified_at": "2026-12-13",
+    "notes": "Редакция 2025-11-25, Initialization. Дата сверки в спецификации M10."
+  },
+  {
+    "id": "SRC-MCP-TRANSPORTS-2025-11-25",
+    "type": "official_documentation",
+    "title": "MCP Transports",
+    "publisher": "Model Context Protocol",
+    "availability": "available",
+    "location": {
+      "type": "web_url",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports"
+    },
+    "verified_at": "2026-12-13",
+    "notes": "Редакция 2025-11-25, stdio. Дата сверки в спецификации M10."
+  },
+  {
+    "id": "SRC-MCP-TOOLS-2025-11-25",
+    "type": "official_documentation",
+    "title": "MCP Tools",
+    "publisher": "Model Context Protocol",
+    "availability": "available",
+    "location": {
+      "type": "web_url",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools"
+    },
+    "verified_at": "2026-12-13",
+    "notes": "Редакция 2025-11-25, Protocol Messages, Tool Definition, Tool Result. Дата сверки в спецификации M10."
+  },
+  {
+    "id": "SRC-MCP-PYTHON-SDK-1260",
+    "type": "official_documentation",
+    "title": "MCP Python SDK 1.26.0",
+    "publisher": "Model Context Protocol",
+    "availability": "available",
+    "location": {
+      "type": "web_url",
+      "url": "https://pypi.org/project/mcp/1.26.0/"
+    },
+    "verified_at": "2026-12-13",
+    "notes": "Tools и Writing MCP Clients. Дата сверки в спецификации M10."
+  },
+  {
+    "id": "REF-M10-SPEC",
+    "type": "author_material",
+    "title": "Спецификация модуля M10",
+    "availability": "available",
+    "location": {
+      "type": "local_file",
+      "path": "docs/M10-spec.md"
+    },
+    "notes": "Карта уроков, комплект студента, задания, предметный ключ и первичные источники."
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "candidateSha256": "dc84571982779664713ea170898016473f73be58d465af34b5cb128e20640f4b",
+  "node": "v24.24.0",
+  "command": "node <путь-к-a03-probe.mjs> ./service.mjs",
+  "exit": 0,
+  "firstIntentId": "INTENT-EXAMPLE-001",
+  "retryIntentId": "INTENT-EXAMPLE-001",
+  "first": {
+    "ok": true,
+    "declarationId": "DECL-1",
+    "status": "SUBMITTED",
+    "createdAt": "2026-12-14T11:12:09.528Z",
+    "correlationId": "C04"
+  },
+  "portal": {
+    "ok": false,
+    "code": "UNKNOWN_OUTCOME",
+    "correlationId": "C04"
+  },
+  "recovered": {
+    "ok": true,
+    "declarationId": "DECL-1",
+    "status": "SUBMITTED",
+    "createdAt": "2026-12-14T11:12:09.528Z",
+    "correlationId": "C05"
+  },
+  "read": {
+    "ok": true,
+    "declarationId": "DECL-1",
+    "status": "SUBMITTED",
+    "createdAt": "2026-12-14T11:12:09.528Z",
+    "correlationId": "R03"
+  },
+  "counts": {
+    "countBefore": 0,
+    "countAfterFirst": 1,
+    "countAfterRetry": 1,
+    "countAfterRead": 1
+  }
+}
