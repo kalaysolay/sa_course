@@ -279,26 +279,65 @@ async function assemble() {
 }
 
 async function verify() {
+  const moduleFlag = process.argv.indexOf('--module', 3);
+  const moduleId = moduleFlag === -1 ? undefined : process.argv[moduleFlag + 1];
+  const expected = packages().filter(module => moduleFlag === -1 || module.id === moduleId);
+  if (!expected.length) throw new Error(`Нет готовых уроков для ${moduleId || '--module'} в программе курса.`);
+
   const student = await new Client().login(config.DEMO_STUDENT_EMAIL, config.DEMO_STUDENT_PASSWORD);
   const author = await new Client().login(config.DEMO_AUTHOR_EMAIL, config.DEMO_AUTHOR_PASSWORD);
   const overview = await student.request('GET', '/api/courses/' + slug);
-  const lessons = overview.modules.flatMap(module => module.lessons);
-  if (lessons.length !== packages().reduce((sum, module) => sum + module.topics.length, 0)) throw new Error('Не совпадает число готовых уроков.');
-  const run = await student.request('POST', `/api/courses/${slug}/enrollments`, {});
+  const modules = moduleId ? overview.modules.filter(module => module.title === expected[0].title) : overview.modules;
+  if (modules.length !== expected.length) throw new Error(`Не совпадает число опубликованных модулей${moduleId ? ` (${moduleId})` : ''}: ${modules.length} из ${expected.length}.`);
+
+  let lessons = 0;
   let practice = 0;
-  for (const lesson of lessons) {
-    const view = await student.request('GET', `/api/learning/runs/${run.id}/lessons/${lesson.id}`);
-    if (!view.document.blocks.some(block => block.section === 'lecture')) throw new Error('Пустая лекция: ' + lesson.title);
-    if (view.document.blocks.some(block => block.section === 'practice')) practice++;
-    if (JSON.stringify(view).includes('answersMarkdown')) throw new Error('Ответы попали в публичный документ.');
-    const answer = await author.request('GET', `/api/admin/courses/${overview.id}/lessons/${lesson.id}/import/answers`);
-    const visibleSource = view.document.blocks.map(block => block.content?.source || '').join('\n');
-    if (answer.markdown && visibleSource.includes(answer.markdown.trim())) throw new Error('Авторский ответ попал в текст урока.');
-    for (const block of view.document.blocks.filter(block => block.content?.assetId)) {
-      await student.request('GET', `/api/assets/${block.content.assetId}/content`);
+  const assets = new Set();
+  const checkedLessons = [];
+  for (const [moduleIndex, module] of expected.entries()) {
+    const published = modules[moduleIndex];
+    if (published.title !== module.title || published.lessons.length !== module.topics.length) {
+      throw new Error(`${module.id}: программа опубликованного модуля не совпадает с исходной.`);
+    }
+    for (const [index, topic] of module.topics.entries()) {
+      const lesson = published.lessons[index];
+      if (lesson.title !== topic.title) throw new Error(`${topic.id}: в программе на позиции ${index + 1} указан урок «${lesson.title}».`);
+      // Обычное чтение проверяет текущую публикацию, даже если прохождение закреплено за старой редакцией.
+      const view = await student.request('GET', `/api/courses/${overview.id}/lessons/${lesson.id}`);
+      const blocks = view.document.blocks;
+      const sections = new Set(blocks.map(block => block.section));
+      const directory = path.join(root, 'output', module.id, topic.id);
+      if (!sections.has('lecture')) throw new Error(`${topic.id}: отсутствует лекция.`);
+      const hasPractice = optional(path.join(directory, 'exercises.md')).trim() || optional(path.join(directory, 'project/task.md')).trim();
+      if (hasPractice && !sections.has('practice')) throw new Error(`${topic.id}: отсутствует практика.`);
+      if (optional(path.join(directory, 'sources.md')).trim() && !sections.has('materials')) throw new Error(`${topic.id}: отсутствуют материалы.`);
+      if (sections.has('practice')) practice++;
+
+      const answerPath = `/api/admin/courses/${overview.id}/lessons/${lesson.id}/import/answers`;
+      const answer = (await author.request('GET', answerPath)).markdown?.trim();
+      if (optional(path.join(directory, 'answers.md')).trim() && !answer) throw new Error(`${topic.id}: не импортированы закрытые ответы.`);
+      const visibleSource = blocks.map(block => block.content?.source || '').join('\n');
+      if (JSON.stringify(view).includes('answersMarkdown') || (answer && visibleSource.includes(answer))) {
+        throw new Error(`${topic.id}: авторские ответы попали в документ ученика.`);
+      }
+      try { await student.request('GET', answerPath); throw new Error(`${topic.id}: ответы доступны ученику.`); }
+      catch (error) { if (error.status !== 403) throw error; }
+
+      for (const block of blocks.filter(block => block.content?.assetId)) {
+        const { assetId } = block.content;
+        if (assets.has(assetId)) continue;
+        await student.request('GET', `/api/assets/${assetId}/content`);
+        assets.add(assetId);
+      }
+      lessons++;
+      if (moduleId) checkedLessons.push({ id: topic.id, order: topic.course_order, title: lesson.title });
     }
   }
-  const first = `/api/learning/runs/${run.id}/lessons/${lessons[0].id}`;
+
+  const run = await student.request('POST', `/api/courses/${slug}/enrollments`, {});
+  const pinned = (await student.request('GET', `/api/learning/runs/${run.id}`)).overview.modules;
+  const progressModule = (moduleId && pinned.find(module => module.id === modules[0].id)) || pinned[0];
+  const first = `/api/learning/runs/${run.id}/lessons/${progressModule.lessons[0].id}`;
   const original = (await student.request('GET', first)).readAcknowledged;
   try {
     const changed = await student.request('PUT', first + '/read', { readAcknowledged: !original });
@@ -306,13 +345,10 @@ async function verify() {
     const restored = await otherDevice.request('GET', first);
     if (restored.readAcknowledged !== !original || restored.completed !== changed.completed) throw new Error('Прогресс не восстановился.');
   } finally { await student.request('PUT', first + '/read', { readAcknowledged: original }); }
-  const answerPath = `/api/admin/courses/${overview.id}/lessons/${lessons[0].id}/import/answers`;
-  const privateAnswers = await author.request('GET', answerPath);
-  if (!privateAnswers.markdown) throw new Error('Не импортированы закрытые ответы.');
-  try { await student.request('GET', answerPath); throw new Error('Ответы доступны ученику.'); } catch (error) { if (error.status !== 403) throw error; }
-  const report = { checkedAt: new Date().toISOString(), modules: overview.modules.length, lessons: lessons.length, practice,
-    assets: Object.keys(state.assets).length, serverProgress: true, privateAnswers: true, url: state.url };
-  fs.writeFileSync(path.join(work, 'verification.json'), JSON.stringify(report, null, 2));
+  const report = { checkedAt: new Date().toISOString(), releaseId: overview.releaseId, modules: modules.length, lessons, practice,
+    assets: assets.size, serverProgress: true, privateAnswers: true, url: `${base}/course.html?id=${slug}`,
+    ...(moduleId ? { moduleId, checkedLessons } : {}) };
+  fs.writeFileSync(path.join(work, moduleId ? `verification-${moduleId}.json` : 'verification.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 }
 
