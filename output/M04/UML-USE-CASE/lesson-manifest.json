@@ -25,5 +25,9 @@
     "assessment": "APPROVED",
     "project": "SKIPPED"
   },
-  "metrics": "payload-metrics.json"
+  "metrics": "payload-metrics.json",
+  "assets": [
+    "assets/compliance-use-cases.svg",
+    "assets/include-extend.svg"
+  ]
 }

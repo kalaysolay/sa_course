@@ -1,0 +1,51 @@
+<!-- PlantUML из lecture.md, пример 1, источник 4e0952c82f2b3744e880a7977896035194a516ca. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 398 351" width="398" height="351">
+<defs/>
+<g>
+<g class="cluster" data-qualified-name="Compliance" id="ent0003" data-source-line="5">
+<rect x="176.84" y="7" width="212.45" height="336" rx="2.50" ry="2.50" fill="#00000000" stroke="#181818" stroke-width="1"/>
+<text x="243.39" y="22" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-weight="bold" font-family="sans-serif">Compliance</text>
+</g>
+<g class="entity" data-qualified-name="Compliance.Submit" id="ent0004" data-source-line="6">
+<ellipse cx="283.07" cy="143.00" rx="77.06" ry="17.81" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<text x="220.74" y="147.50" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Подать обращение</text>
+</g>
+<g class="entity" data-qualified-name="Compliance.ViewOwn" id="ent0005" data-source-line="7">
+<ellipse cx="283.07" cy="66.00" rx="80.77" ry="23.96" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<text x="223.70" y="64.96" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Просмотреть свои</text>
+<text x="246.25" y="80.96" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">обращения</text>
+</g>
+<g class="entity" data-qualified-name="Compliance.Take" id="ent0006" data-source-line="8">
+<ellipse cx="283.07" cy="303.00" rx="76.84" ry="23.58" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<text x="225.68" y="302.55" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Взять обращение</text>
+<text x="255.09" y="318.55" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">в работу</text>
+</g>
+<g class="entity" data-qualified-name="Compliance.Close" id="ent0007" data-source-line="9">
+<ellipse cx="283.07" cy="220.00" rx="90.23" ry="24.20" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<text x="217.23" y="218.59" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Закрыть обращение</text>
+<text x="237.63" y="234.59" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">с результатом</text>
+</g>
+<g class="entity" data-qualified-name="Employee" id="ent0001" data-source-line="2">
+<circle cx="69.43" cy="84.50" r="8" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<path d="M69.43,92.50 L69.43,119.50 M56.43,100.50 L82.43,100.50 M69.43,119.50 L56.43,134.50 M69.43,119.50 L82.43,134.50" fill="#00000000" stroke="#181818" stroke-width="0.50"/>
+<text x="35.42" y="149" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Сотрудник</text>
+</g>
+<g class="entity" data-qualified-name="Officer" id="ent0002" data-source-line="3">
+<circle cx="69.42" cy="219.50" r="8" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<path d="M69.42,227.50 L69.42,254.50 M56.42,235.50 L82.42,235.50 M69.42,254.50 L56.42,269.50 M69.42,254.50 L82.42,269.50" fill="#00000000" stroke="#181818" stroke-width="0.50"/>
+<text x="6" y="284" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Комплаенс-офицер</text>
+</g>
+<g class="link" data-entity-1="ent0001" data-entity-2="ent0004" id="lnk8" data-source-line="12" data-link-type="association">
+<path d="M103.49,118.53 C133.49,122.64 178.6,128.82 215.97,133.94" fill="none" stroke="#181818" stroke-width="1"/>
+</g>
+<g class="link" data-entity-1="ent0001" data-entity-2="ent0005" id="lnk9" data-source-line="13" data-link-type="association">
+<path d="M103.49,106.5 C134.07,99.57 180.35,89.07 218.14,80.5" fill="none" stroke="#181818" stroke-width="1"/>
+</g>
+<g class="link" data-entity-1="ent0002" data-entity-2="ent0006" id="lnk10" data-source-line="14" data-link-type="association">
+<path d="M133.06,264.98 C161.46,272.23 194.87,280.75 222.85,287.89" fill="none" stroke="#181818" stroke-width="1"/>
+</g>
+<g class="link" data-entity-1="ent0002" data-entity-2="ent0007" id="lnk11" data-source-line="15" data-link-type="association">
+<path d="M133.06,240.42 C154.64,237.46 179.1,234.11 201.88,230.99" fill="none" stroke="#181818" stroke-width="1"/>
+</g>
+</g>
+</svg>

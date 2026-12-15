@@ -1,0 +1,71 @@
+<!-- PlantUML из lecture.md, пример 2, источник 4e0952c82f2b3744e880a7977896035194a516ca. -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 1039 301" width="1039" height="301">
+<defs/>
+<g>
+<g class="cluster" data-qualified-name="Compliance. ........ ......" id="ent0002" data-source-line="4">
+<rect x="121.01" y="7" width="909.86" height="247" rx="2.50" ry="2.50" fill="#00000000" stroke="#181818" stroke-width="1"/>
+<text x="469.75" y="22" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-weight="bold" font-family="sans-serif">Compliance: фрагмент модели</text>
+</g>
+<g class="entity" data-qualified-name="Compliance. ........ .......Submit" id="ent0003" data-source-line="5">
+<ellipse cx="586.98" cy="135.00" rx="77.06" ry="17.81" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<text x="524.65" y="139.50" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Подать обращение</text>
+</g>
+<g class="entity" data-qualified-name="Compliance. ........ .......Resubmit" id="ent0004" data-source-line="6">
+<ellipse cx="586.98" cy="213.00" rx="107.45" ry="24.94" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<text x="520.87" y="208.51" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Повторно отправить</text>
+<text x="510.81" y="224.51" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">уточнённое обращение</text>
+</g>
+<g class="entity" data-qualified-name="Compliance. ........ .......Check" id="ent0005" data-source-line="7">
+<ellipse cx="913.15" cy="168.00" rx="101.72" ry="24.38" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<text x="839.27" y="166.32" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Проверить обращение</text>
+<text x="858.62" y="182.32" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">перед отправкой</text>
+</g>
+<g class="entity" data-qualified-name="Compliance. ........ .......Attach" id="ent0006" data-source-line="8">
+<ellipse cx="250.77" cy="158.00" rx="113.76" ry="25.15" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<text x="154.85" y="159.43" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Приложить подтверждающие</text>
+<text x="214.39" y="175.43" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">материалы</text>
+</g>
+<g class="entity" data-qualified-name="Compliance. ........ .......GMN10" id="ent0011" data-source-line="15">
+<path d="M496.33,42 L496.33,82 A0,0 0 0 0 496.33,82 L582.98,82 L586.98,116.75 L590.98,82 L677.63,82 A0,0 0 0 0 677.63,82 L677.63,52 L667.63,42 L496.33,42 A0,0 0 0 0 496.33,42" fill="#FEFFDD" stroke="#181818" stroke-width="0.50"/>
+<path d="M667.63,42 L667.63,52 L677.63,52 L667.63,42" fill="#FEFFDD" stroke="#181818" stroke-width="0.50"/>
+<text x="502.33" y="59" font-size="13" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Точка расширения:</text>
+<text x="502.33" y="74" font-size="13" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">«Дополнение обращения»</text>
+</g>
+<g class="entity" data-qualified-name="Compliance. ........ .......GMN13" id="ent0014" data-source-line="19">
+<path d="M140.40,42.50 L140.40,97.50 A0,0 0 0 0 140.40,97.50 L246.77,97.50 L250.77,132.57 L254.77,97.50 L361.15,97.50 A0,0 0 0 0 361.15,97.50 L361.15,52.50 L351.15,42.50 L140.40,42.50 A0,0 0 0 0 140.40,42.50" fill="#FEFFDD" stroke="#181818" stroke-width="0.50"/>
+<path d="M351.15,42.50 L351.15,52.50 L361.15,52.50 L351.15,42.50" fill="#FEFFDD" stroke="#181818" stroke-width="0.50"/>
+<text x="146.40" y="59.50" font-size="13" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Условие расширения:</text>
+<text x="146.40" y="74.50" font-size="13" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">сотрудник выбирает приложение</text>
+<text x="146.40" y="89.50" font-size="13" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">материалов до отправки</text>
+</g>
+<g class="entity" data-qualified-name="Employee" id="ent0001" data-source-line="2">
+<circle cx="40.01" cy="206.50" r="8" fill="#F1F1F1" stroke="#181818" stroke-width="0.50"/>
+<path d="M40.01,214.50 L40.01,241.50 M27.01,222.50 L53.01,222.50 M40.01,241.50 L27.01,256.50 M40.01,241.50 L53.01,256.50" fill="#00000000" stroke="#181818" stroke-width="0.50"/>
+<text x="6" y="271" font-size="14" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">Сотрудник</text>
+</g>
+<g class="link" data-entity-1="ent0003" data-entity-2="ent0005" id="lnk7" data-source-line="10" data-link-type="dependency">
+<path d="M658.32,142.17 C705.34,146.95 762.7457,152.7933 813.8957,158.0033" fill="none" stroke="#181818" stroke-width="1" stroke-dasharray="7,7"/>
+<polygon points="818.87,158.51 810.32,153.62 813.90,158.00 809.51,161.58 818.87,158.51" fill="#181818" stroke="#181818" stroke-width="1"/>
+<text x="725.43" y="145.53" font-size="13" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">«include»</text>
+</g>
+<g class="link" data-entity-1="ent0004" data-entity-2="ent0005" id="lnk8" data-source-line="11" data-link-type="dependency">
+<path d="M680.01,200.23 C725.31,193.94 774.6975,187.0879 819.4075,180.8779" fill="none" stroke="#181818" stroke-width="1" stroke-dasharray="7,7"/>
+<polygon points="824.36,180.19 814.90,177.47 819.41,180.88 816.00,185.39 824.36,180.19" fill="#181818" stroke="#181818" stroke-width="1"/>
+<text x="725.43" y="182.47" font-size="13" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">«include»</text>
+</g>
+<g class="link" data-entity-1="ent0006" data-entity-2="ent0003" id="lnk9" data-source-line="12" data-link-type="dependency">
+<path d="M359.82,150.57 C409.79,147.13 462.8519,143.4842 507.6319,140.3942" fill="none" stroke="#181818" stroke-width="1" stroke-dasharray="7,7"/>
+<polygon points="512.62,140.05 503.37,136.68 507.63,140.39 503.92,144.66 512.62,140.05" fill="#181818" stroke="#181818" stroke-width="1"/>
+<text x="395.54" y="140.44" font-size="13" fill="#000000" xml:space="preserve" style="white-space: pre" font-family="sans-serif">«extend»</text>
+</g>
+<g class="link" data-entity-1="ent0001" data-entity-2="ent0003" id="lnk16" data-source-line="25" data-link-type="association">
+<path d="M74.38,234.4 C133.4,231.11 259.86,222.08 364.54,201 C428.05,188.22 499.56,165.3 543.7,150.12" fill="none" stroke="#181818" stroke-width="1"/>
+</g>
+<g class="link" data-entity-1="ent0001" data-entity-2="ent0004" id="lnk17" data-source-line="26" data-link-type="association">
+<path d="M74.25,252.56 C83.64,256.44 94.03,260.03 104.01,262 C254.65,291.86 298.25,288.35 449.54,262 C479.29,256.82 511.13,245.73 536.57,235.41" fill="none" stroke="#181818" stroke-width="1"/>
+</g>
+<g class="link" data-entity-1="ent0001" data-entity-2="ent0006" id="lnk18" data-source-line="27" data-link-type="association">
+<path d="M74.24,221.94 C83.81,217.98 94.29,213.74 104.01,210 C131.35,199.5 161.83,188.51 187.82,179.36" fill="none" stroke="#181818" stroke-width="1"/>
+</g>
+</g>
+</svg>
