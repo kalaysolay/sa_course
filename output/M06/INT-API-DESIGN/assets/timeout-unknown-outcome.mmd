@@ -1,0 +1,27 @@
+%%{init: {'sequence': {'actorMargin': 30, 'width': 120}}}%%
+sequenceDiagram
+    actor Employee as Сотрудник
+    participant Portal as Employee Portal
+    participant API as Compliance API
+    participant Rules as Правила и данные<br/>Compliance
+
+    Employee->>Portal: Нажимает «Отправить»
+    Portal->>API: CreateGiftDeclaration<br/>intentId=A17<br/>correlationId=C1
+    API->>Rules: Проверить права и данные
+    Rules-->>API: Разрешено
+    API->>Rules: Зафиксировать декларацию<br/>intentId=A17
+    Rules-->>API: DC-1042, SUBMITTED
+
+    alt Ответ доставлен
+        API-->>Portal: DC-1042, SUBMITTED
+        Portal-->>Employee: Декларация принята
+    else Ответ потерян<br/>после фиксации
+        API--xPortal: Ответ не получен
+        Portal-->>Employee: Результат пока неизвестен
+        Employee->>Portal: Повторяет отправку
+        Portal->>API: Тот же intentId=A17<br/>новый correlationId=C2
+        API->>Rules: Найти результат намерения A17
+        Rules-->>API: Уже создана DC-1042
+        API-->>Portal: DC-1042, SUBMITTED
+        Portal-->>Employee: Показывает одну декларацию
+    end

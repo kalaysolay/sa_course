@@ -53,7 +53,7 @@ window.CourseLessons = (function () {
         return `<div class="lesson-table-scroll" tabindex="0" role="region" aria-label="${esc(content.caption || 'Таблица')}"><table>${tableCaption}<thead><tr>${heading}</tr></thead><tbody>${rows}</tbody></table></div>`;
       }
       case 'image':
-        return `<figure class="course-media"><button type="button" class="course-image-zoom" aria-label="Увеличить изображение" data-image-zoom><img data-lesson-media src="${esc(asset(content.assetId))}" alt="${esc(content.alt)}" loading="lazy"></button>${caption}${mediaFailure('изображение')}</figure>`;
+        return LessonRichContent.zoomableImage(content);
       case 'video': {
         const poster = content.posterAssetId ? ` poster="${esc(asset(content.posterAssetId))}"` : '';
         const captions = content.captionsAssetId ? `<track kind="captions" src="${esc(asset(content.captionsAssetId))}" srclang="ru" label="Русские">` : '';
@@ -91,6 +91,7 @@ window.CourseLessons = (function () {
       };
       if (control !== media) control.onclick = () => {
         const modal = AppUI.modal({ title: media.alt, html: `<img class="course-image-full" src="${esc(media.src)}" alt="${esc(media.alt)}">`, wide: true });
+        if (container.classList.contains('course-diagram')) modal.root.classList.add('course-diagram-backdrop');
         modal.root.querySelector('[data-role="close"]').focus();
       };
     }

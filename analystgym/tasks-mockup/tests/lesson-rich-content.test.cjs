@@ -24,6 +24,15 @@ test('Медиа использует только локальный assetId, �
   assert.ok(!html.includes('<script>'));
 });
 
+test('Режим диаграммы сохраняется при переносе изображения в визуальный текст', () => {
+  const image = { assetId: '40000000-0000-4000-8000-000000000001', alt: 'HR → Compliance', presentation: 'diagram' };
+  const fromEditor = rich.node(rich.legacy({ type: 'image', content: image }));
+  assert.match(fromEditor, /class="course-media course-diagram"/);
+  assert.match(fromEditor, /aria-label="Увеличить диаграмму" data-image-zoom/);
+  assert.match(fromEditor, /alt="HR → Compliance"|alt="HR &rarr; Compliance"/);
+  assert.doesNotMatch(rich.node({ type: 'mediaImage', attrs: { ...image, presentation: null } }), /data-image-zoom/);
+});
+
 test('Старый текст и таблицы открываются без потери строк, подписи и спецсимволов', () => {
   assert.match(rich.render({ format: 'markdown', source: '**Запрос**' }), /<strong>Запрос<\/strong>/);
   const legacy = rich.legacy({ type: 'table', content: { caption: 'Методы API', columns: ['Метод', 'Назначение'], rows: [['GET', '<получить>']] } });

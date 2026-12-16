@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant T1 as HR: транзакция T1
+    participant T2 as HR: транзакция T2
+    participant C as Compliance: курсор
+    Note over T1: 09:10 — правка 1042, без коммита
+    T2->>C: 09:12 — виден 1050, коммит в 09:11
+    Note over C: Сохранили курсор (09:11, 1050)
+    Note over T1: 09:13 — коммит правки 1042
+    C->>C: 09:14 — читаем только после (09:11, 1050)
+    Note over T1,C: Метка правки 1042 осталась 09:10

@@ -116,10 +116,11 @@ public class LessonDocuments {
             }
             case "table" -> validateTable(content, path);
             case "image" -> {
-                keys(content, path, "assetId", "alt", "caption");
+                keys(content, path, "assetId", "alt", "caption", "presentation");
                 uuid(content.get("assetId"), path + ".assetId");
                 string(content.get("alt"), path + ".alt", 1000);
                 optionalText(content, "caption", path, 1000);
+                validateImagePresentation(content, path);
             }
             case "video" -> {
                 keys(content, path, "assetId", "caption", "transcript", "posterAssetId", "captionsAssetId");
@@ -140,6 +141,13 @@ public class LessonDocuments {
                 else validateUrl(string(content.get("httpsUrl"), path + ".httpsUrl", 2048), path + ".httpsUrl");
             }
             default -> throw LessonProblem.invalid(path + ".type", "Неизвестный тип блока");
+        }
+    }
+
+    /** Поддерживает расширенный просмотр диаграмм в блочном и визуальном тексте. */
+    static void validateImagePresentation(JsonNode image, String path) {
+        if (image.hasNonNull("presentation") && !"diagram".equals(image.path("presentation").asText())) {
+            throw LessonProblem.invalid(path + ".presentation", "Неизвестный режим показа изображения");
         }
     }
 

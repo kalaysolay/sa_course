@@ -1,0 +1,285 @@
+<!-- Mermaid: database-exchange-boundary.mmd -->
+<svg id="database-exchange-boundary" width="524" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="1308" viewBox="0 0 261.90625 653.5999755859375" role="graphics-document document" aria-roledescription="flowchart-v2">
+<style>#database-exchange-boundary{font-family:Arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#database-exchange-boundary .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#database-exchange-boundary .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#database-exchange-boundary .error-icon{fill:#552222;}#database-exchange-boundary .error-text{fill:#552222;stroke:#552222;}#database-exchange-boundary .edge-thickness-normal{stroke-width:1px;}#database-exchange-boundary .edge-thickness-thick{stroke-width:3.5px;}#database-exchange-boundary .edge-pattern-solid{stroke-dasharray:0;}#database-exchange-boundary .edge-thickness-invisible{stroke-width:0;fill:none;}#database-exchange-boundary .edge-pattern-dashed{stroke-dasharray:3;}#database-exchange-boundary .edge-pattern-dotted{stroke-dasharray:2;}#database-exchange-boundary .marker{fill:#666;stroke:#666;}#database-exchange-boundary .marker.cross{stroke:#666;}#database-exchange-boundary svg{font-family:Arial,sans-serif;font-size:16px;}#database-exchange-boundary p{margin:0;}#database-exchange-boundary .label{font-family:Arial,sans-serif;color:#000000;}#database-exchange-boundary .cluster-label text{fill:#333;}#database-exchange-boundary .cluster-label span{color:#333;}#database-exchange-boundary .cluster-label span p{background-color:transparent;}#database-exchange-boundary .label text,#database-exchange-boundary span{fill:#000000;color:#000000;}#database-exchange-boundary .node rect,#database-exchange-boundary .node circle,#database-exchange-boundary .node ellipse,#database-exchange-boundary .node polygon,#database-exchange-boundary .node path{fill:#eee;stroke:#999;stroke-width:1px;}#database-exchange-boundary .rough-node .label text,#database-exchange-boundary .node .label text,#database-exchange-boundary .image-shape .label,#database-exchange-boundary .icon-shape .label{text-anchor:middle;}#database-exchange-boundary .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#database-exchange-boundary .rough-node .label,#database-exchange-boundary .node .label,#database-exchange-boundary .image-shape .label,#database-exchange-boundary .icon-shape .label{text-align:center;}#database-exchange-boundary .node.clickable{cursor:pointer;}#database-exchange-boundary .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#database-exchange-boundary .arrowheadPath{fill:#333333;}#database-exchange-boundary .edgePath .path{stroke:#666;stroke-width:1px;}#database-exchange-boundary .flowchart-link{stroke:#666;fill:none;}#database-exchange-boundary .edgeLabel{background-color:white;text-align:center;}#database-exchange-boundary .edgeLabel p{background-color:white;}#database-exchange-boundary .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#database-exchange-boundary .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#database-exchange-boundary .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#database-exchange-boundary .cluster text{fill:#333;}#database-exchange-boundary .cluster span{color:#333;}#database-exchange-boundary div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#database-exchange-boundary .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#database-exchange-boundary rect.text{fill:none;stroke-width:0;}#database-exchange-boundary .icon-shape,#database-exchange-boundary .image-shape{background-color:white;text-align:center;}#database-exchange-boundary .icon-shape p,#database-exchange-boundary .image-shape p{background-color:white;padding:2px;}#database-exchange-boundary .icon-shape .label rect,#database-exchange-boundary .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#database-exchange-boundary .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#database-exchange-boundary .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#database-exchange-boundary .node .neo-node{stroke:#999;}#database-exchange-boundary [data-look="neo"].node rect,#database-exchange-boundary [data-look="neo"].cluster rect,#database-exchange-boundary [data-look="neo"].node polygon{stroke:url(#database-exchange-boundary-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#database-exchange-boundary [data-look="neo"].swimlane.cluster rect{filter:none;}#database-exchange-boundary [data-look="neo"].node path{stroke:url(#database-exchange-boundary-gradient);stroke-width:1px;}#database-exchange-boundary [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#database-exchange-boundary [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#database-exchange-boundary [data-look="neo"].node circle{stroke:url(#database-exchange-boundary-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#database-exchange-boundary [data-look="neo"].node circle .state-start{fill:#000000;}#database-exchange-boundary [data-look="neo"].icon-shape .icon{fill:url(#database-exchange-boundary-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#database-exchange-boundary [data-look="neo"].icon-shape .icon-neo path{stroke:url(#database-exchange-boundary-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#database-exchange-boundary :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+<g>
+<marker id="database-exchange-boundary_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto">
+<path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto">
+<polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;">
+</polygon>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;">
+</circle>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;">
+</circle>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;">
+</circle>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;">
+</circle>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+<path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;">
+</path>
+</marker>
+<marker id="database-exchange-boundary_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+<path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<g class="root">
+<g class="clusters">
+</g>
+<g class="edgePaths">
+<path d="M130.953,72.6L130.953,76.767C130.953,80.933,130.953,89.267,130.953,96.933C130.953,104.6,130.953,111.6,130.953,115.1L130.953,118.6" id="database-exchange-boundary-L_HR_DB_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_HR_DB_0" data-points="W3sieCI6MTMwLjk1MzEyNSwieSI6NzIuNTk5OTk4NDc0MTIxMX0seyJ4IjoxMzAuOTUzMTI1LCJ5Ijo5Ny41OTk5OTg0NzQxMjExfSx7IngiOjEzMC45NTMxMjUsInkiOjEyMi41OTk5OTg0NzQxMjExfV0=" data-look="classic" marker-end="url(#database-exchange-boundary_flowchart-v2-pointEnd)">
+</path>
+<path d="M130.953,169.6L130.953,173.767C130.953,177.933,130.953,186.267,130.953,193.933C130.953,201.6,130.953,208.6,130.953,212.1L130.953,215.6" id="database-exchange-boundary-L_DB_IF_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_DB_IF_0" data-points="W3sieCI6MTMwLjk1MzEyNSwieSI6MTY5LjU5OTk5ODQ3NDEyMTF9LHsieCI6MTMwLjk1MzEyNSwieSI6MTk0LjU5OTk5ODQ3NDEyMTF9LHsieCI6MTMwLjk1MzEyNSwieSI6MjE5LjU5OTk5ODQ3NDEyMTF9XQ==" data-look="classic" marker-end="url(#database-exchange-boundary_flowchart-v2-pointEnd)">
+</path>
+<path d="M130.953,301.8L130.953,305.967C130.953,310.133,130.953,318.467,130.953,326.133C130.953,333.8,130.953,340.8,130.953,344.3L130.953,347.8" id="database-exchange-boundary-L_IF_JOB_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_IF_JOB_0" data-points="W3sieCI6MTMwLjk1MzEyNSwieSI6MzAxLjc5OTk5NTQyMjM2MzN9LHsieCI6MTMwLjk1MzEyNSwieSI6MzI2Ljc5OTk5NTQyMjM2MzN9LHsieCI6MTMwLjk1MzEyNSwieSI6MzUxLjc5OTk5NTQyMjM2MzN9XQ==" data-look="classic" marker-end="url(#database-exchange-boundary_flowchart-v2-pointEnd)">
+</path>
+<path d="M130.953,416.4L130.953,420.567C130.953,424.733,130.953,433.067,130.953,440.733C130.953,448.4,130.953,455.4,130.953,458.9L130.953,462.4" id="database-exchange-boundary-L_JOB_TARGET_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_JOB_TARGET_0" data-points="W3sieCI6MTMwLjk1MzEyNSwieSI6NDE2LjM5OTk5Mzg5NjQ4NDR9LHsieCI6MTMwLjk1MzEyNSwieSI6NDQxLjM5OTk5Mzg5NjQ4NDR9LHsieCI6MTMwLjk1MzEyNSwieSI6NDY2LjM5OTk5Mzg5NjQ4NDR9XQ==" data-look="classic" marker-end="url(#database-exchange-boundary_flowchart-v2-pointEnd)">
+</path>
+<path d="M130.953,531L130.953,535.167C130.953,539.333,130.953,547.667,130.953,555.333C130.953,563,130.953,570,130.953,573.5L130.953,577" id="database-exchange-boundary-L_TARGET_RULES_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TARGET_RULES_0" data-points="W3sieCI6MTMwLjk1MzEyNSwieSI6NTMwLjk5OTk5MjM3MDYwNTV9LHsieCI6MTMwLjk1MzEyNSwieSI6NTU1Ljk5OTk5MjM3MDYwNTV9LHsieCI6MTMwLjk1MzEyNSwieSI6NTgwLjk5OTk5MjM3MDYwNTV9XQ==" data-look="classic" marker-end="url(#database-exchange-boundary_flowchart-v2-pointEnd)">
+</path>
+</g>
+<g class="edgeLabels">
+<g class="edgeLabel">
+<g class="label" data-id="L_HR_DB_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_DB_IF_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_IF_JOB_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_JOB_TARGET_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_TARGET_RULES_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+</g>
+<g class="nodes">
+<g class="node default" id="database-exchange-boundary-flowchart-HR-0" data-look="classic" transform="translate(130.953125, 40.29999923706055)">
+<rect class="basic label-container" style="" x="-110.96875" y="-32.29999923706055" width="221.9375" height="64.5999984741211">
+</rect>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">HR:</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> меняет</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> кадровые</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">данные</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="database-exchange-boundary-flowchart-DB-1" data-look="classic" transform="translate(130.953125, 146.0999984741211)">
+<rect class="basic label-container" style="" x="-122.953125" y="-23.5" width="245.90625" height="47">
+</rect>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">База</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> HR:</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> кадровый</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> факт</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="database-exchange-boundary-flowchart-IF-3" data-look="classic" transform="translate(130.953125, 260.6999969482422)">
+<rect class="basic label-container" style="" x="-106.70703125" y="-41.099998474121094" width="213.4140625" height="82.19999694824219">
+</rect>
+<g class="label" style="" transform="translate(0, -26.099998474121094)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Интерфейс</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> БД:</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">представление</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> либо</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">журнал</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="database-exchange-boundary-flowchart-JOB-5" data-look="classic" transform="translate(130.953125, 384.0999946594238)">
+<rect class="basic label-container" style="" x="-112.7890625" y="-32.29999923706055" width="225.578125" height="64.5999984741211">
+</rect>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Загрузчик</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Compliance:</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">читает</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> и</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> проверяет</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="database-exchange-boundary-flowchart-TARGET-7" data-look="classic" transform="translate(130.953125, 498.6999931335449)">
+<rect class="basic label-container" style="" x="-108.5625" y="-32.29999923706055" width="217.125" height="64.5999984741211">
+</rect>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">База</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Compliance:</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">согласованная</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> копия</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="database-exchange-boundary-flowchart-RULES-9" data-look="classic" transform="translate(130.953125, 613.299991607666)">
+<rect class="basic label-container" style="" x="-116.82421875" y="-32.29999923706055" width="233.6484375" height="64.5999984741211">
+</rect>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Compliance:</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> применяет</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">правила</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="database-exchange-boundary-drop-shadow" height="130%" width="130%">
+<feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000">
+</feDropShadow>
+</filter>
+</defs>
+<defs>
+<filter id="database-exchange-boundary-drop-shadow-small" height="150%" width="150%">
+<feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000">
+</feDropShadow>
+</filter>
+</defs>
+<linearGradient id="database-exchange-boundary-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1">
+</stop>
+<stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1">
+</stop>
+</linearGradient>
+</svg>

@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant P as Портал руководителя
+    participant C as Compliance
+    P->>C: Запустить расчёт
+    C-->>P: 202 Принято, операция R-42
+    P->>C: Проверить статус R-42
+    C-->>P: В работе
+    Note right of C: Отчёт сохранён
+    P->>C: Проверить статус R-42
+    C-->>P: Готово, ссылка на отчёт

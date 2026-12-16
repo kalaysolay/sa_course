@@ -16,33 +16,7 @@
 
 На учебной карте это выглядит так. Портал выступает приложением-потребителем (**consumer**), Compliance API — приложением-поставщиком (**provider**). `intentId` связывает повторные попытки одного бизнес-намерения, а `correlation ID` связывает диагностические события одного вызова:
 
-```mermaid
-flowchart TB
-    Employee[Сотрудник<br/>инициатор]
-
-    subgraph PortalBoundary[Граница Employee Portal]
-        Portal[Форма декларации<br/>потребитель API — consumer]
-    end
-
-    subgraph ComplianceBoundary[Граница Compliance Platform]
-        API[Compliance API<br/>поставщик — provider]
-        Rules[Проверка прав<br/>и бизнес-правил]
-        Data[(Декларация и статус<br/>предполагаемый источник истины)]
-    end
-
-    subgraph OfficerBoundary[Граница рабочего места офицера]
-        OfficerApp[Приложение<br/>комплаенс-офицера]
-    end
-
-    Employee -->|Отправляет форму| Portal
-    Portal -->|Запрос с intentId<br/>и correlation ID| API
-    API --> Rules
-    Rules -->|Допустимое изменение| Data
-    Data -->|declarationId и status| API
-    API -->|Результат или ошибка| Portal
-    Portal -->|Понятный исход| Employee
-    OfficerApp -->|Читает только разрешённое| API
-```
+![Участники и границы создания декларации](assets/api-operation-boundary.diagram.svg)
 
 Employee Portal здесь — **consumer**, то есть приложение-потребитель. Оно использует возможности другой стороны. Compliance API — вход в **provider**, приложение-поставщик. Provider отвечает за выполнение согласованной операции и за наблюдаемое поведение на своей границе. Предварительно считаем Compliance Platform владельцем декларации и источником истины — **source of truth** — для её статуса. Это учебное допущение: в реальном проекте владельца данных должен подтвердить владелец продукта.
 
@@ -239,35 +213,7 @@ GET  /gift-declarations/{declarationId}
 
 Посмотрим на полный сценарий. Диаграмма последовательности (**sequence diagram**) показывает не только успешный сценарий (**happy path**), но и сценарий сбоя (**failure path**) с моментом неопределённости.
 
-```mermaid
-%%{init: {'sequence': {'actorMargin': 30, 'width': 120}}}%%
-sequenceDiagram
-    actor Employee as Сотрудник
-    participant Portal as Employee Portal
-    participant API as Compliance API
-    participant Rules as Правила и данные<br/>Compliance
-
-    Employee->>Portal: Нажимает «Отправить»
-    Portal->>API: CreateGiftDeclaration<br/>intentId=A17<br/>correlationId=C1
-    API->>Rules: Проверить права и данные
-    Rules-->>API: Разрешено
-    API->>Rules: Зафиксировать декларацию<br/>intentId=A17
-    Rules-->>API: DC-1042, SUBMITTED
-
-    alt Ответ доставлен
-        API-->>Portal: DC-1042, SUBMITTED
-        Portal-->>Employee: Декларация принята
-    else Ответ потерян<br/>после фиксации
-        API--xPortal: Ответ не получен
-        Portal-->>Employee: Результат пока неизвестен
-        Employee->>Portal: Повторяет отправку
-        Portal->>API: Тот же intentId=A17<br/>новый correlationId=C2
-        API->>Rules: Найти результат намерения A17
-        Rules-->>API: Уже создана DC-1042
-        API-->>Portal: DC-1042, SUBMITTED
-        Portal-->>Employee: Показывает одну декларацию
-    end
-```
+![Тайм-аут при создании декларации и проверка результата](assets/timeout-unknown-outcome.diagram.svg)
 
 **Тайм-аут** означает, что consumer не дождался результата за согласованное время. Он не доказывает, что provider не начал или не завершил действие. Это свойство синхронного взаимодействия: стороны связаны временем ожидания. Portal ждёт, пока API отвечает; недоступность или задержка provider непосредственно влияет на пользовательский сценарий.
 

@@ -1,0 +1,18 @@
+flowchart LR
+    service["Сервис деклараций"] --> p0
+    service --> p1
+    subgraph journal["Topic compliance.gift-declarations.events"]
+        p0["P0<br/>41 Подача GD-1042<br/>42 Подача GD-1180<br/>43 Проверка GD-1042"]
+        p1["P1<br/>41 Подача GD-2099"]
+    end
+    subgraph notify["Группа уведомлений"]
+        n0["Экземпляр 1"]
+        n1["Экземпляр 2"]
+    end
+    subgraph dashboard["Группа витрины"]
+        d0["Экземпляр 1"]
+    end
+    p0 --> n0
+    p1 --> n1
+    p0 --> d0
+    p1 --> d0

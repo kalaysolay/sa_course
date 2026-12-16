@@ -1,0 +1,25 @@
+flowchart TB
+    Employee[Сотрудник<br/>инициатор]
+
+    subgraph PortalBoundary[Граница Employee Portal]
+        Portal[Форма декларации<br/>потребитель API — consumer]
+    end
+
+    subgraph ComplianceBoundary[Граница Compliance Platform]
+        API[Compliance API<br/>поставщик — provider]
+        Rules[Проверка прав<br/>и бизнес-правил]
+        Data[(Декларация и статус<br/>предполагаемый источник истины)]
+    end
+
+    subgraph OfficerBoundary[Граница рабочего места офицера]
+        OfficerApp[Приложение<br/>комплаенс-офицера]
+    end
+
+    Employee -->|Отправляет форму| Portal
+    Portal -->|Запрос с intentId<br/>и correlation ID| API
+    API --> Rules
+    Rules -->|Допустимое изменение| Data
+    Data -->|declarationId и status| API
+    API -->|Результат или ошибка| Portal
+    Portal -->|Понятный исход| Employee
+    OfficerApp -->|Читает только разрешённое| API

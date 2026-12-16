@@ -266,8 +266,10 @@ async function assemble(moduleId) {
               throw new Error(`Не найдена ссылка ${href} в ${directory}`);
             }
             const asset = await upload(file); flush();
-            if (image && asset.mime.startsWith('image/')) block('image', section, { assetId: asset.id, alt: label || path.basename(file) });
-            else block('material', section, { assetId: asset.id, title: label || path.basename(file) });
+            if (image && asset.mime.startsWith('image/')) {
+              const presentation = file.endsWith('.diagram.svg') ? { presentation: 'diagram' } : {};
+              block('image', section, { assetId: asset.id, alt: label || path.basename(file), ...presentation });
+            } else block('material', section, { assetId: asset.id, title: label || path.basename(file) });
           }
           buffer += part.slice(end);
         }

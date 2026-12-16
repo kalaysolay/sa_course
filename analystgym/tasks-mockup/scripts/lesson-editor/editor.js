@@ -24,7 +24,9 @@ function mediaNode(name, tag) {
   return Node.create({
     name, group: 'block', atom: true, draggable: true,
     addAttributes() {
-      return Object.fromEntries(['assetId', 'alt', 'caption', 'transcript', 'posterAssetId', 'captionsAssetId'].map(key => [key, {
+      const keys = ['assetId', 'alt', 'caption', 'transcript', 'posterAssetId', 'captionsAssetId'];
+      if (tag === 'img') keys.push('presentation');
+      return Object.fromEntries(keys.map(key => [key, {
         default: null, parseHTML: element => element.getAttribute('data-' + key.toLowerCase())
       }]));
     },

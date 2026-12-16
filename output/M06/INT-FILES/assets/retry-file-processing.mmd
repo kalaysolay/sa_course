@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant S as Поставщик
+    participant F as SFTP
+    participant I as Импортёр Compliance
+    S->>F: CSV и файл готовности
+    I->>F: Забирает поставку
+    Note right of I: Сохраняет изменения и итог импорта вместе
+    Note right of I: Сбой до публикации отчёта
+    S->>F: Повторяет ту же поставку
+    I->>F: Забирает повтор
+    Note right of I: Находит сохранённый итог
+    I->>F: Публикует APPLIED для исходного batchId
+    S->>F: Забирает подтверждение

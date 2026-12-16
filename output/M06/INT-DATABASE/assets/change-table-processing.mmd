@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant H as HR: журнал и ACK
+    participant W as Загрузчик Compliance
+    participant C as База Compliance
+    W->>H: Выбрать видимые события без ACK
+    H-->>W: Событие 501, сотрудник 1042, версия 8
+    W->>C: Сохранить event_id и применить новую версию
+    C-->>W: Локальный коммит подтверждён
+    W->>H: Записать ACK для события 501
+    H-->>W: ACK сохранён

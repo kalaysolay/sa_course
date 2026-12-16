@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant P as Портал сотрудника
+    participant C as Compliance API
+    P->>C: POST, intentId INTENT-001
+    Note right of C: Создана декларация GD-1042
+    C--xP: 201 Created, ответ потерян
+    Note over P: Тайм-аут, исход неизвестен
+    P->>C: POST, тот же intentId и данные
+    Note right of C: Найдена декларация GD-1042
+    C-->>P: 200 OK, GD-1042

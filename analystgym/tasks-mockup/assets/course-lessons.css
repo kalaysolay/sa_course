@@ -19,6 +19,16 @@
 .course-media figcaption, .course-media details { margin-top: 8px; }
 .course-media summary { cursor: pointer; }
 .course-image-zoom { border: none; background: none; padding: 0; cursor: zoom-in; }
+.course-diagram .course-image-zoom { max-width: min(36rem, 72vw, 100%); }
+.course-diagram img { max-height: min(28rem, 48vh); }
+.course-diagram-backdrop { --diagram-gutter: clamp(8px, 2vw, 24px); padding: var(--diagram-gutter); }
+.course-diagram-backdrop .modal.wide {
+  width: min(100%, 75rem);
+  max-height: calc(100dvh - 2 * var(--diagram-gutter));
+  overflow: auto;
+  padding: clamp(12px, 2vw, 26px);
+}
+.course-diagram-backdrop .course-image-full { max-height: 72vh; margin-inline: auto; }
 .course-callout { border-inline-start: 3px solid var(--accent); border-radius: var(--r-md); background: var(--panel-2); padding: 14px 18px; }
 .course-callout > :last-child { margin-bottom: 0; }
 .course-editor { display: grid; grid-template-columns: minmax(190px, 280px) minmax(0, 1fr); gap: 20px; align-items: start; padding-bottom: 64px; }

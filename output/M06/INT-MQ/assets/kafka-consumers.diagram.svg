@@ -1,0 +1,340 @@
+<!-- Mermaid: kafka-consumers.mmd -->
+<svg id="kafka-consumers" width="1604" xmlns="http://www.w3.org/2000/svg" class="flowchart" height="891" viewBox="0 0 801.90625 445.4000244140625" role="graphics-document document" aria-roledescription="flowchart-v2">
+<style>#kafka-consumers{font-family:Arial,sans-serif;font-size:16px;fill:#000000;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#kafka-consumers .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#kafka-consumers .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#kafka-consumers .error-icon{fill:#552222;}#kafka-consumers .error-text{fill:#552222;stroke:#552222;}#kafka-consumers .edge-thickness-normal{stroke-width:1px;}#kafka-consumers .edge-thickness-thick{stroke-width:3.5px;}#kafka-consumers .edge-pattern-solid{stroke-dasharray:0;}#kafka-consumers .edge-thickness-invisible{stroke-width:0;fill:none;}#kafka-consumers .edge-pattern-dashed{stroke-dasharray:3;}#kafka-consumers .edge-pattern-dotted{stroke-dasharray:2;}#kafka-consumers .marker{fill:#666;stroke:#666;}#kafka-consumers .marker.cross{stroke:#666;}#kafka-consumers svg{font-family:Arial,sans-serif;font-size:16px;}#kafka-consumers p{margin:0;}#kafka-consumers .label{font-family:Arial,sans-serif;color:#000000;}#kafka-consumers .cluster-label text{fill:#333;}#kafka-consumers .cluster-label span{color:#333;}#kafka-consumers .cluster-label span p{background-color:transparent;}#kafka-consumers .label text,#kafka-consumers span{fill:#000000;color:#000000;}#kafka-consumers .node rect,#kafka-consumers .node circle,#kafka-consumers .node ellipse,#kafka-consumers .node polygon,#kafka-consumers .node path{fill:#eee;stroke:#999;stroke-width:1px;}#kafka-consumers .rough-node .label text,#kafka-consumers .node .label text,#kafka-consumers .image-shape .label,#kafka-consumers .icon-shape .label{text-anchor:middle;}#kafka-consumers .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#kafka-consumers .rough-node .label,#kafka-consumers .node .label,#kafka-consumers .image-shape .label,#kafka-consumers .icon-shape .label{text-align:center;}#kafka-consumers .node.clickable{cursor:pointer;}#kafka-consumers .root .anchor path{fill:#666!important;stroke-width:0;stroke:#666;}#kafka-consumers .arrowheadPath{fill:#333333;}#kafka-consumers .edgePath .path{stroke:#666;stroke-width:1px;}#kafka-consumers .flowchart-link{stroke:#666;fill:none;}#kafka-consumers .edgeLabel{background-color:white;text-align:center;}#kafka-consumers .edgeLabel p{background-color:white;}#kafka-consumers .edgeLabel rect{opacity:0.5;background-color:white;fill:white;}#kafka-consumers .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#kafka-consumers .cluster rect{fill:hsl(0, 0%, 98.9215686275%);stroke:#707070;stroke-width:1px;}#kafka-consumers .cluster text{fill:#333;}#kafka-consumers .cluster span{color:#333;}#kafka-consumers div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,sans-serif;font-size:12px;background:hsl(-160, 0%, 93.3333333333%);border:1px solid #707070;border-radius:2px;pointer-events:none;z-index:100;}#kafka-consumers .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#000000;}#kafka-consumers rect.text{fill:none;stroke-width:0;}#kafka-consumers .icon-shape,#kafka-consumers .image-shape{background-color:white;text-align:center;}#kafka-consumers .icon-shape p,#kafka-consumers .image-shape p{background-color:white;padding:2px;}#kafka-consumers .icon-shape .label rect,#kafka-consumers .image-shape .label rect{opacity:0.5;background-color:white;fill:white;}#kafka-consumers .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#kafka-consumers .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#kafka-consumers .node .neo-node{stroke:#999;}#kafka-consumers [data-look="neo"].node rect,#kafka-consumers [data-look="neo"].cluster rect,#kafka-consumers [data-look="neo"].node polygon{stroke:url(#kafka-consumers-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#kafka-consumers [data-look="neo"].swimlane.cluster rect{filter:none;}#kafka-consumers [data-look="neo"].node path{stroke:url(#kafka-consumers-gradient);stroke-width:1px;}#kafka-consumers [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#kafka-consumers [data-look="neo"].node .neo-line path{stroke:#999;filter:none;}#kafka-consumers [data-look="neo"].node circle{stroke:url(#kafka-consumers-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#kafka-consumers [data-look="neo"].node circle .state-start{fill:#000000;}#kafka-consumers [data-look="neo"].icon-shape .icon{fill:url(#kafka-consumers-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#kafka-consumers [data-look="neo"].icon-shape .icon-neo path{stroke:url(#kafka-consumers-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#kafka-consumers :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style>
+<g>
+<marker id="kafka-consumers_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+<path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto">
+<path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto">
+<polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;">
+</polygon>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;">
+</circle>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;">
+</circle>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;">
+</circle>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto">
+<circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;">
+</circle>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+<path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+<path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;">
+</path>
+</marker>
+<marker id="kafka-consumers_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+<path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;">
+</path>
+</marker>
+<g class="root">
+<g class="clusters">
+<g class="cluster" id="kafka-consumers-dashboard" data-look="classic">
+<rect style="" x="589.1640625" y="21.200000762939453" width="204.7421875" height="164.60000038146973">
+</rect>
+<g class="cluster-label" transform="translate(632.48046875, 21.200000762939453)">
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Группа</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> витрины</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="cluster" id="kafka-consumers-notify" data-look="classic">
+<rect style="" x="589.1640625" y="205.80000114440918" width="204.7421875" height="231.60000038146973">
+</rect>
+<g class="cluster-label" transform="translate(614.3984375, 205.80000114440918)">
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Группа</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> уведомлений</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="cluster" id="kafka-consumers-journal" data-look="classic">
+<rect style="" x="252.6171875" y="8" width="299.71875" height="414.5500011444092">
+</rect>
+<g class="cluster-label" transform="translate(256.6171875, 8)">
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Topic</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> compliance.gift-declarations.events</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+</g>
+<g class="edgePaths">
+<path d="M157.719,191.55L171.564,184.45C185.409,177.35,213.099,163.15,231.111,156.05C249.122,148.95,257.456,148.95,265.122,148.95C272.789,148.95,279.789,148.95,283.289,148.95L286.789,148.95" id="kafka-consumers-L_service_p0_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_service_p0_0" data-points="W3sieCI6MTU3LjcxOTM2NDMzNDYzMjYsInkiOjE5MS41NTAwMDExNDQ0MDkxOH0seyJ4IjoyNDAuNzg5MDYyNSwieSI6MTQ4Ljk1MDAwMDc2MjkzOTQ1fSx7IngiOjI2NS43ODkwNjI1LCJ5IjoxNDguOTUwMDAwNzYyOTM5NDV9LHsieCI6MjkwLjc4OTA2MjUsInkiOjE0OC45NTAwMDA3NjI5Mzk0NX1d" data-look="classic" marker-end="url(#kafka-consumers_flowchart-v2-pointEnd)">
+</path>
+<path d="M157.719,238.55L171.564,245.65C185.409,252.75,213.099,266.95,231.111,274.05C249.122,281.15,257.456,281.15,266.497,281.15C275.539,281.15,285.289,281.15,290.164,281.15L295.039,281.15" id="kafka-consumers-L_service_p1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_service_p1_0" data-points="W3sieCI6MTU3LjcxOTM2NDMzNDYzMjYsInkiOjIzOC41NTAwMDExNDQ0MDkxOH0seyJ4IjoyNDAuNzg5MDYyNSwieSI6MjgxLjE1MDAwMTUyNTg3ODl9LHsieCI6MjY1Ljc4OTA2MjUsInkiOjI4MS4xNTAwMDE1MjU4Nzg5fSx7IngiOjI5OS4wMzkwNjI1LCJ5IjoyODEuMTUwMDAxNTI1ODc4OX1d" data-look="classic" marker-end="url(#kafka-consumers_flowchart-v2-pointEnd)">
+</path>
+<path d="M461.607,198.85L474.533,209.758C487.459,220.667,513.312,242.483,530.405,253.392C547.497,264.3,555.831,264.3,564.164,264.3C572.497,264.3,580.831,264.3,588.506,264.3C596.181,264.3,603.198,264.3,606.706,264.3L610.215,264.3" id="kafka-consumers-L_p0_n0_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_p0_n0_0" data-points="W3sieCI6NDYxLjYwNzA5MDc3MDU4NTcsInkiOjE5OC44NTAwMDIyODg4MTgzNn0seyJ4Ijo1MzkuMTY0MDYyNSwieSI6MjY0LjMwMDAwMTE0NDQwOTJ9LHsieCI6NTY0LjE2NDA2MjUsInkiOjI2NC4zMDAwMDExNDQ0MDkyfSx7IngiOjU4OS4xNjQwNjI1LCJ5IjoyNjQuMzAwMDAxMTQ0NDA5Mn0seyJ4Ijo2MTQuMjE0ODQzNzUsInkiOjI2NC4zMDAwMDExNDQ0MDkyfV0=" data-look="classic" marker-end="url(#kafka-consumers_flowchart-v2-pointEnd)">
+</path>
+<path d="M447.643,313.45L462.896,324.358C478.15,335.267,508.657,357.083,528.077,367.992C547.497,378.9,555.831,378.9,564.164,378.9C572.497,378.9,580.831,378.9,588.497,378.9C596.164,378.9,603.164,378.9,606.664,378.9L610.164,378.9" id="kafka-consumers-L_p1_n1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_p1_n1_0" data-points="W3sieCI6NDQ3LjY0Mjg2NTc4MDk3OTE1LCJ5IjozMTMuNDUwMDAwNzYyOTM5NDV9LHsieCI6NTM5LjE2NDA2MjUsInkiOjM3OC45MDAwMDE1MjU4Nzg5fSx7IngiOjU2NC4xNjQwNjI1LCJ5IjozNzguOTAwMDAxNTI1ODc4OX0seyJ4Ijo1ODkuMTY0MDYyNSwieSI6Mzc4LjkwMDAwMTUyNTg3ODl9LHsieCI6NjE0LjE2NDA2MjUsInkiOjM3OC45MDAwMDE1MjU4Nzg5fV0=" data-look="classic" marker-end="url(#kafka-consumers_flowchart-v2-pointEnd)">
+</path>
+<path d="M489.365,99.05L497.664,94.283C505.964,89.517,522.564,79.983,535.031,75.217C547.497,70.45,555.831,70.45,564.164,70.45C572.497,70.45,580.831,70.45,588.509,70.793C596.187,71.136,603.211,71.822,606.722,72.165L610.234,72.508" id="kafka-consumers-L_p0_d0_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_p0_d0_0" data-points="W3sieCI6NDg5LjM2NDU0Mjg2MzkzMDg2LCJ5Ijo5OS4wNDk5OTkyMzcwNjA1NX0seyJ4Ijo1MzkuMTY0MDYyNSwieSI6NzAuNDUwMDAwNzYyOTM5NDV9LHsieCI6NTY0LjE2NDA2MjUsInkiOjcwLjQ1MDAwMDc2MjkzOTQ1fSx7IngiOjU4OS4xNjQwNjI1LCJ5Ijo3MC40NTAwMDA3NjI5Mzk0NX0seyJ4Ijo2MTQuMjE0ODQzNzUsInkiOjcyLjg5NzA1Njg5Mjk4MTA0fV0=" data-look="classic" marker-end="url(#kafka-consumers_flowchart-v2-pointEnd)">
+</path>
+<path d="M435.277,248.85L452.592,231.8C469.906,214.75,504.535,180.65,526.016,163.6C547.497,146.55,555.831,146.55,564.164,146.55C572.497,146.55,580.831,146.55,595.433,139.812C610.036,133.073,630.908,119.597,641.344,112.858L651.78,106.12" id="kafka-consumers-L_p1_d0_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_p1_d0_0" data-points="W3sieCI6NDM1LjI3NzQ5OTU5NjYwNTksInkiOjI0OC44NTAwMDIyODg4MTgzNn0seyJ4Ijo1MzkuMTY0MDYyNSwieSI6MTQ2LjU1MDAwMTE0NDQwOTE4fSx7IngiOjU2NC4xNjQwNjI1LCJ5IjoxNDYuNTUwMDAxMTQ0NDA5MTh9LHsieCI6NTg5LjE2NDA2MjUsInkiOjE0Ni41NTAwMDExNDQ0MDkxOH0seyJ4Ijo2NTUuMTM5OTg2OTcyNTIxMiwieSI6MTAzLjk1MDAwMDc2MjkzOTQ1fV0=" data-look="classic" marker-end="url(#kafka-consumers_flowchart-v2-pointEnd)">
+</path>
+</g>
+<g class="edgeLabels">
+<g class="edgeLabel">
+<g class="label" data-id="L_service_p0_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_service_p1_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_p0_n0_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_p1_n1_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_p0_d0_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+<g class="edgeLabel">
+<g class="label" data-id="L_p1_d0_0" transform="translate(0, 0)">
+<text y="-10.1" text-anchor="middle">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle">
+</tspan>
+</text>
+</g>
+</g>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+</g>
+</g>
+<g class="nodes">
+<g class="node default" id="kafka-consumers-flowchart-service-0" data-look="classic" transform="translate(111.89453125, 215.05000114440918)">
+<rect class="basic label-container" style="" x="-103.89453125" y="-23.5" width="207.7890625" height="47">
+</rect>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Сервис</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> деклараций</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="kafka-consumers-flowchart-p0-1" data-look="classic" transform="translate(402.4765625, 148.95000076293945)">
+<rect class="basic label-container" style="" x="-111.6875" y="-49.900001525878906" width="223.375" height="99.80000305175781">
+</rect>
+<g class="label" style="" transform="translate(0, -34.900001525878906)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">P0</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">41</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Подача</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> GD-1042</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">42</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Подача</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> GD-1180</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="3.2em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">43</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Проверка</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> GD-1042</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="kafka-consumers-flowchart-p1-3" data-look="classic" transform="translate(402.4765625, 281.1500015258789)">
+<rect class="basic label-container" style="" x="-103.4375" y="-32.29999923706055" width="206.875" height="64.5999984741211">
+</rect>
+<g class="label" style="" transform="translate(0, -17.299999237060547)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">P1</tspan>
+</tspan>
+<tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">41</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> Подача</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> GD-2099</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="kafka-consumers-flowchart-n0-6" data-look="classic" transform="translate(691.53515625, 264.3000011444092)">
+<rect class="basic label-container" style="" x="-77.3203125" y="-23.5" width="154.640625" height="47">
+</rect>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Экземпляр</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="kafka-consumers-flowchart-n1-7" data-look="classic" transform="translate(691.53515625, 378.9000015258789)">
+<rect class="basic label-container" style="" x="-77.37109375" y="-23.5" width="154.7421875" height="47">
+</rect>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Экземпляр</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 2</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+<g class="node default" id="kafka-consumers-flowchart-d0-8" data-look="classic" transform="translate(691.53515625, 80.45000076293945)">
+<rect class="basic label-container" style="" x="-77.3203125" y="-23.5" width="154.640625" height="47">
+</rect>
+<g class="label" style="" transform="translate(0, -8.5)">
+<rect>
+</rect>
+<g>
+<rect class="background" style="stroke: none">
+</rect>
+<text y="-10.1" style="">
+<tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em">
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Экземпляр</tspan>
+<tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 1</tspan>
+</tspan>
+</text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="kafka-consumers-drop-shadow" height="130%" width="130%">
+<feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000">
+</feDropShadow>
+</filter>
+</defs>
+<defs>
+<filter id="kafka-consumers-drop-shadow-small" height="150%" width="150%">
+<feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000">
+</feDropShadow>
+</filter>
+</defs>
+<linearGradient id="kafka-consumers-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="hsl(0, 0%, 83.3333333333%)" stop-opacity="1">
+</stop>
+<stop offset="100%" stop-color="hsl(0, 0%, 88.9215686275%)" stop-opacity="1">
+</stop>
+</linearGradient>
+</svg>

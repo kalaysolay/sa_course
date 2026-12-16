@@ -99,9 +99,14 @@ final class LessonRichText {
                     throw LessonProblem.invalid(path, "Произвольное оформление ячейки не поддерживается");
             }
             case "mediaImage", "mediaVideo" -> {
-                LessonDocuments.keys(attrs, path, "assetId", "alt", "caption", "transcript", "posterAssetId", "captionsAssetId");
+                LessonDocuments.keys(attrs, path, "assetId", "alt", "caption", "transcript", "posterAssetId", "captionsAssetId", "presentation");
                 LessonDocuments.uuid(attrs.get("assetId"), path + ".assetId");
-                if ("mediaImage".equals(type)) LessonDocuments.string(attrs.get("alt"), path + ".alt", 1000);
+                if ("mediaImage".equals(type)) {
+                    LessonDocuments.string(attrs.get("alt"), path + ".alt", 1000);
+                    LessonDocuments.validateImagePresentation(attrs, path);
+                } else if (attrs.hasNonNull("presentation")) {
+                    throw LessonProblem.invalid(path + ".presentation", "Режим показа доступен для изображений");
+                }
                 optionalText(attrs, "alt", path, 1000);
                 optionalText(attrs, "caption", path, 1000);
                 optionalText(attrs, "transcript", path, maxText);

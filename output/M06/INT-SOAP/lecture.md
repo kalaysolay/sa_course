@@ -8,17 +8,7 @@
 
 **SOAP** — протокол обмена структурированными сообщениями. Он определяет, как устроен XML-конверт сообщения. В нашем примере Compliance отправляет этот XML по HTTP и ждёт ответа на тот же вызов.
 
-```mermaid
-sequenceDiagram
-    participant C as Compliance
-    participant H as Кадровая система
-    C->>H: GetEmployeeStatus, employeeId = 42
-    alt Запрос обработан
-        H-->>C: HTTP 200, SOAP-ответ со статусом
-    else Ошибка обработки SOAP
-        H-->>C: HTTP 500, SOAP Fault
-    end
-```
+![Запрос, ответ и ошибка SOAP](assets/soap-request-response-fault.diagram.svg)
 
 Обе ветки показывают ответ кадровой системы. Если Compliance дождался тайм-аута, ответа у него нет, поэтому результат проверки неизвестен.
 

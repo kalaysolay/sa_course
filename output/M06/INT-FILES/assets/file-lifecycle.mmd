@@ -1,0 +1,17 @@
+stateDiagram-v2
+    direction TB
+    state "Ожидает публикации" as Expected
+    state "Получена и проверяется" as Checking
+    state "Ожидает повтора" as Waiting
+    state "Изолирована для разбора" as Quarantine
+    state "Применена" as Applied
+    state "Закрыта без применения" as Closed
+    [*] --> Expected
+    Expected --> Checking: готовая поставка
+    Checking --> Applied: проверки и фиксация
+    Checking --> Waiting: временная ошибка
+    Waiting --> Checking: разрешённый повтор
+    Checking --> Quarantine: ошибка или конфликт
+    Quarantine --> Closed: решение ответственного
+    Applied --> [*]
+    Closed --> [*]

@@ -5,8 +5,23 @@ window.LessonRichContent = (function () {
   const asset = id => '/api/assets/' + encodeURIComponent(id) + '/content';
   const paragraph = text => ({ type: 'paragraph', ...(text ? { content: [{ type: 'text', text }] } : {}) });
 
+  /** Медиа-блоки и диаграммы визуального текста используют общее окно просмотра. */
+  function zoomableImage(attrs) {
+    if (!assetId(attrs.assetId)) return '';
+    const diagram = attrs.presentation === 'diagram';
+    const caption = attrs.caption ? `<figcaption>${esc(attrs.caption)}</figcaption>` : '';
+    const label = diagram ? 'диаграмму' : 'изображение';
+    return `<figure class="course-media${diagram ? ' course-diagram' : ''}">
+      <button type="button" class="course-image-zoom" aria-label="Увеличить ${label}" data-image-zoom>
+        <img data-lesson-media src="${asset(attrs.assetId)}" alt="${esc(attrs.alt || '')}" loading="lazy">
+      </button>${caption}
+      <div class="course-media-error" hidden><p role="status">Не удалось загрузить ${label}.</p><button type="button" class="btn btn-outline btn-sm" data-media-retry>Повторить загрузку</button></div>
+    </figure>`;
+  }
+
   function media(type, attrs) {
     if (!assetId(attrs.assetId)) return '';
+    if (type === 'mediaImage' && attrs.presentation === 'diagram') return zoomableImage(attrs);
     const caption = attrs.caption ? `<figcaption>${esc(attrs.caption)}</figcaption>` : '';
     if (type === 'mediaImage') return `<figure class="course-media"><img loading="lazy" src="${asset(attrs.assetId)}" alt="${esc(attrs.alt || '')}">${caption}</figure>`;
     const poster = assetId(attrs.posterAssetId) ? ` poster="${asset(attrs.posterAssetId)}"` : '';
@@ -71,5 +86,5 @@ window.LessonRichContent = (function () {
     return { type: 'doc', content: [{ type: block.type === 'image' ? 'mediaImage' : 'mediaVideo', attrs: data }, paragraph('')] };
   }
 
-  return { render, legacy, node, assetId };
+  return { render, legacy, node, assetId, zoomableImage };
 })();
