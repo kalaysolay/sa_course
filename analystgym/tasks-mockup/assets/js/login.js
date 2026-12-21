@@ -1,5 +1,5 @@
 /* ============================================================
-   login.js — вход и регистрация (черновик макета).
+   login.js — вход и регистрация.
    После успеха — редирект в ?next= (только свой .html) или в кабинет.
    Вошедшего сразу уводим в кабинет, формы ему ни к чему.
    ============================================================ */
@@ -59,7 +59,7 @@
         return;
       }
       if (Api.mode !== 'server') {
-        showError('Сервер недоступен: вход работает только рядом с бэкендом, а не с файла.');
+        showError('Сервер недоступен. Обновите страницу через минуту.');
       }
     }
 
@@ -173,7 +173,7 @@
     paintGoogle();
   });
 
-  /* Вход через Google: есть ключи — едем в OAuth-флоу, нет — честная заглушка. */
+  /* Вход через Google: кнопка появляется, только когда на сервере есть ключи. */
   async function paintGoogle() {
     const host = document.getElementById('googleBox');
     if (!host || !window.Api) return;
@@ -188,9 +188,6 @@
       document.getElementById('googleBtn').addEventListener('click', () => {
         window.location.href = '/api/auth/oauth2/google';
       });
-    } else {
-      host.innerHTML = `
-        <p class="muted mt-16" style="font-size:12px">Вход через Google подключим после ключей — кнопка уже заложена здесь.</p>`;
     }
   }
 })();

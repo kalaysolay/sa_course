@@ -57,6 +57,7 @@
     ['crumbs', 'taskHost', 'reviewProgressSection', 'reviewResultSection', 'attemptsSection', 'relatedSection']
       .forEach((id) => { el[id] = document.getElementById(id); });
 
+    document.getElementById('speedUpBtn').classList.toggle('hidden', !!window.Api && Api.mode !== 'embedded');
     const id = AppUI.qs('id');
     let loadError = null;
     try {
@@ -350,6 +351,11 @@
       </div>`;
 
     document.getElementById('submitBtn').addEventListener('click', askSubmit);
+    if (window.Api && Api.mode === 'server' && !Api.user) {
+      const next = encodeURIComponent('task.html?id=' + encodeURIComponent(task.id));
+      document.getElementById('tabPanel').insertAdjacentHTML('afterend',
+        `<p class="guest-note" id="guestNote">Ревью доступно после <a href="login.html?mode=register&next=${next}">бесплатной регистрации</a>. Черновик сохранится.</p>`);
+    }
     document.getElementById('resetSolution').addEventListener('click', resetSolution);
     document.addEventListener('keydown', (event) => {
       if ((event.ctrlKey || event.metaKey) && String(event.key).toLowerCase() === 's') {
@@ -442,7 +448,7 @@
         task.authorSolution = author;
       } catch (error) {
         body.innerHTML = `<p>${error.status === 403 || error.status === 401
-          ? 'Эталон откроется после собственного серверного ревью.' : 'Не удалось загрузить эталон. Закройте и откройте блок для повтора.'}</p>`;
+          ? 'Эталон откроется после ревью вашего решения.' : 'Не удалось загрузить эталон. Закройте и откройте блок для повтора.'}</p>`;
         return;
       } finally { delete body.dataset.loading; }
     }
@@ -894,6 +900,8 @@
       startServerPoll(last, { resume: true });
       return;
     }
+    // Гостю сразу говорим про вход, а не после подтверждения отправки.
+    if (window.Api && Api.mode === 'server' && !Api.user) { offerLogin(); return; }
     persist();
     const stats = solutionStats();
     const empty = stats.words < 20 && stats.diagrams === 0;
@@ -901,8 +909,8 @@
     AppUI.confirm({
       title: 'Отправить решение на ревью?',
       text: empty
-        ? 'Похоже, решение почти пустое. Отправить его можно. Если проверка ИИ подключена, результат будет предварительным; без неё попытка сохранится без оценки.'
-        : 'При подключённой проверке ИИ все документы и исходники схем передаются модели для разбора требований и архитектуры. Это автоматическая проверка, а не ревью человеком. Не отправляйте секреты и конфиденциальные данные. Без ИИ попытка сохранится без оценки.',
+        ? 'Похоже, решение почти пустое. Отправить его можно, но разбирать будет нечего.'
+        : 'Все документы и исходники схем передаются модели ИИ для разбора требований и архитектуры. Это автоматическая проверка, а не ревью человеком. Не отправляйте секреты и конфиденциальные данные.',
       checklist: [
         `Вкладок в решении: ${stats.tabs}`,
         `Объём документа: ${stats.words} ${AppUI.plural(stats.words, ['слово', 'слова', 'слов'])}`,
@@ -921,8 +929,8 @@
   async function offerLogin() {
     persist();
     const next = 'task.html?id=' + encodeURIComponent(task.id);
-    if (await AppUI.confirm({ title: 'Войдите для серверного ревью',
-      text: 'Черновик сохранён в этом браузере. После входа вы вернётесь к этой задаче.',
+    if (await AppUI.confirm({ title: 'Войдите, чтобы получить ревью',
+      text: 'Регистрация бесплатная. Черновик сохранён: после входа вы вернётесь к этой задаче и отправите решение.',
       confirmText: 'Войти', cancelText: 'Продолжить писать' })) {
       window.location.href = 'login.html?next=' + encodeURIComponent(next);
     }
@@ -1185,7 +1193,7 @@
   }
 
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('#speedUpBtn');
+    const button = event.target.closest('#speedUpBtn'); // кнопка есть только в макете без сервера
     if (!button) return;
     button.disabled = true;
     button.textContent = 'Ускоряем…';
@@ -1193,12 +1201,6 @@
     const attempt = Store.lastAttempt(task.id);
     if (attempt && attempt.status === 'in_review') {
       // Серверное ревью и так считается за ~секунду — ускорять нечего.
-      if (attempt.server) {
-        AppUI.toast('Серверное ревью уже идёт — статус обновится сам', 'warn');
-        button.disabled = false;
-        button.textContent = 'Ускорить (демо)';
-        return;
-      }
       Store.removeAttempt(task.id, attempt.id);
       startReview(Store.addAttempt(task.id, Object.assign({}, attempt, { id: 'att_' + Date.now().toString(36) })), { fast: true });
     }
@@ -1379,7 +1381,7 @@
        Работает только для серверных попыток — у локальных нет attemptId бэка. */
     document.getElementById('complainBtn')?.addEventListener('click', async () => {
       if (!window.Api || !Api.serverPractice() || !attempt.server) {
-        AppUI.toast('Оспорить можно серверное ревью: войдите и отправьте решение ещё раз', 'warn');
+        AppUI.toast('Оспорить можно ревью из аккаунта: войдите и отправьте решение ещё раз', 'warn');
         return;
       }
       const reason = window.prompt('Что не так с ревью? Напишите причину (минимум 10 символов) — методист разберёт жалобу.');

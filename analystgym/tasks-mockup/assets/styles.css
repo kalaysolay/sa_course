@@ -973,6 +973,9 @@ details.fold .fold-body { padding: 0 16px 16px; color: var(--text-2); font-size:
 .snippet-btn:hover { border-color: rgba(211, 242, 106, 0.4); color: var(--accent); background: var(--accent-soft); }
 
 /* статусная строка решения */
+.guest-note { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--text-2); }
+.guest-note a { color: var(--accent); }
+
 .solution-foot {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
   padding: 10px 16px; border-top: 1px solid var(--line); background: var(--panel-2);

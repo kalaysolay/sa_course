@@ -1,9 +1,7 @@
 /* ============================================================
-   account.js — личный кабинет (черновик макета).
+   account.js — личный кабинет.
    Всё тянет с сервера, когда вошли (Api.user); гостю — приглашение войти.
-   Эндпоинты профиля/пароля/ленты попыток/Google-статуса — бэк-доработки
-   после утверждения макета (см. конец файла). Локальный Store — только
-   запасной показ, сервер всегда первичнее.
+   Локальный Store — только запасной показ, сервер всегда первичнее.
    ============================================================ */
 
 (function () {
@@ -237,9 +235,6 @@
       document.getElementById('googleBtn').addEventListener('click', () => {
         window.location.href = '/api/auth/oauth2/google';
       });
-    } else {
-      host.innerHTML = `
-        <p class="muted" style="font-size:12px">Вход через Google появится после подключения ключей — кнопка уже заложена здесь.</p>`;
     }
   }
 
@@ -289,7 +284,7 @@
         <span class="badge">${item.scoreRounded}/100</span>
       </div>`).join('');
     const localNote = local && local.result && !local.server
-      ? `<p class="muted" style="font-size:12px">Локальный замер в этом браузере: ${local.result.scoreRounded}/100 — серверная история выше.</p>`
+      ? `<p class="muted" style="font-size:12px">Замер без входа в аккаунт на этом устройстве: ${local.result.scoreRounded}/100.</p>`
       : '';
     host.innerHTML = `${rows}${localNote}<a class="btn btn-ghost btn-sm mt-16" href="results.html">Последний результат</a>`;
   }
@@ -348,9 +343,4 @@
   }
 })();
 
-/* Бэк под макет: готово — PUT /api/auth/profile, POST /api/auth/password/change,
-   GET /api/attempts/mine, GET /api/auth/oauth2/status (googleEnabled из конфига).
-   Остался сам Google-флоу (после ключей):
-   GET /api/auth/oauth2/google → редирект в Google (OAuth2 code flow)
-   GET /api/auth/oauth2/callback → привязка по verified email + JWT-куки
-   Конфиги: app.google.enabled, app.google.client-id/secret (только env). */
+

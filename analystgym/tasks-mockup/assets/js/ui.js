@@ -247,7 +247,7 @@
           </button>
           <span data-auth-slot style="display:contents"></span>
           ${!isCourse && (stats.reviewed || stats.assessment) ? `
-            <div class="progress-chip" title="Ваш прогресс в макете">
+            <div class="progress-chip" title="Ваш прогресс">
               <span class="avatar">Я</span>
               <span>
                 ${levelName ? `знания: <b>${UI.esc(levelName)}</b>` : `решено <b>${stats.reviewed}</b>`}
@@ -375,7 +375,7 @@
               <span>AnalystGym</span>
             </a>
             <p class="footer-note">${about}</p>
-            <p class="footer-note mono" style="margin-top:14px;font-size:12px">${demo ? 'Статическое демо · решения и результаты в браузере · заявки отправляются отдельно' : 'Решения и диагностика — на сервере · локальные копии — в браузере'}</p>
+            ${demo ? '<p class="footer-note mono" style="margin-top:14px;font-size:12px">Статическое демо · решения и результаты в браузере · заявки отправляются отдельно</p>' : ''}
           </div>
           ${columns.map((col) => `
             <div class="footer-col">
@@ -391,7 +391,7 @@
         </div>
         <div class="footer-bottom">
           <span>© 2026 AnalystGym${demo ? ' · макет UX' : ''}</span>
-          <span id="storageMode">${demo ? 'хранилище: ' + window.Store.backend : 'черновик: ' + window.Store.backend}</span>
+          ${demo ? `<span id="storageMode">хранилище: ${window.Store.backend}</span>` : ''}
         </div>
       </div>`;
 

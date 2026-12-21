@@ -23,7 +23,7 @@
       if (requested && saved) saved = { ...saved, server: true, finishedAt: saved.createdAt };
       if (Api.mode === 'server' && Api.user && saved?.submissionId) serverPlan = await Api.assessmentPlan(saved.submissionId);
     } catch (error) {
-      host.innerHTML = '<div class="empty-state"><h3>Результат не загружен</h3><p>Не удалось прочитать сохранённый серверный результат. Локальная копия остаётся в браузере.</p><button class="btn btn-primary" onclick="location.reload()">Повторить загрузку</button></div>';
+      host.innerHTML = '<div class="empty-state"><h3>Результат не загружен</h3><p>Не удалось получить сохранённый результат. Ваши ответы не потеряны.</p><button class="btn btn-primary" onclick="location.reload()">Повторить загрузку</button></div>';
       return;
     }
 
@@ -42,7 +42,7 @@
       host.innerHTML = `
         <div class="empty-state mt-48">
           <h3>Результата пока нет</h3>
-          <p class="muted" style="margin-bottom:16px">Пройдите диагностику знаний. Серверное прохождение сохраняет вопросы и прогресс; после входа результат доступен в аккаунте.</p>
+          <p class="muted" style="margin-bottom:16px">Пройдите диагностику знаний. После входа результат сохранится в аккаунте.</p>
           <div class="row" style="gap:10px;justify-content:center">
             <a class="btn btn-primary" href="assessment.html">Начать диагностику</a>
             <a class="btn btn-ghost" href="catalog.html">Сначала посмотреть задачи</a>
@@ -81,8 +81,8 @@
       <section class="result-hero">
         <p class="eyebrow">Результат диагностики · ${AppUI.esc(AppUI.dateTime(saved.finishedAt))}</p>
         <h1 style="font-size:clamp(26px,3.6vw,40px);margin-bottom:18px">Ваш профиль знаний</h1>
-        <p class="info-box">${saved.server ? (saved.bankVersion ? 'Результат рассчитан и сохранён сервером по снимку вопросов.' : 'Сохранённый серверный результат. В старых прохождениях версия банка не фиксировалась.') : 'Демонстрация: результат рассчитан локально.'} ${saved.guestToken ? 'Гостевой доступ ограничен сроком. Чтобы открыть результат на другом устройстве, войдите и сохраните его в аккаунт.' : ''}</p>
-        ${saved.unsyncedBackup ? `<details><summary>Неподтверждённая локальная копия ответов</summary><p>Серверный тест уже завершён; эти ответы не вошли в результат.</p><pre>${AppUI.esc(JSON.stringify(saved.unsyncedBackup, null, 2))}</pre></details>` : ''}
+        <p class="info-box">${saved.server ? 'Результат сохранён.' : 'Демонстрация: результат рассчитан локально.'} ${saved.guestToken ? 'Без входа он хранится ограниченное время. Войдите, чтобы сохранить его в аккаунт и открыть на другом устройстве.' : ''}</p>
+        ${saved.unsyncedBackup ? `<details><summary>Ответы, которые не вошли в результат</summary><p>Тест уже завершён на другом устройстве; эти ответы остались только здесь.</p><pre>${AppUI.esc(JSON.stringify(saved.unsyncedBackup, null, 2))}</pre></details>` : ''}
         ${saved.guestToken ? '<a class="btn btn-outline" href="login.html?next=results.html">Войти и сохранить результат</a>' : ''}
 
         <div class="level-card">
@@ -164,8 +164,8 @@
         <div class="row-between mb-16" style="align-items:flex-end">
           <div>
             <p class="eyebrow">План прокачки</p>
-            <h2 style="font-size:22px">Задачи под ваши пробелы</h2>
-            <p class="muted" style="font-size:14px;margin-top:6px">Подобраны по меткам слабых компетенций и по вашему уровню сложности.</p>
+            <h2 style="font-size:22px">${result.gaps.length ? 'Задачи под ваши пробелы' : 'Задачи для практики'}</h2>
+            <p class="muted" style="font-size:14px;margin-top:6px">${result.gaps.length ? 'Подобраны по темам, где было больше ошибок.' : 'Выраженных пробелов нет: проверьте знания на практических задачах.'}</p>
           </div>
           <a class="btn btn-ghost btn-sm" href="collections.html">Все подборки →</a>
         </div>

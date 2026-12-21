@@ -30,7 +30,7 @@
           <div class="row" style="gap:14px;flex-wrap:wrap">
             <span class="badge badge-accent">знания по тесту: ${AppUI.esc(stats.assessment.grade.name)}</span>
             <span class="badge">итог: ${stats.assessment.score}/100</span>
-            <span class="badge ${stats.assessment.weakest ? 'badge-warn' : ''}">зона роста: ${AppUI.esc(stats.assessment.weakest ? stats.assessment.weakest.name : '—')}</span>
+            ${stats.assessment.weakest && stats.assessment.weakest.pct < 70 ? `<span class="badge badge-warn">зона роста: ${AppUI.esc(stats.assessment.weakest.name)}</span>` : ''}
             <a class="link-btn" href="results.html">открыть результат →</a>
           </div>`;
         lead.parentNode.insertBefore(banner, lead);
