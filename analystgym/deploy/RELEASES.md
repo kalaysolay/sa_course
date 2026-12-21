@@ -1,7 +1,7 @@
 # Выпуск релизов и настройка ключей на analystgym.pro
 
-Региональные цены разового пакета на лендинге: PRICING_PACK_RUB=2490,
-PRICING_PACK_KZT=12500, PRICING_PACK_USD=28.40. Прежние PRICING_MONTHLY_*
+Региональные цены разового пакета на лендинге: PRICING_PACK_RUB=2000,
+PRICING_PACK_KZT=10000, PRICING_PACK_USD=22.80. Прежние PRICING_MONTHLY_*
 больше не читаются, их можно удалить из окружения. На текущем VPS эти
 значения при необходимости задаются в services.app.environment закрытого
 /etc/analystgym-deploy/compose.json. База стран входит в образ и не требует

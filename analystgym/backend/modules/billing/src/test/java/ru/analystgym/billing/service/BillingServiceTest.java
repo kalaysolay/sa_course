@@ -25,7 +25,7 @@ class BillingServiceTest {
             ru.analystgym.billing.repo.PromoCodeRepository promos,
             PaymentProvider provider) {
         return new BillingService(orders, payments, subs, promos, provider,
-                new FakePaymentProvider(), 2490, 90, true, "secret");
+                new FakePaymentProvider(), 2000, 90, true, "secret");
     }
 
     private BillingService simpleBilling() {
@@ -51,7 +51,7 @@ class BillingServiceTest {
         order.setId(UUID.randomUUID());
         order.setUserId(UUID.randomUUID());
         order.setPlan("interview-pack");
-        order.setAmount(2490);
+        order.setAmount(2000);
         order.setStatus("paid");
         order.setPaymentId("pay-1");
         when(orders.findByPaymentId("pay-1")).thenReturn(Optional.of(order));
@@ -74,10 +74,10 @@ class BillingServiceTest {
 
         assertThat(billing.plans()).singleElement().satisfies(plan -> {
             assertThat(plan.id()).isEqualTo("interview-pack");
-            assertThat(plan.price()).isEqualTo(2490);
+            assertThat(plan.price()).isEqualTo(2000);
             assertThat(plan.days()).isEqualTo(90);
         });
-        assertThat(billing.createOrder(UUID.randomUUID(), "interview-pack").amount()).isEqualTo(2490);
+        assertThat(billing.createOrder(UUID.randomUUID(), "interview-pack").amount()).isEqualTo(2000);
         for (String old : new String[]{"pro-monthly", "pro-yearly", ""}) {
             assertThatThrownBy(() -> billing.createOrder(UUID.randomUUID(), old))
                     .isInstanceOf(ResponseStatusException.class).hasMessageContaining("400");

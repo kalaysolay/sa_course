@@ -151,7 +151,7 @@ class SessionIntegrationTest {
             return request;
         })).andExpect(status().isOk()).andReturn();
         assertThat(bodyOf(result).path("currency").asText()).isEqualTo("KZT");
-        assertThat(bodyOf(result).path("packAmount").asInt()).isEqualTo(12500);
+        assertThat(bodyOf(result).path("packAmount").asInt()).isEqualTo(10000);
         assertThat(result.getResponse().getHeader("Cache-Control")).contains("no-store");
     }
 

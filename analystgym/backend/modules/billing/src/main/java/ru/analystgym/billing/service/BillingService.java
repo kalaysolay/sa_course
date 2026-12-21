@@ -56,7 +56,7 @@ public class BillingService {
             PromoCodeRepository promos,
             PaymentProvider provider,
             FakePaymentProvider fake,
-            @Value("${billing.pack-price:2490}") int packPrice,
+            @Value("${billing.pack-price:2000}") int packPrice,
             @Value("${billing.pack-days:90}") int packDays,
             @Value("${billing.fake-enabled:true}") boolean fakeEnabled,
             @Value("${billing.webhook-secret:}") String webhookSecret) {

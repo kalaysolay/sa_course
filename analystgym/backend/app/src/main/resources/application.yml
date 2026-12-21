@@ -42,9 +42,9 @@ analytics:
 
 # Цена разового пакета «Подготовка к собеседованию» по странам: утверждённые суммы, а не пересчёт по курсу.
 pricing:
-  pack-rub: ${PRICING_PACK_RUB:2490}
-  pack-kzt: ${PRICING_PACK_KZT:12500}
-  pack-usd: ${PRICING_PACK_USD:28.40}
+  pack-rub: ${PRICING_PACK_RUB:2000}
+  pack-kzt: ${PRICING_PACK_KZT:10000}
+  pack-usd: ${PRICING_PACK_USD:22.80}
   country-database: ${PRICING_COUNTRY_DATABASE:classpath:geoip/dbip-country-lite.mmdb.gz}
 
 # Тренажёр: бесплатно — N задач с ревью, дальше разовый пакет без автопродления (цена та же, что на лендинге).
@@ -52,7 +52,7 @@ pricing:
 # ratelimit.* (не app.* — иначе env не биндятся, проверено чтением кода).
 billing:
   free-review-tasks: 2
-  pack-price: ${PRICING_PACK_RUB:2490}
+  pack-price: ${PRICING_PACK_RUB:2000}
   pack-days: ${BILLING_PACK_DAYS:90}
   # Провайдер выбирается автоматически: ЮKassa при заданных ключах, иначе fake.
   fake-enabled: ${BILLING_FAKE_ENABLED:true}
