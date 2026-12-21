@@ -173,8 +173,8 @@
     { href: 'catalog.html', label: 'Задачи', id: 'catalog' },
     { href: 'collections.html', label: 'Подборки', id: 'collections' },
     { label: 'Курсы', id: 'courses', href: 'courses.html' },
-    { href: 'practice.html#how', label: 'Как это работает', id: 'how' },
-    { href: 'practice.html#pricing', label: 'Тарифы', id: 'pricing' }
+    { href: 'index.html#how', label: 'Как это работает', id: 'how' },
+    { href: 'index.html#pricing', label: 'Цены', id: 'pricing' }
   ];
 
   const NAV_COURSE = [
@@ -229,7 +229,7 @@
     mount.className = 'site-header';
     mount.innerHTML = `
       <div class="wrap wrap-wide">
-        <a class="brand" href="index.html" title="AnalystGym — на главную платформы">
+        <a class="brand" href="index.html" title="AnalystGym — на главную">
           ${UI.logoImg()}
           <span>Analyst<span style="color:var(--accent)">Gym</span></span>
           <span class="brand-sub hidden-mobile">${isCourse ? 'курсы для аналитиков' : 'тренажёр собеседований'}</span>
@@ -254,7 +254,7 @@
               </span>
             </div>` : ''}
           ${isCourse
-            ? '<a class="btn btn-primary btn-sm" href="practice.html">Онлайн-тренажёр</a>'
+            ? '<a class="btn btn-primary btn-sm" href="index.html">Онлайн-тренажёр</a>'
             : ''}
         </div>
       </div>`;
@@ -313,9 +313,9 @@
         ['collections.html#requirements', 'Требования']
       ]},
       { title: 'Платформа', links: [
-        ['index.html', 'AnalystGym — платформа'],
-        ['practice.html#pricing', 'Тарифы'],
-        ['practice.html#faq', 'Вопросы и ответы']
+        ['index.html', 'Главная'],
+        ['index.html#pricing', 'Цены'],
+        ['index.html#faq', 'Вопросы и ответы']
       ]}
     ],
     course: [
@@ -323,11 +323,11 @@
         ['courses.html', 'Курсы']
       ]},
       { title: 'Тренажёр', links: [
-        ['practice.html', 'Онлайн-тренажёр'],
+        ['index.html', 'Онлайн-тренажёр'],
         ['catalog.html', 'Каталог задач']
       ]},
       { title: 'Платформа', links: [
-        ['index.html', 'AnalystGym — платформа']
+        ['index.html', 'Главная']
       ]}
     ]
   };
@@ -370,7 +370,7 @@
       <div class="wrap">
         <div class="footer-grid">
           <div class="footer-col">
-            <a class="brand" href="index.html" title="AnalystGym — на главную платформы" style="margin-bottom:14px">
+            <a class="brand" href="index.html" title="AnalystGym — на главную" style="margin-bottom:14px">
               ${UI.logoImg()}
               <span>AnalystGym</span>
             </a>

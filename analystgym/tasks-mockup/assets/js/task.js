@@ -990,10 +990,10 @@
         offerLogin();
         return;
       }
-      // Квота Free исчерпана — вместо paywall предлагаем предзапись на Pro.
+      // Бесплатные разборы закончились — предлагаем заявку на разовый пакет.
       if (error && error.status === 402) {
         if (window.Waitlist) Waitlist.open('quota');
-        else AppUI.toast('Бесплатный лимит ревью исчерпан — оставьте заявку на предзапись Pro', 'warn');
+        else AppUI.toast('Бесплатные разборы закончились. Оставьте заявку на пакет «Подготовка к собеседованию»', 'warn');
         return;
       }
       const code = error.body?.error;

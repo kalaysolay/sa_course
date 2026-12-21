@@ -53,7 +53,7 @@ public class PracticeService {
     private final ReviewRepository reviews;
     private final ReviewJobRepository jobs;
     private final ObjectMapper mapper;
-    /** Квота Free и Pro-статус — из биллинга (тарифы practice.html). */
+    /** Квота Free и Pro-статус — из биллинга (условия на index.html). */
     private final ru.analystgym.billing.service.BillingService billing;
     private final int freeReviewTasks;
     private final ru.analystgym.identity.repo.UserRepository users;

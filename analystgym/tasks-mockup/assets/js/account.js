@@ -25,7 +25,7 @@
       guestBox.innerHTML = `
         <div class="empty-state">
           <h3>Кабинет доступен после входа</h3>
-          <p class="muted" style="margin-bottom:16px">Войдите, чтобы увидеть профиль, предзапись и историю.</p>
+          <p class="muted" style="margin-bottom:16px">Войдите, чтобы увидеть профиль и историю решений.</p>
           <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap">
             <a class="btn btn-primary" href="login.html">Войти</a>
             <a class="btn btn-ghost" href="login.html?mode=register">Регистрация</a>
@@ -169,7 +169,7 @@
     AppUI.initTheme();
   }
 
-  /* ==================== предзапись (вместо подписки) ==================== */
+  /* ==================== заявка на пакет ==================== */
 
   async function loadPro() {
     const host = document.getElementById('proBody');
@@ -177,7 +177,7 @@
       Waitlist.renderInline(host, 'account');
       return;
     }
-    host.innerHTML = '<p class="muted">Не удалось загрузить форму предзаписи.</p>';
+    host.innerHTML = '<p class="muted">Не удалось загрузить форму заявки.</p>';
   }
 
   /* ==================== безопасность ==================== */

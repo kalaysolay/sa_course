@@ -16,7 +16,7 @@ import static org.mockito.Mockito.when;
  */
 class WaitlistServiceTest {
 
-    /** Новый Team-запрос сохраняется, даже если почта уже записана на Pro. */
+    /** Новый Team-запрос сохраняется, даже если почта уже записана на пакет. */
     @Test
     void командныйКонтекстНеТеряетсяДляСуществующейПочты() {
         var repo = emptyRepo();
@@ -33,11 +33,13 @@ class WaitlistServiceTest {
         assertThat(existing.getSource()).isEqualTo("team");
     }
 
-    /** Географию не определяем: +7 допускается, чужой явный код не подменяется. */
+    /** Номер другой страны принимаем с явным кодом и не подменяем на +7; обрывки и лишние цифры отклоняем. */
     @Test
     void кодыИДлинаНомераПроверяютсяБезПодмены() {
         assertThat(WaitlistService.normalizePhone("+7 701 123 45 67")).isEqualTo("+77011234567");
-        for (String phone : new String[]{"+380501234567", "+1234567890", "+791612345678"}) {
+        assertThat(WaitlistService.normalizePhone("+380 50 123-45-67")).isEqualTo("+380501234567");
+        assertThat(WaitlistService.normalizePhone("+82 10 1234 5678")).isEqualTo("+821012345678");
+        for (String phone : new String[]{"+1234567", "+0123456789", "+791612345678", "380501234567", "+1234567890123456"}) {
             assertThatThrownBy(() -> WaitlistService.normalizePhone(phone))
                     .isInstanceOf(ResponseStatusException.class).hasMessageContaining("400");
         }

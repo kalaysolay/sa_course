@@ -18,7 +18,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * Квота Free без БД: Pro идёт мимо квоты, повторная отправка по разобранной
- * задаче разрешена, третья новая задача — 402. Тарифы из practice.html.
+ * задаче разрешена, третья новая задача — 402. Условия — на index.html.
  */
 class PracticeQuotaTest {
 
@@ -98,7 +98,7 @@ class PracticeQuotaTest {
         var billing = mock(ru.analystgym.billing.service.BillingService.class);
         when(billing.proState(any())).thenAnswer(call ->
                 new ru.analystgym.billing.web.BillingDto.ProState(
-                        true, UUID.randomUUID(), null, "pro-monthly"));
+                        true, UUID.randomUUID(), null, "interview-pack"));
         PracticeService service = serviceOf(tasks, attempts, billing);
         List<TabDto> tabs = List.of(new TabDto("x", "doc", "D", "text"));
 

@@ -12,7 +12,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 /** Исключает служебные страницы и API из поиска; авторизация по-прежнему обеспечивается SecurityConfig. */
 @Component
 public class SearchIndexingFilter extends OncePerRequestFilter {
-    private static final Set<String> PUBLIC = Set.of("/", "/index.html", "/practice.html", "/catalog.html", "/task.html");
+    private static final Set<String> PUBLIC = Set.of("/", "/index.html", "/catalog.html", "/task.html");
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)

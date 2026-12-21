@@ -2,7 +2,7 @@
 
 ## Что отдаёт приложение
 
-`/robots.txt`, `/sitemap.xml`, главная, `/practice.html`, `/catalog.html` и
+`/robots.txt`, `/sitemap.xml`, главная, `/catalog.html` и
 `/task.html?id=…` доступны без входа. Карта автоматически учитывает публикацию
 и снятие задач. В HTML карточки есть публичное условие; эталоны не публикуются.
 Редактор и отправка решения требуют JavaScript. Отдельные SEO-копии задач не нужны.
@@ -27,14 +27,14 @@ compose это `deploy/.env`. На текущем VPS env задаётся root 
 
 | ID | Значение |
 |---|---|
-| practice_open | Открыта страница практики |
+| practice_open | Открыта главная |
 | catalog_open | Открыт каталог |
 | task_open | Открыта задача |
 | solution_submitted | Сервер подтвердил отправку решения |
 | review_open | Открыт результат попытки; возможна заглушка |
-| waitlist_open_pro | Открыта форма Pro |
+| waitlist_open_pack | Открыта заявка на пакет |
 | waitlist_open_team | Открыта форма Team |
-| waitlist_success_pro | Сервер принял новую заявку Pro |
+| waitlist_success_pack | Сервер принял новую заявку на пакет |
 | waitlist_success_team | Сервер принял новый запрос Team |
 
 Цели не означают покупку. Дубликаты и локальные черновики не дают успешную

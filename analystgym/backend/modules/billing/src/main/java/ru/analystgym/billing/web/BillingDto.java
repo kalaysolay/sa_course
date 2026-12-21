@@ -1,6 +1,5 @@
 package ru.analystgym.billing.web;
 
-import java.util.List;
 import java.util.UUID;
 
 /**
@@ -8,6 +7,10 @@ import java.util.UUID;
  * а тарифы всё равно круглые).
  */
 public final class BillingDto {
+
+    /** Разовый пакет: единственное, что можно оплатить. */
+    public static final String PACK = "interview-pack";
+    public static final String PACK_TITLE = "Подготовка к собеседованию";
 
     private BillingDto() {
     }
@@ -64,11 +67,5 @@ public final class BillingDto {
 
     /** Активная подписка пользователя (для квоты достаточно факта). */
     public record ProState(boolean pro, UUID subscriptionId, String endsAt, String plan) {
-    }
-
-    public static List<PlanView> defaultPlans(int monthlyPrice, int yearlyPrice) {
-        return List.of(
-                new PlanView("pro-monthly", monthlyPrice, "RUB", 30, "Pro · месяц"),
-                new PlanView("pro-yearly", yearlyPrice, "RUB", 365, "Pro · год"));
     }
 }

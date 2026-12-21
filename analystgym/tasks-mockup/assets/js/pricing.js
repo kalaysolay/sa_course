@@ -1,7 +1,7 @@
-/* Публичные цены предзаписи: страну определяет сервер по IP. */
+/* Цена разового пакета: страну определяет сервер по IP. */
 (async function () {
   const format = (amount, currency) => new Intl.NumberFormat('ru-RU', {
-    style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: currency === 'USD' ? 2 : 0,
+    style: 'currency', currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
     maximumFractionDigits: 2
   }).format(amount);
 
@@ -10,19 +10,19 @@
     if (!response.ok) return;
     const price = await response.json();
     if (!['KZT', 'RUB', 'USD'].includes(price.currency)
-        || !Number.isFinite(price.monthlyAmount) || price.monthlyAmount <= 0) return;
-    document.querySelectorAll('[data-price-monthly]').forEach((node) => {
-      node.textContent = format(price.monthlyAmount, price.currency);
+        || !Number.isFinite(price.packAmount) || price.packAmount <= 0) return;
+    document.querySelectorAll('[data-price-pack]').forEach((node) => {
+      node.textContent = format(price.packAmount, price.currency);
     });
     document.querySelectorAll('[data-price-free]').forEach((node) => {
       node.textContent = format(0, price.currency);
     });
     if (Number.isInteger(price.freeReviewTasks) && price.freeReviewTasks >= 0) {
       document.querySelectorAll('[data-free-review-tasks]').forEach((node) => {
-        node.textContent = `Отправка решений по задачам на выбор: ${price.freeReviewTasks}. Повторные попытки по этим задачам не расходуют лимит новых задач.`;
+        node.textContent = `ИИ-разбор решений: ${price.freeReviewTasks} ${window.AppUI ? AppUI.plural(price.freeReviewTasks, ['задача', 'задачи', 'задач']) : 'задачи'} на выбор, повторные попытки по ним не ограничены`;
       });
     }
   } catch (_) {
-    // Без API остаётся международная цена из разметки; предзапись доступна.
+    // Без API остаётся международная цена из разметки; заявка доступна.
   }
 })();

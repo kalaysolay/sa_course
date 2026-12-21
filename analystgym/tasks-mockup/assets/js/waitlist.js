@@ -1,6 +1,6 @@
 /* ============================================================
-   waitlist.js — предзапись на Pro вместо paywall.
-   Изучаем спрос до запуска платежей: email + телефон (+7-маска),
+   waitlist.js — заявка на пакет «Подготовка к собеседованию» или командный формат.
+   Изучаем спрос до запуска платежей: email + телефон,
    регистрация в БД через POST /api/waitlist.
    При сетевой ошибке остаётся локальный черновик для повторной отправки;
    подтверждение показываем только после ответа сервера.
@@ -28,6 +28,7 @@
   /**
    * Маска +7 (___) ___-__-__: 8 в начале → 7, 10 цифр без кода → добираем 7.
    * Недобор показываем как есть; лишние цифры сохраняем для явной ошибки.
+   * Номера других стран не форматируем: их вводят с + и кодом страны.
    */
   function formatPhone(value) {
     let d = phoneDigits(value);
@@ -46,9 +47,13 @@
     return out;
   }
 
-  /** Нормализация к +7XXXXXXXXXX; null — браковать и просить перепечатать. */
+  /**
+   * К виду +<код><номер>; null — просим перепечатать. Те же правила на сервере (WaitlistService).
+   * Чужой код принимаем только с явным «+», чтобы не гадать, что ввёл человек.
+   */
   function normalizePhone(value) {
     let d = phoneDigits(value);
+    if (String(value).trim().startsWith('+') && !d.startsWith('7')) return /^[1-9]\d{7,14}$/.test(d) ? '+' + d : null;
     if (d.startsWith('8') && d.length === 11) d = '7' + d.slice(1);
     else if (d.length === 10 && !String(value).trim().startsWith('+')) d = '7' + d;
     return /^7\d{10}$/.test(d) ? '+' + d : null;
@@ -143,14 +148,14 @@
   function formHtml(source) {
     const team = source === 'team';
     return `
-      <p class="muted">${team ? 'Запрос на командную практику. Team пока не запущен; формат и стоимость нужно обсудить.' : 'Сообщим о запуске Pro по почте. Заявка не подключает подписку и не требует оплаты.'}</p>
+      <p class="muted">${team ? 'Расскажем, как может выглядеть практика для вашей команды, и обсудим стоимость.' : 'Пакет «Подготовка к собеседованию»: все задачи с ИИ-разбором на 3 месяца, разовый платёж. Напишем, когда откроем оплату. Заявка бесплатная и ни к чему не обязывает.'}</p>
       <div class="field"><label for="wlEmail">Почта</label>
         <input id="wlEmail" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
       </div>
       <div class="field"><label for="wlPhone">Телефон</label>
-        <input id="wlPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+        <input id="wlPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__ или +код страны">
       </div>
-      <p class="muted" style="font-size:12px">Сейчас форма принимает только номера +7 (11 цифр: код 7 и ещё 10). Телефон обязателен для отправки заявки; основной контакт — почта. Другие коды стран пока не поддерживаются.</p>
+      <p class="muted" style="font-size:12px">Основной контакт — почта. Номер другой страны вводите с + и кодом.</p>
       <p class="muted" style="font-size:12px">Нажимая кнопку, вы соглашаетесь с обработкой почты и телефона для ${team ? 'связи по командному запросу' : 'связи о запуске Pro'}. Контакты сохраняются на сервере.</p>
       <p data-role="status" role="status" aria-live="polite"></p>
       <div class="modal-actions">
@@ -160,10 +165,10 @@
 
   /** Модалка предзаписи: точка входа для 402, лендинга и кабинета. */
   function open(source) {
-    window.AppAnalytics?.goal(source === 'team' ? 'waitlist_open_team' : 'waitlist_open_pro');
+    window.AppAnalytics?.goal(source === 'team' ? 'waitlist_open_team' : 'waitlist_open_pack');
     const ui = window.AppUI || window.UI;
     if (!ui || typeof ui.modal !== 'function') return;
-    const dialog = ui.modal({ title: source === 'team' ? 'Обсудить Team' : 'Предзапись на Pro', wide: false, html: formHtml(source), closeText: 'Позже' });
+    const dialog = ui.modal({ title: source === 'team' ? 'Практика для команды' : 'Заявка на пакет', wide: false, html: formHtml(source), closeText: 'Позже' });
     bindForm(dialog.body, source);
     const emailInput = dialog.body.querySelector('#wlEmail');
     setTimeout(() => emailInput.focus(), 60);
@@ -191,7 +196,7 @@
         return;
       }
       if (!phone) {
-        (window.AppUI || window.UI).toast('Укажите номер +7 и ещё 10 цифр. Другие коды стран пока не поддерживаются.', 'warn');
+        (window.AppUI || window.UI).toast('Проверьте номер: +7 и ещё 10 цифр или + и код другой страны.', 'warn');
         phoneInput.focus();
         return;
       }
@@ -206,12 +211,12 @@
           button.textContent = 'Повторить отправку';
           return;
         }
-        if (!res.duplicate) window.AppAnalytics?.goal(source === 'team' ? 'waitlist_success_team' : 'waitlist_success_pro');
+        if (!res.duplicate) window.AppAnalytics?.goal(source === 'team' ? 'waitlist_success_team' : 'waitlist_success_pack');
         host.innerHTML = res.duplicate
-          ? '<p role="status">На сервере уже есть заявка с этой почтой. Новая запись не создана.</p>'
+          ? '<p role="status">Заявка с этой почтой у нас уже есть, повторять не нужно.</p>'
           : source === 'team'
-            ? '<p role="status">Запрос на Team сохранён на сервере. Команда получила контакты для обсуждения. Доступ и оплата не подключены.</p>'
-            : '<p role="status">Заявка на Pro сохранена на сервере. Контакты получены; дата запуска пока не объявлена. Подписка и оплата не подключены.</p>';
+            ? '<p role="status">Запрос получен. Напишем вам, чтобы обсудить формат.</p>'
+            : '<p role="status">Заявка получена. Напишем на почту, когда откроем оплату.</p>';
       } catch (error) {
         status.textContent = 'Отправка не подтверждена. Проверьте контакты и попробуйте ещё раз. Если связь прервалась после приёма, повторная отправка проверит заявку по почте.';
         button.textContent = 'Повторить отправку';
@@ -224,7 +229,7 @@
   /** Встроенная форма для кабинета (тот же контракт, без модалки). */
   function renderInline(host, source) {
     host.innerHTML = `
-      <div class="row" style="gap:8px;margin-bottom:12px"><span class="badge">Предзапись</span></div>
+      <div class="row" style="gap:8px;margin-bottom:12px"><span class="badge">Заявка на пакет</span></div>
       ${formHtml(source)}`;
     bindForm(host, source);
   }

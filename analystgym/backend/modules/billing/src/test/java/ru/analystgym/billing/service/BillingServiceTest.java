@@ -25,7 +25,7 @@ class BillingServiceTest {
             ru.analystgym.billing.repo.PromoCodeRepository promos,
             PaymentProvider provider) {
         return new BillingService(orders, payments, subs, promos, provider,
-                new FakePaymentProvider(), 990, 9480, true, "secret");
+                new FakePaymentProvider(), 2490, 90, true, "secret");
     }
 
     private BillingService simpleBilling() {
@@ -50,8 +50,8 @@ class BillingServiceTest {
         ru.analystgym.billing.domain.Order order = new ru.analystgym.billing.domain.Order();
         order.setId(UUID.randomUUID());
         order.setUserId(UUID.randomUUID());
-        order.setPlan("pro-monthly");
-        order.setAmount(990);
+        order.setPlan("interview-pack");
+        order.setAmount(2490);
         order.setStatus("paid");
         order.setPaymentId("pay-1");
         when(orders.findByPaymentId("pay-1")).thenReturn(Optional.of(order));
@@ -65,6 +65,44 @@ class BillingServiceTest {
         assertThat(response.duplicate()).isTrue();
         assertThat(response.orderStatus()).isEqualTo("paid");
         org.mockito.Mockito.verify(subs, org.mockito.Mockito.never()).save(any());
+    }
+
+    /** Продаём только разовый пакет: прежние подписки заказать нельзя даже прямым запросом к API. */
+    @Test
+    void заказатьМожноТолькоРазовыйПакет() {
+        BillingService billing = simpleBilling();
+
+        assertThat(billing.plans()).singleElement().satisfies(plan -> {
+            assertThat(plan.id()).isEqualTo("interview-pack");
+            assertThat(plan.price()).isEqualTo(2490);
+            assertThat(plan.days()).isEqualTo(90);
+        });
+        assertThat(billing.createOrder(UUID.randomUUID(), "interview-pack").amount()).isEqualTo(2490);
+        for (String old : new String[]{"pro-monthly", "pro-yearly", ""}) {
+            assertThatThrownBy(() -> billing.createOrder(UUID.randomUUID(), old))
+                    .isInstanceOf(ResponseStatusException.class).hasMessageContaining("400");
+        }
+    }
+
+    /** Оплаченный пакет открывает доступ ровно на 90 дней и не обещает продления. */
+    @Test
+    void оплатаПакетаОткрываетДоступНаТриМесяца() {
+        var orders = mock(ru.analystgym.billing.repo.OrderRepository.class);
+        var subs = mock(ru.analystgym.billing.repo.SubscriptionRepository.class);
+        var order = new ru.analystgym.billing.domain.Order();
+        order.setUserId(UUID.randomUUID());
+        order.setPlan("interview-pack");
+        order.setStatus("pending");
+        when(orders.findByPaymentId("pay-2")).thenReturn(Optional.of(order));
+        var saved = org.mockito.ArgumentCaptor.forClass(ru.analystgym.billing.domain.Subscription.class);
+        BillingService billing = billingOf(orders, mock(ru.analystgym.billing.repo.PaymentRepository.class), subs,
+                mock(ru.analystgym.billing.repo.PromoCodeRepository.class), new FakePaymentProvider());
+
+        assertThat(billing.webhook("pay-2", "succeeded", "secret").orderStatus()).isEqualTo("paid");
+
+        org.mockito.Mockito.verify(subs).save(saved.capture());
+        var access = saved.getValue();
+        assertThat(java.time.Duration.between(access.getStartedAt(), access.getEndsAt()).toDays()).isEqualTo(90);
     }
 
     @Test

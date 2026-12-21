@@ -33,7 +33,7 @@ python tasks-mockup/server.py --port 8080
 
 Затем открыть в браузере: **http://127.0.0.1:5180**
 
-> Открывать `practice.html` напрямую из файловой системы тоже можно, но HTTP-сервер
+> Открывать `index.html` напрямую из файловой системы тоже можно, но HTTP-сервер
 > надёжнее (корректные MIME-типы, будущие fetch-запросы).
 
 Диаграммы Mermaid и PlantUML рендерятся **локально в браузере** — интернет не нужен
@@ -48,11 +48,9 @@ python tasks-mockup/server.py --port 8080
 
 ```
 tasks-mockup/
-  index.html            ГЛАВНАЯ analystgym.ru: развилка без шапки/подвала —
-                      два полуэкрана (Практика / Курсы) + магнит-диагностика
-                      по центру. Диагностика скрыта из навигации всех сайтов:
-                      это якорь в контенте, а не пункт меню
-  practice.html         лендинг тренажёра (practice-поддомен)
+  index.html            главная: лендинг тренажёра, цены, вопросы и ответы.
+                      Диагностика скрыта из навигации: это якорь в контенте,
+                      а не пункт меню
   catalog.html        каталог задач: фильтры, поиск, сортировка (как Coderun)
   collections.html    подборки по доменам
   courses.html        каталог курсов: карточки с лого, ценой, прогрессом
@@ -85,8 +83,7 @@ tasks-mockup/
 ## Домены (как раскладывать по хостингу)
 
 ```
-analystgym.ru            → index.html (хаб: разводящая на продукты)
-practice.analystgym.ru   → practice.html + catalog.html, collections.html,
+analystgym.pro           → index.html (лендинг) + catalog.html, collections.html,
                            task.html, assessment.html, results.html
 course.analystgym.ru     → courses.html + course.html (+ admin.html — внутр.)
 ```

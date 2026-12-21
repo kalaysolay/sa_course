@@ -31,7 +31,7 @@ public class SearchPagesController {
     private final ObjectMapper json;
     private final String base;
     private final String metrikaId;
-    private static final List<String> PAGES = List.of("/", "/practice.html", "/catalog.html");
+    private static final List<String> PAGES = List.of("/", "/catalog.html");
 
     /** Адрес сайта берётся только из конфигурации; непустой ID счётчика должен быть числовым. */
     public SearchPagesController(TaskRepository tasks, ObjectMapper json,
@@ -65,8 +65,16 @@ public class SearchPagesController {
         return ResponseEntity.ok().header("Cache-Control", "no-store").body(Map.of("metrikaId", metrikaId));
     }
 
-    /** Главная и практика сохраняют макет; каталог дополнен ссылками из БД. */
-    @GetMapping(value = {"/", "/index.html", "/practice.html", "/catalog.html"}, produces = "text/html;charset=UTF-8")
+    /** Лендинг тренажёра переехал на главную: старые ссылки и рекламные метки продолжают работать. */
+    @GetMapping("/practice.html")
+    public ResponseEntity<Void> practice(jakarta.servlet.http.HttpServletRequest request) {
+        String query = request.getQueryString();
+        return ResponseEntity.status(org.springframework.http.HttpStatus.MOVED_PERMANENTLY)
+                .header("Location", query == null ? "/" : "/?" + query).build();
+    }
+
+    /** Главная сохраняет макет; каталог дополнен ссылками из БД. */
+    @GetMapping(value = {"/", "/index.html", "/catalog.html"}, produces = "text/html;charset=UTF-8")
     public ResponseEntity<String> page(jakarta.servlet.http.HttpServletRequest request) throws IOException {
         String path = request.getRequestURI();
         String canonical = path.equals("/index.html") ? "/" : path;

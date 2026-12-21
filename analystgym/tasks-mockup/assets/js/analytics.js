@@ -1,8 +1,8 @@
 /* Метрика подключается только с настроенным ID. Тексты решений и контакты не передаются. */
 (function () {
   'use strict';
-  const allowed = new Set(['practice_open', 'catalog_open', 'task_open', 'waitlist_open_pro',
-    'waitlist_open_team', 'waitlist_success_pro', 'waitlist_success_team', 'solution_submitted', 'review_open']);
+  const allowed = new Set(['practice_open', 'catalog_open', 'task_open', 'waitlist_open_pack',
+    'waitlist_open_team', 'waitlist_success_pack', 'waitlist_success_team', 'solution_submitted', 'review_open']);
   const pending = [];
   let counter = null;
   let disabled = false;
@@ -47,7 +47,7 @@
     const referrer = document.referrer ? new URL(document.referrer).origin : '';
     window.ym(counter, 'hit', pageUrl, { referer: referrer });
     pending.splice(0).forEach(name => window.ym(counter, 'reachGoal', name));
-    const pageGoal = { '/practice.html': 'practice_open', '/catalog.html': 'catalog_open', '/task.html': 'task_open' }[location.pathname];
+    const pageGoal = { '/': 'practice_open', '/index.html': 'practice_open', '/catalog.html': 'catalog_open', '/task.html': 'task_open' }[location.pathname];
     if (pageGoal) window.AppAnalytics.goal(pageGoal);
   }).catch(() => { disabled = true; pending.length = 0; });
 }());

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AnalystGym — практика для аналитиков</title>
-  <meta name="description" content="AnalystGym: практические задачи для системных и бизнес-аналитиков. Проверяй знания по темам, пиши решения и разбирай ошибки. Интерактивные макеты курсов: тесты, API и SQL.">
+  <title>AnalystGym — тренажёр собеседований для системных и бизнес-аналитиков</title>
+  <meta name="description" content="Практические задачи, предварительная обратная связь по рубрике и диагностика знаний по семи темам системного и бизнес-анализа.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,74 +12,494 @@
   <link rel="icon" type="image/png" href="./assets/logo.png">
   <link rel="stylesheet" href="./assets/styles.css?v=20261020-courses">
 </head>
-<body class="hub">
-  <div class="hub-blob b1" aria-hidden="true"></div>
-  <div class="hub-blob b2" aria-hidden="true"></div>
+<body>
+  <header id="siteHeader"></header>
 
-  <div class="hub-top">
-    <span class="hub-logo">
-      <img src="./assets/logo.png" width="76" height="76" alt="Логотип AnalystGym" id="hubLogoImg">
-      <span class="hub-logo-text">
-        <span class="hub-logo-title">Analyst<span style="color:var(--accent)">Gym</span></span>
-        <span class="hub-logo-sub">платформа подготовки аналитиков</span>
-      </span>
-    </span>
-  </div>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap wrap-wide">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Тренажёр для SA / BA · практика вместо конспектов</p>
+          <h1>Собеседование<br>проходят <span class="strike">по теории</span><br><span class="accent">на практике</span></h1>
+          <p class="hero-lead">
+            Учебные задачи — интеграции, системный дизайн, базы данных, требования.
+            Вы пишете решение как на работе: документ, PlantUML, Mermaid.
+            ИИ разбирает решение по критериям задачи: что учтено, что упущено и о чём дальше спросит интервьюер.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="assessment.html">Проверить знания →</a>
+            <a class="btn btn-outline btn-lg" href="catalog.html">Открыть каталог задач</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><span class="num" id="statTasks">—</span><span class="lbl">задач в каталоге</span></div>
+            <div class="hero-stat"><span class="num">ИИ</span><span class="lbl">разбор решения</span></div>
+            <div class="hero-stat"><span class="num">Тест</span><span class="lbl">разбор ответов</span></div>
+            <div class="hero-stat"><span class="num">7</span><span class="lbl">компетенций в профиле</span></div>
+          </div>
+        </div>
 
-  <main class="hub-split">
-    <a class="hub-half hub-practice" href="practice.html">
-      <h1 class="hub-title">Тренируйся<span class="accent">.</span></h1>
-      <p class="hub-desc">Учебные задачи про интеграции, данные и требования. Пиши решения и сравнивай с авторским разбором. Если проверка ИИ подключена, получишь предварительную обратную связь по критериям.</p>
-      <div class="hub-stats">
-        <div><span class="num">SA / BA</span><span class="lbl">задачи для аналитиков</span></div>
-        <div><span class="num">3</span><span class="lbl">уровня сложности</span></div>
-        <div><span class="num">Практика</span><span class="lbl">документы и схемы</span></div>
+        <div class="hero-visual">
+          <div class="float-card fc-1">пример автоматического разбора</div>
+          <div class="float-card fc-2">схемы PlantUML и Mermaid</div>
+          <div class="mock-window">
+            <div class="mock-titlebar">
+              <span class="mock-dots"><i></i><i></i><i></i></span>
+              <span class="path">Учебный пример · не отзыв пользователя</span>
+            </div>
+            <div class="mock-body">
+              <div class="row-between" style="margin-bottom:14px">
+                <div>
+                  <div class="mono" style="font-size:10.5px;letter-spacing:.1em;color:var(--dim)">ВЕРДИКТ РЕВЬЮ</div>
+                  <div style="font-size:16px;font-weight:650;margin-top:2px">Хорошее решение</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="mono" style="font-size:28px;font-weight:600;color:var(--accent)">72<small style="font-size:14px;color:var(--dim)"> / 100</small></div>
+                  <div class="mono" style="font-size:10px;color:var(--dim)">качество</div>
+                </div>
+              </div>
+              <div class="grade-meter" style="margin-bottom:16px">
+                <i class="on-1"></i><i class="on-2"></i><i class="on-3"></i><i class="on-4"></i><i></i>
+              </div>
+              <div class="agent-line">
+                <span class="agent-avatar sa">СА</span>
+                <div>
+                  <div class="who">ИИ · фокус на требованиях</div>
+                  <div class="what">Учтено: ключ идемпотентности, модель состояний. <span style="color:var(--warn)">Не учтено:</span> поведение при зависшем эквайринге.</div>
+                </div>
+              </div>
+              <div class="agent-line">
+                <span class="agent-avatar arch">АР</span>
+                <div>
+                  <div class="who">ИИ · фокус на архитектуре</div>
+                  <div class="what">Опишите обработку конфликта unique-индекса при двух одновременных запросах с одним ключом.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <span class="hub-go">Войти в тренажёр <span class="arrow">→</span></span>
-    </a>
+    </div>
+  </section>
 
-    <a class="hub-half hub-courses" id="courses" href="courses.html" aria-labelledby="coursesTitle">
-      <span class="hub-kicker">Курсы · интерактивные макеты</span>
-      <h2 class="hub-title" id="coursesTitle">Учись<span class="accent">.</span></h2>
-      <p class="hub-desc">Читайте лекции, проверяйте понимание и пробуйте API и SQL прямо в уроке. Доступны демонстрационные примеры.</p>
-      <p class="hub-go">Посмотреть уроки →</p>
-    </a>
-  </main>
-
-  <div class="hub-strip">
-    <div class="wrap wrap-wide hub-strip-in">
-      <div>
-        <div class="hub-strip-title">С чего начать?</div>
-        <p>Пройди диагностику — увидишь ошибки и темы для повторения. Это проверка знаний по вопросам теста, а не профессионального грейда. Бесплатно, без регистрации.</p>
-      </div>
-      <a class="btn btn-primary" href="assessment.html">Пройти диагностику →</a>
+  <div class="wrap wrap-wide">
+    <div class="proof-strip">
+      <span>Домены задач: <b>финтех</b> · <b>e-commerce</b> · <b>доставка</b> · <b>ритейл</b> · <b>B2B SaaS</b></span>
+      <span>Нотации: <b>UML</b> · <b>BPMN</b> · <b>ER</b> · <b>Sequence</b></span>
+      <span>Схемы прямо в решении: <b>PlantUML</b> · <b>Mermaid</b></span>
     </div>
   </div>
 
-  <div class="hub-foot">
-    <span>analystgym.pro · платформа подготовки аналитиков · © 2026</span>
-  </div>
+  <!-- ================= БОЛЬ ================= -->
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Знакомо?</p>
+      <h2 class="section-title">Что можно потренировать перед собеседованием</h2>
+      <p class="section-lead mb-32">Сформулировать решение, проверить ограничения и объяснить свой выбор на конкретной задаче.</p>
+      <div class="grid-3">
+        <div class="card feature-card">
+          <span class="feature-num">01 / УСТНО ≠ ПИСЬМЕННО</span>
+          <h3>«Расскажите, как спроектируете интеграцию»</h3>
+          <p>В голове ответ есть, а объяснить его трудно: не хватает структуры, цифр или альтернативных сценариев. Попробуйте оформить ответ письменно и проверить, понятен ли ход решения без устных пояснений.</p>
+        </div>
+        <div class="card feature-card">
+          <span class="feature-num">02 / ПРОБЕЛЫ НЕВИДИМЫ</span>
+          <h3>Вы не знаете, чего не знаете</h3>
+          <p>Идемпотентность вспомнили, а про DLQ, сверку и откат — нет. Сопоставьте своё решение с критериями и авторским разбором: какие сценарии вы ещё не рассмотрели?</p>
+        </div>
+        <div class="card feature-card">
+          <span class="feature-num">03 / НЕТ ОРИЕНТИРА</span>
+          <h3>«Я middle или уже senior?»</h3>
+          <p>Диагностика по семи темам показывает правильные ответы и пробелы в знаниях. Практические навыки и профессиональный грейд требуют отдельного разбора.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- ================= КАК ЭТО РАБОТАЕТ ================= -->
+  <section class="section section-bordered" id="how">
+    <div class="wrap">
+      <div class="row-between mb-32" style="align-items:flex-end">
+        <div>
+          <p class="eyebrow">Процесс</p>
+          <h2 class="section-title">Четыре шага практики</h2>
+          <p class="section-lead">Выберите задачу, оформите решение и разберите, что можно улучшить. Время зависит от сложности и глубины проработки.</p>
+        </div>
+        <a class="btn btn-ghost" href="catalog.html">Попробовать на задаче →</a>
+      </div>
+
+      <div class="grid-2" style="gap:32px;align-items:start">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Выбираете задачу</h3>
+              <p>Каталог с фильтрами по уровню и меткам (SQL, REST API, SOAP, архитектура, требования…) или готовые подборки по доменам: интеграции, системный дизайн, базы данных.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Пишете решение во вкладках</h3>
+              <p>Слева — условие, справа — рабочее место. Типы вкладок: <strong>документ</strong> с WYSIWYG-редактором, <strong>PlantUML</strong> и <strong>Mermaid</strong> с живым превью. Черновик сохраняется автоматически.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Отправляете на ревью</h3>
+              <p>Для ревью нужен бесплатный аккаунт. Статус проверки виден на странице задачи; её можно закрыть и вернуться позже, результат сохранится.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <div>
+              <h3>Получаете разбор решения</h3>
+              <p>ИИ рассматривает полноту требований и техническую реализуемость. Это фокусы автоматической проверки, а не два человека. Если проверка временно недоступна, решение сохранится без оценки.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack" style="gap:18px">
+          <div class="panel">
+            <div class="panel-head">
+              <p class="panel-title">Рабочее место · вкладки решения</p>
+              <span class="badge badge-accent">пример</span>
+            </div>
+            <div class="panel-body">
+              <div class="row" style="gap:6px;margin-bottom:14px;flex-wrap:wrap">
+                <span class="chip chip-accent">Документ</span>
+                <span class="chip">PlantUML</span>
+                <span class="chip">Mermaid</span>
+                <span class="chip" style="border-style:dashed">+ добавить</span>
+              </div>
+              <div class="wysiwyg" style="min-height:auto;padding:14px;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;font-size:13px">
+                <h3 style="font-size:14px;margin-top:0">Идемпотентность списания</h3>
+                <p style="margin-bottom:8px">Ключ генерирует клиент в момент формирования намерения. Сервер хранит ключ + снимок ответа…</p>
+                <ul style="margin:0;padding-left:18px">
+                  <li>повтор по ключу → 200 и сохранённый ответ</li>
+                  <li>ключ в работе → 409 + retryAfter</li>
+                </ul>
+              </div>
+              <div class="row" style="margin-top:14px;gap:8px">
+                <span class="badge"><span class="save-dot"></span> сохранено</span>
+                <span class="badge badge-info">1 документ · 2 схемы</span>
+                <button class="btn btn-primary btn-sm" style="margin-left:auto" type="button" onclick="location.href='task.html?id=int-idempotency'">Открыть задачу</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <p class="panel-title">Что вы получаете в ответе</p>
+              <span class="badge">не «верно/неверно»</span>
+            </div>
+            <div class="panel-body">
+              <ul class="rubric-list">
+                <li><span class="w">+</span><span><strong>Что учтено</strong> — с цитатами из вашего текста, чтобы было видно, что именно зачли.</span></li>
+                <li><span class="w mid">−</span><span><strong>Что не учтено</strong> — возможные пробелы и риски, которые стоит проверить.</span></li>
+                <li><span class="w high">!</span><span><strong>Вердикт</strong> — хорошее решение / с пробелами / не решает задачу, с расшифровкой.</span></li>
+                <li><span class="w">?</span><span><strong>Вопросы интервьюера</strong> — что бы вас спросили по каждому пробелу.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= РЕВЬЮ ================= -->
+  <section class="section section-bordered">
+    <div class="wrap">
+      <p class="eyebrow">Ревью решения с ИИ</p>
+      <h2 class="section-title">Оценка качества, а не «правильно / неправильно»</h2>
+      <p class="section-lead mb-32">
+        В анализе редко бывает один верный ответ. Поэтому мы оцениваем, насколько решение хорошее: что вы учли,
+        что упустили, выдержит ли оно прод и уточняющие вопросы интервьюера.
+      </p>
+
+      <div class="grid-2" style="gap:18px;align-items:stretch">
+        <div class="panel review-agent sa" style="border-radius:14px">
+          <div class="ra-head">
+            <span class="ra-avatar sa">СА</span>
+            <div>
+              <div class="ra-name">Пример · требования</div>
+              <div class="ra-role">ИИ-ревью · полнота и сценарии</div>
+            </div>
+            <div class="ra-score"><div class="num">7.4</div><div class="lbl">оценка / 10</div></div>
+          </div>
+          <div class="ra-cols">
+            <div class="ra-block good">
+              <h5><span class="dot"></span>Что учтено</h5>
+              <ul class="ra-list">
+                <li><span class="ico">✓</span><span>Ключ идемпотентности генерирует клиент — повторная отправка не создаёт второй платёж.</span></li>
+                <li><span class="ico">✓</span><span>Модель состояний включает UNKNOWN: вы не потеряли «зависший» эквайринг.</span></li>
+              </ul>
+            </div>
+            <div class="ra-block miss">
+              <h5><span class="dot"></span>Что не учтено</h5>
+              <ul class="ra-list">
+                <li><span class="ico crit">!</span><span>Нет сверки с эквайером: кто и как узнаёт истину, если ответа нет сутки.</span></li>
+                <li><span class="ico">−</span><span>Не описано, что видит пользователь в состоянии PENDING.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="ra-narrative">
+            <span class="lbl">Почему решение решает задачу — но не до конца</span>
+            Основной сценарий закрыт: двойного списания не будет. Но задача про деньги не заканчивается на «ключе»:
+            без процедуры сверки расхождение между нашим статусом и деньгами клиента останется неразобранным,
+            и его будет закрывать поддержка вручную. Это ровно то место, где на собеседовании задают следующий вопрос.
+          </div>
+        </div>
+
+        <div class="panel review-agent" style="border-radius:14px">
+          <div class="ra-head">
+            <span class="ra-avatar arch">АР</span>
+            <div>
+              <div class="ra-name">Пример · архитектура</div>
+              <div class="ra-role">ИИ-ревью · архитектура и надёжность</div>
+            </div>
+            <div class="ra-score"><div class="num">6.8</div><div class="lbl">оценка / 10</div></div>
+          </div>
+          <div class="ra-cols">
+            <div class="ra-block good">
+              <h5><span class="dot"></span>Что учтено</h5>
+              <ul class="ra-list">
+                <li><span class="ico">✓</span><span>Хранение ключа со снимком ответа и TTL 24 часа.</span></li>
+                <li><span class="ico">✓</span><span>Есть sequence-диаграмма — поток читается без догадок.</span></li>
+              </ul>
+            </div>
+            <div class="ra-block miss">
+              <h5><span class="dot"></span>Что не учтено</h5>
+              <ul class="ra-list">
+                <li><span class="ico crit">!</span><span>Гонка двух одновременных запросов: проверка «ключа нет» в коде не спасает, нужен unique-индекс.</span></li>
+                <li><span class="ico">−</span><span>Не заданы таймауты и политика ретраев к эквайеру.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="ra-narrative">
+            <span class="lbl">Реализуемость</span>
+            Решение можно отдать в разработку, но реализация разойдётся с ожиданием в одном месте: параллельные дубли.
+            Добавьте ограничение на уровне БД и обработку 409 — и схема становится устойчивой.
+            Из приятного: вы не стали изобретать exactly-once там, где достаточно идемпотентного потребителя.
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box mt-24" style="max-width:none">
+        <div class="ib-title">На чём основан разбор</div>
+        <p style="margin:0;color:var(--text-2);font-size:13.5px">
+          Выше — иллюстрация формата, а не реальное ревью человека или отзыв клиента.
+          Разбор опирается на критерии задачи: модель ищет подтверждения в вашем тексте,
+          цитирует их и объясняет, к чему могут привести пробелы в решении.
+          ИИ может ошибаться; качество оценки ещё не подтверждено калибровкой на разборах методиста. Проверяйте замечания и оспаривайте спорную оценку. Это учебная обратная связь, а не подтверждение профессиональной квалификации.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПОДБОРКИ ================= -->
+  <section class="section section-bordered">
+    <div class="wrap">
+      <div class="row-between mb-32" style="align-items:flex-end">
+        <div>
+          <p class="eyebrow">Подборки</p>
+          <h2 class="section-title">Готовьтесь доменами, а не вразнобой</h2>
+          <p class="section-lead">Собес в банк — берите интеграции и финтех. В продуктовую команду — системный дизайн и требования.</p>
+        </div>
+        <a class="btn btn-ghost" href="collections.html">Все подборки →</a>
+      </div>
+      <div class="grid-3" id="landingCollections"></div>
+    </div>
+  </section>
+
+  <!-- ================= ДИАГНОСТИКА ================= -->
+  <section class="section section-bordered" id="assessment">
+    <div class="wrap">
+      <div class="grid-2" style="gap:40px;align-items:center">
+        <div>
+          <p class="eyebrow">Диагностика знаний</p>
+          <h2 class="section-title">Вопросы и разбор ошибок по семи темам</h2>
+          <p class="section-lead mb-24">
+            Вопросы по рабочим сценариям: не только «что такое REST», но и «что вы сделаете, если
+            эквайринг не ответил, а пользователь ждёт». По итогам — профиль по 7 компетенциям,
+            разбор ответов и задачи для дальнейшей практики.
+          </p>
+          <ul class="price-features mb-24">
+            <li>Учебный балл по зафиксированному набору вопросов</li>
+            <li>Профиль по компетенциям: требования, интеграции, данные, архитектура, нотации, процессы, качество</li>
+            <li>Разбор каждого ответа с объяснением</li>
+            <li>План прокачки: конкретные задачи под ваши пробелы</li>
+          </ul>
+          <div class="row" style="gap:12px;flex-wrap:wrap">
+            <a class="btn btn-primary btn-lg" href="assessment.html">Пройти диагностику · 20–25 минут</a>
+            <span class="mono dim" style="font-size:12px">бесплатно, без регистрации</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <p class="panel-title">Пример результата</p>
+            <span class="badge badge-accent">Учебный балл · 68/100</span>
+          </div>
+          <div class="panel-body">
+            <div class="competency-bars">
+              <div class="cbar" data-tier="strong">
+                <div class="top"><span class="name">Требования и формализация</span><span class="pct">86%</span></div>
+                <div class="track"><i style="width:86%"></i></div>
+                <div class="verdict">Сильная зона в этом наборе вопросов</div>
+              </div>
+              <div class="cbar" data-tier="ok">
+                <div class="top"><span class="name">Моделирование и нотации</span><span class="pct">71%</span></div>
+                <div class="track"><i style="width:71%"></i></div>
+                <div class="verdict">Уверенно, но BPMN стоит повторить</div>
+              </div>
+              <div class="cbar" data-tier="weak">
+                <div class="top"><span class="name">Интеграции и API</span><span class="pct">54%</span></div>
+                <div class="track"><i style="width:54%"></i></div>
+                <div class="verdict">Пробел: идемпотентность и гарантии доставки</div>
+              </div>
+              <div class="cbar" data-tier="bad">
+                <div class="top"><span class="name">Архитектура и системный дизайн</span><span class="pct">38%</span></div>
+                <div class="track"><i style="width:38%"></i></div>
+                <div class="verdict">Зона роста: саги, outbox, партиционирование</div>
+              </div>
+            </div>
+            <div class="divider" style="margin:20px 0"></div>
+            <div class="mono" style="font-size:11px;color:var(--dim);margin-bottom:10px">ПЛАН ПРОКАЧКИ</div>
+            <div class="plan-item"><span class="n">01</span><div><div class="t">Событийная интеграция заказа</div><div class="s">Архитектура · Kafka · сага</div></div><span class="level level-hard">Сложный</span></div>
+            <div class="plan-item"><span class="n">02</span><div><div class="t">Идемпотентное списание</div><div class="s">REST API · идемпотентность</div></div><span class="level level-medium">Средний</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ТАРИФЫ ================= -->
+  <section class="section section-bordered" id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Цены</p>
+      <h2 class="section-title">Начните бесплатно. Готовитесь к собеседованию — возьмите пакет</h2>
+      <p class="section-lead mb-32">Без подписки и автосписаний: пакет покупается один раз.</p>
+
+      <div class="pricing-grid pricing-two">
+        <div class="card price-card">
+          <div class="price-name">Бесплатно</div>
+          <div class="price-value" data-price-free>0 $</div>
+          <p class="muted" style="font-size:13.5px;margin:0">Понять, что вы уже знаете и подходит ли формат</p>
+          <ul class="price-features">
+            <li>Диагностика по семи темам с разбором каждого ответа, без регистрации</li>
+            <li data-free-review-tasks>ИИ-разбор решений: 2 задачи на выбор</li>
+            <li>Условия всех задач каталога и подборки</li>
+            <li>История решений в аккаунте</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="assessment.html">Пройти диагностику</a>
+        </div>
+
+        <div class="card price-card popular">
+          <span class="price-flag">Разовый платёж</span>
+          <div class="price-name">Подготовка к собеседованию</div>
+          <div class="price-value"><span data-price-pack>28,40 $</span> <small>за 3 месяца</small></div>
+          <p class="muted" style="font-size:13.5px;margin:0">Отработать задачи уровня собеседования и увидеть свои пробелы до интервьюера</p>
+          <ul class="price-features">
+            <li>ИИ-разбор решений по всем задачам тренажёра</li>
+            <li>Доступ на 3 месяца, продления и автосписаний нет</li>
+            <li>Повторная диагностика, чтобы сравнить результат до и после</li>
+            <li>Стоимость пакета зачтём при покупке курса «Системный анализ на практике»</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#" data-waitlist="pack">Оставить заявку на пакет</a>
+          <span class="mono dim center" style="font-size:11px">Оплату ещё подключаем: напишем, когда можно будет купить</span>
+        </div>
+      </div>
+
+      <p class="muted mt-24" style="font-size:13.5px">Нужна практика для команды аналитиков? <a href="#" data-waitlist="team" style="color:var(--accent)">Расскажите о задаче</a>, обсудим формат.</p>
+    </div>
+  </section>
+
+  <!-- ================= ИНТЕРПРЕТАЦИЯ ================= -->
+  <section class="section section-bordered">
+    <div class="wrap">
+      <p class="eyebrow">Как использовать результат</p>
+      <h2 class="section-title mb-32">Обратная связь для следующей попытки</h2>
+      <div class="grid-3">
+        <div class="card quote">
+          <h3>Проверьте замечания</h3>
+          <p>Сопоставьте критерии с текстом решения. Автоматический разбор может ошибаться; спорный результат можно оспорить.</p>
+        </div>
+        <div class="card quote">
+          <h3>Вернитесь к теме</h3>
+          <p>Ошибки диагностики помогают выбрать материал для повторения. Результат относится к этому банку вопросов и не измеряет опыт работы.</p>
+        </div>
+        <div class="card quote">
+          <h3>Доработайте решение</h3>
+          <p>Добавьте недостающие ограничения, контракты и сценарии отказов. Сравните версии решения и разборы, чтобы увидеть конкретные изменения.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section-bordered" id="faq">
+    <div class="wrap" style="max-width:900px">
+      <p class="eyebrow">Вопросы</p>
+      <h2 class="section-title mb-24">Коротко о главном</h2>
+
+      <details class="faq-item">
+        <summary>Это подходит бизнес-аналитикам или только системным?</summary>
+        <div class="faq-body">Обоим. Задачи помечены метками: «требования», «стейкхолдеры», «user story» — это чистая BA-зона; «архитектура», «Kafka», «SQL» — SA. В современных вакансиях границы размыты, поэтому профиль компетенций строится по семи осям, и вы сами видите, где вы BA, а где SA.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Почему ревью делают ИИ-агенты, а не люди?</summary>
+        <div class="faq-body">Модель рассматривает решение с фокусом на требованиях и архитектуре. Балл рассчитывается по критериям задачи на основе выводов модели. Она может неверно понять текст или пропустить ошибку, поэтому разбор предварительный и не заменяет специалиста. Если проверка временно недоступна, решение сохранится без оценки.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Оценка «хорошее / не хорошее» — это не слишком субъективно?</summary>
+        <div class="faq-body">Балл рассчитывается по весам критериев конкретной задачи. Модель определяет, что учтено полностью, частично или пропущено, и может ошибиться. В разборе видны критерии и подтверждения из текста; спорное ревью можно оспорить. Учебный балл не доказывает готовность решения к внедрению.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Нужно ли уметь рисовать в PlantUML и Mermaid?</summary>
+        <div class="faq-body">Можно начать с текстового документа. Для схем в редакторе есть шаблоны PlantUML и Mermaid. Схема помогает объяснить поток или структуру данных; её наличие само по себе не подтверждает правильность решения и не гарантирует высокий балл.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Это подписка? Что будет через три месяца?</summary>
+        <div class="faq-body">Нет, пакет «Подготовка к собеседованию» оплачивается один раз и сам не продлевается. Через три месяца доступ к новым разборам закончится, а ваши решения и полученные разборы останутся в аккаунте. Если решите купить курс, стоимость пакета зачтём.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Какие задачи есть в тренажёре?</summary>
+        <div class="faq-body">Учебные сценарии про платёжную идемпотентность, интеграции, данные, требования и взаимодействие со стейкхолдерами. Условия задают ограничения и контекст для практики; они не являются документацией конкретных компаний.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Где хранятся мои решения и результаты?</summary>
+        <div class="faq-body">Черновики, отправленные решения и результаты хранятся в вашем аккаунте на сервере; копия черновика есть и в браузере, чтобы правки не потерялись без связи. Диагностику без регистрации мы храним ограниченное время: войдите, чтобы сохранить её в аккаунт. Для разбора текст решения и исходники схем передаются провайдеру ИИ, поэтому не добавляйте в них секреты и рабочие данные компании.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>Проверьте знания и выберите темы для практики</h2>
+          <p>Вопросы по семи темам, разбор ошибок и задачи для практики. Гостевое прохождение можно сохранить в аккаунт; профессиональный грейд тест не определяет.</p>
+        </div>
+        <div class="stack" style="gap:10px">
+          <a class="btn btn-primary btn-lg" href="assessment.html">Пройти диагностику</a>
+          <a class="btn btn-ghost" href="catalog.html">Сначала посмотреть задачи</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="wrap muted" style="font-size:12px">Валюта определяется по стране IP-адреса. <a href="https://db-ip.com" rel="noopener noreferrer">IP Geolocation by DB-IP</a></p>
+  <footer id="siteFooter"></footer>
+
+  <script src="./assets/js/data-core.js" defer></script>
+  <script src="./assets/js/store.js" defer></script>
   <script src="./assets/js/ui.js?v=20261020-courses" defer></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Тема применяется автоматически (инлайн-скрипт в head + initTheme);
-      // переключатель доступен в шапке тренажёра, курсов и в кабинете.
-      AppUI.initTheme();
-      /* Если файл логотипа ещё не положили в assets — показываем текстовую заглушку */
-      const logoImg = document.getElementById('hubLogoImg');
-      if (logoImg) {
-        const fallback = () => {
-          const stub = document.createElement('span');
-          stub.className = 'brand-mark hub-logo-fallback';
-          stub.textContent = 'AG';
-          logoImg.replaceWith(stub);
-        };
-        if (logoImg.complete && logoImg.naturalWidth === 0) fallback();
-        else logoImg.addEventListener('error', fallback);
-      }
-      AppUI.initTheme();
-    });
-  </script>
+  <script src="./assets/js/api.js" defer></script>
+  <script src="./assets/js/waitlist.js?v=20261222" defer></script>
+  <script src="./assets/js/pricing.js?v=20261222" defer></script>
+  <script src="./assets/js/landing.js?v=20261222" defer></script>
 </body>
 </html>

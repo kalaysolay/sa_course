@@ -44,8 +44,8 @@ public class BillingService {
     private final PromoCodeRepository promos;
     private final PaymentProvider provider;
     private final FakePaymentProvider fake;
-    private final int monthlyPrice;
-    private final int yearlyPrice;
+    private final int packPrice;
+    private final int packDays;
     private final boolean fakeEnabled;
     private final String webhookSecret;
 
@@ -56,8 +56,8 @@ public class BillingService {
             PromoCodeRepository promos,
             PaymentProvider provider,
             FakePaymentProvider fake,
-            @Value("${billing.pro-monthly-price:990}") int monthlyPrice,
-            @Value("${billing.pro-yearly-price:9480}") int yearlyPrice,
+            @Value("${billing.pack-price:2490}") int packPrice,
+            @Value("${billing.pack-days:90}") int packDays,
             @Value("${billing.fake-enabled:true}") boolean fakeEnabled,
             @Value("${billing.webhook-secret:}") String webhookSecret) {
         this.orders = orders;
@@ -66,15 +66,15 @@ public class BillingService {
         this.promos = promos;
         this.provider = provider;
         this.fake = fake;
-        this.monthlyPrice = monthlyPrice;
-        this.yearlyPrice = yearlyPrice;
+        this.packPrice = packPrice;
+        this.packDays = packDays;
         this.fakeEnabled = fakeEnabled;
         this.webhookSecret = webhookSecret == null ? "" : webhookSecret;
     }
 
-    /** Тарифы из конфига (на лендинге те же числа: 990/мес, 790/мес за год). */
+    /** Единственный тариф — разовый пакет; цена и срок из конфига, автопродления нет. */
     public List<PlanView> plans() {
-        return BillingDto.defaultPlans(monthlyPrice, yearlyPrice);
+        return List.of(new PlanView(BillingDto.PACK, packPrice, "RUB", packDays, BillingDto.PACK_TITLE));
     }
 
     public String providerName() {
@@ -104,11 +104,10 @@ public class BillingService {
     /** Заказ + платёж у провайдера (ключ идемпотентности — orderId). */
     @Transactional
     public OrderView createOrder(UUID userId, String plan) {
-        int price = priceOf(plan);
-        int days = daysOf(plan);
-        if (days <= 0) {
+        if (!BillingDto.PACK.equals(plan)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "unknown plan");
         }
+        int price = packPrice;
         Order order = new Order();
         order.setId(UUID.randomUUID());
         order.setUserId(userId);
@@ -118,7 +117,7 @@ public class BillingService {
         order.setStatus("pending");
         orders.save(order);
         PaymentProvider.CreatedPayment created = provider.createPayment(
-                order.getId(), price, "RUB", "AnalystGym Pro (" + plan + ")",
+                order.getId(), price, "RUB", "AnalystGym: пакет «" + BillingDto.PACK_TITLE + "»",
                 "https://practice.analystgym.ru/billing/return");
         Payment payment = new Payment();
         payment.setId(UUID.randomUUID());
@@ -168,7 +167,7 @@ public class BillingService {
         if ("succeeded".equals(status)) {
             order.setStatus("paid");
             orders.save(order);
-            grant(order.getUserId(), order.getPlan(), daysOf(order.getPlan()), "order");
+            grant(order.getUserId(), order.getPlan(), packDays, "order");
             return new WebhookResponse(false, "paid");
         }
         if ("canceled".equals(status)) {
@@ -302,26 +301,6 @@ public class BillingService {
     }
 
     /* ---------- внутреннее ---------- */
-
-    private int priceOf(String plan) {
-        if ("pro-monthly".equals(plan)) {
-            return monthlyPrice;
-        }
-        if ("pro-yearly".equals(plan)) {
-            return yearlyPrice;
-        }
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "unknown plan");
-    }
-
-    private int daysOf(String plan) {
-        if ("pro-monthly".equals(plan)) {
-            return 30;
-        }
-        if ("pro-yearly".equals(plan)) {
-            return 365;
-        }
-        return 0;
-    }
 
     /** Продление активной или новая подписка (история хранится, не правится). */
     private Subscription grant(UUID userId, String plan, int days, String source) {

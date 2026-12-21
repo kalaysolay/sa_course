@@ -66,17 +66,16 @@
       }).join('');
     }
 
-    /* --- тарифы: вместо демо-оплаты — предзапись на Pro (изучаем спрос) --- */
-    document.querySelectorAll('[data-demo-plan]').forEach((button) => {
+    /* --- цены: до подключения оплаты собираем заявки на пакет --- */
+    document.querySelectorAll('[data-waitlist]').forEach((button) => {
       button.addEventListener('click', (event) => {
         event.preventDefault();
         if (window.Waitlist) {
-          Waitlist.open(button.dataset.demoPlan === 'team' ? 'team' : 'landing');
+          Waitlist.open(button.dataset.waitlist);
           return;
         }
-        const plan = button.dataset.demoPlan === 'pro' ? 'Pro' : 'Team';
         AppUI.modal({
-          title: `${plan} · форма недоступна`,
+          title: 'Форма недоступна',
           html: '<p>Не удалось загрузить форму заявки. Обновите страницу и попробуйте ещё раз. Заявка не отправлена.</p>'
         });
       });

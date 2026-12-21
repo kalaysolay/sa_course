@@ -28,7 +28,7 @@ function setup(saved = new Map()) {
 test('Сетевой сбой оставляет черновик и форму, повтор подтверждается только сервером', async () => {
   const { c, inputs, host, saved, send, requests } = setup();
   c.Waitlist.open('team');
-  assert.equal(c.modal.title, 'Обсудить Team');
+  assert.equal(c.modal.title, 'Практика для команды');
   c.failure = new TypeError('Failed to fetch');
   await send();
   assert.match(inputs['[data-role="status"]'].textContent, /Доставка заявки не подтверждена/);
@@ -37,7 +37,7 @@ test('Сетевой сбой оставляет черновик и форму,
   assert.equal(JSON.parse(saved.get('ag_waitlist'))[0].source, 'team');
   c.failure = null;
   await send();
-  assert.match(host.innerHTML, /Запрос на Team сохранён на сервере/);
+  assert.match(host.innerHTML, /Запрос получен/);
   assert.equal(requests[1].source, 'team');
   assert.deepEqual(JSON.parse(saved.get('ag_waitlist')), []);
 });
@@ -61,8 +61,8 @@ test('409 подтверждает существующую почту, а не 
   assert.match(inputs['[data-role="status"]'].textContent, /Отправка не подтверждена/);
   c.failure = { status: 409 };
   await send();
-  assert.match(host.innerHTML, /Новая запись не создана/);
-  assert.doesNotMatch(host.innerHTML, /Запрос на Team сохранён/);
+  assert.match(host.innerHTML, /уже есть/);
+  assert.doesNotMatch(host.innerHTML, /Запрос получен/);
 });
 
 test('Черновик восстанавливает контакты и Team-контекст после открытия формы', () => {
@@ -73,14 +73,19 @@ test('Черновик восстанавливает контакты и Team-�
   assert.match(inputs['[data-role="status"]'].textContent, /Доставка заявки не подтверждена/);
 });
 
-test('Телефон +7 проходит, иностранный код и лишние цифры не подменяются маской', () => {
+/* Цена показывается и в долларах, поэтому заявка из другой страны должна проходить без подмены кода. */
+test('Телефон +7 и другие страны проходят, лишние цифры не подменяются маской', () => {
   const { c } = setup();
   assert.equal(c.Waitlist.normalizePhone('+7 (701) 123-45-67'), '+77011234567');
   assert.equal(c.Waitlist.normalizePhone('8 (916) 123-45-67'), '+79161234567');
   // Последняя цифра вводится в уже отформатированный номер: код не дублируется.
   assert.equal(c.Waitlist.formatPhone('+7 (701) 123-45-6'), '+7 (701) 123-45-6');
   assert.equal(c.Waitlist.formatPhone('+7 (701) 123-45-67'), '+7 (701) 123-45-67');
-  for (const phone of ['+380501234567', '+1234567890', '+791612345678']) {
+  for (const phone of ['+998901234567', '+12025550123']) {
+    assert.equal(c.Waitlist.formatPhone(phone), phone);
+    assert.equal(c.Waitlist.normalizePhone(phone), phone);
+  }
+  for (const phone of ['+791612345678', '+12345', '+0123456789', '998901234567']) {
     assert.equal(c.Waitlist.formatPhone(phone), phone);
     assert.equal(c.Waitlist.normalizePhone(phone), null);
   }

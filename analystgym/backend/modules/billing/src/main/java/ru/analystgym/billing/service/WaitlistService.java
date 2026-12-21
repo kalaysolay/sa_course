@@ -12,10 +12,10 @@ import ru.analystgym.billing.domain.WaitlistEntry;
 import ru.analystgym.billing.repo.WaitlistRepository;
 
 /**
- * Предзапись на Pro вместо paywall: email + телефон в БД, изучаем спрос.
- * Email храним строчными, телефон нормализуем к +7XXXXXXXXXX
- * (8 → 7, 10 цифр без кода → добавляем 7). Дубль email — 409;
- * новый интерес к Team обновляет источник существующей записи Pro.
+ * Предзапись на пакет вместо paywall: email + телефон в БД, изучаем спрос.
+ * Email храним строчными, телефон — с кодом страны (8 → 7, 10 цифр без кода → добавляем 7;
+ * иностранный номер принимаем только с явным «+»). Дубль email — 409;
+ * новый интерес к Team обновляет источник существующей записи.
  */
 @Service
 public class WaitlistService {
@@ -39,30 +39,33 @@ public class WaitlistService {
     }
 
     /**
-     * Телефон к +7XXXXXXXXXX: маска фронта даёт то же самое,
+     * Телефон в виде «+код и номер»: фронт проверяет то же самое (waitlist.js),
      * но API обязано проверять само (фронт обходится curl).
      */
     public static String normalizePhone(String raw) {
         String digits = raw == null ? "" : raw.replaceAll("\\D", "");
-        if (digits.startsWith("8") && digits.length() == 11) {
+        // Явный «+» — номер уже с кодом страны: ничего не дописываем, проверяем только длину (E.164).
+        boolean explicitCode = raw != null && raw.trim().startsWith("+");
+        if (!explicitCode && digits.startsWith("8") && digits.length() == 11) {
             digits = "7" + digits.substring(1);
-        } else if (digits.length() == 10 && !raw.trim().startsWith("+")) {
+        } else if (digits.length() == 10 && !explicitCode) {
             digits = "7" + digits;
         }
-        if (!digits.matches("7\\d{10}")) {
+        boolean foreign = explicitCode && !digits.startsWith("7") && digits.matches("[1-9]\\d{7,14}");
+        if (!foreign && !digits.matches("7\\d{10}")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "bad phone");
         }
         return "+" + digits;
     }
 
-    /** Повтор email — 409; переход с Pro на Team сохраняется в существующей записи. */
+    /** Повтор email — 409; переход к запросу для команды сохраняется в существующей записи. */
     @Transactional
     public WaitlistEntry join(String rawEmail, String rawPhone, String rawSource) {
         String email = normalizeEmail(rawEmail);
         String phone = normalizePhone(rawPhone);
         var existing = waitlist.findByEmail(email);
         if (existing.isPresent()) {
-            // Интерес к Team не теряется, если эта почта уже записана на Pro.
+            // Интерес к Team не теряется, если эта почта уже записана на пакет.
             if ("team".equals(rawSource == null ? "" : rawSource.trim())
                     && !"team".equals(existing.get().getSource())) {
                 existing.get().setSource("team");

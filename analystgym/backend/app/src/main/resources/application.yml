@@ -37,23 +37,23 @@ app:
     # В проде за https — true (см. deploy/.env.example). Локально по http — false.
     secure: ${APP_COOKIES_SECURE:false}
 
-# Публичные месячные цены: предзапись, без валютной конвертации платежей.
 analytics:
   metrika-id: ${ANALYTICS_METRIKA_ID:}
 
+# Цена разового пакета «Подготовка к собеседованию» по странам: утверждённые суммы, а не пересчёт по курсу.
 pricing:
-  monthly-rub: ${PRICING_MONTHLY_RUB:990}
-  monthly-kzt: ${PRICING_MONTHLY_KZT:5000}
-  monthly-usd: ${PRICING_MONTHLY_USD:11.29}
+  pack-rub: ${PRICING_PACK_RUB:2490}
+  pack-kzt: ${PRICING_PACK_KZT:12500}
+  pack-usd: ${PRICING_PACK_USD:28.40}
   country-database: ${PRICING_COUNTRY_DATABASE:classpath:geoip/dbip-country-lite.mmdb.gz}
 
-# Тарифы тренажёра (те же числа, что на лендинге): Free — N задач с ревью.
+# Тренажёр: бесплатно — N задач с ревью, дальше разовый пакет без автопродления (цена та же, что на лендинге).
 # Секции верхнеуровневые: код читает billing.*, yookassa.*, review.*,
 # ratelimit.* (не app.* — иначе env не биндятся, проверено чтением кода).
 billing:
   free-review-tasks: 2
-  pro-monthly-price: 990
-  pro-yearly-price: 9480
+  pack-price: ${PRICING_PACK_RUB:2490}
+  pack-days: ${BILLING_PACK_DAYS:90}
   # Провайдер выбирается автоматически: ЮKassa при заданных ключах, иначе fake.
   fake-enabled: ${BILLING_FAKE_ENABLED:true}
   webhook-secret: ${BILLING_WEBHOOK_SECRET:}

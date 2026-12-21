@@ -18,7 +18,6 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 JS = os.path.join(ROOT, "assets", "js")
 HTML_FILES = [
     "index.html",
-    "practice.html",
     "catalog.html",
     "collections.html",
     "task.html",

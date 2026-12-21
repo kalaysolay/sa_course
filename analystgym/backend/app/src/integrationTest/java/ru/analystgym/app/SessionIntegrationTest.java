@@ -114,6 +114,9 @@ class SessionIntegrationTest {
         assertThat(home.getHeader("X-Robots-Tag")).isNull();
         assertThat(org.jsoup.Jsoup.parse(home.getContentAsString(java.nio.charset.StandardCharsets.UTF_8))
                 .selectFirst("link[rel=canonical]").attr("href")).endsWith("/");
+        // Старый адрес лендинга переезжает навсегда и не теряет рекламные метки.
+        var moved = mvc.perform(get("/practice.html?utm_source=test")).andExpect(status().isMovedPermanently()).andReturn().getResponse();
+        assertThat(moved.getHeader("Location")).isEqualTo("/?utm_source=test");
         var config = mvc.perform(get("/api/site-config")).andExpect(status().isOk()).andReturn().getResponse();
         assertThat(json.readTree(config.getContentAsString()).get("metrikaId").asText()).isEmpty();
         assertThat(config.getHeader("Cache-Control")).isEqualTo("no-store");
@@ -143,7 +146,7 @@ class SessionIntegrationTest {
             return request;
         })).andExpect(status().isOk()).andReturn();
         assertThat(bodyOf(result).path("currency").asText()).isEqualTo("KZT");
-        assertThat(bodyOf(result).path("monthlyAmount").asInt()).isEqualTo(5000);
+        assertThat(bodyOf(result).path("packAmount").asInt()).isEqualTo(12500);
         assertThat(result.getResponse().getHeader("Cache-Control")).contains("no-store");
     }
 

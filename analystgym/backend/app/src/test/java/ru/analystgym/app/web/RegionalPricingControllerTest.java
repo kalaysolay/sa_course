@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class RegionalPricingControllerTest {
     private RegionalPricingController controller() throws Exception {
         return new RegionalPricingController(new ClassPathResource("geoip/dbip-country-lite.mmdb.gz"),
-                new BigDecimal("990"), new BigDecimal("5000"), new BigDecimal("11.29"), 3);
+                new BigDecimal("2490"), new BigDecimal("12500"), new BigDecimal("28.40"), 3);
     }
 
     /** IP Казахстана и России получают местные цены; внешний IPv4 и IPv6 — доллары без округления. */
@@ -18,10 +18,10 @@ class RegionalPricingControllerTest {
     void countriesChooseApprovedPrices() throws Exception {
         try (var pricing = controller()) {
             assertThat(pricing.forAddress("2.132.0.1").currency()).isEqualTo("KZT");
-            assertThat(pricing.forAddress("2.132.0.1").monthlyAmount()).isEqualByComparingTo("5000");
+            assertThat(pricing.forAddress("2.132.0.1").packAmount()).isEqualByComparingTo("12500");
             assertThat(pricing.forAddress("77.88.8.8").currency()).isEqualTo("RUB");
-            assertThat(pricing.forAddress("77.88.8.8").monthlyAmount()).isEqualByComparingTo("990");
-            assertThat(pricing.forAddress("8.8.8.8").monthlyAmount()).isEqualByComparingTo("11.29");
+            assertThat(pricing.forAddress("77.88.8.8").packAmount()).isEqualByComparingTo("2490");
+            assertThat(pricing.forAddress("8.8.8.8").packAmount()).isEqualByComparingTo("28.40");
             assertThat(pricing.forAddress("2001:4860:4860::8888").currency()).isEqualTo("USD");
         }
     }

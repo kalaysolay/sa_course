@@ -19,7 +19,7 @@ async function setup(metrikaId) {
   c.window = c;
   vm.createContext(c);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/js/analytics.js'), 'utf8'), c);
-  c.AppAnalytics.goal('waitlist_success_pro');
+  c.AppAnalytics.goal('waitlist_success_pack');
   c.AppAnalytics.goal('test@example.com');
   await new Promise(resolve => setImmediate(resolve));
   return { c, scripts, calls };
@@ -46,7 +46,7 @@ test('Счётчик получает разрешённые цели и очи�
   const hit = calls.find(call => call[1] === 'hit');
   assert.equal(hit[2], 'https://analystgym.pro/task.html?id=db-slow-report&utm_source=telegram');
   assert.equal(hit[3].referer, 'https://example.org');
-  assert(calls.some(call => call[2] === 'waitlist_success_pro'));
+  assert(calls.some(call => call[2] === 'waitlist_success_pack'));
   assert(calls.some(call => call[2] === 'solution_submitted'));
   assert.doesNotMatch(JSON.stringify(calls), /SECRET|test@example/);
   // Сбой внешней библиотеки после инициализации не прерывает отправку решения.
