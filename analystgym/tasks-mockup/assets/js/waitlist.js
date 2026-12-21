@@ -156,7 +156,8 @@
         <input id="wlPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__ или +код страны">
       </div>
       <p class="muted" style="font-size:12px">Основной контакт — почта. Номер другой страны вводите с + и кодом.</p>
-      <p class="muted" style="font-size:12px">Нажимая кнопку, вы соглашаетесь с обработкой почты и телефона для ${team ? 'связи по командному запросу' : 'связи о запуске Pro'}. Контакты сохраняются на сервере.</p>
+      <label class="consent"><input id="wlConsent" type="checkbox">
+        <span>Согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку почты и телефона</a>, чтобы со мной связались по этой заявке</span></label>
       <p data-role="status" role="status" aria-live="polite"></p>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" data-role="send">Оставить заявку</button>
@@ -178,6 +179,7 @@
   function bindForm(host, source) {
     const emailInput = host.querySelector('#wlEmail');
     const phoneInput = host.querySelector('#wlPhone');
+    const consent = host.querySelector('#wlConsent');
     const button = host.querySelector('[data-role="send"]');
     const status = host.querySelector('[data-role="status"]');
     const draft = readLocal().filter((item) => item.source === (source || '')).pop();
@@ -198,6 +200,11 @@
       if (!phone) {
         (window.AppUI || window.UI).toast('Проверьте номер: +7 и ещё 10 цифр или + и код другой страны.', 'warn');
         phoneInput.focus();
+        return;
+      }
+      if (!consent.checked) {
+        (window.AppUI || window.UI).toast('Отметьте согласие на обработку контактов: без него мы не можем принять заявку.', 'warn');
+        consent.focus();
         return;
       }
       try {

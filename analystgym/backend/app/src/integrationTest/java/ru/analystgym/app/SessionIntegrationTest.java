@@ -117,6 +117,11 @@ class SessionIntegrationTest {
         // Старый адрес лендинга переезжает навсегда и не теряет рекламные метки.
         var moved = mvc.perform(get("/practice.html?utm_source=test")).andExpect(status().isMovedPermanently()).andReturn().getResponse();
         assertThat(moved.getHeader("Location")).isEqualTo("/?utm_source=test");
+        // Документы открыты без входа; черновики не попадают в поиск.
+        for (String page : new String[]{"/privacy", "/terms"}) {
+            assertThat(mvc.perform(get(page)).andExpect(status().isFound()).andReturn().getResponse().getHeader("Location")).isEqualTo(page + ".html");
+            assertThat(mvc.perform(get(page + ".html")).andExpect(status().isOk()).andReturn().getResponse().getHeader("X-Robots-Tag")).isEqualTo("noindex, nofollow");
+        }
         var config = mvc.perform(get("/api/site-config")).andExpect(status().isOk()).andReturn().getResponse();
         assertThat(json.readTree(config.getContentAsString()).get("metrikaId").asText()).isEmpty();
         assertThat(config.getHeader("Cache-Control")).isEqualTo("no-store");

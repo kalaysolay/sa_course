@@ -315,7 +315,9 @@
       { title: 'Платформа', links: [
         ['index.html', 'Главная'],
         ['index.html#pricing', 'Цены'],
-        ['index.html#faq', 'Вопросы и ответы']
+        ['index.html#faq', 'Вопросы и ответы'],
+        ['privacy.html', 'Обработка данных'],
+        ['terms.html', 'Оферта']
       ]}
     ],
     course: [
@@ -327,7 +329,9 @@
         ['catalog.html', 'Каталог задач']
       ]},
       { title: 'Платформа', links: [
-        ['index.html', 'Главная']
+        ['index.html', 'Главная'],
+        ['privacy.html', 'Обработка данных'],
+        ['terms.html', 'Оферта']
       ]}
     ]
   };

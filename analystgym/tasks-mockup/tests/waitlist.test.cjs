@@ -10,6 +10,7 @@ function setup(saved = new Map()) {
   const inputs = {
     '#wlEmail': { value: 'test@example.invalid', focus() {} },
     '#wlPhone': { value: '+77011234567', focus() {}, addEventListener() {} },
+    '#wlConsent': { checked: true, focus() {} },
     '[data-role="status"]': { textContent: '' },
     '[data-role="send"]': { disabled: false, addEventListener(_, fn) { this.send = fn; } }
   };
@@ -71,6 +72,20 @@ test('Черновик восстанавливает контакты и Team-�
   c.Waitlist.open('team');
   assert.equal(inputs['#wlEmail'].value, 'draft@example.invalid');
   assert.match(inputs['[data-role="status"]'].textContent, /Доставка заявки не подтверждена/);
+});
+
+/* Без явного согласия контакты не уходят на сервер и не остаются черновиком в браузере. */
+test('Заявка без отмеченного согласия не отправляется', async () => {
+  const { c, inputs, host, saved, send, requests } = setup();
+  c.Waitlist.open('pack');
+  assert.match(host.innerHTML, /id="wlConsent" type="checkbox">/);
+  inputs['#wlConsent'].checked = false;
+  await send();
+  assert.equal(requests.length, 0);
+  assert.equal(saved.size, 0);
+  inputs['#wlConsent'].checked = true;
+  await send();
+  assert.equal(requests.length, 1);
 });
 
 /* Цена показывается и в долларах, поэтому заявка из другой страны должна проходить без подмены кода. */

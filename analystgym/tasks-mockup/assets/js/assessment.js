@@ -29,7 +29,7 @@
 
     server = Api.mode === 'server';
     let saved;
-    const syncBox = document.createElement('div'); syncBox.id = 'assessmentSync'; syncBox.setAttribute('role', 'status');
+    const syncBox = document.createElement('div'); syncBox.id = 'assessmentSync'; syncBox.className = 'wrap assessment-sync'; syncBox.setAttribute('role', 'status');
     el.introScreen.before(syncBox);
     window.addEventListener('ag:assessment-sync', renderSync);
     try {
@@ -51,7 +51,7 @@
       renderPreviousResult(saved);
     }
 
-    el.startBtn.addEventListener('click', () => start(false).catch(() => AppUI.toast('Не удалось начать тест. Повтор сохранит тот же идентификатор прохождения.', 'warn')));
+    el.startBtn.addEventListener('click', () => start(false).catch(() => AppUI.toast('Не удалось начать тест. Проверьте связь и попробуйте ещё раз.', 'warn')));
     el.quitBtn.addEventListener('click', quit);
     el.prevBtn.addEventListener('click', () => go(index - 1));
     el.nextBtn.addEventListener('click', () => {
@@ -68,6 +68,8 @@
     const host = document.getElementById('assessmentSync'); if (!host) return;
     if (!server) { host.innerHTML = '<p class="info-box">Демонстрация диагностики: вопросы и результат хранятся в этом браузере.</p>'; return; }
     const s = Store.assessment();
+    // До начала теста сохранять нечего: строка состояния появляется вместе с прохождением.
+    if (!s?.runId && !s?.unavailable) { host.innerHTML = ''; return; }
     const labels = { saved: 'Прогресс сохранён', local: 'Сохраняем ответы…', error: 'Не удалось сохранить ответы на сайте. Они остались в этом браузере', conflict: 'Вы отвечали на другом устройстве. Ответы с этого устройства остались в браузере' };
     labels.conflict_completed = 'Тест уже завершён на другом устройстве, показан его результат. Ответы с этого устройства сохранены отдельно.';
     labels.expired = 'Прежний тест больше недоступен: без входа в аккаунт он хранится ограниченное время. Можно начать новый, прежние ответы останутся в этом браузере.';
@@ -105,11 +107,11 @@
         <div class="row" style="gap:10px;flex-wrap:wrap">
           <span class="badge badge-accent">${AppUI.esc(Scoring.scoreBand(result.scoreRounded).name)} · ${result.scoreRounded}/100</span>
           ${result.weakest?.pct < 70 ? `<span class="badge badge-warn">зона роста: ${AppUI.esc(result.weakest.name)} (${result.weakest.pct}%)</span>` : ''}
-          ${result.strongest ? `<span class="badge badge-ok">опора: ${AppUI.esc(result.strongest.name)} (${result.strongest.pct}%)</span>` : ''}
+          ${result.strongest?.pct >= 70 ? `<span class="badge badge-ok">опора: ${AppUI.esc(result.strongest.name)} (${result.strongest.pct}%)</span>` : ''}
         </div>
         <div class="row mt-16" style="gap:10px;flex-wrap:wrap">
           <a class="btn btn-ghost btn-sm" href="results.html">Открыть полный результат</a>
-          <span class="mono dim" style="font-size:11.5px;align-self:center">прошлые результаты сохраняются в кабинете</span>
+          <span class="mono dim" style="font-size:11.5px;align-self:center">${Api.user ? 'прошлые результаты сохраняются в кабинете' : 'войдите, чтобы сохранить результат в аккаунте'}</span>
         </div>
       </div>`;
   }
@@ -370,7 +372,7 @@
     if (unanswered.length) {
       AppUI.confirm({
         title: `Без ответа осталось ${unanswered.length}`,
-        text: 'Пропущенные вопросы снизят итоговый балл: он считается с учётом доли отвеченных. Можно вернуться и договорить, либо завершить сейчас.',
+        text: 'Пропущенные вопросы снизят итоговый балл: он считается с учётом доли отвеченных. Можно вернуться и ответить или завершить сейчас.',
         checklist: [
           `Отвечено: ${questions.length - unanswered.length} из ${questions.length}`,
           flagged.length ? `Отмечено как сомнительные: ${flagged.length}` : 'Отмеченных вопросов нет',

@@ -113,6 +113,11 @@
         showError('Пароль — минимум 8 символов, максимум 72 байта UTF-8. Слишком длинный пароль сократите.');
         return;
       }
+      // Флажки не отмечены заранее: согласие должно быть действием человека.
+      if (!document.getElementById('regConsent').checked || !document.getElementById('regTerms').checked) {
+        showError('Чтобы зарегистрироваться, отметьте согласие на обработку данных и условия использования.');
+        return;
+      }
       const btn = document.getElementById('regBtn');
       btn.disabled = true;
       try {
@@ -184,7 +189,8 @@
         <div class="row" style="gap:8px;align-items:center;margin:8px 0">
           <span class="muted" style="font-size:12px">или</span>
         </div>
-        <button class="btn btn-outline" type="button" id="googleBtn" style="width:100%">Продолжить через Google</button>`;
+        <button class="btn btn-outline" type="button" id="googleBtn" style="width:100%">Продолжить через Google</button>
+        <p class="muted mt-16" style="font-size:12px">При первом входе через Google создаётся аккаунт. Продолжая, вы соглашаетесь на <a href="privacy.html" style="color:var(--accent)">обработку данных</a> и принимаете <a href="terms.html" style="color:var(--accent)">условия использования</a>.</p>`;
       document.getElementById('googleBtn').addEventListener('click', () => {
         window.location.href = '/api/auth/oauth2/google';
       });

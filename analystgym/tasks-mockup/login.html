@@ -50,8 +50,11 @@
           <div class="field"><label for="regPassword">Пароль (минимум 8 символов)</label>
             <input id="regPassword" type="password" autocomplete="new-password">
           </div>
+          <label class="consent"><input id="regConsent" type="checkbox">
+            <span>Согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a>, в том числе на передачу текстов решений провайдеру ИИ для разбора</span></label>
+          <label class="consent"><input id="regTerms" type="checkbox">
+            <span>Принимаю <a href="terms.html" target="_blank" rel="noopener">условия использования</a></span></label>
           <button class="btn btn-primary mt-16" type="submit" id="regBtn" style="width:100%">Зарегистрироваться</button>
-          <p class="muted mt-16" style="font-size:12px">Регистрируясь, вы соглашаетесь на обработку данных для работы сервиса: имя и email, ничего лишнего.</p>
         </form>
 
         <form id="resetRequestForm" class="hidden" novalidate>

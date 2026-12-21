@@ -32,3 +32,28 @@ test('Технические подписи подвала остаются то
     assert.match(line, /\$\{demo \?/, line.trim());
   }
 });
+
+/* Ссылки на документы вели в 401: проверяем, что страницы есть и доступны из подвала и форм. */
+test('Политика и оферта существуют, помечены черновиком и доступны из форм', () => {
+  for (const name of ['privacy.html', 'terms.html']) {
+    assert.match(visible(read(name)), /Черновик/);
+    assert.ok(read('assets/js/ui.js').includes(`['${name}'`), name + ' в подвале');
+    assert.ok(read('login.html').includes(`href="${name}"`), name + ' в регистрации');
+  }
+  // Согласие ставит человек: флажок не может быть отмечен заранее.
+  for (const file of ['login.html', 'assets/js/waitlist.js']) {
+    assert.match(read(file), /type="checkbox"/);
+    assert.doesNotMatch(read(file), /type="checkbox"[^>]*checked/);
+  }
+});
+
+/* Внутренние ссылки со всех публичных страниц ведут на существующие файлы и разделы. */
+test('На публичных страницах нет битых внутренних ссылок', () => {
+  const sources = [...PUBLIC, 'assets/js/ui.js', 'assets/js/landing.js', 'assets/js/login.js', 'assets/js/waitlist.js'];
+  for (const name of sources) {
+    for (const [, file, anchor] of read(name).matchAll(/['"]([a-z-]+\.html)(?:#([a-zA-Z-]+))?['"]/g)) {
+      assert.ok(fs.existsSync(path.join(root, file)), `${name}: ${file}`);
+      if (anchor && file === 'index.html') assert.ok(read(file).includes(`id="${anchor}"`), `${name}: ${file}#${anchor}`);
+    }
+  }
+});

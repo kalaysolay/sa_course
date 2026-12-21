@@ -73,6 +73,13 @@ public class SearchPagesController {
                 .header("Location", query == null ? "/" : "/?" + query).build();
     }
 
+    /** Короткие адреса документов: их набирают вручную и указывают в анкетах платёжных систем. */
+    @GetMapping({"/privacy", "/terms"})
+    public ResponseEntity<Void> legal(jakarta.servlet.http.HttpServletRequest request) {
+        return ResponseEntity.status(org.springframework.http.HttpStatus.FOUND)
+                .header("Location", request.getRequestURI() + ".html").build();
+    }
+
     /** Главная сохраняет макет; каталог дополнен ссылками из БД. */
     @GetMapping(value = {"/", "/index.html", "/catalog.html"}, produces = "text/html;charset=UTF-8")
     public ResponseEntity<String> page(jakarta.servlet.http.HttpServletRequest request) throws IOException {

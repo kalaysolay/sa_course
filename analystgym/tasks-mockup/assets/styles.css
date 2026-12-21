@@ -1644,6 +1644,32 @@ html[data-theme="gray"] .site-header {
 .course-price-free { font-family: var(--font-mono); font-size: 15px; color: var(--ok); font-weight: 600; }
 .course-foot .btn { margin-left: auto; }
 
+/* Юридические страницы: длинный текст узкой колонкой, незаполненные места видны сразу. */
+.legal { max-width: 860px; padding-bottom: 80px; }
+.legal h2 { font-size: 19px; margin: 34px 0 10px; }
+.legal p, .legal li, .legal td, .legal th { font-size: 15px; line-height: 1.65; }
+.legal ul { padding-left: 20px; display: grid; gap: 8px; margin: 10px 0; }
+.legal a { color: var(--accent); }
+.legal table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+.legal th, .legal td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+.legal mark { background: rgba(255, 190, 80, 0.22); color: inherit; border-radius: 4px; padding: 1px 4px; }
+.legal-draft { margin-top: 24px; border-color: rgba(255, 190, 80, 0.5); }
+@media (max-width: 600px) {
+  .legal thead { display: none; }
+  .legal tr { display: block; border: 1px solid var(--line); margin-bottom: 10px; }
+  .legal td { display: block; border: 0; padding: 6px 12px; }
+  .legal td:first-child { font-weight: 600; color: var(--text); }
+}
+
+/* Строка сохранения диагностики: в одной колонке с вопросом, не спорит с ним за внимание. */
+.assessment-sync { max-width: 828px; font-size: 13px; color: var(--muted); }
+.assessment-sync:not(:empty) { padding-top: 16px; }
+
+/* Согласие в формах: флажок слева от текста, нажимается вся строка. */
+.consent { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--text-2); cursor: pointer; }
+.consent input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); }
+.consent a { color: var(--accent); text-decoration: underline; }
+
 .nav-coming-soon { color: var(--muted); font-size: 13px; }
 .nav-coming-soon small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; margin-left: 4px; }
 

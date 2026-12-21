@@ -27,6 +27,8 @@ HTML_FILES = [
     "course.html",
     "login.html",
     "account.html",
+    "privacy.html",
+    "terms.html",
     "admin.html",
 ]
 
