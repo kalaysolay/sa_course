@@ -51,11 +51,20 @@ window.AppMD = (function () {
       else if (match[3]) html += `<em>${esc(match[3])}</em>`;
       else {
         const url = safeHttps(match[5]);
-        html += url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(match[4])}</a>` : esc(match[4]);
+        const lesson = safeLessonUrl(match[5]);
+        if (lesson) html += `<a href="${esc(lesson)}" data-course-lesson-link>${esc(match[4])}</a>`;
+        else html += url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(match[4])}</a>` : esc(match[4]);
       }
       end = match.index + match[0].length;
     }
     return html + esc(text.slice(end));
+  }
+
+  // В ограниченном Markdown локальная ссылка ведёт только к уроку и его вкладке.
+  function safeLessonUrl(value) {
+    const uuid = '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}';
+    const route = new RegExp(`^/course\\.html\\?id=${uuid}&lesson=${uuid}(?:&view=(?:lecture|practice|materials|tests))?$`, 'i');
+    return route.test(value) ? value : null;
   }
 
   function safeHttps(value) {

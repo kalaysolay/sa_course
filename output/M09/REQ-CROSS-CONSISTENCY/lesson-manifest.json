@@ -15,6 +15,7 @@
     "answers": "answers.md",
     "sources": "sources.md",
     "projectTask": "project/task.md",
+    "submission": "submission.md",
     "specification": "specification.md"
   },
   "projectChanges": [],

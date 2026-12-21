@@ -3,7 +3,8 @@
   const { esc, path, query, loginUrl, types, views, asset, renderDocument, tabs, errorText, fieldErrors } = CourseLessons;
   const root = '/api/admin/courses';
   const params = new URLSearchParams(location.search);
-  const route = { id: params.get('id'), lesson: params.get('lesson'), module: params.get('module'), preview: params.get('preview'), view: params.get('view') };
+  const route = { id: params.get('id'), lesson: params.get('lesson'), module: params.get('module'), preview: params.get('preview'),
+    previewVersion: params.get('previewVersion'), view: params.get('view') };
   let editor, pane, status, course, documentDraft, ordered, dirty = false, busy = false, stopped = false;
   let preflight, authorDialog, restLibraryAvailable = false;
   let releases = [];
@@ -513,7 +514,7 @@
   async function preview() {
     const snapshot = await Api.get('/api/admin/previews/' + path(route.preview));
     const view = Object.hasOwn(views, route.view) ? route.view : 'lecture';
-    const previewLink = active => page({ id: route.id, lesson: route.lesson, preview: route.preview, view: active });
+    const previewLink = active => page({ id: route.id, lesson: route.lesson, preview: route.preview, previewVersion: route.previewVersion, view: active });
     setPane(`<div class="panel"><h2>${esc(snapshot.title || 'Предпросмотр')}</h2>
       ${route.id && route.lesson && Api.user.role !== 'REVIEWER' ? link('Вернуться к документу', { id: route.id, lesson: route.lesson }) : ''}
       ${tabs(view, previewLink)}<div class="learn-body" data-preview-document></div></div>`);
@@ -523,6 +524,24 @@
     renderDocument(previewDocument, snapshot.document, view, previewLink, block =>
       CourseQuizzes.widget(block, null, location.href, null, editable ? 'edit' : 'read') ??
       CourseRest.widget(block, null, location.href, { preview: route.preview, readOnly: !editable }));
+    for (const anchor of previewDocument.querySelectorAll('[data-course-lesson-link]')) {
+      const target = new URL(anchor.href).searchParams;
+      if (target.get('id') !== route.id) continue;
+      const lessonId = target.get('lesson');
+      const tab = target.get('view');
+      if (lessonId === route.lesson) {
+        anchor.href = previewLink(tab);
+      } else if (editable && /^\d+$/.test(route.previewVersion ?? '')) {
+        // Переход использует ту же версию черновика. API отклонит запрос после правок.
+        anchor.addEventListener('click', async event => {
+          event.preventDefault();
+          try {
+            const next = await command('/api/admin/previews', { courseId: route.id, lessonId, expectedVersion: Number(route.previewVersion) });
+            location.href = page({ id: route.id, lesson: lessonId, preview: next.id, previewVersion: route.previewVersion, view: tab });
+          } catch (error) { show(errorText(error), null, true); }
+        });
+      }
+    }
     for (const article of previewDocument.querySelectorAll('[data-quiz]')) {
       const block = snapshot.document.blocks.find(item => item.id === article.dataset.quiz);
       const endpoint = `/api/admin/previews/${path(route.preview)}/blocks/${path(block.id)}/checks`;
@@ -656,7 +675,7 @@
       await guarded(async () => {
         const result = await command('/api/admin/previews', expected({ courseId: course.id, lessonId: route.lesson }));
         dirty = false;
-        location.href = page({ id: course.id, lesson: route.lesson, preview: result.id });
+        location.href = page({ id: course.id, lesson: route.lesson, preview: result.id, previewVersion: course.version });
       }, 'Подготовка предпросмотра…');
     },
     preflight: () => guarded(runPreflight, 'Проверка черновика…'),

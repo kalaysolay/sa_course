@@ -134,6 +134,13 @@
         const state = stateFor(block.id);
         return CourseQuizzes.widget(block, state, back, run) ?? CourseRest.widget(block, state, back, { run, readOnly: run?.active === false });
       });
+      for (const anchor of documentHost.querySelectorAll('[data-course-lesson-link]')) {
+        const target = new URL(anchor.href);
+        if (run && target.searchParams.get('id') === course.id) {
+          target.searchParams.set('run', run.id);
+          anchor.href = target.href;
+        }
+      }
       bindRunActions(host, course);
       if (!run) return;
       const showProgress = () => {
