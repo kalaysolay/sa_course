@@ -36,6 +36,6 @@ jobs:
       - name: Session integration tests (PostgreSQL)
         run: ./gradlew :app:integrationTest --no-daemon
 
-      - name: Browser session logic
+      - name: Frontend logic
         working-directory: analystgym/tasks-mockup
-        run: node --test tests/session.test.cjs tests/evaluation.test.cjs
+        run: node --test tests/*.test.cjs

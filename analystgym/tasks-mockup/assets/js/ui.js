@@ -567,12 +567,47 @@
 
   /* ---------- диаграммы: Mermaid + PlantUML ---------- */
 
+  /* Библиотеки весят 12 МБ, поэтому загружаются при первом рендере схемы, а не со страницей.
+     v — начало sha256 файла: сервер кеширует vendor на год, и новое содержимое обязано
+     получить новый адрес (проверяет tests/vendor-assets.test.cjs). */
+  const DIAGRAM_LIBS = {
+    mermaid: ['mermaid.min.js?v=18327bef70d9'],
+    // PlantUML раскладывает часть схем через Graphviz (Viz.js), поэтому он идёт первым.
+    plantuml: ['viz-global.js?v=ef2cd8a08b5c', 'plantuml.js?v=ab0a7b4962f2']
+  };
+  const libLoads = {};
+  const latestRender = new WeakMap();
   let mermaidReady = false;
   let diagramSeq = 0;
 
-  function mermaid() {
+  function loadScript(file) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = './assets/vendor/' + file;
+      script.async = false; // качаются параллельно, выполняются по порядку
+      script.onload = resolve;
+      script.onerror = () => {
+        script.remove();
+        reject(new Error('Не удалось загрузить построитель схем. Проверьте соединение и обновите предпросмотр.'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function loadDiagramLib(type) {
+    if (!libLoads[type]) {
+      libLoads[type] = Promise.all(DIAGRAM_LIBS[type].map(loadScript)).catch((error) => {
+        delete libLoads[type]; // после сбоя сети следующая попытка начинает загрузку заново
+        throw error;
+      });
+    }
+    return libLoads[type];
+  }
+
+  async function mermaid() {
+    if (!window.mermaid) await loadDiagramLib('mermaid');
     const lib = window.mermaid;
-    if (!lib) return Promise.reject(new Error('Библиотека Mermaid не загружена'));
+    if (!lib) throw new Error('Библиотека Mermaid не загружена');
     if (!mermaidReady) {
       lib.initialize({
         startOnLoad: false,
@@ -584,12 +619,13 @@
       });
       mermaidReady = true;
     }
-    return Promise.resolve(lib);
+    return lib;
   }
 
-  function plantuml(source) {
+  async function plantuml(source) {
+    if (!window.PlantUMLCore) await loadDiagramLib('plantuml');
     const lib = window.PlantUMLCore;
-    if (!lib) return Promise.reject(new Error('Библиотека PlantUML не загружена'));
+    if (!lib) throw new Error('Библиотека PlantUML не загружена');
     return new Promise((resolve, reject) => {
       lib.renderToString(String(source).split(/\r?\n/), resolve, reject);
     });
@@ -602,21 +638,31 @@
   UI.renderDiagram = async function (container, type, source) {
     if (!container) return;
     const text = String(source || '').trim();
+    // Пока библиотека грузится, текст успевают поменять: показываем только последний запрос.
+    const request = {};
+    latestRender.set(container, request);
+    const current = () => latestRender.get(container) === request;
     if (!text) {
       container.innerHTML = '<div class="preview-empty">Пустая диаграмма.<br>Вставьте код слева — превью появится здесь.</div>';
       return;
     }
+    if (!(type === 'plantuml' ? window.PlantUMLCore : window.mermaid)) {
+      container.innerHTML = '<div class="preview-empty" role="status">Загружаем построитель схем…</div>';
+    }
     try {
+      let svg;
       if (type === 'plantuml') {
-        container.innerHTML = await plantuml(text);
+        svg = await plantuml(text);
       } else {
         const lib = await mermaid();
         diagramSeq += 1;
-        const result = await lib.render(`dg-${diagramSeq}-${Date.now().toString(36)}`, text);
-        container.innerHTML = result.svg;
+        svg = (await lib.render(`dg-${diagramSeq}-${Date.now().toString(36)}`, text)).svg;
       }
+      if (!current()) return;
+      container.innerHTML = svg;
       container.dataset.error = '';
     } catch (error) {
+      if (!current()) return;
       const message = (error && (error.message || String(error))) || 'Ошибка синтаксиса';
       container.dataset.error = message;
       container.innerHTML = `<div class="preview-error">Не удалось построить диаграмму\n\n${UI.esc(message.slice(0, 600))}</div>`;
