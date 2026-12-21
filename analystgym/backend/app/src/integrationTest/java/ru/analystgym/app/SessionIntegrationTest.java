@@ -178,7 +178,9 @@ class SessionIntegrationTest {
         assertThat(started.path("questions").findValues("answer")).isEmpty();
         assertThat(started.path("questions").findValues("explain")).isEmpty();
         String questionId=started.path("questions").get(0).path("id").asText();
-        int answer=jdbc.queryForObject("SELECT answer FROM questions WHERE id=?",Integer.class,questionId);
+        // Варианты в прохождении перемешаны: номер верного ищем по тексту из банка.
+        String correct=jdbc.queryForObject("SELECT options->>answer FROM questions WHERE id=?",String.class,questionId);
+        int answer=json.convertValue(started.path("questions").get(0).path("options"),List.class).indexOf(correct);
         String original=jdbc.queryForObject("SELECT question FROM questions WHERE id=?",String.class,questionId);
         try {
             jdbc.update("UPDATE questions SET active=false,question='Другой текст' WHERE id=?",questionId);
@@ -187,6 +189,8 @@ class SessionIntegrationTest {
             assertThat(saved.version()).isEqualTo(1);
             assertThat(assessmentRuns.start(id,null,token).bankVersion()).isEqualTo(started.path("bankVersion").asText());
             var finish=new ru.analystgym.assessment.web.AssessmentDto.ProgressRequest(Map.of(questionId,answer),Map.of(questionId,true),0,1L);
+            // Минимальное время проверяет отдельный тест, здесь его «проживаем» сдвигом старта.
+            jdbc.update("UPDATE assessment_runs SET started_at=started_at-interval '1 minute' WHERE id=?",id);
             var complete=assessmentRuns.update(id,null,token,finish,true);
             assertThat(complete.result().path("correctCount").asInt()).isEqualTo(1);
             assertThat(complete.result().path("detail").get(0).path("question").asText()).isEqualTo(original);
@@ -205,6 +209,62 @@ class SessionIntegrationTest {
             mvc.perform(get("/api/assessment/runs/"+id).cookie(new Cookie("ag_access",secondSession.access())))
                     .andExpect(status().isOk()).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$.result.correctCount").value(1));
         } finally {jdbc.update("UPDATE questions SET active=true,question=? WHERE id=?",original,questionId);}
+    }
+
+    /** Порядок вариантов свой у каждого прохождения, но верный ответ и версия банка от него не зависят. */
+    @Test
+    void вариантыПеремешаныНоПовторСтартаИВерсияБанкаСтабильны() {
+        String token="c".repeat(64);UUID id=UUID.randomUUID();
+        var first=assessmentRuns.start(id,null,token);
+        var second=assessmentRuns.start(UUID.randomUUID(),null,token);
+        // Повтор старта с потерянным ответом показывает тот же порядок: номера уже данных ответов не съезжают.
+        assertThat(assessmentRuns.start(id,null,token).questions()).isEqualTo(first.questions());
+        assertThat(second.bankVersion()).isEqualTo(first.bankVersion());
+        // Совпадение порядка сразу во всех вопросах практически невозможно.
+        assertThat(second.questions()).isNotEqualTo(first.questions());
+        for (var question : first.questions()) {
+            var bank=jdbc.queryForList("SELECT jsonb_array_elements_text(options) FROM questions WHERE id=?",String.class,question.id());
+            assertThat(question.options()).containsExactlyInAnyOrderElementsOf(bank);
+            // Снимок указывает на тот же текст, что и банк: иначе верный ответ засчитался бы ошибкой.
+            assertThat(jdbc.queryForObject("SELECT q->'options'->>(q->>'answer')::int FROM assessment_runs r, jsonb_array_elements(r.questions) q WHERE r.id=? AND q->>'id'=?",
+                    String.class,id,question.id())).isEqualTo(jdbc.queryForObject("SELECT options->>answer FROM questions WHERE id=?",String.class,question.id()));
+        }
+    }
+
+    /** Слишком быстрый тест не засчитывается, но и не теряется: те же ответы и версия принимаются позже. */
+    @Test
+    void слишкомБыстроеЗавершениеОтклоняетсяБезПотериОтветов() throws Exception {
+        UUID id=UUID.randomUUID();String token="d".repeat(64);var run=assessmentRuns.start(id,null,token);
+        var answers=Map.of(run.questions().get(0).id(),0,run.questions().get(1).id(),1);
+        assessmentRuns.update(id,null,token,new ru.analystgym.assessment.web.AssessmentDto.ProgressRequest(answers,Map.of(),1,0L),false);
+        var finish=new ru.analystgym.assessment.web.AssessmentDto.ProgressRequest(answers,Map.of(),1,1L);
+        var request=post("/api/assessment/runs/"+id+"/finish").with(csrf()).contentType("application/json")
+                .header("X-Assessment-Token",token).content(json.writeValueAsString(finish));
+
+        // when: завершаем сразу после старта; then: 422 с остатком, два ответа по 6 секунд — не больше 12.
+        var rejected=bodyOf(mvc.perform(request).andExpect(status().isUnprocessableEntity()).andReturn());
+        assertThat(rejected.path("error").asText()).isEqualTo("assessment_too_fast");
+        assertThat(rejected.path("retryAfterSec").asInt()).isBetween(1,12);
+        var active=assessmentRuns.get(id,null,token);
+        assertThat(active.status()).isEqualTo("active");
+        assertThat(active.version()).isEqualTo(1);
+        assertThat(active.answers()).isEqualTo(json.valueToTree(answers));
+
+        // when: минимальное время прошло; then: тот же запрос с той же версией завершает прохождение.
+        jdbc.update("UPDATE assessment_runs SET started_at=now()-interval '12 seconds' WHERE id=?",id);
+        var completed=bodyOf(mvc.perform(request).andExpect(status().isOk()).andReturn());
+        assertThat(completed.path("status").asText()).isEqualTo("completed");
+        assertThat(completed.path("result").path("answeredCount").asInt()).isEqualTo(2);
+
+        // Повтор завершённого и привязка к аккаунту время не проверяют, даже если старт «только что».
+        jdbc.update("UPDATE assessment_runs SET started_at=now() WHERE id=?",id);
+        mvc.perform(request).andExpect(status().isOk());
+        assertThat(assessmentRuns.claim(id,studentId(),token).submissionId()).isNotNull();
+
+        // Пустое прохождение угадать нечем, его не задерживаем.
+        UUID empty=UUID.randomUUID();assessmentRuns.start(empty,null,token);
+        assertThat(assessmentRuns.update(empty,null,token,
+                new ru.analystgym.assessment.web.AssessmentDto.ProgressRequest(Map.of(),Map.of(),0,0L),true).status()).isEqualTo("completed");
     }
 
     @Test

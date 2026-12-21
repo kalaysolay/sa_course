@@ -38,7 +38,7 @@
       questions = server ? ((!saved?.unavailable && saved?.questions) || await Api.getQuestions()) : (SA_DATA.questions || []).slice();
     } catch (error) {
       el.startBtn.disabled = true;
-      syncBox.innerHTML = '<p>Не удалось загрузить серверную диагностику. <button class="btn btn-ghost" onclick="location.reload()">Повторить загрузку</button></p>';
+      syncBox.innerHTML = '<p>Не удалось загрузить вопросы. <button class="btn btn-ghost" onclick="location.reload()">Повторить загрузку</button></p>';
       return;
     }
     el.introCount.textContent = `${questions.length} вопросов`;
@@ -68,14 +68,14 @@
     const host = document.getElementById('assessmentSync'); if (!host) return;
     if (!server) { host.innerHTML = '<p class="info-box">Демонстрация диагностики: вопросы и результат хранятся в этом браузере.</p>'; return; }
     const s = Store.assessment();
-    const labels = { saved: 'Прогресс сохранён на сервере', local: 'Ответы сохранены в браузере, ожидают синхронизации', error: 'Сервер не подтвердил сохранение. Локальная копия сохранена', conflict: 'Прогресс изменён на другом устройстве. Локальная копия сохранена' };
-    labels.conflict_completed = 'Тест завершён на другом устройстве. Показан серверный результат; ваши неподтверждённые ответы сохранены отдельной копией.';
-    labels.expired = 'Прежнее прохождение недоступно или срок гостевого доступа истёк. Можно начать новый тест; локальная копия прежнего останется в браузере.';
-    host.innerHTML = `<p>${AppUI.esc(labels[s?.sync] || 'Серверная диагностика: банк фиксируется при старте')}${s?.bankVersion ? ' · банк ' + AppUI.esc(s.bankVersion.slice(0, 10)) : ''}${s?.guestToken ? ' · гостевое прохождение до ' + AppUI.esc(AppUI.dateTime(s.expiresAt)) : ''}</p>` +
-      (['error', 'conflict'].includes(s?.sync) ? '<button class="btn btn-outline" id="retryAssessmentSync">Восстановить сохранение</button>' : '');
+    const labels = { saved: 'Прогресс сохранён', local: 'Сохраняем ответы…', error: 'Не удалось сохранить ответы на сайте. Они остались в этом браузере', conflict: 'Вы отвечали на другом устройстве. Ответы с этого устройства остались в браузере' };
+    labels.conflict_completed = 'Тест уже завершён на другом устройстве, показан его результат. Ответы с этого устройства сохранены отдельно.';
+    labels.expired = 'Прежний тест больше недоступен: без входа в аккаунт он хранится ограниченное время. Можно начать новый, прежние ответы останутся в этом браузере.';
+    host.innerHTML = `<p>${AppUI.esc(labels[s?.sync] || 'Ответы сохраняются автоматически: можно закрыть страницу и продолжить позже')}${s?.guestToken ? ' · без входа в аккаунт — до ' + AppUI.esc(AppUI.dateTime(s.expiresAt)) : ''}</p>` +
+      (['error', 'conflict'].includes(s?.sync) ? '<button class="btn btn-outline" id="retryAssessmentSync">Сохранить ещё раз</button>' : '');
     const backup = s?.unavailable ? s : s?.previousRunBackup;
-    if (backup) host.innerHTML += `<details><summary>Локальная копия прежнего прохождения</summary><pre>${AppUI.esc(JSON.stringify(backup, null, 2))}</pre></details>`;
-    host.querySelector('#retryAssessmentSync')?.addEventListener('click', () => AssessmentSession.retry().catch(() => AppUI.toast('Сохранение пока не подтверждено. Повторите позже.', 'warn')));
+    if (backup) host.innerHTML += `<details><summary>Ответы прежнего теста</summary><pre>${AppUI.esc(JSON.stringify(backup, null, 2))}</pre></details>`;
+    host.querySelector('#retryAssessmentSync')?.addEventListener('click', () => AssessmentSession.retry().catch(() => AppUI.toast('Пока не получилось сохранить. Попробуйте позже.', 'warn')));
   }
 
   /* ==================== вступительный экран ==================== */
@@ -104,12 +104,12 @@
         <div class="ib-title">Предыдущая диагностика · ${AppUI.esc(AppUI.dateTime(saved.finishedAt))}</div>
         <div class="row" style="gap:10px;flex-wrap:wrap">
           <span class="badge badge-accent">${AppUI.esc(Scoring.scoreBand(result.scoreRounded).name)} · ${result.scoreRounded}/100</span>
-          ${result.weakest ? `<span class="badge badge-warn">зона роста: ${AppUI.esc(result.weakest.name)} (${result.weakest.pct}%)</span>` : ''}
+          ${result.weakest?.pct < 70 ? `<span class="badge badge-warn">зона роста: ${AppUI.esc(result.weakest.name)} (${result.weakest.pct}%)</span>` : ''}
           ${result.strongest ? `<span class="badge badge-ok">опора: ${AppUI.esc(result.strongest.name)} (${result.strongest.pct}%)</span>` : ''}
         </div>
         <div class="row mt-16" style="gap:10px;flex-wrap:wrap">
           <a class="btn btn-ghost btn-sm" href="results.html">Открыть полный результат</a>
-          <span class="mono dim" style="font-size:11.5px;align-self:center">серверная история сохраняет предыдущие результаты</span>
+          <span class="mono dim" style="font-size:11.5px;align-self:center">прошлые результаты сохраняются в кабинете</span>
         </div>
       </div>`;
   }
@@ -150,7 +150,7 @@
       title: 'Продолжить диагностику?',
       html: `
         <p>Вы ответили на <strong>${answeredCount}</strong> из <strong>${questions.length}</strong> вопросов и закрыли вкладку.
-        ${server ? 'Используем сохранённое прохождение с зафиксированным банком.' : 'Прогресс сохранён в этом браузере.'}</p>
+        Ответы сохранены.</p>
         <div class="row mt-16" style="gap:10px;flex-wrap:wrap">
           <span class="badge badge-ok">продолжить с вопроса ${index + 1}</span>
           <span class="badge">начато ${AppUI.esc(AppUI.timeAgo(new Date(startedAt).toISOString()))}</span>
@@ -323,6 +323,18 @@
 
   /* ==================== завершение ==================== */
 
+  /* Сервер не принял слишком быстрый тест: ответы сохранены, завершить можно позже. */
+  function showTooFast(retryAfterSec) {
+    const sec = Math.max(1, Number(retryAfterSec) || 1);
+    const wait = sec < 60 ? `${sec} сек` : `${Math.ceil(sec / 60)} мин`;
+    AppUI.modal({
+      title: 'Проверьте ответы',
+      html: `<p>Вы ответили быстрее, чем можно прочитать вопросы. Проверьте ответы: завершить можно через ${wait}.</p>
+        <p>Ответы сохранены, начинать заново не нужно.</p>`,
+      closeText: 'Вернуться к вопросам'
+    });
+  }
+
   function finish() {
     if (finished) return;
     const unanswered = questions.filter((q) => answers[q.id] === undefined);
@@ -334,7 +346,11 @@
       clearInterval(timerId);
       if (server) {
         try { await AssessmentSession.finish(); window.location.href = 'results.html'; }
-        catch (error) { finished = false; startTimer(); renderSync(); AppUI.toast('Результат не подтверждён сервером. Ответы сохранены; восстановите сохранение и повторите завершение.', 'warn'); }
+        catch (error) {
+          finished = false; startTimer(); renderSync();
+          if (error.body?.error === 'assessment_too_fast') { showTooFast(error.body.retryAfterSec); return; }
+          AppUI.toast('Не удалось завершить тест. Ответы сохранены: проверьте связь и попробуйте ещё раз.', 'warn');
+        }
         return;
       }
       const result = Scoring.compute(answers);

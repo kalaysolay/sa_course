@@ -12,3 +12,8 @@ dependencies {
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
+
+// Тест качества банка читает questions.js: правка макета должна перезапускать тест, а не брать кэш.
+tasks.named('test') {
+    inputs.file("${rootDir}/../tasks-mockup/assets/js/questions.js").withPathSensitivity(PathSensitivity.NONE)
+}

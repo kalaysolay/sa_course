@@ -92,8 +92,8 @@ window.AssessmentSession = (() => {
       guard();
       if (fresh.status === 'completed') { apply(fresh, local.guestToken); location.reload(); return; }
       const choice = await AppUI.confirm({ title: 'Ответы изменены на другом устройстве',
-        text: 'Можно сохранить вашу локальную копию поверх свежей серверной или загрузить серверные ответы. Локальная копия пока остаётся здесь.',
-        confirmText: 'Сохранить мои ответы', cancelText: 'Загрузить серверные', dismissValue: null });
+        text: 'Можно оставить ответы с этого устройства или взять ответы с другого. Пока вы не выберете, ничего не изменится.',
+        confirmText: 'Оставить ответы с этого устройства', cancelText: 'Взять с другого', dismissValue: null });
       guard();
       if (choice === null) return;
       if (!choice) { apply(fresh, local.guestToken); location.reload(); return; }
@@ -106,7 +106,13 @@ window.AssessmentSession = (() => {
     const guard = fence();
     await flush(); guard(); const s = Store.assessment();
     try { const view = await Api.finishAssessmentRun(s.runId, s.guestToken, progress(s)); guard(); return apply(view, s.guestToken); }
-    catch (error) { guard(); write({ ...s, sync: error.status === 409 ? 'conflict' : 'error' }); throw error; }
+    catch (error) {
+      guard();
+      // «Слишком быстро» — не сбой: flush уже сохранил ответы, версия прежняя, завершение можно повторить.
+      const tooFast = error.body?.error === 'assessment_too_fast';
+      write({ ...s, sync: tooFast ? 'saved' : error.status === 409 ? 'conflict' : 'error' });
+      throw error;
+    }
   }
 
   async function claimGuest() {

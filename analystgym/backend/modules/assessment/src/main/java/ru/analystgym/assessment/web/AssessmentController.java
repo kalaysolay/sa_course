@@ -94,6 +94,12 @@ public class AssessmentController {
         return ResponseEntity.status(e.getStatusCode()).body(java.util.Map.of("error",e.getReason()==null?"request_rejected":e.getReason()));
     }
 
+    /** Не ошибка данных: прохождение активно, повторить завершение можно через retryAfterSec. */
+    @org.springframework.web.bind.annotation.ExceptionHandler(ru.analystgym.assessment.service.AssessmentRuns.TooFastException.class)
+    public ResponseEntity<java.util.Map<String,Object>> tooFast(ru.analystgym.assessment.service.AssessmentRuns.TooFastException e) {
+        return ResponseEntity.status(e.getStatusCode()).body(java.util.Map.of("error",e.getReason(),"retryAfterSec",e.retryAfterSec()));
+    }
+
     @GetMapping("/submissions")
     public List<SubmissionSummary> history(Authentication authentication) {
         return assessment.history(currentUser(authentication));

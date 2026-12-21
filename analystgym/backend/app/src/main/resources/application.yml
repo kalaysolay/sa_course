@@ -185,6 +185,8 @@ spring:
 
 assessment:
   guest-days: ${ASSESSMENT_GUEST_DAYS:7}
+  # Завершить тест раньше, чем «число ответов × этот порог» секунд, нельзя: вопросы не успеть прочитать. 0 отключает.
+  min-seconds-per-answer: ${ASSESSMENT_MIN_SECONDS_PER_ANSWER:6}
 quality:
   recheck:
     enabled: ${QUALITY_RECHECK_ENABLED:true}

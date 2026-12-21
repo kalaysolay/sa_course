@@ -23,11 +23,26 @@ public class AssessmentRuns {
     private final QuestionRepository questions;
     private final AssessmentService assessment;
     private final int guestDays;
+    private final int minSecondsPerAnswer;
+
+    /** Тест завершают быстрее, чем можно прочитать вопросы: клиент узнаёт, через сколько секунд повторить. */
+    public static class TooFastException extends ResponseStatusException {
+        private final long retryAfterSec;
+
+        TooFastException(long retryAfterSec) {
+            super(HttpStatus.UNPROCESSABLE_ENTITY,"assessment_too_fast");
+            this.retryAfterSec=retryAfterSec;
+        }
+
+        public long retryAfterSec() { return retryAfterSec; }
+    }
 
     public AssessmentRuns(JdbcTemplate db, ObjectMapper json, QuestionRepository questions, AssessmentService assessment,
-                          @Value("${assessment.guest-days:7}") int guestDays) {
+                          @Value("${assessment.guest-days:7}") int guestDays,
+                          @Value("${assessment.min-seconds-per-answer:6}") int minSecondsPerAnswer) {
         if (guestDays < 1 || guestDays > 30) throw new IllegalArgumentException("Срок гостевого прохождения: 1–30 дней");
-        this.db=db; this.json=json; this.questions=questions; this.assessment=assessment; this.guestDays=guestDays;
+        if (minSecondsPerAnswer < 0) throw new IllegalArgumentException("Минимальное время на ответ не может быть отрицательным; 0 отключает проверку");
+        this.db=db; this.json=json; this.questions=questions; this.assessment=assessment; this.guestDays=guestDays; this.minSecondsPerAnswer=minSecondsPerAnswer;
     }
 
     private record Run(UUID id, UUID user, String guestHash, Instant expires, String bank, JsonNode questions,
@@ -48,10 +63,29 @@ public class AssessmentRuns {
         var bank = questions.findByActiveTrueOrderByIdAsc().stream().map(q -> new AssessmentResult.QuestionInput(
                 q.getId(),q.getCompetency(),q.getDifficulty(),q.getQuestion(),AssessmentService.strings(q.getOptions()),q.getAnswer(),q.getExplain())).toList();
         if (bank.isEmpty() || bank.size()>200) throw error(HttpStatus.CONFLICT,"assessment_bank_unavailable");
-        String snapshot = encode(bank);
+        // Версию считаем до перемешивания: одинаковый банк даёт одну версию при любом порядке вариантов.
+        String version = hash(encode(bank));
+        var random = new Random();
+        String snapshot = encode(bank.stream().map(q -> shuffled(q,random)).toList());
         db.update("INSERT INTO assessment_runs(id,user_id,guest_hash,expires_at,bank_version,questions) VALUES (?,?,?,?,?,CAST(? AS jsonb)) ON CONFLICT DO NOTHING",
-                id,user,guest,java.sql.Timestamp.from(Instant.now().plus(Duration.ofDays(guestDays))),hash(snapshot),snapshot);
+                id,user,guest,java.sql.Timestamp.from(Instant.now().plus(Duration.ofDays(guestDays))),version,snapshot);
         return view(owned(id,user,guestToken,true));
+    }
+
+    /** Перемешивает варианты вопроса и переносит номер верного ответа вслед за его текстом. */
+    static AssessmentResult.QuestionInput shuffled(AssessmentResult.QuestionInput q, Random random) {
+        // Переставляем номера, а не тексты: одинаковые варианты не собьют номер верного.
+        var order=new ArrayList<Integer>();
+        for (int i=0;i<q.options().size();i++) order.add(i);
+        Collections.shuffle(order,random);
+        return new AssessmentResult.QuestionInput(q.id(),q.competency(),q.difficulty(),q.question(),
+                order.stream().map(q.options()::get).toList(),order.indexOf(q.answer()),q.explain());
+    }
+
+    /** Сколько секунд осталось до разрешённого завершения; 0 — уже можно. Часы только серверные. */
+    static long retryAfterSec(Instant started, Instant now, int answered, int minSecondsPerAnswer) {
+        long leftMs=1000L*answered*minSecondsPerAnswer-Duration.between(started,now).toMillis();
+        return leftMs<=0 ? 0 : (leftMs+999)/1000;
     }
 
     @Transactional(readOnly=true)
@@ -81,6 +115,11 @@ public class AssessmentRuns {
             throw error(HttpStatus.CONFLICT,"assessment_completed");
         }
         if (request.version()==null || request.version()!=run.version()) throw error(HttpStatus.CONFLICT,"assessment_conflict");
+        // Исключение до записи: прохождение остаётся активным, версия и сохранённые ответы не меняются.
+        if (finish) {
+            long wait=retryAfterSec(run.started(),Instant.now(),request.answers().size(),minSecondsPerAnswer);
+            if (wait>0) throw new TooFastException(wait);
+        }
         AssessmentResult result=finish ? AssessmentEngine.compute(bank,request.answers()) : null;
         UUID submission=null;
         if (finish && run.user()!=null) submission=assessment.saveFrozen(run.user(),request.answers(),duration(run),result).getId();
