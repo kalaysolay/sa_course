@@ -1183,7 +1183,7 @@ details.fold .fold-body { padding: 0 16px 16px; color: var(--text-2); font-size:
   display: flex; gap: 13px; align-items: flex-start;
   padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md);
   background: var(--bg-soft); cursor: pointer; transition: all 0.14s var(--ease);
-  font-size: 14px; color: var(--text-2);
+  font-size: 14px; line-height: 1.5; text-align: left; color: var(--text-2);
 }
 .option:hover { border-color: var(--line-strong); background: var(--panel-2); color: var(--text); }
 .option[data-selected="true"] { border-color: rgba(211, 242, 106, 0.5); background: var(--accent-soft); color: var(--text); }
@@ -1420,6 +1420,11 @@ html[data-theme="light"] .field textarea:focus { border-color: rgba(77, 124, 15,
   /* Длинная кнопка подборки («Начать подборку → <название>») переносится,
      а не уезжает за правый край карточки. */
   .collection-foot { flex-wrap: wrap; }
+  /* Три кнопки теста не помещаются в строку: главное действие уходит на свою. */
+  .quiz-nav { flex-wrap: wrap; }
+  .quiz-nav .btn-ghost { flex: 1 1 auto; }
+  .quiz-nav .spacer { display: none; }
+  .quiz-nav .btn-primary { flex: 1 0 100%; }
   .collection-foot .btn { white-space: normal; text-align: left; line-height: 1.45; }
   .header-actions { gap: 6px; }
   .header-actions .btn { padding: 8px 12px; min-height: 36px; font-size: 13px; }
@@ -1662,7 +1667,7 @@ html[data-theme="gray"] .site-header {
 }
 
 /* Строка сохранения диагностики: в одной колонке с вопросом, не спорит с ним за внимание. */
-.assessment-sync { max-width: 828px; font-size: 13px; color: var(--muted); }
+.assessment-sync { max-width: 868px; font-size: 13px; color: var(--muted); }
 .assessment-sync:not(:empty) { padding-top: 16px; }
 
 /* Согласие в формах: флажок слева от текста, нажимается вся строка. */
