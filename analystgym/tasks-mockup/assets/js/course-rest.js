@@ -10,6 +10,12 @@ window.CourseRest = (function () {
   const opText = { queued: 'Запрос в очереди', running: 'Запрос выполняется', succeeded: 'Получен ответ API',
     rejected: 'Сервер отклонил запрос', failed: 'Техническая ошибка', timed_out: 'Превышено время операции',
     cancelled: 'Операция отменена', outcome_unknown: 'Сервер не подтвердил выполнение запроса. Он мог успеть изменить данные.' };
+  const statusNames = { 200: 'OK', 201: 'Created', 202: 'Accepted', 204: 'No Content', 304: 'Not Modified', 400: 'Bad Request',
+    401: 'Unauthorized', 403: 'Forbidden', 404: 'Not Found', 405: 'Method Not Allowed', 406: 'Not Acceptable', 409: 'Conflict',
+    412: 'Precondition Failed', 413: 'Content Too Large', 415: 'Unsupported Media Type', 422: 'Unprocessable Content',
+    429: 'Too Many Requests', 500: 'Internal Server Error', 502: 'Bad Gateway', 503: 'Service Unavailable', 504: 'Gateway Timeout' };
+  const statusMeaning = code => code < 300 ? 'Запрос выполнен.' : code < 400 ? 'Сервер ответил без новых данных.'
+    : code < 500 ? 'Сервер не принял запрос. Причину ищите в ответе.' : 'Ошибка на стороне сервера.';
   const sensitiveHeader = /^(?:authorization|proxy-authorization|cookie|set-cookie|x-api-key|x-lab-.*)$/i;
   const defaultRequest = () => ({ method: 'GET', pathTemplate: '/applications', pathParameters: [], query: [], headers: [], body: { mode: 'none' } });
   const bodyModes = [['none', 'Без тела'], ['raw', 'Текст'], ['binary', 'Двоичный файл'], ['multipart', 'Файл с названием (multipart)']];
@@ -239,11 +245,14 @@ window.CourseRest = (function () {
           <button type="button" class="btn btn-outline" data-rest-action="check" hidden>Проверить решение</button></div>
         <div class="course-actions rest-recovery"><button type="button" class="btn btn-outline btn-sm" data-rest-action="cancel" hidden>Отменить запрос</button>
           <button type="button" data-rest-action="close" hidden>Закрыть</button>
-          <button type="button" class="btn btn-outline btn-sm" data-rest-action="refresh" hidden>Получить ответ</button></div>
-        <p data-rest-sync class="muted" aria-live="polite"></p><p data-rest-status role="status"></p></div>
-      <div class="rest-response" hidden><p data-rest-http aria-live="polite"></p>
-        <details data-rest-http-details><summary>Посмотреть ответ сервера</summary><pre data-rest-response hidden></pre></details><div data-rest-download></div></div>
-      <div data-rest-check aria-live="polite"></div></div><ol data-rest-history hidden></ol></article>`;
+          <button type="button" class="btn btn-outline btn-sm" data-rest-action="refresh" hidden>Получить ответ</button></div></div>
+      <div class="rest-result" data-rest-result>
+        <div class="rest-response" hidden><p class="rest-response-status" data-rest-http aria-live="polite"></p>
+          <pre data-rest-response tabindex="0" aria-label="Тело ответа" hidden></pre><div data-rest-download></div>
+          <details data-rest-headers hidden><summary></summary><pre data-rest-response-headers></pre></details></div>
+        <p class="rest-response-empty">Здесь появится ответ сервера</p>
+        <p data-rest-sync class="muted" aria-live="polite"></p><p data-rest-status role="status"></p>
+        <div data-rest-check aria-live="polite"></div></div></div><ol data-rest-history hidden></ol></article>`;
   }
 
   function progress(block, state) {
@@ -508,14 +517,20 @@ window.CourseRest = (function () {
         return;
       }
       article.querySelector('.rest-response').hidden = false;
-      headline.textContent = result.httpStatus >= 200 && result.httpStatus < 300
-        ? `Запрос выполнен · HTTP ${result.httpStatus}` : `Сервер вернул HTTP ${result.httpStatus}. Посмотрите ответ и проверьте данные запроса.`;
+      const code = document.createElement('strong');
+      code.textContent = `HTTP ${result.httpStatus} ${statusNames[result.httpStatus] || ''}`.trim();
+      code.className = result.httpStatus < 300 ? 'is-ok' : 'is-error';
+      headline.replaceChildren(code, ' ', statusMeaning(result.httpStatus));
       const headers = (result.headers || []).filter(row => !sensitiveHeader.test(row.name)).map(row => `${row.name}: ${row.value}`);
-      let responseBody = result.body?.text ?? (result.httpStatus === 204 ? 'Тело отсутствует' : '');
-      try { responseBody = JSON.stringify(JSON.parse(responseBody), null, 2); } catch (error) { /* Ответ не обязан быть JSON. */ }
-      results.textContent = [...headers, '', responseBody].join('\n');
-      results.hidden = false;
+      const headerDetails = article.querySelector('[data-rest-headers]');
+      headerDetails.hidden = !headers.length;
+      headerDetails.querySelector('summary').textContent = `Заголовки ответа (${headers.length})`;
+      article.querySelector('[data-rest-response-headers]').textContent = headers.join('\n');
       const file = result.body?.assetId;
+      let responseBody = result.body?.text || (file || Number.isInteger(result.body?.sizeBytes) ? '' : 'Сервер не прислал тело ответа');
+      try { responseBody = JSON.stringify(JSON.parse(responseBody), null, 2); } catch (error) { /* Ответ не обязан быть JSON. */ }
+      results.textContent = responseBody;
+      results.hidden = !responseBody;
       if (typeof file === 'string' && /^[a-f\d-]{36}$/i.test(file)) {
         const link = document.createElement('a'); link.href = LessonAsset(file); link.textContent = 'Скачать полученный файл'; details.append(link);
       } else if (Number.isInteger(result.body?.sizeBytes)) {
@@ -523,6 +538,18 @@ window.CourseRest = (function () {
         description.textContent = `Получен файл · ${result.body.sizeBytes} Б${result.body.sha256 ? ` · SHA-256 ${result.body.sha256}` : ''}`;
         details.append(description);
       }
+    }
+
+    // На узком экране ответ стоит под длинной формой: без прокрутки кажется, что ничего не произошло.
+    function revealResult() {
+      const panel = article.querySelector('[data-rest-result]');
+      const top = panel.getBoundingClientRect().top;
+      // На телефоне шапка занимает две строки, поэтому берём её настоящую высоту.
+      const header = document.getElementById('siteHeader')?.offsetHeight || 0;
+      if (top >= header && top < window.innerHeight * 0.6) return;
+      panel.style.scrollMarginTop = `${header + 16}px`;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      panel.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     }
 
     async function settleOperation(first, record = false) {
@@ -542,6 +569,10 @@ window.CourseRest = (function () {
         if (result.result?.httpStatus >= 200 && result.result.httpStatus < 300) group.completed.add(context.requestIndex);
         notifyGroup();
       }
+      // Сначала убираем кнопки ожидания над ответом, иначе они сдвинут его уже после прокрутки.
+      controls();
+      // При неизвестном исходе следующее действие находится в уведомлении над формой.
+      if (record && result.status !== 'outcome_unknown') revealResult();
       if (record && !inflight.has(result.status)) {
         const item = document.createElement('li');
         item.textContent = result.result?.httpStatus ? `HTTP ${result.result.httpStatus}` : opText[result.status] || result.status;
@@ -720,7 +751,12 @@ window.CourseRest = (function () {
     const handlers = {
       start: async () => { if (await flush(true)) await ready(); },
       execute: async () => {
-        if (!await flush(true) || !await ready()) return;
+        // Прошлый ответ рядом с новой ошибкой читается как результат этой отправки.
+        article.querySelector('.rest-response').hidden = true;
+        feedback.replaceChildren();
+        report('Отправляем запрос…');
+        if (!await flush(true)) { report(''); revealResult(); return; }
+        if (!await ready()) return;
         // Подготовка новой среды может заменить ссылки на учебный токен.
         if (!tokenRequest() && context.authorization && context.authorization !== 'none' && !group?.credentials) await handlers.credentials();
         const command = operationCommand(readFields(article.querySelector('[data-rest-request]')), auth.value, credential.value);
@@ -794,8 +830,15 @@ window.CourseRest = (function () {
       if (task !== 'cancel') { busy = true; if (group) group.busy = true; notifyGroup(); }
       controls();
       try { await handlers[task](); }
-      catch (error) { report(error.editorMessage || errorText(error)); }
-      finally { if (task !== 'cancel') { busy = false; if (group) group.busy = false; notifyGroup(); } controls(); }
+      catch (error) {
+        report(error.editorMessage || errorText(error));
+        if (task === 'execute' && usable()) revealResult();
+      } finally {
+        if (task !== 'cancel') { busy = false; if (group) group.busy = false; notifyGroup(); }
+        controls();
+        // Блокировка формы на время отправки сбрасывает фокус: возвращаем его, если человек не ушёл дальше.
+        if (task === 'execute' && usable() && document.activeElement === document.body) button.focus({ preventScroll: true });
+      }
     });
     bindFields(article.querySelector('[data-rest-request]'), draftChange);
     auth.addEventListener('input', syncAuthorization);

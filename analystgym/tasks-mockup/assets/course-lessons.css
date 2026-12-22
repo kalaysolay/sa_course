@@ -74,11 +74,32 @@
 .course-rest .field > input, .course-rest .field > select, .course-rest .field > textarea { min-width: 0; max-width: 100%; }
 .rest-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 12px; }
 .course-rest [hidden], .course-rest-group [hidden] { display: none !important; }
-.rest-response { background: var(--panel-2); border-radius: var(--r-md); padding: 14px; min-width: 0; }
-.rest-response pre { max-height: 20rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rest-result { min-width: 0; }
+.rest-result > * { margin: 0 0 12px; }
+.rest-response { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px; min-width: 0; }
+.rest-response pre { max-height: 20rem; margin: 0; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rest-response summary { margin-top: 12px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.rest-response-status { margin: 0 0 12px; }
+.rest-response-status .is-ok { color: var(--ok); }
+.rest-response-status .is-error { color: var(--bad); }
+.rest-response-empty { display: none; }
+/* Ширину задаёт карточка, а не окно: рядом с уроком стоит боковое меню. */
+.course-rest { container: rest-card / inline-size; }
+@container rest-card (min-width: 760px) {
+  .rest-workspace { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .rest-result { position: sticky; top: calc(var(--header-h) + 16px); }
+  .rest-response[hidden] + .rest-response-empty { display: grid; place-items: center; min-height: 170px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: var(--r-md); color: var(--muted); text-align: center; }
+}
+@container rest-card (min-width: 760px) and (max-width: 899px) {
+  .rest-send-detail { display: none; }
+}
 .rest-builder input, .rest-builder select, .rest-builder textarea { width: 100%; min-width: 0; }
 .rest-request-line { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(0, 3fr); gap: 10px; }
 .rest-student-builder .rest-request-line { grid-template-columns: minmax(80px, 1fr) minmax(0, 3fr) auto; align-items: end; margin-bottom: 14px; }
+/* В половине карточки список методов сжимается: ширина рассчитана на DELETE. */
+@container rest-card (min-width: 760px) {
+  .rest-student-builder .rest-request-line { grid-template-columns: 124px minmax(0, 1fr) auto; }
+}
 .rest-student-builder .rest-request-line > .field { margin-bottom: 0; }
 .rest-student-builder .rest-request-line [data-rest-field="method"] { min-height: 46px; }
 .rest-send { align-self: end; min-height: 46px; box-shadow: none; white-space: nowrap; --btn-bg: color-mix(in srgb, var(--info) 20%, var(--panel-2)); --btn-bd: color-mix(in srgb, var(--info) 65%, var(--line-strong)); --btn-fg: var(--text); }
@@ -117,7 +138,6 @@
 .rest-pair [data-pair-remove] { justify-self: start; }
 @media (max-width: 860px) {
   .course-editor { grid-template-columns: 1fr; }
-  .rest-workspace { grid-template-columns: 1fr; }
   .course-lesson-head { flex-direction: column; padding: 18px; }
   .course-views { padding-inline: 18px; }
 }
