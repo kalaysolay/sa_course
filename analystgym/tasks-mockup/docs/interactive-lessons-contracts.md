@@ -407,7 +407,7 @@ labs:
   admission:
     per-user-operations-per-minute: 20
     per-user-starts-per-minute: 3
-    per-user-checks-per-minute: 6
+    per-user-checks-per-minute: 30
     per-user-resets-per-minute: 2
     per-user-content-issues-per-day: 5
     per-user-polls-per-minute: 60

@@ -59,11 +59,14 @@ public record LabSettings(
     /** Ограничения времени жизни среды. */
     public record Sessions(@DefaultValue("600") int idleTtlSeconds, @DefaultValue("1800") int absoluteTtlSeconds,
                            @DefaultValue("2") int perUserLive, @DefaultValue("30000") int provisionTimeoutMs) { }
-    /** Общие, личные и выделенные слоты. */
+    /**
+     * Общие, личные и выделенные слоты. После каждого запроса решение проверяется само, поэтому
+     * проверок в минуту не меньше, чем операций: иначе ученик упирается в лимит, исправляя ошибки.
+     */
     public record Admission(@DefaultValue("20") int maxQueued, @DefaultValue("15000") int queueTimeoutMs,
                             @DefaultValue("2") int runningOperations, @DefaultValue("1") int runningLearningOperations,
                             @DefaultValue("1") int runningCheckOperations, @DefaultValue("20") int perUserOperationsPerMinute,
-                            @DefaultValue("3") int perUserStartsPerMinute, @DefaultValue("6") int perUserChecksPerMinute,
+                            @DefaultValue("3") int perUserStartsPerMinute, @DefaultValue("30") int perUserChecksPerMinute,
                             @DefaultValue("2") int perUserResetsPerMinute, @DefaultValue("4") int restLearningWorkspaces,
                             @DefaultValue("8") int sqlLearningWorkspaces, @DefaultValue("1") int restCheckWorkspaces,
                             @DefaultValue("1") int sqlCheckWorkspaces, @DefaultValue("1") int sqlRunningLearningOperations,
