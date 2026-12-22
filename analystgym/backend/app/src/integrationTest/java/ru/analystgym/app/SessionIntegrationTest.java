@@ -966,6 +966,26 @@ class SessionIntegrationTest {
         assertThat(auth.login(email, "changed-password")).isNotNull();
     }
 
+    /** Форма спрашивает только email и пароль, а остаток бесплатных разборов виден сразу: от него зависит решение отправлять. */
+    @Test
+    void регистрацияБезИмениИОстатокБесплатныхРазборов() throws Exception {
+        String email = email();
+        var login = mvc.perform(post("/api/auth/register").with(csrf()).contentType("application/json")
+                .content(json.writeValueAsString(Map.of("email", email, "password", "password123"))))
+                .andExpect(status().isCreated()).andReturn();
+        assertThat(bodyOf(login).path("name").asText()).isEqualTo(email.substring(0, email.indexOf('@')));
+
+        // Гость видит только общие лимиты, чужая квота в публичный ответ не попадает.
+        assertThat(bodyOf(mvc.perform(get("/api/review/limits")).andExpect(status().isOk()).andReturn()).has("freeQuota")).isFalse();
+
+        var task = publishedTask(staff("METHODIST"));
+        submit(users.findByEmail(email).orElseThrow().getId(), task, "quota-view", "Контракт");
+        var quota = bodyOf(mvc.perform(get("/api/review/limits").cookie(cookie(login, "ag_access")))
+                .andExpect(status().isOk()).andReturn()).path("freeQuota");
+        assertThat(quota.path("total").asInt()).isEqualTo(2);
+        assertThat(quota.path("usedTaskIds").get(0).asText()).isEqualTo(task.path("id").asText());
+    }
+
     @Test
     void регистрацияИзСтарогоBootstrapСпискаНеДаётПрав() throws Exception {
         // Даже явно настроенный старый APP_ADMIN_EMAILS больше не является способом повышения роли.

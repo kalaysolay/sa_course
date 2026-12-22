@@ -117,6 +117,23 @@ public class PracticeService {
     }
 
     /**
+     * Бесплатная квота: полное ревью не более чем по {@code total} задачам.
+     * Повторная отправка по уже занятой задаче квоту не ест (доработка).
+     */
+    public record FreeQuota(int total, java.util.Set<String> usedTaskIds) {
+        boolean allows(String taskId) {
+            return usedTaskIds.contains(taskId) || usedTaskIds.size() < total;
+        }
+    }
+
+    /** Квота пользователя без пакета; пусто — разборы не ограничены. Одно правило для submit и для подсказки на странице. */
+    @Transactional(readOnly = true)
+    public java.util.Optional<FreeQuota> freeQuota(UUID userId) {
+        return billing.proState(userId).pro() ? java.util.Optional.empty()
+                : java.util.Optional.of(new FreeQuota(freeReviewTasks, attempts.reservedTaskIds(userId)));
+    }
+
+    /**
      * Идемпотентный submit: повтор с тем же Idempotency-Key возвращает
      * ту же попытку (202), новую задачу в очередь не ставит.
      */
@@ -148,13 +165,8 @@ public class PracticeService {
         }
         var reviewTabs = ReviewMapper.toTabs(mapper.valueToTree(tabs == null ? List.of() : tabs));
         pipeline.validateSolution(reviewTabs);
-        // Тариф Free: полное ревью не более чем по N задачам; повторная
-        // отправка по уже разобранной задаче квоту не ест (доработка).
-        if (!billing.proState(userId).pro()) {
-            java.util.Set<String> reviewed = attempts.reservedTaskIds(userId);
-            if (!reviewed.contains(taskId) && reviewed.size() >= freeReviewTasks) {
-                throw new QuotaExceededException();
-            }
+        if (freeQuota(userId).filter(quota -> !quota.allows(taskId)).isPresent()) {
+            throw new QuotaExceededException();
         }
         Attempt attempt = new Attempt();
         attempt.setId(UUID.randomUUID());

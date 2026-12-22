@@ -707,7 +707,7 @@ html[data-theme="light"] .theme-toggle .theme-moon { display: block; }
   padding: 56px 24px; text-align: center; color: var(--muted);
   border: 1px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--panel);
 }
-.empty-state h3 { color: var(--text); margin-bottom: 8px; font-size: 17px; }
+.empty-state h2, .empty-state h3 { color: var(--text); margin-bottom: 8px; font-size: 17px; }
 
 /* ============================ подборки ============================ */
 
@@ -974,8 +974,8 @@ details.fold .fold-body { padding: 0 16px 16px; color: var(--text-2); font-size:
 .snippet-btn:hover { border-color: rgba(211, 242, 106, 0.4); color: var(--accent); background: var(--accent-soft); }
 
 /* статусная строка решения */
-.guest-note { margin: 0; padding: 10px 16px; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--text-2); }
-.guest-note a { color: var(--accent); }
+.submit-note { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--line-soft); font-size: 13px; color: var(--text-2); }
+.submit-note a, .modal p a { color: var(--accent); }
 
 .solution-foot {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
@@ -1644,8 +1644,6 @@ html[data-theme="gray"] .site-header {
   border-top: 1px solid var(--line-soft);
   display: flex; align-items: center; gap: 14px; background: var(--bg-soft);
 }
-.course-price { font-family: var(--font-mono); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
-.course-price-old { font-family: var(--font-mono); font-size: 13px; color: var(--dim); text-decoration: line-through; }
 .course-price-free { font-family: var(--font-mono); font-size: 15px; color: var(--ok); font-weight: 600; }
 .course-foot .btn { margin-left: auto; }
 
@@ -1674,6 +1672,10 @@ html[data-theme="gray"] .site-header {
 .consent { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--text-2); cursor: pointer; }
 .consent input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); }
 .consent a { color: var(--accent); text-decoration: underline; }
+/* Ошибка живёт под своим полем, чтобы не искать её наверху формы. */
+.field-error { margin: 0; font-size: 13px; line-height: 1.45; color: var(--bad); }
+.consent + .field-error { margin: -6px 0 12px 28px; }
+.field input[aria-invalid="true"]:not([type="checkbox"]) { border-color: var(--bad); }
 
 .nav-coming-soon { color: var(--muted); font-size: 13px; }
 .nav-coming-soon small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; margin-left: 4px; }
@@ -1722,15 +1724,6 @@ a.learn-course:hover h3 { color: var(--accent); }
 }
 .learn-nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 16px 28px; border-top: 1px solid var(--line-soft); background: var(--bg-soft); border-radius: 0 0 var(--r-lg) var(--r-lg); }
 .learn-nav .spacer { margin-left: auto; }
-
-.paywall { padding: 48px 32px; text-align: center; }
-.paywall .lock-big {
-  width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 18px;
-  display: grid; place-items: center; font-size: 22px;
-  background: var(--panel-3); border: 1px solid var(--line-strong); color: var(--muted);
-}
-.paywall h3 { font-size: 20px; margin-bottom: 10px; }
-.paywall p { color: var(--text-2); font-size: 14px; max-width: 52ch; margin: 0 auto 20px; }
 
 @media (max-width: 1080px) {
   .course-grid { grid-template-columns: 1fr 1fr; }

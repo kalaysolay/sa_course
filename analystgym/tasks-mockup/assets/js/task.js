@@ -90,12 +90,21 @@
 
     if (Api.serverPractice()) {
       try { reviewLimits = await Api.getReviewLimits(); } catch (error) { /* Сервер проверит лимит при submit. */ }
+      paintSubmitNote();
       await restoreServerSubmission();
     }
     const demo = Api.mode === 'embedded' || reviewLimits?.engine === 'mock';
     if (demo) el.taskHost.insertAdjacentHTML('afterbegin', '<p class="info-box">Проверка ИИ в этом режиме недоступна. Можно написать решение и сравнить его с эталоном.</p>');
 
     let last = Store.lastAttempt(task.id);
+    // Человек нажал «Отправить» до входа: выполняем это один раз. Намерение снимаем заранее, чтобы обновление не повторило отправку.
+    const submitNow = Api.serverPractice() && Store.submitIntent() === task.id && last?.status !== 'in_review';
+    Store.clearSubmitIntent();
+    if (submitNow) {
+      renderAttempts();
+      askSubmit();
+      return;
+    }
     const selectedId = AppUI.qs('attempt');
     if (selectedId && Api.serverPractice()) {
       try {
@@ -206,12 +215,14 @@
       if (local && JSON.stringify(local.tabs) !== JSON.stringify(tabs)) {
         if (local.serverVersion === draft.version) return;
         const keepLocal = await AppUI.confirm({
-          title: 'Найдены разные версии черновика',
-          text: 'В браузере: ' + (local.updatedAt ? new Date(local.updatedAt).toLocaleString('ru-RU') : 'дата неизвестна')
-            + '. На сервере: ' + (draft.updatedAt ? new Date(draft.updatedAt).toLocaleString('ru-RU') : 'дата неизвестна')
-            + '. Выберите, какую версию продолжить редактировать.',
-          confirmText: 'Продолжить локальную', cancelText: 'Загрузить серверную', dismissValue: null
+          title: 'Есть две версии решения',
+          text: 'На этом устройстве: ' + (local.updatedAt ? new Date(local.updatedAt).toLocaleString('ru-RU') : 'дата неизвестна')
+            + '. В аккаунте: ' + (draft.updatedAt ? new Date(draft.updatedAt).toLocaleString('ru-RU') : 'дата неизвестна')
+            + '. Выбранная версия заменит другую.',
+          confirmText: 'Оставить с этого устройства', cancelText: 'Взять из аккаунта', dismissValue: null
         });
+        // Отправлять после входа собирались решение с этого устройства, а не прежнюю версию из аккаунта.
+        if (!keepLocal) Store.clearSubmitIntent();
         if (keepLocal === null) {
           serverDraftLoaded = false;
           return; // Закрытие диалога не является согласием заменить локальную работу.
@@ -337,6 +348,7 @@
               <button class="btn btn-primary btn-sm" type="button" id="submitBtn">Отправить решение</button>
             </div>
           </div>
+          <p class="submit-note hidden" id="submitNote"></p>
           <div class="tabs-bar" id="tabsBar" role="tablist"></div>
           <div class="tab-panel" id="tabPanel"></div>
           <div class="solution-foot">
@@ -345,25 +357,51 @@
             <span class="dim">·</span>
             <span id="wordCount"></span>
             <div class="grow"></div>
-            <span class="dim">Ctrl+S — сохранить и отправить</span>
+            <span class="dim">Ctrl+S — сохранить, Ctrl+Enter — отправить</span>
           </div>
         </section>
       </div>`;
 
     document.getElementById('submitBtn').addEventListener('click', askSubmit);
-    if (window.Api && Api.mode === 'server' && !Api.user) {
-      const next = encodeURIComponent('task.html?id=' + encodeURIComponent(task.id));
-      document.getElementById('tabPanel').insertAdjacentHTML('afterend',
-        `<p class="guest-note" id="guestNote">Ревью доступно после <a href="login.html?mode=register&next=${next}">бесплатной регистрации</a>. Черновик сохранится.</p>`);
-    }
+    paintSubmitNote();
     document.getElementById('resetSolution').addEventListener('click', resetSolution);
-    document.addEventListener('keydown', (event) => {
-      if ((event.ctrlKey || event.metaKey) && String(event.key).toLowerCase() === 's') {
-        event.preventDefault();
-        askSubmit();
-      }
-    });
+    document.addEventListener('keydown', onShortcut);
     paintSaved();
+  }
+
+  /** Привычное «сохранить» только сохраняет; отправка тратит бесплатный разбор, поэтому у неё своё сочетание. */
+  function onShortcut(event) {
+    if (!(event.ctrlKey || event.metaKey) || !task || !solution) return;
+    // «ы» — та же клавиша в русской раскладке, иначе браузер предложит сохранить страницу.
+    if (['s', 'ы'].includes(String(event.key).toLowerCase())) {
+      event.preventDefault();
+      if (event.repeat) return;
+      clearTimeout(saveTimer);
+      persist();
+      if (Store.backend === 'memory') AppUI.toast('Браузер не даёт сохранить черновик. Скопируйте решение, прежде чем закрыть вкладку.', 'warn');
+      else AppUI.toast('Черновик сохранён', 'ok');
+    } else if (event.key === 'Enter' && !event.repeat && !document.querySelector('.modal-backdrop')) {
+      event.preventDefault();
+      askSubmit();
+    }
+  }
+
+  const loginHref = (mode) => 'login.html?' + (mode ? 'mode=' + mode + '&' : '')
+    + 'next=' + encodeURIComponent('task.html?id=' + encodeURIComponent(task.id));
+
+  /** Всё, что нужно знать до отправки, видно под кнопкой отправки: отдельное окно для этого не нужно. */
+  function paintSubmitNote() {
+    const note = document.getElementById('submitNote');
+    if (!note || Api.mode !== 'server') return;
+    const quota = reviewLimits?.freeQuota;
+    const left = quota ? Math.max(0, quota.total - quota.usedTaskIds.length) : 0;
+    const access = !Api.user ? `Для разбора нужна <a href="${loginHref('register')}">бесплатная регистрация</a>, решение сохранится.`
+      : !quota ? ''
+      : quota.usedTaskIds.includes(task.id) ? 'Повторный разбор этой задачи бесплатный.'
+      : left ? `Бесплатных разборов осталось: ${left} из ${quota.total}.`
+      : 'Бесплатные разборы использованы. Повторные по тем же задачам доступны.';
+    note.innerHTML = `${access} Решение читает ИИ: не вставляйте секреты и рабочие данные компании.`.trim();
+    note.classList.remove('hidden');
   }
 
   function renderStatement() {
@@ -879,17 +917,6 @@
 
   /* ==================== отправка решения ==================== */
 
-  function solutionStats() {
-    const docText = solution.tabs
-      .filter((t) => t.type === 'doc')
-      .map((t) => String(t.content || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' '))
-      .join(' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    const diagrams = solution.tabs.filter((t) => t.type !== 'doc' && String(t.content || '').trim().length > 40);
-    return { words: docText ? docText.split(' ').length : 0, diagrams: diagrams.length, tabs: solution.tabs.length };
-  }
-
   function askSubmit() {
     if (reviewRunning || submitting) {
       AppUI.toast('Ревью уже идёт — дождитесь результата', 'warn');
@@ -900,40 +927,45 @@
       startServerPoll(last, { resume: true });
       return;
     }
-    // Гостю сразу говорим про вход, а не после подтверждения отправки.
-    if (window.Api && Api.mode === 'server' && !Api.user) { offerLogin(); return; }
+    clearTimeout(saveTimer);
     persist();
-    const stats = solutionStats();
-    const empty = stats.words < 20 && stats.diagrams === 0;
+    // Та же мера, что на сервере: символы всех вкладок вместе с разметкой.
+    const size = solution.tabs.reduce((sum, t) => sum + String(t.content || '').length, 0);
+    if (reviewLimits && size > reviewLimits.maxSolutionChars) {
+      AppUI.toast(`Решение больше лимита: ${size.toLocaleString('ru-RU')} из ${reviewLimits.maxSolutionChars.toLocaleString('ru-RU')} символов во всех вкладках. Сократите его и отправьте снова.`, 'warn');
+      return;
+    }
+    const own = Store.ownWork(solution.tabs, task.starterTabs);
+    const almostEmpty = own.words < 20 && own.diagrams === 0;
+    if (window.Api && Api.mode === 'server' && !Api.user) { offerLogin(!almostEmpty); return; }
+    if (!almostEmpty) { submit(); return; }
 
     AppUI.confirm({
-      title: 'Отправить решение на ревью?',
-      text: empty
-        ? 'Похоже, решение почти пустое. Отправить его можно, но разбирать будет нечего.'
-        : 'Все документы и исходники схем передаются модели ИИ для разбора требований и архитектуры. Это автоматическая проверка, а не ревью человеком. Не отправляйте секреты и конфиденциальные данные.',
-      checklist: [
-        `Вкладок в решении: ${stats.tabs}`,
-        `Объём документа: ${stats.words} ${AppUI.plural(stats.words, ['слово', 'слова', 'слов'])}`,
-        `Диаграмм с содержимым: ${stats.diagrams}`,
-        ...(reviewLimits ? [`Лимит решения: ${reviewLimits.maxSolutionChars} символов во всех вкладках, включая разметку`] : []),
-        'Результат сохранится в истории — можно отправить повторно и сравнить'
-      ],
-      confirmText: 'Отправить на ревью',
-      cancelText: 'Ещё допишу'
-    }).then((ok) => {
-      if (!ok) return;
-      submit();
-    });
+      title: 'Решение почти пустое',
+      text: 'Вы написали меньше 20 слов и не меняли схемы. Отправить можно, но разбирать будет нечего.',
+      confirmText: 'Всё равно отправить',
+      cancelText: 'Продолжить писать'
+    }).then((ok) => { if (ok) submit(); });
   }
 
-  async function offerLogin() {
+  /** autoSubmit: после входа решение уйдёт на разбор само, второй раз нажимать «Отправить» не нужно. */
+  async function offerLogin(autoSubmit = true) {
     persist();
-    const next = 'task.html?id=' + encodeURIComponent(task.id);
-    if (await AppUI.confirm({ title: 'Войдите, чтобы получить ревью',
-      text: 'Регистрация бесплатная. Черновик сохранён: после входа вы вернётесь к этой задаче и отправите решение.',
-      confirmText: 'Войти', cancelText: 'Продолжить писать' })) {
-      window.location.href = 'login.html?next=' + encodeURIComponent(next);
-    }
+    // Сессия истекла: аккаунт у человека уже есть, регистрацию не предлагаем.
+    const expired = Boolean(Store.owner());
+    const after = autoSubmit ? 'решение сразу уйдёт на разбор' : 'вы вернётесь к этой задаче';
+    if (autoSubmit) Store.saveSubmitIntent(task.id);
+    const ok = await AppUI.confirm(expired ? {
+      title: 'Войдите ещё раз', text: `Сессия закончилась, черновик сохранён. После входа ${after}.`,
+      confirmText: 'Войти', cancelText: 'Продолжить писать'
+    } : {
+      title: 'Зарегистрируйтесь, чтобы получить разбор',
+      text: `Это бесплатно, нужны только email и пароль. Черновик сохранён: после регистрации ${after}.`,
+      html: `<p>Уже есть аккаунт? <a href="${loginHref()}">Войти</a></p>`,
+      confirmText: 'Зарегистрироваться', cancelText: 'Продолжить писать'
+    });
+    if (ok) window.location.href = loginHref(expired ? '' : 'register');
+    else Store.clearSubmitIntent();
   }
 
   function submit() {
@@ -1003,6 +1035,10 @@
         : 'Ответ на отправку не получен. Повтор восстановит ту же попытку; черновик сохранён.', 'bad');
       return;
     } finally { submitting = false; }
+    // Задача занимает место в бесплатной квоте с момента отправки, как и на сервере.
+    const used = reviewLimits?.freeQuota?.usedTaskIds;
+    if (used && !used.includes(task.id)) used.push(task.id);
+    paintSubmitNote();
     attachServerAttempt(res, tabs);
     startServerPoll(activeAttempt, {});
   }
@@ -1011,7 +1047,7 @@
     const attempt = {
       id: res.attemptId,
       taskId: task.id,
-      submittedAt: new Date().toISOString(),
+      submittedAt: res.submittedAt || new Date().toISOString(),
       status: 'in_review',
       tabs,
       review: null,
@@ -1037,6 +1073,14 @@
     const latest = history?.[0];
     if (latest && latest.attemptId !== Store.lastAttempt(task.id)?.id) {
       attachServerAttempt(latest, []);
+    }
+    // Разбор мог закончиться без этой вкладки: иначе готовый результат считается идущей проверкой и не даёт отправить новое решение.
+    const last = Store.lastAttempt(task.id);
+    if (last?.status === 'in_review' && last.id === latest?.attemptId && ['reviewed', 'failed'].includes(latest.status)) {
+      try {
+        const done = await Api.getAttempt(last.id);
+        Store.updateAttempt(task.id, last.id, { status: done.status, review: done.review });
+      } catch (error) { /* результат догрузит обычный опрос статуса */ }
     }
   }
 

@@ -113,11 +113,16 @@ public class PracticeController {
         return revisions.history(id);
     }
 
+    /** Лимиты ревью публичны; freeQuota есть только у вошедшего без пакета, чтобы показать остаток до отправки. */
     @GetMapping("/review/limits")
-    public Map<String,Object> limits() {
+    public Map<String,Object> limits(Authentication authentication) {
         var l=pipeline.limits();
-        return Map.of("maxSolutionChars",l.maxSolutionChars(),"maxInputBytes",l.maxInputBytes(),"maxOutputTokens",l.maxOutputTokens(),
-                "tokenBudget",l.tokenBudget(),"maxCalls",l.maxCalls(),"engine",engine,"qualityStatus","uncalibrated");
+        Map<String,Object> result = new java.util.HashMap<>(Map.of("maxSolutionChars",l.maxSolutionChars(),"maxInputBytes",l.maxInputBytes(),"maxOutputTokens",l.maxOutputTokens(),
+                "tokenBudget",l.tokenBudget(),"maxCalls",l.maxCalls(),"engine",engine,"qualityStatus","uncalibrated"));
+        if (authentication != null && authentication.getPrincipal() instanceof UUID userId) {
+            practice.freeQuota(userId).ifPresent(quota -> result.put("freeQuota", quota));
+        }
+        return result;
     }
 
     /** Коды нужны фронту, чтобы отличить конфликт версии от повторного использования ключа. */

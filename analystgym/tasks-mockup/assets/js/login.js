@@ -1,26 +1,60 @@
 /* ============================================================
    login.js — вход и регистрация.
    После успеха — редирект в ?next= (только свой .html) или в кабинет.
-   Вошедшего сразу уводим в кабинет, формы ему ни к чему.
+   Вошедшего сразу уводим туда же, формы ему ни к чему.
    ============================================================ */
 
 (function () {
-  function showError(message) {
+  const EMAIL_RE = /.+@.+\..+/;
+
+  function showMessage(message, ok) {
     const box = document.getElementById('authError');
     box.textContent = message;
-    box.style.borderColor = 'rgba(255,107,107,.4)';
+    box.style.borderColor = ok ? 'rgba(80,200,120,.45)' : 'rgba(255,107,107,.4)';
     box.classList.remove('hidden');
   }
 
-  function showOk(message) {
-    const box = document.getElementById('authError');
-    box.textContent = message;
-    box.style.borderColor = 'rgba(80,200,120,.45)';
-    box.classList.remove('hidden');
-  }
+  function showError(message) { showMessage(message, false); }
+
+  function showOk(message) { showMessage(message, true); }
 
   function hideError() {
     document.getElementById('authError').classList.add('hidden');
+    document.querySelectorAll('.field-error').forEach((node) => node.remove());
+    document.querySelectorAll('[aria-invalid]').forEach((input) => {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    });
+  }
+
+  /** Показывает ошибки под своими полями и ставит курсор в первое: { id поля: текст }. true — ошибок нет. */
+  function checkFields(errors) {
+    const failed = Object.entries(errors).filter(([, message]) => message);
+    failed.forEach(([id, message]) => {
+      const input = document.getElementById(id);
+      const note = document.createElement('p');
+      note.className = 'field-error';
+      note.id = id + 'Error';
+      note.setAttribute('role', 'alert');
+      note.textContent = message;
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', note.id);
+      // Флажок стоит внутри подписи: ошибка идёт после всей строки, а не между галочкой и текстом.
+      (input.closest('.consent') || input).after(note);
+    });
+    if (failed.length) document.getElementById(failed[0][0]).focus();
+    return !failed.length;
+  }
+
+  function emailError(email) {
+    if (!email) return 'Укажите email.';
+    return EMAIL_RE.test(email) ? '' : 'Проверьте email: похоже, в нём опечатка.';
+  }
+
+  function passwordError(password) {
+    if (Api.validPassword(password)) return '';
+    return password.trim().length && password.length >= 8
+      ? 'Пароль слишком длинный, сократите его.' : 'Нужно минимум 8 символов.';
   }
 
   function nextUrl() {
@@ -39,11 +73,20 @@
     document.getElementById('registerForm').classList.toggle('hidden', !register);
     document.getElementById('resetRequestForm').classList.toggle('hidden', !resetRequest);
     document.getElementById('resetConfirmForm').classList.toggle('hidden', !reset);
-    document.getElementById('forgotLink').classList.toggle('hidden', reset || resetRequest);
+    document.getElementById('forgotLink').classList.toggle('hidden', !login);
     document.getElementById('authTitle').textContent =
       reset ? 'Новый пароль' : resetRequest ? 'Сброс пароля' : login ? 'Вход' : 'Регистрация';
-    document.getElementById('tabLogin').classList.toggle('btn-primary', login);
-    document.getElementById('tabRegister').classList.toggle('btn-primary', register);
+    [['tabLogin', login], ['tabRegister', register]].forEach(([id, active]) => {
+      const tab = document.getElementById(id);
+      // Вместе с btn-ghost основной цвет не виден: активная вкладка не отличалась от соседней.
+      tab.classList.toggle('btn-primary', active);
+      tab.classList.toggle('btn-ghost', !active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    // Человек пришёл с готовым решением: говорим, что оно не потерялось и уйдёт на разбор само.
+    const note = document.getElementById('submitNote');
+    note.classList.toggle('hidden', !(login || register) || !Store.submitIntent());
+    note.textContent = `Решение сохранено. Сразу после ${login ? 'входа' : 'регистрации'} отправим его на разбор.`;
     hideError();
   }
 
@@ -55,11 +98,8 @@
     if (window.Api) {
       try { await Api.ready; } catch (e) { /* без сервера формы мёртвые, скажем честно */ }
       if (Api.user) {
-        window.location.href = 'account.html';
+        window.location.href = nextUrl();
         return;
-      }
-      if (Api.mode !== 'server') {
-        showError('Сервер недоступен. Обновите страницу через минуту.');
       }
     }
 
@@ -71,6 +111,7 @@
       : qsMode === 'reset' ? 'reset-request'
       : 'login';
     setMode(initial);
+    if (window.Api && Api.mode !== 'server') showError('Сервер недоступен. Обновите страницу через минуту.');
     document.getElementById('tabLogin').addEventListener('click', () => setMode('login'));
     document.getElementById('tabRegister').addEventListener('click', () => setMode('register'));
 
@@ -79,10 +120,7 @@
       hideError();
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
-      if (!email || !password) {
-        showError('Введите email и пароль.');
-        return;
-      }
+      if (!checkFields({ loginEmail: email ? '' : 'Укажите email.', loginPassword: password ? '' : 'Введите пароль.' })) return;
       const btn = document.getElementById('loginBtn');
       btn.disabled = true;
       try {
@@ -98,35 +136,28 @@
     document.getElementById('registerForm').addEventListener('submit', async (event) => {
       event.preventDefault();
       hideError();
-      const name = document.getElementById('regName').value.trim();
       const email = document.getElementById('regEmail').value.trim();
       const password = document.getElementById('regPassword').value;
-      if (name.length < 1) {
-        showError('Представьтесь: как к вам обращаться.');
-        return;
-      }
-      if (!/.+@.+\..+/.test(email)) {
-        showError('Похоже, в email опечатка.');
-        return;
-      }
-      if (!Api.validPassword(password)) {
-        showError('Пароль — минимум 8 символов, максимум 72 байта UTF-8. Слишком длинный пароль сократите.');
-        return;
-      }
       // Флажки не отмечены заранее: согласие должно быть действием человека.
-      if (!document.getElementById('regConsent').checked || !document.getElementById('regTerms').checked) {
-        showError('Чтобы зарегистрироваться, отметьте согласие на обработку данных и условия использования.');
-        return;
-      }
+      const agreed = (id) => document.getElementById(id).checked;
+      if (!checkFields({
+        regEmail: emailError(email),
+        regPassword: passwordError(password),
+        regConsent: agreed('regConsent') ? '' : 'Без согласия на обработку данных аккаунт создать нельзя.',
+        regTerms: agreed('regTerms') ? '' : 'Примите условия использования.'
+      })) return;
       const btn = document.getElementById('regBtn');
       btn.disabled = true;
       try {
-        await Api.register(email, password, name);
+        await Api.register(email, password);
         window.location.href = nextUrl();
       } catch (error) {
-        showError(error && error.status === 409
-          ? 'Такой email уже зарегистрирован — войдите.'
-          : 'Не удалось зарегистрироваться, попробуйте позже.');
+        if (error && error.status === 409) {
+          document.getElementById('loginEmail').value = email;
+          checkFields({ regEmail: 'Такой email уже зарегистрирован. Перейдите на вкладку «Вход».' });
+        } else if (error && error.status === 400) {
+          checkFields({ regEmail: 'Сервер не принял email. Проверьте, нет ли в нём опечатки.' });
+        } else showError('Не удалось зарегистрироваться, попробуйте позже.');
       } finally {
         btn.disabled = false;
       }
@@ -138,10 +169,7 @@
       event.preventDefault();
       hideError();
       const email = document.getElementById('resetEmail').value.trim();
-      if (!/.+@.+\..+/.test(email)) {
-        showError('Похоже, в email опечатка.');
-        return;
-      }
+      if (!checkFields({ resetEmail: emailError(email) })) return;
       const btn = document.getElementById('resetReqBtn');
       btn.disabled = true;
       try {
@@ -158,10 +186,7 @@
       event.preventDefault();
       hideError();
       const password = document.getElementById('resetNew').value;
-      if (!Api.validPassword(password)) {
-        showError('Пароль — минимум 8 символов, максимум 72 байта UTF-8. Слишком длинный пароль сократите.');
-        return;
-      }
+      if (!checkFields({ resetNew: passwordError(password) })) return;
       const btn = document.getElementById('resetConfirmBtn');
       btn.disabled = true;
       try {

@@ -28,7 +28,8 @@
           <button class="btn btn-ghost btn-sm" type="button" id="tabRegister" role="tab">Регистрация</button>
         </div>
 
-        <div id="authError" class="info-box hidden" style="border-color:rgba(255,107,107,.4)"></div>
+        <p id="submitNote" class="info-box hidden"></p>
+        <div id="authError" class="info-box hidden" role="alert" style="border-color:rgba(255,107,107,.4)"></div>
 
         <form id="loginForm" novalidate>
           <div class="field"><label for="loginEmail">Email</label>
@@ -41,9 +42,6 @@
         </form>
 
         <form id="registerForm" class="hidden" novalidate>
-          <div class="field"><label for="regName">Имя</label>
-            <input id="regName" type="text" autocomplete="name" placeholder="Как к вам обращаться">
-          </div>
           <div class="field"><label for="regEmail">Email</label>
             <input id="regEmail" type="email" autocomplete="email" placeholder="you@example.com">
           </div>

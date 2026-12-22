@@ -228,7 +228,7 @@
 
     const letters = ['A', 'B', 'C', 'D', 'E'];
     el.quizOptions.innerHTML = q.options.map((option, i) => `
-      <button type="button" class="option" data-index="${i}" data-selected="${answers[q.id] === i}">
+      <button type="button" class="option" data-index="${i}" data-selected="${answers[q.id] === i}" aria-pressed="${answers[q.id] === i}">
         <span class="key">${letters[i] || i + 1}</span>
         <span>${AppUI.esc(option)}</span>
       </button>`).join('');
@@ -261,6 +261,7 @@
     answers[q.id] = optionIndex;
     el.quizOptions.querySelectorAll('.option').forEach((button) => {
       button.dataset.selected = String(Number(button.dataset.index) === optionIndex);
+      button.setAttribute('aria-pressed', button.dataset.selected);
     });
     paintDots();
     save();
@@ -289,6 +290,10 @@
   function onKey(event) {
     if (el.quizScreen.classList.contains('hidden')) return;
     if (event.target && ['INPUT', 'TEXTAREA'].includes(event.target.tagName)) return;
+    // Сочетания браузера (Ctrl+F, Alt+←) и клавиши открытого окна тесту не принадлежат.
+    if (event.ctrlKey || event.metaKey || event.altKey || document.querySelector('.modal-backdrop')) return;
+    // Enter на варианте, «Выйти» или ссылке нажимает именно их: раньше он молча пропускал вопрос без ответа.
+    if (event.key === 'Enter' && event.target?.closest?.('button, a[href], summary')) return;
 
     const q = questions[index];
     if (!q) return;

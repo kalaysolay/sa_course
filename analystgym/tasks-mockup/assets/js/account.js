@@ -39,6 +39,12 @@
       renderTheme(guestBox.querySelector('[data-theme-host]'));
       return;
     }
+    // Google всегда возвращает в кабинет: доводим до задачи того, кто входил ради отправки решения.
+    const submitted = Store.submitIntent();
+    if (submitted) {
+      window.location.replace('task.html?id=' + encodeURIComponent(submitted));
+      return;
+    }
     accountBox.classList.remove('hidden');
 
     renderProfile(user);

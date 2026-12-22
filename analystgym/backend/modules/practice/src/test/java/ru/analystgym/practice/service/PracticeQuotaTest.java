@@ -102,7 +102,26 @@ class PracticeQuotaTest {
         PracticeService service = serviceOf(tasks, attempts, billing);
         List<TabDto> tabs = List.of(new TabDto("x", "doc", "D", "text"));
 
-        // when/then: третья задача уходит без 402.
+        // when/then: третья задача уходит без 402, а остаток не показываем: пакет не ограничен.
         assertThat(service.submit(UUID.randomUUID(), "t3", tabs, "key", null)).isNotNull();
+        assertThat(service.freeQuota(UUID.randomUUID())).isEmpty();
+    }
+
+    @Test
+    void остатокБесплатныхРазборовСовпадаетСПравиломОтправки() {
+        // given: занята одна задача из двух; человек видит остаток рядом с кнопкой,
+        // поэтому он обязан считаться тем же правилом, что и отказ 402;
+        var attempts = mock(ru.analystgym.practice.repo.AttemptRepository.class);
+        when(attempts.reservedTaskIds(any())).thenReturn(Set.of("t1"));
+        PracticeService service = serviceOf(mock(ru.analystgym.catalog.repo.TaskRepository.class), attempts, freeBilling());
+
+        // when
+        var quota = service.freeQuota(UUID.randomUUID()).orElseThrow();
+
+        // then: доработка t1 разрешена, вторая задача ещё помещается.
+        assertThat(quota.total()).isEqualTo(2);
+        assertThat(quota.usedTaskIds()).containsExactly("t1");
+        assertThat(quota.allows("t1")).isTrue();
+        assertThat(quota.allows("t2")).isTrue();
     }
 }

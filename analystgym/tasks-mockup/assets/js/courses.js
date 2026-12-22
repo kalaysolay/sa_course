@@ -1,5 +1,6 @@
 /* ============================================================
-   courses.js — каталог курсов: карточки с лого, ценой, прогрессом
+   courses.js — каталог демо-курсов: карточки с лого и прогрессом.
+   Цен здесь нет намеренно: их источник — сервер, а не демо-данные.
    ============================================================ */
 
 (function () {
@@ -10,21 +11,13 @@
 
   function startLesson(course) {
     const flat = SA_DATA.flatLessons(course);
-    const open = flat.find((lesson) => Store.isLessonOpen(course.id, lesson) && !Store.isLessonDone(course.id, lesson.id));
-    return open || flat[0];
+    return flat.find((lesson) => !Store.isLessonDone(course.id, lesson.id)) || flat[0];
   }
 
-  function priceHtml(course) {
-    if (!course.price) return '<span class="course-price-free">Бесплатно</span>';
-    return `
-      <span class="course-price">${course.price.toLocaleString('ru-RU')} ₽</span>
-      ${course.oldPrice ? `<span class="course-price-old">${course.oldPrice.toLocaleString('ru-RU')} ₽</span>` : ''}`;
-  }
-
-  function ctaLabel(course, progress) {
+  function ctaLabel(progress) {
     if (progress.done > 0 && progress.done < progress.total) return 'Продолжить';
     if (progress.done === progress.total && progress.total > 0) return 'Повторить';
-    return course.price ? 'Перейти' : 'Начать бесплатно';
+    return 'Перейти';
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
@@ -71,8 +64,7 @@
             ${progress.total && progress.done ? `<span class="badge badge-ok">пройдено ${progress.done}/${progress.total}</span>` : ''}
           </div>
           <div class="course-foot">
-            ${priceHtml(course)}
-            <a class="btn ${course.price ? 'btn-primary' : 'btn-outline'} btn-sm" href="course.html?demo=1&id=${AppUI.esc(course.id)}${next && flat.length && next.id !== flat[0].id ? `&lesson=${AppUI.esc(next.id)}` : ''}">${ctaLabel(course, progress)}</a>
+            <a class="btn btn-outline btn-sm" href="course.html?demo=1&id=${AppUI.esc(course.id)}${next && flat.length && next.id !== flat[0].id ? `&lesson=${AppUI.esc(next.id)}` : ''}">${ctaLabel(progress)}</a>
           </div>
         </article>`;
     }).join('');

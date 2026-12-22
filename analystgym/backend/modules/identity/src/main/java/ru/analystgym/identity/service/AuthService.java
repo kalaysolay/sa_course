@@ -64,8 +64,13 @@ public class AuthService {
         users.findByEmail(norm).ifPresent(u -> {
             throw new EmailTakenException();
         });
-        User user = User.of(norm, passwords.encode(rawPassword), name.trim());
+        User user = User.of(norm, passwords.encode(rawPassword), displayName(name, norm));
         return users.save(user);
+    }
+
+    /** Без имени обращаемся по части email до «@»: колонка имени обязательна, шапке нужно что-то показать. */
+    private static String displayName(String name, String email) {
+        return name == null || name.isBlank() ? email.substring(0, email.indexOf('@')) : name.trim();
     }
 
     @Transactional

@@ -181,6 +181,13 @@
     { label: 'Курсы', id: 'courses', href: 'courses.html' }
   ];
 
+  /* Куда вернуть после входа: на ту же страницу. С главной и страницы входа — в кабинет, как раньше. */
+  function returnPage() {
+    const page = String(window.location.pathname || '').split('/').pop();
+    if (!/^[a-z0-9-]+\.html$/.test(page) || ['index.html', 'login.html', 'account.html'].includes(page)) return '';
+    return encodeURIComponent(page + (window.location.search || ''));
+  }
+
   /* Вход/кабинет в шапке: гостю — текстовые ссылки (кнопка здесь одна —
      «К задачам», иначе два одинаковых primary рядом), своему — имя и выход.
      Api подтягивается асинхронно (ready), поэтому рисуем дважды: сразу
@@ -193,9 +200,10 @@
       if (!target) return;
       const user = window.Api ? Api.user : null;
       if (!user) {
+        const next = returnPage();
         target.innerHTML = `
-          <a class="link-btn" href="login.html">Войти</a>
-          <a class="link-btn" href="login.html?mode=register">Регистрация</a>`;
+          <a class="link-btn" href="login.html${next ? '?next=' + next : ''}">Войти</a>
+          <a class="link-btn" href="login.html?mode=register${next ? '&next=' + next : ''}">Регистрация</a>`;
         return;
       }
       const short = String(user.name || user.email || 'Кабинет').split(' ')[0];

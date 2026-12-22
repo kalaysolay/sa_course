@@ -141,15 +141,36 @@
     return refreshPromise;
   }
 
-  async function offerGuestDrafts() {
-    if (!Api.user || !window.Store || !Store.guestDraftCount() || Store.all().guestImportOffered) return;
+  /**
+   * Черновики, написанные до входа. Новому аккаунту переносим их молча: их писал тот же человек.
+   * При входе в существующий аккаунт спрашиваем: компьютером могли пользоваться несколько людей.
+   * Решение, которое человек только что отправлял, переносим всегда — он сам об этом попросил.
+   */
+  async function offerGuestDrafts(newAccount = false) {
+    if (!Api.user || !window.Store || !Store.guestDraftCount()) return;
+    if (newAccount) { Store.importGuestDrafts(); Store.dismissGuestImport(); return; }
+    const submitted = Store.submitIntent();
+    if (!submitted && Store.all().guestImportOffered) return;
     if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
     if (!window.AppUI) return;
+    if (submitted) {
+      if (!Store.guestDraftConflict(submitted)) { Store.importGuestDrafts(submitted); return; }
+      const mine = await AppUI.confirm({
+        title: 'Какое решение отправить?',
+        text: 'В аккаунте уже есть черновик этой задачи. Если отправить написанное сейчас, оно заменит черновик аккаунта. '
+          + 'Если открыть черновик аккаунта, написанное сейчас останется в этом браузере и будет видно без входа.',
+        confirmText: 'Отправить написанное сейчас', cancelText: 'Открыть черновик аккаунта', dismissValue: null
+      });
+      if (mine) Store.importGuestDrafts(submitted, true);
+      else Store.clearSubmitIntent();
+      return; // Про остальные черновики спросим на следующей странице, а не вторым окном подряд.
+    }
     Store.dismissGuestImport();
     const accept = await AppUI.confirm({
-      title: 'Перенести гостевые черновики?',
-      text: 'Найдено черновиков: ' + Store.guestDraftCount() + '. Совпадающие черновики аккаунта сохранятся; гостевые останутся отдельно.',
-      confirmText: 'Перенести', cancelText: 'Оставить отдельно'
+      title: 'Добавить черновики в аккаунт?',
+      text: 'До входа в этом браузере начаты решения, задач: ' + Store.guestDraftCount() + '. '
+        + 'Если их писали вы, добавьте их в свой аккаунт. Черновики, которые уже есть в аккаунте, не изменятся.',
+      confirmText: 'Добавить', cancelText: 'Не добавлять'
     });
     if (accept) Store.importGuestDrafts();
   }
@@ -269,9 +290,9 @@
     },
 
     /* ---------- вход (куки ставит сервер, сюда токены не возвращаются) ---------- */
-    async register(email, password, name) {
-      changeUser(await postJson('/api/auth/register', { email, password, name }), true);
-      await offerGuestDrafts();
+    async register(email, password) {
+      changeUser(await postJson('/api/auth/register', { email, password }), true);
+      await offerGuestDrafts(true);
       return Api.user;
     },
 

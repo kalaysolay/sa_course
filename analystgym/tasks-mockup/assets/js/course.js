@@ -44,7 +44,7 @@
     const wanted = AppUI.qs('lesson');
     if (wanted) {
       lesson = flat.find((item) => item.id === wanted)
-        || flat.find((item) => Store.isLessonOpen(course.id, item) && !Store.isLessonDone(course.id, item.id))
+        || flat.find((item) => !Store.isLessonDone(course.id, item.id))
         || flat[0];
       const wantedView = AppUI.qs('view');
       lessonView = wantedView === 'artifacts' || wantedView === 'exercises' ? wantedView : 'lecture';
@@ -84,7 +84,6 @@
       return;
     }
     const progress = Store.courseProgress(course.id);
-    const open = Store.isLessonOpen(course.id, lesson);
     const done = Store.isLessonDone(course.id, lesson.id);
     const index = lessonIndex();
     const prev = index > 0 ? flat[index - 1] : null;
@@ -136,13 +135,13 @@
                 <div class="title" style="font-size:17px;margin-top:2px">${AppUI.esc(lesson.title)}</div>
               </div>
               <div class="actions">
-                ${open && lesson.filled ? `
+                ${lesson.filled ? `
                   <button class="jump-btn" type="button" data-view="exercises" data-active="${lessonView === 'exercises'}">Упражнения</button>
                   ${(lesson.artifacts || []).length ? `<button class="jump-btn" type="button" data-view="artifacts" data-active="${lessonView === 'artifacts'}">Артефакты</button>` : ''}` : ''}
               </div>
             </div>
             <div id="lessonContent"></div>
-            ${open && (lesson.filled || lesson.body) ? `
+            ${lesson.filled || lesson.body ? `
               <div class="learn-nav">
                 ${prev ? `<a class="btn btn-ghost btn-sm" href="${lessonUrl(prev)}">← ${AppUI.esc(prev.title.slice(0, 30))}</a>` : '<span></span>'}
                 <button class="btn ${done ? 'btn-ghost' : 'btn-primary'} btn-sm" type="button" id="doneBtn">
@@ -155,9 +154,7 @@
         </main>
       </div>`;
 
-    if (!open) {
-      renderPaywall();
-    } else if (lesson.interactiveDemo) {
+    if (lesson.interactiveDemo) {
       CourseDemo.render(lesson, document.getElementById('lessonContent'));
     } else if (lesson.filled) {
       renderFilled();
@@ -182,7 +179,7 @@
   /* ==================== страница-обзор курса ==================== */
 
   function startTarget() {
-    return flat.find((item) => Store.isLessonOpen(course.id, item) && !Store.isLessonDone(course.id, item.id)) || flat[0];
+    return flat.find((item) => !Store.isLessonDone(course.id, item.id)) || flat[0];
   }
 
   function renderAbout() {
@@ -190,9 +187,8 @@
     const target = startTarget();
     const minutes = flat.reduce((sum, item) => sum + (item.minutes || 0), 0);
     const hours = Math.round((minutes / 60) * 10) / 10;
-    const freeCount = flat.filter((item) => item.free).length;
     const cta = progress.done === 0
-      ? (course.price ? 'Начать учиться' : 'Начать бесплатно')
+      ? 'Начать учиться'
       : (progress.done >= progress.total ? 'Пройти заново' : 'Продолжить обучение');
 
     document.getElementById('courseHost').innerHTML = `
@@ -234,7 +230,6 @@
                 <span class="badge">${flat.length} ${AppUI.plural(flat.length, ['урок', 'урока', 'уроков'])}</span>
                 ${hours ? `<span class="badge">≈ ${hours} ч</span>` : ''}
                 <span class="badge">${AppUI.esc(course.level)}</span>
-                ${freeCount ? `<span class="badge badge-ok">${freeCount} бесплатно</span>` : ''}
                 <span class="badge">${AppUI.esc(course.audience || '')}</span>
               </div>
               ${(course.outcomes || []).length ? `
@@ -244,12 +239,7 @@
                 </ul>` : ''}
             </div>
             <div class="learn-nav">
-              ${course.price ? `
-                <span class="course-price">${course.price.toLocaleString('ru-RU')} ₽</span>
-                ${course.oldPrice ? `<span class="course-price-old">${course.oldPrice.toLocaleString('ru-RU')} ₽</span>` : ''}` : `
-                <span class="course-price-free">Бесплатно</span>`}
               <span class="spacer"></span>
-              ${course.price && !Store.isOwned(course.id) ? `<button class="btn btn-ghost btn-sm" type="button" id="buyBtn">Оформить доступ</button>` : ''}
               <a class="btn btn-primary" href="${lessonUrl(target)}">${cta} →</a>
             </div>
           </div>
@@ -306,16 +296,15 @@
   }
 
   function lessonRow(item, number) {
-    const itemOpen = Store.isLessonOpen(course.id, item);
     const itemDone = Store.isLessonDone(course.id, item.id);
     const current = Boolean(lesson) && item.id === lesson.id;
     return `
       <a class="lesson-link" href="${lessonUrl(item)}"
-         data-current="${current}" data-done="${itemDone}" data-locked="${!itemOpen}">
-        <span class="lesson-num">${itemDone ? '✓' : !itemOpen ? '🔒' : number + 1}</span>
+         data-current="${current}" data-done="${itemDone}">
+        <span class="lesson-num">${itemDone ? '✓' : number + 1}</span>
         <span>
           <span class="lt">${AppUI.esc(item.title)}</span>
-          <span class="lm" style="display:block">${item.minutes ? item.minutes + ' мин' : 'скоро'}${item.free ? ' · бесплатно' : ''}</span>
+          <span class="lm" style="display:block">${item.minutes ? item.minutes + ' мин' : 'скоро'}</span>
         </span>
       </a>`;
   }
@@ -522,26 +511,6 @@
       </div>`;
   }
 
-  function renderPaywall() {
-    document.getElementById('lessonContent').innerHTML = `
-      <div class="paywall">
-        <div class="lock-big">🔒</div>
-        <h3>Урок доступен по подписке на курс</h3>
-        <p>«${AppUI.esc(lesson.title)}» входит в полную версию курса «${AppUI.esc(course.title)}».
-        В демо бесплатно открыты первые уроки модулей — остальное разблокируется в один клик.</p>
-        <div class="row mb-24" style="gap:10px;justify-content:center">
-          <span class="course-price">${course.price.toLocaleString('ru-RU')} ₽</span>
-          ${course.oldPrice ? `<span class="course-price-old">${course.oldPrice.toLocaleString('ru-RU')} ₽</span>` : ''}
-          <span class="badge">навсегда, не подписка</span>
-        </div>
-        <div class="row" style="gap:10px;justify-content:center;flex-wrap:wrap">
-          <button class="btn btn-primary" type="button" id="buyBtn">Оформить доступ</button>
-          <a class="btn btn-ghost" href="course.html?demo=1&id=${AppUI.esc(course.id)}">К бесплатным урокам</a>
-        </div>
-        <p class="mono dim mt-16" style="font-size:11px">демо: оплата не списывается, доступ сохранится в браузере</p>
-      </div>`;
-  }
-
   document.addEventListener('click', (event) => {
     if (!course) return;
 
@@ -560,27 +529,6 @@
         AppUI.toast('Урок отмечен пройденным', 'ok');
       }
       render();
-      return;
-    }
-
-    const buyBtn = event.target.closest('#buyBtn');
-    if (buyBtn) {
-      AppUI.confirm({
-        title: `Доступ к курсу «${course.title}»`,
-        text: `Полная версия: все ${flat.length} уроков, практика на тренажёре и прогресс. В макете оплата не подключена — доступ откроется сразу.`,
-        checklist: [
-          `Цена: ${course.price.toLocaleString('ru-RU')} ₽ (разовый платёж)`,
-          'Все уроки и обновления курса',
-          'Практика: задачи тренажёра по темам уроков'
-        ],
-        confirmText: 'Открыть демо-доступ',
-        cancelText: 'Пока нет'
-      }).then((ok) => {
-        if (!ok) return;
-        Store.setOwned(course.id, true);
-        AppUI.toast('Доступ открыт — приятного обучения', 'ok');
-        render();
-      });
     }
   });
 })();

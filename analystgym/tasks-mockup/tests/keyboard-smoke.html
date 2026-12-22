@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Клавиши диагностики и страницы задачи в настоящем браузере. Открывать через статический сервер без API. -->
+<html lang="ru"><meta charset="utf-8"><title>Проверка клавиш</title><body><pre id="output">Проверка…</pre>
+<script>
+(async () => {
+  const output = document.getElementById('output'), checks = [];
+  const check = (ok, message) => { if (!ok) throw new Error(message); checks.push(message); };
+  const until = async (test) => {
+    for (let i = 0; i < 100; i++) { if (test()) return; await new Promise(resolve => setTimeout(resolve, 50)); }
+    throw new Error('Не дождались: ' + test);
+  };
+  const open = async (src) => {
+    const frame = document.createElement('iframe'); frame.style.width = '1200px'; frame.style.height = '850px'; frame.src = src;
+    await new Promise(resolve => { frame.onload = resolve; document.body.append(frame); });
+    await frame.contentWindow.Api.ready;
+    return frame;
+  };
+  // Возвращает true, если страница перехватила клавишу и отменила действие браузера.
+  const press = (w, target, key, extra = {}) => !target.dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...extra }));
+  try {
+    let frame = await open('../assessment.html');
+    let w = frame.contentWindow, d = w.document;
+    w.Store.saveAssessment(null);
+    await until(() => !d.getElementById('startBtn').disabled); d.getElementById('startBtn').click();
+    await until(() => d.querySelector('.option'));
+    const counter = () => d.getElementById('quizCounter').textContent;
+    const first = counter();
+    // Enter на варианте раньше молча пропускал вопрос: человек с клавиатуры не мог ответить.
+    check(!press(w, d.querySelectorAll('.option')[1], 'Enter') && counter() === first, 'Enter на варианте оставлен кнопке варианта');
+    check(!press(w, d.getElementById('quitBtn'), 'Enter') && counter() === first, 'Enter на «Выйти» не листает вопросы');
+    check(!press(w, d.body, 'f', { ctrlKey: true }), 'Ctrl+F остаётся поиском браузера');
+    check(press(w, d.body, 'Enter') && counter() !== first, 'Enter вне кнопок по-прежнему ведёт дальше');
+    d.querySelectorAll('.option')[1].click();
+    check(d.querySelectorAll('.option')[1].getAttribute('aria-pressed') === 'true', 'Выбранный вариант объявляется экранному диктору');
+    frame.remove();
+
+    frame = await open('../task.html?id=int-idempotency'); w = frame.contentWindow; d = w.document;
+    await until(() => d.getElementById('docEditor'));
+    const editor = d.getElementById('docEditor');
+    editor.innerHTML = '<p>Черновик проверки клавиш</p>'; editor.dispatchEvent(new w.Event('input', { bubbles: true }));
+    const before = w.Store.attempts('int-idempotency').length;
+    // «Сохранить» не должно тратить бесплатный разбор ни в одной раскладке.
+    for (const key of ['s', 'ы']) {
+      check(press(w, editor, key, { ctrlKey: true }), 'Ctrl+' + key + ' перехвачен');
+      check(!d.querySelector('.modal-backdrop') && w.Store.attempts('int-idempotency').length === before, 'Ctrl+' + key + ' ничего не отправляет');
+    }
+    check(JSON.stringify(w.Store.solution('int-idempotency').tabs).includes('Черновик проверки клавиш'), 'Ctrl+S сразу сохраняет текст');
+    press(w, editor, 'Enter', { ctrlKey: true });
+    await until(() => d.querySelector('.modal-backdrop'));
+    check(d.querySelector('.modal').textContent.includes('почти пустое'), 'Ctrl+Enter отправляет, почти пустое решение — с предупреждением');
+    w.Store.clearSolution('int-idempotency');
+    frame.remove(); output.textContent = 'PASS ' + checks.length + '\n' + checks.join('\n');
+  } catch (error) { output.textContent = 'FAIL\n' + error.stack; }
+})();
+</script></body></html>

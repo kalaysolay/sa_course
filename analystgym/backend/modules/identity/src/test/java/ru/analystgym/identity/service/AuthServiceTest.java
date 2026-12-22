@@ -63,6 +63,17 @@ class AuthServiceTest {
         assertThat(passwords.matches("password123", captor.getValue().getPasswordHash())).isTrue();
     }
 
+    /** Форма регистрации не спрашивает имя: аккаунт создаётся, а шапка получает понятное обращение. */
+    @Test
+    void регистрацияБезИмениБерётЕгоИзEmail() {
+        when(users.findByEmail(any())).thenReturn(Optional.empty());
+        when(users.save(any(User.class))).thenAnswer(call -> call.getArgument(0));
+
+        assertThat(auth().register("anna.k@example.com", "password123", null).getName()).isEqualTo("anna.k");
+        assertThat(auth().register("anna.k@example.com", "password123", "  ").getName()).isEqualTo("anna.k");
+        assertThat(auth().register("anna.k@example.com", "password123", " Анна ").getName()).isEqualTo("Анна");
+    }
+
     @Test
     void повторнаяРегистрацияОтклоняется() {
         when(users.findByEmail("dup@example.com"))

@@ -13,7 +13,7 @@
     tagline: 'Читайте, проверяйте себя и пробуйте прямо в лекции',
     description: 'Четыре кликабельных примера учебной страницы. Текст с изображением, встроенные тесты, вызовы API и SQL с перепечатыванием образца.',
     logo: { letters: 'LAB', bg: 'linear-gradient(135deg, #d3f26a, #7aa800)' },
-    price: 0, level: 'Базовый', audience: 'Бизнес- и системные аналитики',
+    level: 'Базовый', audience: 'Бизнес- и системные аналитики',
     outcomes: ['Разбираете структуру HTTP-запроса и ответа', 'Создаёте заявку и исследуете повторный запрос', 'Перепечатываете и выполняете учебный SELECT'],
     modules: [{ id: 'interactive', title: 'Один сценарий — четыре формата', sections: [{ id: 'examples', title: 'Уроки с интерактивными блоками', lessons: lessons.map(l => ({ ...l, free: true, body: 'interactive', interactiveDemo: true })) }] }]
   });

@@ -6,6 +6,9 @@
 
 (function () {
   const PREFIX = 'sa-trainer:v2:';
+  const INTENT_KEY = 'sa-trainer:submit-intent';
+  // Полчаса хватает на регистрацию; забытое намерение позже не отправит решение неожиданно.
+  const INTENT_TTL_MS = 30 * 60 * 1000;
   let owner = null;
   let backend = 'localStorage';
   const memory = new Map();
@@ -23,7 +26,7 @@
       complaints: null,  // жалобы на ревью (ленивый сид демо-данных, см. ниже)
       promptState: {},   // key -> { activeV, traffic: {version: pct} }
       agents: {},        // agentId -> { enabled, checks[], model } (оверрайды поверх движка)
-      courses: {},       // courseId -> { completed: [lessonId], owned: bool, startedAt }
+      courses: {},       // courseId -> { completed: [lessonId], startedAt }
       visits: {}         // pageId -> count (для «живости» макета)
     };
   }
@@ -64,6 +67,13 @@
     memory.set(id, copy);
     try { window.localStorage.setItem(id, JSON.stringify(copy)); }
     catch (error) { backend = 'memory'; }
+  }
+
+  function guestState() {
+    const saved = memory.get(PREFIX + 'guest');
+    if (saved) return saved;
+    try { return JSON.parse(window.localStorage.getItem(PREFIX + 'guest') || '{}'); }
+    catch (error) { return {}; }
   }
 
   // До проверки /me не читаем даже гостевые данные: они могут мигнуть на странице чужого аккаунта.
@@ -144,24 +154,52 @@
 
     /** Предлагаем переносить только явно гостевые v2-черновики, старый общий v1 не присваиваем. */
     guestDraftCount() {
-      if (!owner) return 0;
-      try {
-        const guest = memory.get(PREFIX + 'guest') || JSON.parse(window.localStorage.getItem(PREFIX + 'guest') || '{}');
-        return Object.keys(guest.solutions || {}).length;
-      } catch (error) {
-        return Object.keys((memory.get(PREFIX + 'guest') || {}).solutions || {}).length;
-      }
+      return owner ? Object.keys(guestState().solutions || {}).length : 0;
     },
 
-    importGuestDrafts() {
+    /** У задачи два разных решения: гостевое и уже сохранённое в аккаунте. */
+    guestDraftConflict(taskId) {
+      const guest = guestState().solutions?.[taskId], own = state.solutions[taskId];
+      return Boolean(owner && guest && own && JSON.stringify(guest.tabs) !== JSON.stringify(own.tabs));
+    },
+
+    /**
+     * Намерение «отправить после входа» живёт в sessionStorage этой вкладки, а не в адресе:
+     * чужая ссылка не должна уметь потратить бесплатный разбор. Владелец защищает от входа
+     * под другим аккаунтом после истёкшей сессии.
+     */
+    saveSubmitIntent(taskId) {
+      try { window.sessionStorage.setItem(INTENT_KEY, JSON.stringify({ taskId, owner, at: Date.now() })); }
+      catch (error) { /* без хранилища человек отправит решение кнопкой */ }
+    },
+
+    submitIntent() {
+      try {
+        const intent = JSON.parse(window.sessionStorage.getItem(INTENT_KEY) || 'null');
+        if (!intent || Date.now() - intent.at > INTENT_TTL_MS) return null;
+        return !intent.owner || intent.owner === owner ? intent.taskId : null;
+      } catch (error) { return null; }
+    },
+
+    clearSubmitIntent() {
+      try { window.sessionStorage.removeItem(INTENT_KEY); } catch (error) { /* нечего очищать */ }
+    },
+
+    /**
+     * Без taskId переносит все черновики гостя, с ним — только одну задачу.
+     * replace заменяет черновик аккаунта: вызывать только после явного выбора человека.
+     */
+    importGuestDrafts(taskId = null, replace = false) {
       if (!owner) return 0;
-      let guest;
-      try { guest = memory.get(PREFIX + 'guest') || JSON.parse(window.localStorage.getItem(PREFIX + 'guest') || '{}'); }
-      catch (error) { guest = memory.get(PREFIX + 'guest') || {}; }
+      const guest = guestState();
       let count = 0;
       Object.entries(guest.solutions || {}).forEach(([id, solution]) => {
-        if (state.solutions[id]) return; // Конфликтующий гостевой черновик остаётся доступен гостю.
+        if (taskId && id !== taskId) return;
+        const own = state.solutions[id];
+        if (own && !replace) return; // Конфликтующий гостевой черновик остаётся доступен гостю.
         state.solutions[id] = JSON.parse(JSON.stringify(solution));
+        // Выбор между версиями уже сделан: по версии сервера не спрашиваем о нём второй раз.
+        if (own?.serverVersion !== undefined) state.solutions[id].serverVersion = own.serverVersion;
         delete guest.solutions[id];
         count++;
       });
@@ -294,6 +332,25 @@
       state.solutions[taskId] = Object.assign({}, solution, touch ? { updatedAt: Date.now() } : {});
       write(state);
       return state.solutions[taskId];
+    },
+
+    /**
+     * Сколько человек написал сам: стартовые схемы и слова задачи не считаем,
+     * иначе нетронутый шаблон выглядит готовым решением и сжигает бесплатный разбор.
+     */
+    ownWork(tabs, starterTabs = []) {
+      const words = (list) => list.filter((t) => t.type === 'doc')
+        .flatMap((t) => String(t.content || '').replace(/<[^>]*>|&nbsp;/g, ' ').split(/\s+/)).filter(Boolean);
+      const starterWords = words(starterTabs);
+      const own = words(tabs).filter((word) => {
+        const at = starterWords.indexOf(word);
+        if (at >= 0) starterWords.splice(at, 1);
+        return at < 0;
+      });
+      const starters = starterTabs.map((t) => String(t.content || '').trim());
+      const diagrams = tabs.filter((t) => t.type !== 'doc').map((t) => String(t.content || '').trim())
+        .filter((content) => content.length > 40 && !starters.includes(content));
+      return { words: own.length, diagrams: diagrams.length };
     },
 
     clearSolution(taskId) {
@@ -495,7 +552,7 @@
 
     courseState(courseId) {
       if (!state.courses[courseId]) {
-        state.courses[courseId] = { completed: [], owned: false, startedAt: null };
+        state.courses[courseId] = { completed: [], startedAt: null };
       }
       return state.courses[courseId];
     },
@@ -527,26 +584,6 @@
       courseState.completed = (courseState.completed || []).filter((id) => id !== lessonId);
       write(state);
       return courseState;
-    },
-
-    setOwned(courseId, owned) {
-      const courseState = this.courseState(courseId);
-      courseState.owned = Boolean(owned);
-      write(state);
-      return courseState;
-    },
-
-    isOwned(courseId) {
-      const course = this.course(courseId);
-      if (!course) return false;
-      if (!course.price) return true;
-      return Boolean(this.courseState(courseId).owned);
-    },
-
-    isLessonOpen(courseId, lesson) {
-      if (!lesson) return false;
-      if (lesson.free) return true;
-      return this.isOwned(courseId);
     },
 
     courseProgress(courseId) {

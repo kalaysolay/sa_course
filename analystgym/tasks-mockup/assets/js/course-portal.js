@@ -32,7 +32,13 @@
           <div class="course-card-top"><div class="grow"><h2>${esc(course.title)}</h2><p class="desc">${description}</p></div></div>
           ${outcomes ? `<ul class="course-outcomes">${outcomes}</ul>` : ''}
           <div class="course-foot"><span class="course-price-free">Бесплатно</span><a class="btn btn-outline btn-sm" href="${esc(url(course.id))}">К программе</a></div></article>`;
-      }).join('') : '<p class="muted">Опубликованных курсов пока нет.</p>';
+      }).join('') : `<div class="empty-state" style="grid-column:1/-1"><h2>Курсы готовятся</h2>
+          <p class="muted" style="margin-bottom:16px">Пока можно потренироваться на задачах: решение разберёт ИИ по критериям собеседования.</p>
+          <a class="btn btn-primary" href="catalog.html">Перейти к задачам</a></div>`;
+      // Вход предлагаем, только когда за ним действительно есть уроки.
+      if (courses.length && !Api.user) {
+        document.getElementById('coursesLead').textContent = 'Программы курсов и пробные уроки. Войдите, чтобы бесплатно открыть остальные уроки.';
+      }
     } catch (error) { showError(host, error, () => catalog(host)); }
   }
 
