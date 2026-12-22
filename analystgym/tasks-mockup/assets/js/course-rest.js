@@ -4,6 +4,7 @@ window.CourseRest = (function () {
   const methods = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
   const authModes = { none: 'Без авторизации', bearer: 'Bearer', basic: 'Basic', api_key: 'API key' };
   const inflight = new Set(['creating', 'resetting', 'stopping', 'queued', 'running', 'pending']);
+  const ended = new Set(['closed', 'expired', 'failed']);
   const sessionText = { creating: 'Подготовка среды', ready: 'Среда готова', resetting: 'Среда сбрасывается',
     stopping: 'Сервер останавливает работу', needs_recovery: 'Работа учебной среды прервалась. Восстановите её, чтобы продолжить.',
     expired: 'Время работы среды истекло', failed: 'Подготовить среду не удалось', closed: 'Среда закрыта' };
@@ -508,7 +509,7 @@ window.CourseRest = (function () {
       controls();
       if (group) {
         if (group.session && (group.session.id !== value.id || group.session.epoch !== value.epoch)
-            || ['closed', 'expired', 'failed'].includes(value.status)) {
+            || ended.has(value.status)) {
           group.completed.clear(); group.credentials = null; group.cutoff = null; group.inflight = false;
         }
         group.session = value;
@@ -517,11 +518,37 @@ window.CourseRest = (function () {
     }
 
     async function ready() {
-      if (!session || ['closed', 'expired', 'failed'].includes(session.status)) updateSession(await send('start', `${entry}/lab-sessions`, {}));
+      // Прежняя среда может ещё закрываться: тогда дожидаемся конца и готовим новую.
+      for (let round = 0; round < 2; round++) {
+        if (!session || ended.has(session.status)) updateSession(await send('start', `${entry}/lab-sessions`, {}));
+        if (!usable()) return false;
+        updateSession(await poll(session, () => Api.get(sessionPath()), usable));
+        if (!session || !ended.has(session.status)) break;
+      }
+      return session?.status === 'ready';
+    }
+
+    // Среда закрывается без действий ученика: по времени или чтобы уступить место другому.
+    // Сервер отказал до выполнения, поэтому тот же запрос можно безопасно отправить в новую среду.
+    async function revive(command) {
+      // Срок уже вышел, но первые доли секунды сервер ещё показывает среду готовой.
+      const read = async () => {
+        const value = await Api.get(sessionPath());
+        return value.status === 'ready' ? { ...value, status: 'stopping' } : value;
+      };
+      updateSession(await poll(await read(), read, usable));
       if (!usable()) return false;
-      const latest = await poll(session, () => Api.get(sessionPath()), usable);
-      updateSession(latest);
-      return session.status === 'ready';
+      if (group && context.requestIndex > 0) {
+        // Этот блок снова закрыт до первого запроса, поэтому причину показывает первый блок.
+        report('');
+        group.notice = 'Вас долго не было, и учебная среда закрылась. Отправьте этот запрос ещё раз, затем следующий: их текст сохранён.';
+        notifyGroup();
+        return false;
+      }
+      if (command.auth.mode !== 'none' && !context.authorization) {
+        throw { editorMessage: 'Вас долго не было, и учебная среда закрылась. Получите токен заново и повторите запрос: его текст сохранён.' };
+      }
+      return ready();
     }
 
     function showHttp(result, op) {
@@ -774,9 +801,20 @@ window.CourseRest = (function () {
         if (!await flush(true)) { report(''); revealResult(); return; }
         if (!await ready()) return;
         // Подготовка новой среды может заменить ссылки на учебный токен.
-        if (!tokenRequest() && context.authorization && context.authorization !== 'none' && !group?.credentials) await handlers.credentials();
-        const command = operationCommand(readFields(article.querySelector('[data-rest-request]')), auth.value, credential.value);
-        const first = await send('execute', `${sessionPath()}/operations`, { expectedEpoch: session.epoch, stepId: step?.value, command });
+        const authorize = async () => {
+          if (!tokenRequest() && context.authorization && context.authorization !== 'none' && !group?.credentials) await handlers.credentials();
+          return operationCommand(readFields(article.querySelector('[data-rest-request]')), auth.value, credential.value);
+        };
+        const submit = value => send('execute', `${sessionPath()}/operations`, { expectedEpoch: session.epoch, stepId: step?.value, command: value });
+        let command = await authorize();
+        let first;
+        try { first = await submit(command); }
+        catch (error) {
+          if (error.body?.error?.code !== 'session_expired') throw error;
+          if (!await revive(command)) return;
+          command = await authorize();
+          first = await submit(command);
+        }
         const completed = await settleOperation(first, true);
         if (usable() && command.method === 'POST' && command.path === '/token'
             && completed?.result?.httpStatus === 200 && block.rest.trainingAuth === 'bearer') {
@@ -866,6 +904,12 @@ window.CourseRest = (function () {
         results.textContent = '';
       }
       session = group.session;
+      if (group.notice && context.requestIndex === 0) {
+        article.querySelector('.rest-response').hidden = true;
+        report(group.notice);
+        group.notice = null;
+        revealResult();
+      }
       const supplied = group.credentials;
       if (supplied) {
         credentialMode = supplied.mode;

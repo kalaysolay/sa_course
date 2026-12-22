@@ -25,6 +25,7 @@ import ru.analystgym.labs.LabSettings;
 public class ManagedRestRuntime implements SmartLifecycle, HealthIndicator {
     private static final Logger LOG = LoggerFactory.getLogger(ManagedRestRuntime.class);
     private final LabCoordinator labs;
+    private final LabSettings settings;
     private final String classpath;
     private final String secret;
     private final boolean enabled;
@@ -35,7 +36,7 @@ public class ManagedRestRuntime implements SmartLifecycle, HealthIndicator {
     private volatile Process process;
     private long epoch;
 
-    public ManagedRestRuntime(LabCoordinator labs,
+    public ManagedRestRuntime(LabCoordinator labs, LabSettings settings,
             @Value("${labs.control.runtime-classpath}") String classpath,
             @Value("${labs.control.secret:}") String secret,
             @Value("${labs.enabled:false}") boolean labsEnabled,
@@ -44,6 +45,7 @@ public class ManagedRestRuntime implements SmartLifecycle, HealthIndicator {
             @Value("${labs.control.local-recovery-enabled:false}") boolean localRecovery,
             @Value("${spring.datasource.url}") String databaseUrl) {
         this.labs = labs;
+        this.settings = settings;
         this.classpath = classpath;
         this.secret = secret;
         this.enabled = labsEnabled && restEnabled && localEnabled;
@@ -75,6 +77,9 @@ public class ManagedRestRuntime implements SmartLifecycle, HealthIndicator {
             environment.put("LABS_CONTROL_PORT", Integer.toString(port));
             environment.put("LABS_CONTROL_SECRET", secret);
             environment.put("LAB_REST_RESOURCE_EPOCH", Long.toString(epoch));
+            // Одно место сверх учебных остаётся запасом на смену среды.
+            environment.putIfAbsent("LAB_REST_LOCAL_MAX_WORKSPACES",
+                    Integer.toString(settings.admission().restLearningWorkspaces() + 1));
             process = builder.start();
             LOG.info("REST supervisor запущен, поколение {}", epoch);
             process.onExit().thenRun(() -> {

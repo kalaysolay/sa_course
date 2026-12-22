@@ -20,7 +20,7 @@ public record LabSettings(
 
     public LabSettings {
         if (sessions.idleTtlSeconds() < 1 || sessions.absoluteTtlSeconds() < sessions.idleTtlSeconds()
-                || sessions.perUserLive() < 1 || sessions.provisionTimeoutMs() < 1
+                || sessions.perUserLive() < 1 || sessions.yieldAfterSeconds() < 1 || sessions.provisionTimeoutMs() < 1
                 || admission.maxQueued() < 1 || admission.queueTimeoutMs() < 1
                 || admission.runningOperations() < 1 || admission.runningLearningOperations() < 1
                 || admission.runningCheckOperations() < 1 || admission.perUserOperationsPerMinute() < 1
@@ -56,9 +56,13 @@ public record LabSettings(
         public String key() { return name().toLowerCase(java.util.Locale.ROOT); }
     }
 
-    /** Ограничения времени жизни среды. */
+    /**
+     * Ограничения времени жизни среды. Если свободных мест нет, REST-среда без действий дольше
+     * yieldAfterSeconds уступает место новому ученику, не дожидаясь idleTtlSeconds.
+     */
     public record Sessions(@DefaultValue("600") int idleTtlSeconds, @DefaultValue("1800") int absoluteTtlSeconds,
-                           @DefaultValue("2") int perUserLive, @DefaultValue("30000") int provisionTimeoutMs) { }
+                           @DefaultValue("2") int perUserLive, @DefaultValue("30000") int provisionTimeoutMs,
+                           @DefaultValue("120") int yieldAfterSeconds) { }
     /**
      * Общие, личные и выделенные слоты. После каждого запроса решение проверяется само, поэтому
      * проверок в минуту не меньше, чем операций: иначе ученик упирается в лимит, исправляя ошибки.
@@ -67,7 +71,7 @@ public record LabSettings(
                             @DefaultValue("2") int runningOperations, @DefaultValue("1") int runningLearningOperations,
                             @DefaultValue("1") int runningCheckOperations, @DefaultValue("20") int perUserOperationsPerMinute,
                             @DefaultValue("3") int perUserStartsPerMinute, @DefaultValue("30") int perUserChecksPerMinute,
-                            @DefaultValue("2") int perUserResetsPerMinute, @DefaultValue("4") int restLearningWorkspaces,
+                            @DefaultValue("2") int perUserResetsPerMinute, @DefaultValue("8") int restLearningWorkspaces,
                             @DefaultValue("8") int sqlLearningWorkspaces, @DefaultValue("1") int restCheckWorkspaces,
                             @DefaultValue("1") int sqlCheckWorkspaces, @DefaultValue("1") int sqlRunningLearningOperations,
                             @DefaultValue("1") int sqlRunningCheckOperations) { }

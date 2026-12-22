@@ -353,6 +353,7 @@ Terminal Check и completion event сохраняются одной транз�
 | 410 | operation_details_expired | Показать сохранённый outcome/summary; не повторять прежнюю запись |
 | 413 | payload_too_large | Показать системный предел; не отправлять бесконечные повторы |
 | 422 | content_invalid / operation_not_supported | Указать нарушенный контракт/публикационную ошибку |
+| 429 | workspaces_busy | Все REST-места заняты активными учениками; показать message со сроком ожидания, запрос сохранён |
 | 429 | rate_limited / capacity_exhausted | Retry-After, доступ к чтению; учебный результат не ухудшается |
 | 429 | execution_cooldown / resource_budget_exhausted | Показать срок возобновления/бюджет; reset не обнуляет cumulative-квоту |
 | 503 | capability_unavailable / runner_unavailable | Техническое состояние с повтором, не «решено неверно» |
@@ -404,6 +405,7 @@ labs:
     absolute-ttl-seconds: 1800
     per-user-live: 2
     provision-timeout-ms: 30000
+    yield-after-seconds: 120
   admission:
     per-user-operations-per-minute: 20
     per-user-starts-per-minute: 3
@@ -415,7 +417,7 @@ labs:
     sql-check-workspaces: 1
     sql-running-learning-operations: 1
     sql-running-check-operations: 1
-    rest-learning-workspaces: 4
+    rest-learning-workspaces: 8  # LABS_REST_SEATS
     rest-check-workspaces: 1
     running-operations: 2
     running-learning-operations: 1

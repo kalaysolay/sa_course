@@ -98,6 +98,9 @@ labs:
   enabled: ${LABS_ENABLED:false}
   rest-enabled: ${LABS_REST_ENABLED:false}
   sql-enabled: ${LABS_SQL_ENABLED:false}
+  admission:
+    # Одно место занимает около 55 МБ памяти сверх приложения. Допустимо от 1 до 15.
+    rest-learning-workspaces: ${LABS_REST_SEATS:8}
   retention:
     check-details-days: ${LABS_CHECK_DETAILS_DAYS:180}
   control:

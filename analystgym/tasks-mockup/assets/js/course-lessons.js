@@ -25,6 +25,7 @@ window.CourseLessons = (function () {
     if (error.status === 409) return 'Версия изменилась или операция уже выполнялась. Ваши поля остались в форме.';
     if (error.status === 410) return 'Эта версия больше недоступна.';
     if (error.status === 413) return 'Содержимое превышает допустимый размер.';
+    if (error.body?.error?.code === 'workspaces_busy') return error.body.error.message;
     if (error.status === 429) return 'Слишком много запросов. Попробуйте позже.';
     return error.body?.error?.message || error.body?.message || error.editorMessage || 'Не удалось получить ответ сервера. Повторите попытку.';
   }

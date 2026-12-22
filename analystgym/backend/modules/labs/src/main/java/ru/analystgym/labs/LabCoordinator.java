@@ -21,6 +21,15 @@ import ru.analystgym.courses.CourseCommands;
 @Service
 public class LabCoordinator {
     private static final String LIVE = "status NOT IN ('expired','failed','closed')";
+    /** Среда занимает место, пока её остановка не поставлена в очередь. */
+    private static final String HOLDS_SEAT = "s." + LIVE + """
+             AND NOT (s.status='stopping' AND EXISTS (SELECT 1 FROM lab_jobs e WHERE e.session_id=s.id
+                AND e.kind IN ('close','expire') AND e.status IN ('queued','running')))
+            """;
+    /** Последнее действие в среде: чтение и опрос сюда не входят. */
+    private static final String LAST_ACTION = """
+            COALESCE((SELECT MAX(COALESCE(a.stopped_at,a.created_at)) FROM lab_jobs a WHERE a.session_id=s.id),s.created_at)
+            """;
     private static final String JOB_COLUMNS = "*,payload::text AS payload_text,result::text AS result_text";
     private final JdbcClient db;
     private final LabSettings limits;
@@ -73,10 +82,15 @@ public class LabCoordinator {
         if (existing.isPresent()) return existing.get();
         int workspaceLimit = context.kind() == LabSettings.Kind.SQL
                 ? limits.admission().sqlLearningWorkspaces() : limits.admission().restLearningWorkspaces();
-        ensureCapacity(db.sql("SELECT count(*) FROM lab_sessions WHERE owner_id=? AND " + LIVE)
-                .param(context.owner()).query(Long.class).single(), limits.sessions().perUserLive());
-        ensureCapacity(db.sql("SELECT count(*) FROM lab_sessions WHERE kind=? AND " + LIVE)
-                .param(context.kind().key()).query(Long.class).single(), workspaceLimit);
+        boolean yields = context.kind() == LabSettings.Kind.REST;
+        if (ownerSeats(context.owner()) >= limits.sessions().perUserLive()
+                && !(yields && yieldSeat(context.kind(), resource.epoch(), context.owner(), 0))) {
+            throw exhausted();
+        }
+        if (seats(context.kind()) >= workspaceLimit
+                && !(yields && yieldSeat(context.kind(), resource.epoch(), null, limits.sessions().yieldAfterSeconds()))) {
+            throw yields ? workspacesBusy(context.kind()) : exhausted();
+        }
         reserve(context.owner(), "provision", limits.admission().perUserStartsPerMinute());
         reserveExecution(context.owner(), limits.sessions().provisionTimeoutMs());
         UUID id = UUID.randomUUID();
@@ -92,6 +106,56 @@ public class LabCoordinator {
                 .query(this::session).single();
         enqueue(context.owner(), session, "provision", true, provisionPayload, limits.sessions().provisionTimeoutMs());
         return session;
+    }
+
+    /** Места владельца без тех, что уже освобождаются. */
+    private long ownerSeats(UUID owner) {
+        return db.sql("SELECT count(*) FROM lab_sessions s WHERE s.owner_id=? AND " + HOLDS_SEAT)
+                .param(owner).query(Long.class).single();
+    }
+
+    /** Занятые места этого вида без тех, что уже освобождаются. */
+    private long seats(LabSettings.Kind kind) {
+        return db.sql("SELECT count(*) FROM lab_sessions s WHERE s.kind=? AND " + HOLDS_SEAT)
+                .param(kind.key()).query(Long.class).single();
+    }
+
+    /**
+     * Освобождает место, где дольше всех ничего не делали. Среда с работой в очереди не уступает.
+     * Новая среда не запустится раньше остановки старой: claim соблюдает порядок задач.
+     */
+    private boolean yieldSeat(LabSettings.Kind kind, long epoch, UUID owner, int idleSeconds) {
+        var idle = db.sql("""
+                SELECT s.* FROM lab_sessions s WHERE s.kind=? AND (CAST(? AS uuid) IS NULL OR s.owner_id=?)
+                    AND s.status IN ('ready','needs_recovery')
+                    AND NOT EXISTS (SELECT 1 FROM lab_jobs j WHERE j.session_id=s.id AND j.status IN ('queued','running'))
+                    AND
+                """ + LAST_ACTION + """
+                    <= now()-? * interval '1 second'
+                ORDER BY
+                """ + LAST_ACTION + """
+                LIMIT 1 FOR UPDATE OF s
+                """).params(kind.key(), owner, owner, idleSeconds)
+                .query((r, i) -> new Expiring(r.getObject("owner_id", UUID.class), session(r, i))).optional();
+        if (idle.isEmpty()) return false;
+        var session = idle.get().session();
+        // У среды прежнего поколения процесса уже нет, останавливать нечего.
+        boolean stopped = session.resourceEpoch() < epoch;
+        db.sql("UPDATE lab_sessions SET status=?,idle_until=LEAST(idle_until,now()),version=version+1 WHERE id=?")
+                .params(stopped ? "expired" : "stopping", session.id()).update();
+        if (!stopped) enqueue(idle.get().owner(), session, "expire", true, null, limits.sessions().provisionTimeoutMs());
+        return true;
+    }
+
+    /** Говорит, когда освободится ближайшее место, если его ученик ничего не будет делать. */
+    private LessonProblem workspacesBusy(LabSettings.Kind kind) {
+        long seconds = db.sql("SELECT COALESCE(CEIL(extract(epoch FROM MIN(" + LAST_ACTION + ")-now())),0)::bigint"
+                + " FROM lab_sessions s WHERE s.kind=? AND " + HOLDS_SEAT).param(kind.key()).query(Long.class).single()
+                + limits.sessions().yieldAfterSeconds();
+        long minutes = Math.max(1, (seconds + 59) / 60);
+        return new LessonProblem(HttpStatus.TOO_MANY_REQUESTS, "workspaces_busy",
+                "Сейчас все учебные места заняты. Попробуйте снова примерно через " + minutes
+                        + " мин. Ваш запрос сохранён.", List.of());
     }
 
     /** Фиксирует очередное намеренное исполнение и его неизменяемый payload. */
@@ -316,6 +380,10 @@ public class LabCoordinator {
                 AND NOT EXISTS (
                     SELECT 1 FROM lab_jobs earlier WHERE earlier.session_id=s.id
                     AND (earlier.status='running' OR (earlier.status='queued' AND earlier.sequence<j.sequence)))
+                AND (j.kind<>'provision' OR NOT EXISTS (
+                    SELECT 1 FROM lab_jobs leaving JOIN lab_sessions old ON old.id=leaving.session_id
+                    WHERE old.kind=s.kind AND leaving.kind IN ('close','expire') AND leaving.resource_epoch=j.resource_epoch
+                    AND leaving.status IN ('queued','running') AND leaving.sequence<j.sequence))
                 ORDER BY j.sequence LIMIT ?
                 """).params(kind.key(), epoch, limits.admission().maxQueued()).query((r, i) ->
                 new Candidate(r.getObject(1, UUID.class), r.getObject(2, UUID.class), r.getLong(3), r.getLong(4),
@@ -529,8 +597,11 @@ public class LabCoordinator {
     }
 
     private static void ensureCapacity(long current, long cap) {
-        if (current >= cap) throw new LessonProblem(HttpStatus.TOO_MANY_REQUESTS, "capacity_exhausted",
-                "Доступные слоты заняты", List.of());
+        if (current >= cap) throw exhausted();
+    }
+
+    private static LessonProblem exhausted() {
+        return new LessonProblem(HttpStatus.TOO_MANY_REQUESTS, "capacity_exhausted", "Доступные слоты заняты", List.of());
     }
 
     private void reserveExecution(UUID owner, int requestedMs) {

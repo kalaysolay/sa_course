@@ -9,6 +9,7 @@ import java.util.UUID;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Map;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -44,6 +45,13 @@ class InteractiveLabAdmissionIntegrationTest extends InteractiveLessonHttpTest {
     @Autowired JdbcClient db;
     @Autowired LabCoordinator labs;
     @Autowired LabHistoryRetention history;
+
+    /** Среды соседних тестов не должны занимать места и очередь. */
+    @BeforeEach
+    void freeSeats() {
+        db.sql("UPDATE lab_jobs SET status='cancelled',stop_confirmed=true,stopped_at=now() WHERE status IN ('queued','running')").update();
+        db.sql("UPDATE lab_sessions SET status='closed' WHERE status NOT IN ('expired','failed','closed')").update();
+    }
 
     /** Слот не возвращается после timeout без подтверждения, а поколение ограждает старые работы. */
     @Test
@@ -152,6 +160,75 @@ class InteractiveLabAdmissionIntegrationTest extends InteractiveLessonHttpTest {
         assertThatThrownBy(() -> labs.recoverManagedRest(epoch - 1)).isInstanceOf(IllegalStateException.class);
         assertThat(labs.resourceStatus(REST).epoch()).isEqualTo(epoch);
         assertThat(labs.resourceStatus(REST).invalidated()).isFalse();
+    }
+
+    /** Простаивающая среда уступает место, занятая и недавняя остаются, а новая ждёт остановки старой. */
+    @Test
+    void простаивающаяСредаУступаетМестоНовомуУченику() throws Exception {
+        long epoch = labs.resourceStatus(REST).epoch();
+        assertThat(labs.heartbeat(REST, epoch, true)).isTrue();
+        var owners = new java.util.ArrayList<UUID>();
+        var seats = new java.util.ArrayList<LabCoordinator.Session>();
+        for (int i = 0; i < 8; i++) {
+            owners.add(account().id());
+            seats.add(readyRest(owners.get(i), epoch));
+        }
+        UUID late = account().id();
+        var lateContext = context(late, REST);
+        assertThatThrownBy(() -> labs.start(lateContext)).isInstanceOf(LessonProblem.class)
+                .hasMessageContaining("через 2 мин").extracting("code").isEqualTo("workspaces_busy");
+
+        idleFor(seats.get(0).id(), 500);
+        idleFor(seats.get(1).id(), 300);
+        var busy = labs.execute(owners.get(0), seats.get(0).id(), 1,
+                json.createObjectNode().put("method", "GET").put("path", "/applications"), false);
+        db.sql("UPDATE lab_jobs SET created_at=now()-interval '400 seconds' WHERE id=?").param(busy.operationId()).update();
+
+        var created = labs.start(lateContext);
+        assertThat(labs.get(owners.get(0), seats.get(0).id()).status()).as("среда с работой в очереди").isEqualTo("ready");
+        assertThat(labs.get(owners.get(1), seats.get(1).id()).status()).isEqualTo("stopping");
+        assertThatThrownBy(() -> labs.execute(owners.get(1), seats.get(1).id(), 1, json.createObjectNode(), false))
+                .isInstanceOf(LessonProblem.class).extracting("code").isEqualTo("session_expired");
+        // Освобождаемое место уже обещано: второй опоздавший его не получает.
+        var another = context(account().id(), REST);
+        assertThatThrownBy(() -> labs.start(another)).isInstanceOf(LessonProblem.class)
+                .extracting("code").isEqualTo("workspaces_busy");
+
+        assertThat(labs.finish(REST, labs.claim(REST, epoch).orElseThrow(), true, null)).isTrue();
+        var expire = labs.claim(REST, epoch).orElseThrow();
+        assertThat(expire.action()).isEqualTo("expire");
+        assertThat(expire.sessionId()).isEqualTo(seats.get(1).id());
+        assertThat(labs.claim(REST, epoch)).isEmpty();
+        assertThat(labs.finish(REST, expire, true, null)).isTrue();
+        var provision = labs.claim(REST, epoch).orElseThrow();
+        assertThat(provision.sessionId()).isEqualTo(created.id());
+        assertThat(labs.finish(REST, provision, true, null)).isTrue();
+    }
+
+    /** Третий урок подряд не упирается в личный предел двух сред: закрывается самая давняя своя. */
+    @Test
+    void новаяСредаУченикаЗаменяетЕгоСамуюДавнюю() throws Exception {
+        long epoch = labs.resourceStatus(REST).epoch();
+        assertThat(labs.heartbeat(REST, epoch, true)).isTrue();
+        UUID owner = account().id();
+        var first = readyRest(owner, epoch);
+        var second = readyRest(owner, epoch);
+        idleFor(first.id(), 5);
+        var third = labs.start(context(owner, REST));
+        assertThat(labs.get(owner, first.id()).status()).isEqualTo("stopping");
+        assertThat(labs.get(owner, second.id()).status()).isEqualTo("ready");
+        assertThat(third.status()).isEqualTo("creating");
+    }
+
+    private LabCoordinator.Session readyRest(UUID owner, long epoch) {
+        var session = labs.start(context(owner, REST));
+        assertThat(labs.finish(REST, labs.claim(REST, epoch).orElseThrow(), true, null)).isTrue();
+        return labs.get(owner, session.id());
+    }
+
+    private void idleFor(UUID session, int seconds) {
+        db.sql("UPDATE lab_jobs SET created_at=now()-? * interval '1 second',stopped_at=now()-? * interval '1 second' WHERE session_id=?")
+                .params(seconds, seconds, session).update();
     }
 
     private LabCoordinator.Context context(UUID owner, LabSettings.Kind kind) {
