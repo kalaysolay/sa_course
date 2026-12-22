@@ -5,6 +5,7 @@ import static ru.analystgym.content.LessonDocuments.string;
 import static ru.analystgym.content.LessonDocuments.uuid;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -24,7 +25,8 @@ public class RestDefinition {
     private static final Set<String> AUTH = Set.of("none", "bearer", "basic", "api_key");
     private static final Set<String> SOURCES = Set.of("none", "session.read", "session.write");
     private static final Set<String> EDITABLE = Set.of("method", "path", "pathParameters", "query", "headers", "auth", "body");
-    private static final Set<String> HEADERS = Set.of("accept", "idempotency-key", "x-correlation-id", "x-trace-id");
+    private static final Set<String> ROW_SECTIONS = Set.of("query", "headers");
+    private static final Set<String> HEADERS =Set.of("accept", "idempotency-key", "x-correlation-id", "x-trace-id");
     private static final Set<String> MEDIA = Set.of("application/json", "application/merge-patch+json",
             "text/plain", "application/xml", "application/octet-stream", "application/x-www-form-urlencoded");
     private final int maxBody;
@@ -36,7 +38,7 @@ public class RestDefinition {
 
     /** Поля ученика. Здесь отсутствуют эталон, фикстура и правила оценки. */
     public record PublicRest(String title, String instructions, String trainingAuth, JsonNode starter,
-                             JsonNode editable, JsonNode steps, JsonNode hints) { }
+                             JsonNode editable, JsonNode fixedRows, JsonNode steps, JsonNode hints) { }
 
     /** Ссылка на файл в starter или закрытом эталоне. */
     public record FileUse(UUID assetId, String mode, String path) { }
@@ -44,7 +46,7 @@ public class RestDefinition {
     /** Проверяет авторский снимок и возвращает его явно выбранную фикстуру. */
     public UUID validate(JsonNode value) {
         keys(value, "authorConfig", "kind", "title", "instructions", "template", "fixtureRevisionId",
-                "trainingAuth", "starter", "editable", "steps", "hints", "referenceActions", "checks");
+                "trainingAuth", "starter", "editable", "fixedRows", "steps", "hints", "referenceActions", "checks");
         if (!"rest".equals(value.path("kind").asText())) throw LessonProblem.invalid("authorConfig.kind", "Ожидается rest");
         string(value.get("title"), "authorConfig.title", 240);
         string(value.get("instructions"), "authorConfig.instructions", 16000);
@@ -61,9 +63,11 @@ public class RestDefinition {
         for (var entry : array(value.get("editable"), "authorConfig.editable", EDITABLE.size())) {
             if (!editable.add(choice(entry, "authorConfig.editable", EDITABLE))) throw LessonProblem.invalid("editable", "Поле повторяется");
         }
+        fixedRows(value, "authorConfig.fixedRows");
         var steps = new HashSet<String>();
         for (var step : array(value.get("steps"), "authorConfig.steps", 20)) {
-            keys(step, "steps", "id", "instruction", "title", "starter", "editable", "authorization");
+            keys(step, "steps", "id", "instruction", "title", "starter", "editable", "fixedRows", "authorization");
+            fixedRows(step, "steps.fixedRows");
             var id = token(step.get("id"), "steps.id");
             if (!steps.add(id)) throw LessonProblem.invalid("steps.id", "Шаг повторяется");
             string(step.get("instruction"), "steps.instruction", 4000);
@@ -100,6 +104,7 @@ public class RestDefinition {
     public PublicRest publicView(JsonNode config) {
         return new PublicRest(config.path("title").asText(), config.path("instructions").asText(),
                 config.path("trainingAuth").asText(), config.get("starter"), config.get("editable"),
+                config.path("fixedRows").isArray() ? config.get("fixedRows") : JsonNodeFactory.instance.arrayNode(),
                 config.get("steps"), config.get("hints"));
     }
 
@@ -127,6 +132,7 @@ public class RestDefinition {
             if (!step.path("id").equals(stepId)) continue;
             if (step.has("starter")) result.set("starter", step.get("starter").deepCopy());
             if (step.has("editable")) result.set("editable", step.get("editable").deepCopy());
+            if (step.has("fixedRows")) result.set("fixedRows", step.get("fixedRows").deepCopy());
             if (step.has("authorization") && !"none".equals(step.path("authorization").asText())) {
                 boolean auth = false;
                 for (var field : result.path("editable")) if (field.asText().equals("auth")) auth = true;
@@ -217,6 +223,12 @@ public class RestDefinition {
                 throw LessonProblem.invalid("command." + name, "Поле закреплено условием упражнения");
             }
         }
+        for (var section : config.path("fixedRows")) {
+            String name = section.asText();
+            if (!sameRows(source.get(name), base.get(name))) {
+                throw LessonProblem.invalid("command." + name, "В этом упражнении можно менять только значения готовых строк");
+            }
+        }
         if (!editable.contains("auth") && !"none".equals(authSource)) {
             throw LessonProblem.invalid("command.auth", "Авторизация закреплена условием упражнения");
         }
@@ -224,6 +236,25 @@ public class RestDefinition {
         result.remove(java.util.List.of("kind", "auth"));
         result.put("authSource", authSource);
         return result;
+    }
+
+    /** Необязательный список разделов, где ученик меняет значения, но не добавляет и не убирает строки. */
+    private static void fixedRows(JsonNode owner, String path) {
+        if (!owner.has("fixedRows")) return;
+        var sections = new HashSet<String>();
+        for (var entry : array(owner.get("fixedRows"), path, ROW_SECTIONS.size())) {
+            if (!sections.add(choice(entry, path, ROW_SECTIONS))) throw LessonProblem.invalid(path, "Раздел повторяется");
+        }
+    }
+
+    /** Состав строк совпадает с подготовленным запросом: отличаться могут только значения. */
+    private static boolean sameRows(JsonNode actual, JsonNode prepared) {
+        if (actual.size() != prepared.size()) return false;
+        for (int index = 0; index < actual.size(); index++) {
+            if (!actual.get(index).path("name").equals(prepared.get(index).path("name"))
+                    || !actual.get(index).path("enabled").equals(prepared.get(index).path("enabled"))) return false;
+        }
+        return true;
     }
 
     private void starter(JsonNode value, String field) {

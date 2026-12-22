@@ -91,7 +91,7 @@ class RestDemoCourseIntegrationTest extends InteractiveLessonHttpTest {
             quizzes.requireComplete(quiz);
             assertThat(quiz.questions()).hasSize(revision == 202 ? 2 : 3);
         }
-        for (int revision : List.of(210, 208)) {
+        for (int revision : List.of(211, 208)) {
             assertThat(restSchema.validate(rest.revision(UUID.fromString(id(revision))).authorConfig()))
                     .isEqualTo(UUID.fromString(id(302)));
         }
@@ -126,7 +126,9 @@ class RestDemoCourseIntegrationTest extends InteractiveLessonHttpTest {
             String run = text(create(student, PUBLIC + "/rest-api-demo/enrollments", Map.of()), "id");
             String authBlock = "/api/learning/runs/" + run + "/blocks/" + id(402);
             String authSession = start(student, learner.id(), authBlock, runtime, log);
-            var config = rest.revision(UUID.fromString(id(210))).authorConfig();
+            var config = rest.revision(UUID.fromString(id(211))).authorConfig();
+            // Первое задание не предлагает добавлять query и заголовки, и настройка доходит до формы ученика.
+            assertThat(json.valueToTree(restSchema.publicView(config)).path("fixedRows")).hasSize(2);
             assertThat(config.at("/steps/0/editable")).contains(json.getNodeFactory().textNode("body"),
                     json.getNodeFactory().textNode("method"), json.getNodeFactory().textNode("path"));
             assertThat(config.at("/steps/1/editable")).contains(json.getNodeFactory().textNode("headers"));

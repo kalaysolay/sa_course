@@ -69,10 +69,16 @@ window.CourseRest = (function () {
     });
   }, true);
 
-  function pairRow(row, disabled, compact = false) {
-    if (compact) return `<div class="rest-pair rest-pair-value" data-rest-pair>
+  function pairRow(row, disabled, compact = false, section = 'query') {
+    if (compact) {
+      const header = section === 'headers';
+      const label = (!header && queryLabels[row.name] || row.name) + (row.enabled ? '' : ' · не отправляется');
+      const hint = header ? `Значение заголовка ${row.name}. Измените его по условию задания.`
+        : queryHints[row.name] || `Значение параметра ${row.name} в адресе запроса. Измените его по условию задания.`;
+      return `<div class="rest-pair rest-pair-value" data-rest-pair>
       <input data-pair-name type="hidden" value="${esc(row.name)}"><input data-pair-enabled type="checkbox" ${row.enabled ? 'checked' : ''} hidden>
-      ${field(queryLabels[row.name] || row.name, queryHints[row.name] || `Значение параметра ${row.name} в адресе запроса. Измените его по условию задания.`, `<input data-pair-value value="${esc(row.value)}" ${disabled} spellcheck="false">`)}</div>`;
+      ${field(label, hint, `<input data-pair-value value="${esc(row.value)}" ${row.enabled ? disabled : 'disabled'} spellcheck="false">`)}</div>`;
+    }
     return `<div class="rest-pair" data-rest-pair>
       ${field('Имя', 'Название параметра или заголовка, например status или Accept.', `<input data-pair-name value="${esc(row.name)}" ${disabled}>`)}
       ${field('Значение', 'Значение выбранного параметра, например APPROVED для status.', `<input data-pair-value value="${esc(row.value)}" ${disabled}>`)}
@@ -81,14 +87,15 @@ window.CourseRest = (function () {
   }
 
   function pairFields(name, label, rows, writable, compact = false) {
-    if (!writable && !rows?.length) return '';
+    // Без готовых строк и права их добавлять раздел пуст: на первом знакомстве он только сбивает.
+    if ((!writable || compact) && !rows?.length) return '';
     const disabled = writable ? '' : 'disabled';
     return `<fieldset class="rest-request-section" data-rest-pairs="${name}"><legend>${label}</legend>
-      <div data-pair-list>${pairs(rows).map(row => pairRow(row, disabled, compact)).join('')}</div>
+      <div data-pair-list>${pairs(rows).map(row => pairRow(row, disabled, compact, name)).join('')}</div>
       ${writable && !compact ? '<button type="button" class="btn btn-outline btn-sm" data-pair-add>Добавить строку</button>' : ''}</fieldset>`;
   }
 
-  function requestFields(entry, editable, author = false, compact = false) {
+  function requestFields(entry, editable, author = false, compact = false, fixedRows = []) {
     const source = entry || defaultRequest();
     const allowed = (name, aliases = []) => author || editable.includes(name) || aliases.some(n => editable.includes(n));
     const disabled = (name, aliases) => allowed(name, aliases) ? '' : 'disabled';
@@ -103,9 +110,9 @@ window.CourseRest = (function () {
       <div class="rest-request-line" ${prepared ? 'hidden' : ''}>${field('Метод', fieldHints.method, `<select data-rest-field="method" ${disabled('method')}>${choices(methods.map(m => [m, m]), source.method)}</select>`)}
         ${field(author ? 'Шаблон пути' : 'Путь запроса', fieldHints.path, `<input data-rest-field="pathTemplate" value="${esc(namedPath)}" ${disabled('path', ['pathTemplate'])} spellcheck="false" autocomplete="off">`)}${prepared ? '' : send}</div>
       ${author || namedPath.includes('{') ? pairFields('pathParameters', 'Параметры пути', source.pathParameters, allowed('pathParameters', ['path'])) : ''}
-      ${pairFields('query', 'Query-параметры', source.query, allowed('query'), queryValues)}
-      ${pairFields('headers', 'Заголовки', headers, allowed('headers'))}
-      <fieldset class="rest-request-section" data-rest-content-type ${body.mode === 'raw' ? '' : 'hidden'}><legend>Заголовки${headers?.length || allowed('headers') ? ' тела' : ''}</legend>
+      ${pairFields('query', 'Query-параметры', source.query, allowed('query'), queryValues || fixedRows.includes('query'))}
+      ${pairFields('headers', 'Заголовки', headers, allowed('headers'), fixedRows.includes('headers'))}
+      <fieldset class="rest-request-section" data-rest-content-type ${body.mode === 'raw' ? '' : 'hidden'}><legend>Заголовки${headers?.length || allowed('headers') && !fixedRows.includes('headers') ? ' тела' : ''}</legend>
         ${field('Content-Type', fieldHints.mediaType, `<input data-rest-field="mediaType" value="${esc(body.mediaType || 'application/json')}" ${disabled('body')} spellcheck="false">`)}</fieldset>
       <fieldset class="rest-request-section" ${!allowed('body') && body.mode === 'none' ? 'hidden' : ''}><legend>Тело запроса</legend>
         ${allowed('body') ? field('Формат тела', fieldHints.bodyMode, `<select data-rest-field="bodyMode">${choices(bodyModes, body.mode)}</select>`)
@@ -183,6 +190,7 @@ window.CourseRest = (function () {
   function requestBlock(block, request) {
     return { ...block, rest: { ...block.rest, title: request.title || `Запрос ${block.rest.steps.indexOf(request) + 1}`, instructions: request.instruction,
       starter: request.starter || block.rest.starter, editable: request.editable || block.rest.editable,
+      fixedRows: request.fixedRows || block.rest.fixedRows,
       steps: [request], hints: [] } };
   }
 
@@ -212,7 +220,7 @@ window.CourseRest = (function () {
       <div class="rest-workspace"><div data-rest-controls>
         <div class="rest-recovery-notice" data-rest-recovery hidden role="status"><p data-rest-recovery-message></p>
           <button type="button" class="btn btn-outline btn-sm" data-rest-action="reset">Восстановить среду</button></div>
-        ${requestFields(config.starter, editable, false, true)}
+        ${requestFields(config.starter, editable, false, true, config.fixedRows)}
         <fieldset class="rest-request-section" data-rest-auth-section><legend>Авторизация запроса</legend>
           <p class="muted" data-rest-auth-note hidden>Для /token Bearer не нужен. Реквизиты приложения передаются в полях client_id и client_secret.</p>
           <div data-rest-auth-controls>${field('Режим', fieldHints.auth, `<select data-rest-auth ${editable.includes('auth') ? '' : 'disabled'}>${choices(Object.entries(authModes), 'none')}</select>`)}
@@ -575,7 +583,7 @@ window.CourseRest = (function () {
       const starter = article.querySelector('[data-rest-request]');
       if (!payload?.request) return;
       const execute = article.querySelector('[data-rest-action="execute"]');
-      starter.outerHTML = requestFields(payload.request.pathTemplate ? payload.request : editorShape(payload.request), block.rest.editable || [], false, true);
+      starter.outerHTML = requestFields(payload.request.pathTemplate ? payload.request : editorShape(payload.request), block.rest.editable || [], false, true, block.rest.fixedRows);
       article.querySelector('[data-rest-action="execute"]').replaceWith(execute);
       bindFields(article.querySelector('[data-rest-request]'), draftChange);
       if (!context.requestStep && block.rest.steps.some(item => item.id === payload.stepId)) step.value = payload.stepId;

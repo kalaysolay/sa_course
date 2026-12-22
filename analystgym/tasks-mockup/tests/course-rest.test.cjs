@@ -67,6 +67,22 @@ test('Ученик видит нужные секции, а редактор с�
   assert.match(form, /aria-describedby=/);
 });
 
+// Новичка сбивает пустой раздел с кнопкой «Добавить строку»: автор может запретить добавление настройкой fixedRows.
+test('fixedRows убирает добавление строк, скрывает пустые разделы и оставляет значения доступными', () => {
+  const api = rest();
+  const fields = ['query', 'headers'];
+  const empty = api.defaultRequest();
+  assert.match(api.requestFields(empty, fields, false, true), /data-pair-add/);
+  assert.doesNotMatch(api.requestFields(empty, fields, false, true, fields), /data-pair-add|data-rest-pairs/);
+  const filled = { ...empty, query: [{ name: 'status', value: 'NEW', enabled: true }],
+    headers: [{ name: 'Accept', value: 'application/json', enabled: true }] };
+  const html = api.requestFields(filled, fields, false, true, fields);
+  assert.doesNotMatch(html, /data-pair-(?:add|remove)/);
+  assert.match(html, /data-pair-value value="NEW"/);
+  assert.match(html, /data-pair-value value="application\/json"/);
+  assert.doesNotMatch(html, /data-pair-value[^>]*disabled/);
+});
+
 test('Закреплённый формат показан без стрелки, разрешённый формат и raw-тело доступны для редактирования', () => {
   const api = rest();
   const request = { ...api.defaultRequest(), method: 'POST', pathTemplate: '/token',

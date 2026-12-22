@@ -5,6 +5,10 @@ window.AdminLessonRest = (function () {
   const endpoint = '/api/admin/activities';
   const editableFields = { method: 'Метод', path: 'Путь', pathParameters: 'Параметры пути', query: 'Параметры запроса',
     headers: 'Заголовки', body: 'Тело запроса', auth: 'Учебная авторизация' };
+  const rowSections = { query: 'Параметры запроса', headers: 'Заголовки' };
+  const fixedRowsControls = (selected, attribute) => `<p class="muted">Запретить добавлять строки: ученик меняет только готовые значения, пустой раздел скрыт.</p>
+    <div class="course-actions">${Object.entries(rowSections).map(([key, label]) => `<label><input type="checkbox" ${attribute}="${key}" ${(selected || []).includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}</div>`;
+  const withKey = (list, key, on) => [...(list || []).filter(name => name !== key), ...(on ? [key] : [])];
   const drafts = new Map();
   let library = [], fixtures = [];
   const stringify = data => JSON.stringify(data, null, 2);
@@ -63,7 +67,8 @@ window.AdminLessonRest = (function () {
       <label class="field">Авторизация запроса<select data-rest-admin="stepAuthorization">${choices([['','Ученик настраивает сам'],['none','Без авторизации'],['read','Токен на чтение'],['write','Токен на чтение и запись']], step.authorization || '')}</select></label>
       <details><summary>Подготовленный запрос и доступные поля</summary>
         ${requestFields(step.starter || config.starter, [], true)}
-        <div class="course-actions">${Object.entries(editableFields).map(([key,label]) => `<label><input type="checkbox" data-rest-step-editable="${key}" ${(step.editable || config.editable).includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}</div></details>
+        <div class="course-actions">${Object.entries(editableFields).map(([key,label]) => `<label><input type="checkbox" data-rest-step-editable="${key}" ${(step.editable || config.editable).includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}</div>
+        ${fixedRowsControls(step.fixedRows || config.fixedRows, 'data-rest-step-fixed')}</details>
       ${config.steps.length > 1 ? button('Удалить шаг', 'remove-step', 'btn-ghost') : ''}</fieldset>`).join('');
     return `<div data-rest-admin>
       <p class="muted">Учебный API applications@1</p>
@@ -82,7 +87,7 @@ window.AdminLessonRest = (function () {
           ${button('Обновить библиотеку', 'refresh-library')}</div>
         <fieldset class="rest-request-section mt-16"><legend>Поля для редактирования учеником</legend><div class="course-actions">
           ${Object.entries(editableFields).map(([key, label]) => `<label><input type="checkbox" data-rest-editable="${key}" ${config.editable.includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}
-        </div></fieldset>
+        </div>${fixedRowsControls(config.fixedRows, 'data-rest-fixed')}</fieldset>
         <h4 class="mt-16">Стартовый запрос</h4>${requestFields(config.starter, [], true)}
         <h4 class="mt-16">HTTP-блоки ученика</h4>${stepControls}${config.steps.length < 10 ? `<div class="mt-16">${button('Добавить HTTP-блок', 'add-step')}</div>` : ''}
         <label class="field mt-16">Подсказки, по строке<textarea data-rest-admin="hints">${esc(stored.hints)}</textarea></label>
@@ -106,6 +111,11 @@ window.AdminLessonRest = (function () {
       const key = target.dataset.restStepEditable;
       config.steps[index].editable = (config.steps[index].editable || config.editable).filter(name => name !== key);
       if (target.checked) config.steps[index].editable.push(key);
+    } else if (target.dataset.restStepFixed) {
+      const step = config.steps[Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep)];
+      step.fixedRows = withKey(step.fixedRows || config.fixedRows, target.dataset.restStepFixed, target.checked);
+    } else if (target.dataset.restFixed) {
+      config.fixedRows = withKey(config.fixedRows, target.dataset.restFixed, target.checked);
     } else if (field === 'stepTitle' || field === 'stepAuthorization') {
       const index = Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep);
       const name = field === 'stepTitle' ? 'title' : 'authorization';
