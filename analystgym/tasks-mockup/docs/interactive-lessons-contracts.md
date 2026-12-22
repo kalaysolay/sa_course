@@ -123,6 +123,11 @@ ActivityCheck (quiz/rest/sql) принадлежит labs-модулю. Quiz gra
 }
 ```
 
+Любое правило `checks.rules[]` может содержать `message` (до 300 символов): фразу для
+ученика, что должно получиться. Она приходит в `feedback[].message` после проверки;
+без неё сервер отдаёт общую подсказку по виду правила. Клиент показывает первое
+невыполненное условие в порядке правил, остальные сворачивает.
+
 Это авторский DTO; checks и эталонные действия хранятся закрыто. Публично выдаются шаги/условие/starter/доступные capabilities; поля, не помеченные editable, фиксируются и сервером. Пользовательские значения могут быть ошибочными для учебного API, но не нарушать platform boundary.
 
 referenceActions содержит request либо requestSource=starter (взаимоисключающие варианты), authSource и необязательные структурированные bindings. Это конечный эталон для автоматического preflight, не программа ученика. REST fixture, правила selectors/bindings и allowlist проверок определены в baseline 1.2 §3.1. Для SQL data_change/create_table используется checks.referenceStatements[] (§4 baseline); query сохраняет checks.referenceSql. Верхний лимит — 10 эталонных действий, заданный сервером.

@@ -127,6 +127,19 @@ test('Raw JSON и обычные заголовки видны, служебны
   assert.equal(api.operationCommand({ ...request, headers: request.headers.slice(0, 1) }, 'none').body.text, request.body.text);
 });
 
+// Список из десяти технических строк не объяснял ошибку: на виду остаётся одна причина, повторы фраз объединяются.
+test('При неверном ответе на виду первое невыполненное условие, остальные свёрнуты без повторов', () => {
+  const api = rest();
+  const html = api.mistake([{ message: 'Код 200', state: 'passed' }, { message: 'Только одобренные', state: 'passed' },
+    { message: 'Только одобренные', state: 'failed' }, { message: 'Сначала новые', state: 'failed' }]);
+  assert.match(html, /<strong>Только одобренные<\/strong>/);
+  assert.match(html, /выполнено 1 из 3/);
+  assert.equal(html.match(/<li/g).length, 3);
+  assert.ok(html.indexOf('Сначала новые') > html.indexOf('<details>'));
+  assert.doesNotMatch(api.mistake([{ message: 'Код 200', state: 'failed' }]), /<details>/);
+  assert.match(api.mistake([]), /не соответствует заданию/);
+});
+
 test('Получение токена не предъявляет Bearer от предыдущего запроса', () => {
   const api = rest();
   const command = api.operationCommand({ ...api.defaultRequest(), method: 'POST', pathTemplate: '/token' }, 'bearer', 'previous-token');

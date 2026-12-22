@@ -26,12 +26,41 @@ window.AdminLessonRest = (function () {
     created_resources: 'Проверяет число заявок, добавленных после загрузки фикстуры.'
   };
 
+  // Описание условия помогает автору понять, к чему он пишет фразу, без чтения JSON.
+  function describeRule(rule) {
+    const value = data => rule.operator === 'equals' ? `${data} = ${JSON.stringify(rule.value)}` : `${data} есть в ответе`;
+    const field = side => `${side?.stepId}: ${side?.responsePointer}`;
+    switch (rule.type) {
+      case 'response_status': return `${rule.stepId}: код ответа ${rule.status}`;
+      case 'response_header': return `${rule.stepId}: заголовок ${value(rule.name)}`;
+      case 'response_json': return `${rule.stepId}: ${value(rule.responsePointer || 'весь JSON')}`;
+      case 'response_field_equal': return `${field(rule.left)} совпадает с ${field(rule.right)}`;
+      case 'intentional_calls': return `Запрос ${rule.method} ${rule.path}${rule.expectedStatus ? ` с ответом ${rule.expectedStatus}` : ''}, минимум: ${rule.minimum}`;
+      case 'same_idempotency_pair': return 'Повтор с тем же ключом вернул ту же заявку';
+      case 'created_resources': return `Создано новых заявок: ${rule.count}`;
+      default: return String(rule.type);
+    }
+  }
+
+  function readRules(source) {
+    try {
+      const rules = JSON.parse(source).rules;
+      return Array.isArray(rules) && rules.every(rule => rule && typeof rule === 'object') ? rules : null;
+    } catch (error) { return null; }
+  }
+
+  function messageFields(source) {
+    const rules = readRules(source);
+    if (!rules) return '<p class="muted">Исправьте JSON проверки, чтобы написать фразы.</p>';
+    return rules.map((rule, index) => `<label class="field">${index + 1}. ${esc(describeRule(rule))}<input data-rest-message="${index}" maxlength="300" value="${esc(rule.message || '')}" placeholder="Например: в ответе должны быть только одобренные заявки"></label>`).join('');
+  }
+
   function defaults() {
     return { kind: 'rest', title: '', instructions: '', template: { id: 'applications', version: 1 }, fixtureRevisionId: '',
       trainingAuth: 'none', starter: defaultRequest(), editable: ['query', 'headers', 'auth'],
       steps: [{ id: 'list', instruction: 'Получите список заявок.' }], hints: [],
       referenceActions: [{ stepId: 'list', requestSource: 'starter', authSource: 'none' }],
-      checks: { kind: 'rest_state', rules: [{ type: 'response_status', stepId: 'list', status: 200 }] } };
+      checks: { kind: 'rest_state', rules: [{ type: 'response_status', stepId: 'list', status: 200, message: 'Сервер должен ответить кодом 200' }] } };
   }
 
   function stateOf(block) {
@@ -95,6 +124,9 @@ window.AdminLessonRest = (function () {
         <h4 class="mt-16">Стартовый запрос</h4>${requestFields(config.starter, [], true)}
         <h4 class="mt-16">HTTP-блоки ученика</h4>${stepControls}${config.steps.length < 10 ? `<div class="mt-16">${button('Добавить HTTP-блок', 'add-step')}</div>` : ''}
         <label class="field mt-16">Подсказки, по строке<textarea data-rest-admin="hints">${esc(stored.hints)}</textarea></label>
+        <details class="course-editor-card"><summary>Подсказки при неверном ответе</summary>
+          <p class="muted">Ученик видит фразу первого невыполненного условия, поэтому порядок условий важен. Пишите, что должно получиться, а не готовый ответ. Без фразы показывается общая подсказка.</p>
+          <div data-rest-messages>${messageFields(stored.checks)}</div></details>
         <details class="course-editor-card"><summary>Закрытые эталон и критерии</summary>
           <label class="field mt-16">Эталонные действия · JSON<textarea data-rest-admin="referenceActions" rows="7" spellcheck="false">${esc(stored.referenceActions)}</textarea></label>
           <p>Действие с <code>requestSource: "starter"</code> повторяет стартовый запрос. Используйте <code>none</code>, <code>session.read</code> или <code>session.write</code> как источник учебной авторизации.</p>
@@ -132,8 +164,17 @@ window.AdminLessonRest = (function () {
     } else if (editable) {
       config.editable = config.editable.filter(name => name !== editable);
       if (target.checked) config.editable.push(editable);
-    } else if (Object.hasOwn(draft.inputs, field)) draft.inputs[field] = target.value;
-    else if (field === 'stepId' || field === 'instruction') {
+    } else if (target.dataset.restMessage) {
+      // Фразы хранятся в том же JSON проверки, поэтому оба поля показывают одно значение.
+      const checks = JSON.parse(draft.inputs.checks);
+      const rule = checks.rules[Number(target.dataset.restMessage)];
+      if (target.value.trim()) rule.message = target.value.trim(); else delete rule.message;
+      draft.inputs.checks = stringify(checks);
+      target.closest('[data-rest-admin]').querySelector('[data-rest-admin="checks"]').value = draft.inputs.checks;
+    } else if (Object.hasOwn(draft.inputs, field)) {
+      draft.inputs[field] = target.value;
+      if (field === 'checks') target.closest('div[data-rest-admin]').querySelector('[data-rest-messages]').innerHTML = messageFields(target.value);
+    } else if (field === 'stepId' || field === 'instruction') {
       const index = Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep);
       config.steps[index][field === 'stepId' ? 'id' : field] = target.value;
     } else if (field) config[field] = target.value;

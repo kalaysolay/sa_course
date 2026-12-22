@@ -91,9 +91,11 @@ class RestDemoCourseIntegrationTest extends InteractiveLessonHttpTest {
             quizzes.requireComplete(quiz);
             assertThat(quiz.questions()).hasSize(revision == 202 ? 2 : 3);
         }
-        for (int revision : List.of(211, 208)) {
-            assertThat(restSchema.validate(rest.revision(UUID.fromString(id(revision))).authorConfig()))
-                    .isEqualTo(UUID.fromString(id(302)));
+        for (int revision : List.of(212, 213)) {
+            var config = rest.revision(UUID.fromString(id(revision))).authorConfig();
+            assertThat(restSchema.validate(config)).isEqualTo(UUID.fromString(id(302)));
+            // Ни одно условие демо не показывает ученику общую техническую подсказку.
+            assertThat(config.at("/checks/rules")).hasSize(10).allMatch(rule -> !rule.path("message").asText().isBlank());
         }
 
         var actor = account();
@@ -126,7 +128,7 @@ class RestDemoCourseIntegrationTest extends InteractiveLessonHttpTest {
             String run = text(create(student, PUBLIC + "/rest-api-demo/enrollments", Map.of()), "id");
             String authBlock = "/api/learning/runs/" + run + "/blocks/" + id(402);
             String authSession = start(student, learner.id(), authBlock, runtime, log);
-            var config = rest.revision(UUID.fromString(id(211))).authorConfig();
+            var config = rest.revision(UUID.fromString(id(212))).authorConfig();
             // Первое задание не предлагает добавлять query и заголовки, и настройка доходит до формы ученика.
             assertThat(json.valueToTree(restSchema.publicView(config)).path("fixedRows")).hasSize(2);
             // Выбирать формат тела новичку не нужно: у каждого запроса он один.
@@ -203,12 +205,18 @@ class RestDemoCourseIntegrationTest extends InteractiveLessonHttpTest {
 
             String queryBlock = "/api/learning/runs/" + run + "/blocks/" + id(408);
             String querySession = start(student, learner.id(), queryBlock, runtime, log);
-            var queryConfig = rest.revision(UUID.fromString(id(208))).authorConfig();
+            var queryConfig = rest.revision(UUID.fromString(id(213))).authorConfig();
             assertThat(queryConfig.at("/starter/query")).hasSize(4);
             assertThat(queryConfig.at("/instructions").asText()).contains("APPROVED", "-id").doesNotContain("offset", "limit");
             execute(student, learner.id(), querySession, "filter", command(queryConfig.path("starter"), "none", null), runtime, log);
-            assertThat(check(student, learner.id(), queryBlock, querySession, runtime, log).at("/result/outcome").asText())
-                    .isEqualTo("incorrect");
+            var mistaken = check(student, learner.id(), queryBlock, querySession, runtime, log);
+            assertThat(mistaken.at("/result/outcome").asText()).isEqualTo("incorrect");
+            // Первой названа причина (не тот статус), а не её следствие в порядке или количестве заявок.
+            String firstFailed = null;
+            for (var row : mistaken.at("/result/feedback")) {
+                if (firstFailed == null && "failed".equals(row.path("state").asText())) firstFailed = row.path("message").asText();
+            }
+            assertThat(firstFailed).isEqualTo("В ответе должны быть только одобренные заявки");
             var response = execute(student, learner.id(), querySession, "filter",
                     command(queryConfig.at("/referenceActions/0/request"), "none", null), runtime, log);
             var page = json.readTree(response.at("/result/body/text").asText());

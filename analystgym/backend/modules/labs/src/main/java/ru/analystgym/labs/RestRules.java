@@ -39,7 +39,8 @@ class RestRules {
                 case "created_resources" -> growth(seed, state) == rule.path("count").asInt();
                 default -> false;
             };
-            feedback.add(new Criterion("criterion-" + (feedback.size() + 1), passed ? "passed" : "failed", message(type)));
+            feedback.add(new Criterion("criterion-" + (feedback.size() + 1), passed ? "passed" : "failed",
+                    rule.path("message").asText(message(type))));
         }
         return new Verdict("rest_check", !feedback.isEmpty() && feedback.stream().allMatch(c -> c.state().equals("passed"))
                 ? "passed" : "incorrect", List.copyOf(feedback));
@@ -142,15 +143,16 @@ class RestRules {
 
     private static String text(JsonNode value, String field) { return value.path(field).asText(); }
 
+    /** Подсказка для условия, к которому автор не написал свою фразу. */
     private static String message(String kind) {
         return switch (kind) {
-            case "response_status" -> "Статус ответа на выбранном шаге";
-            case "response_header" -> "Заголовок ответа на выбранном шаге";
-            case "response_json" -> "Значение JSON в ответе на выбранном шаге";
-            case "response_field_equal" -> "Совпадение значений JSON в двух ответах";
-            case "intentional_calls" -> "Вызовы учебного API по условию";
-            case "same_idempotency_pair" -> "Повтор запроса с тем же ключом и ответом";
-            case "created_resources" -> "Количество новых заявок";
+            case "response_status" -> "Проверьте код ответа сервера";
+            case "response_header" -> "Проверьте заголовки ответа сервера";
+            case "response_json" -> "Проверьте данные в ответе сервера";
+            case "response_field_equal" -> "Сравните данные в двух ответах: они должны совпадать";
+            case "intentional_calls" -> "Выполните все запросы из условия задания";
+            case "same_idempotency_pair" -> "Повторите запрос с тем же ключом и телом: сервер должен вернуть ту же заявку";
+            case "created_resources" -> "Проверьте, сколько новых заявок создано";
             default -> "Критерий не поддерживается";
         };
     }

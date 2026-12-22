@@ -131,6 +131,13 @@
 .course-rest [data-rest-auth-section]:has([data-rest-auth-controls][hidden]) > legend { display: none; }
 .rest-student-builder [data-rest-pairs="query"] [data-pair-list] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
 .rest-recovery:empty, [data-rest-sync]:empty, [data-rest-status]:empty { display: none; }
+.rest-mistake { padding: 14px; margin-bottom: 12px; border: 1px solid var(--line); border-inline-start: 3px solid var(--warn); border-radius: var(--r-md); background: var(--warn-soft); }
+.rest-mistake p { margin: 0; }
+.rest-mistake p + p { margin-top: 6px; }
+.rest-conditions { padding: 0; margin: 10px 0 0; list-style: none; }
+.rest-conditions li { display: grid; grid-template-columns: 20px minmax(0, 1fr); margin-top: 6px; }
+.rest-conditions .is-done { color: var(--muted); }
+.rest-conditions .is-done > span { color: var(--ok); }
 .rest-success { font-weight: 600; color: var(--accent); }
 .rest-builder [data-rest-field="rawText"] { min-height: 170px; tab-size: 2; }
 .rest-pair input:not([type="checkbox"]) { color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 6px; }

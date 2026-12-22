@@ -285,6 +285,19 @@ window.CourseRest = (function () {
     return `<h3>${labels[outcome] || (preview ? 'Ожидается результат эталона' : 'Проверка ещё выполняется')}</h3>${rows.length ? `<ul>${rows.map(row => `<li>${esc(row.message)}${criteria[row.state] ? ` — ${criteria[row.state]}` : ''}</li>`).join('')}</ul>` : ''}`;
   }
 
+  // Одна причина за раз: следующие условия часто не выполнены из-за первого.
+  function mistake(rows) {
+    const conditions = new Map();
+    for (const row of rows) conditions.set(row.message, conditions.get(row.message) !== false && row.state === 'passed');
+    const first = [...conditions].find(([, done]) => !done)?.[0];
+    if (!first) return '<p>Ответ пока не соответствует заданию. Проверьте значения в полях и отправьте запрос ещё раз.</p>';
+    const done = [...conditions.values()].filter(Boolean).length;
+    return `<div class="rest-mistake"><p class="muted">Пока не выполнено условие:</p><p><strong>${esc(first)}</strong></p>
+      <p class="muted">Сравните его с ответом сервера, исправьте запрос и отправьте ещё раз.</p></div>
+      ${conditions.size > 1 ? `<details><summary>Все условия: выполнено ${done} из ${conditions.size}</summary><ul class="rest-conditions">${[...conditions]
+        .map(([message, passed]) => `<li class="${passed ? 'is-done' : ''}"><span role="img" aria-label="${passed ? 'Выполнено' : 'Не выполнено'}">${passed ? '✓' : '○'}</span> ${esc(message)}</li>`).join('')}</ul></details>` : ''}`;
+  }
+
   function bindPreview(article, preview, isActive) {
     const button = article.querySelector('[data-rest-preflight]');
     if (!button) return;
@@ -597,9 +610,7 @@ window.CourseRest = (function () {
       const outcome = outcomeOf(check) || (!inflight.has(check.status) ? 'technical_error' : undefined);
       const rows = check.feedback || check.result?.feedback || [];
       feedback.innerHTML = outcome === 'passed' ? '<p class="rest-success">✓ Практика выполнена. Можно продолжать урок.</p>'
-        : outcome === 'incorrect' ? '<p>Ответ пока не соответствует заданию. Проверьте значения в полях и отправьте запрос ещё раз.</p>'
-          + `<details><summary>Подробности проверки</summary>${assessment(outcome, rows.filter(row => row.state !== 'passed'))}</details>`
-          : assessment(outcome, rows);
+        : outcome === 'incorrect' ? mistake(rows) : assessment(outcome, rows);
       if (outcome) await onChecked(blockId, outcome === 'passed', check);
     }
 
@@ -873,5 +884,5 @@ window.CourseRest = (function () {
   }
 
   const LessonAsset = id => '/api/assets/' + path(id) + '/content';
-  return { methods, authModes, bodyModes, choices, defaultRequest, requestFields, readFields, bindFields, operationCommand, widget, bind, bindPreview };
+  return { methods, authModes, bodyModes, choices, defaultRequest, requestFields, readFields, bindFields, operationCommand, mistake, widget, bind, bindPreview };
 })();

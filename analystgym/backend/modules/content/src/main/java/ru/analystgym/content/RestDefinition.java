@@ -388,7 +388,13 @@ public class RestDefinition {
         if (!"rest_state".equals(checks.path("kind").asText())) throw LessonProblem.invalid("checks.kind", "Ожидается rest_state");
         var rules = array(checks.get("rules"), "checks.rules", 20);
         if (rules.isEmpty()) throw LessonProblem.invalid("checks.rules", "Добавьте критерий проверки");
-        for (var rule : rules) {
+        for (var entry : rules) {
+            JsonNode rule = entry;
+            // Фраза для ученика одинаково устроена у всех видов условий, остальные поля проверяет свой вид.
+            if (entry.has("message")) {
+                string(entry.get("message"), "checks.rules.message", 300);
+                rule = ((ObjectNode) entry).deepCopy().without("message");
+            }
             switch (rule.path("type").asText()) {
                 case "response_status" -> {
                     keys(rule, "checks.rules", "type", "stepId", "status", "occurrence");

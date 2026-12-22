@@ -85,9 +85,9 @@ class RestDefinitionTest {
         schema.learnerRequest(text, schema.forStep(config, json.getNodeFactory().textNode("text")), "none");
     }
 
-    /** Автор сразу узнаёт о пустом, неизвестном или несовместимом с готовым запросом списке, а не ученик при отправке. */
+    /** Автор сразу узнаёт об ошибке в форматах тела и фразах условий, а не ученик при отправке. */
     @Test
-    void validatesBodyModes() throws Exception {
+    void validatesBodyModesAndMessages() throws Exception {
         var config = config();
         config.put("kind", "rest").put("title", "Токен").put("instructions", "Получите токен").put("trainingAuth", "none")
                 .put("fixtureRevisionId", "30000000-0000-4000-8000-000000000001");
@@ -98,6 +98,14 @@ class RestDefinitionTest {
         config.putObject("checks").put("kind", "rest_state").putArray("rules").addObject()
                 .put("type", "response_status").put("stepId", "one").put("status", 200);
         schema.validate(config);
+        // Фраза для ученика необязательна, но пустая строка вместо подсказки недопустима.
+        var rule = (ObjectNode) config.at("/checks/rules/0");
+        rule.put("message", "Сервер должен ответить кодом 200");
+        schema.validate(config);
+        assertThat(rule.has("message")).isTrue();
+        rule.put("message", " ");
+        assertThatThrownBy(() -> schema.validate(config)).isInstanceOf(LessonProblem.class);
+        rule.remove("message");
         config.putArray("bodyModes").add("none").add("raw");
         schema.validate(config);
         for (String[] modes : new String[][]{{}, {"xml"}, {"none", "none"}, {"raw"}}) {
