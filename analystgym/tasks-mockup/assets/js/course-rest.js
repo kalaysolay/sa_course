@@ -262,11 +262,16 @@ window.CourseRest = (function () {
 
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+  // Обычно сервер справляется за доли секунды, поэтому первые вопросы частые, а дальше реже:
+  // долгая операция не получает лишней нагрузки. В сумме ждём около 30 секунд.
+  const pollDelays = [150, 200, 300, 500, 850, ...Array(14).fill(2000)];
+  const pollDelay = (attempt, failures) => failures ? 2000 * (2 ** failures) : pollDelays[attempt];
+
   async function poll(first, read, active) {
     let current = first;
     let failures = 0;
-    for (let attempt = 0; active() && document.visibilityState !== 'hidden' && inflight.has(current?.status) && attempt < 15; attempt++) {
-      await pause(2000 * (2 ** failures));
+    for (let attempt = 0; active() && document.visibilityState !== 'hidden' && inflight.has(current?.status) && attempt < pollDelays.length; attempt++) {
+      await pause(pollDelay(attempt, failures));
       if (!active() || document.visibilityState === 'hidden') break;
       try { current = await read(); failures = 0; }
       catch (error) {
@@ -884,5 +889,5 @@ window.CourseRest = (function () {
   }
 
   const LessonAsset = id => '/api/assets/' + path(id) + '/content';
-  return { methods, authModes, bodyModes, choices, defaultRequest, requestFields, readFields, bindFields, operationCommand, mistake, widget, bind, bindPreview };
+  return { methods, authModes, bodyModes, choices, defaultRequest, requestFields, readFields, bindFields, operationCommand, mistake, pollDelay, widget, bind, bindPreview };
 })();

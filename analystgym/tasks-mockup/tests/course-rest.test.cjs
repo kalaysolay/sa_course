@@ -140,6 +140,19 @@ test('При неверном ответе на виду первое невып
   assert.match(api.mistake([]), /не соответствует заданию/);
 });
 
+test('Быстрый результат виден сразу, а долгое ожидание и сбои не нагружают сервер', () => {
+  const api = rest();
+  const delays = [];
+  for (let attempt = 0; api.pollDelay(attempt, 0) !== undefined; attempt++) delays.push(api.pollDelay(attempt, 0));
+  assert.ok(delays[0] <= 200, 'первый вопрос не ждёт две секунды');
+  assert.ok(delays.every((delay, index) => index === 0 || delay >= delays[index - 1]), 'паузы только растут');
+  assert.equal(delays.at(-1), 2000);
+  const total = delays.reduce((sum, delay) => sum + delay, 0);
+  assert.ok(total >= 30000 && total < 35000, 'общее ожидание прежнее, около 30 секунд');
+  assert.equal(api.pollDelay(0, 1), 4000);
+  assert.equal(api.pollDelay(3, 2), 8000);
+});
+
 test('Получение токена не предъявляет Bearer от предыдущего запроса', () => {
   const api = rest();
   const command = api.operationCommand({ ...api.defaultRequest(), method: 'POST', pathTemplate: '/token' }, 'bearer', 'previous-token');

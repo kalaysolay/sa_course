@@ -280,7 +280,7 @@ Activity/Fixture copy создаётся через POST коллекции с s
 | GET `/api/assets/{id}/status` | Результат server validation |
 | GET `/api/assets/{id}/content` | Проверка доступа, Range для видео, safe headers, без публичного storageKey |
 
-В read routes с owner data — no-store. GET credentials не продлевает TTL и также rate limited. Секретные поля не сохраняются в localStorage и не восстанавливаются между устройствами: UI показывает «Введите заново». Остальной черновик восстанавливается. Polling по умолчанию раз в 2 секунды, с backoff при ошибках и остановкой на terminal outcome/hidden tab.
+В read routes с owner data — no-store. GET credentials не продлевает TTL и также rate limited. Секретные поля не сохраняются в localStorage и не восстанавливаются между устройствами: UI показывает «Введите заново». Остальной черновик восстанавливается. Polling: первый вопрос через 150 мс, затем паузы растут до 2 секунд, всего около 30 секунд, с backoff при ошибках и остановкой на terminal outcome/hidden tab.
 
 Для start repeat различать «продолжить» и «начать заново»: обычный enrollment POST не обнуляет run. Параллельные вкладки получают один активный run; repeat требует expectedRunVersion и idempotency key.
 
@@ -410,7 +410,7 @@ labs:
     per-user-checks-per-minute: 30
     per-user-resets-per-minute: 2
     per-user-content-issues-per-day: 5
-    per-user-polls-per-minute: 60
+    per-user-polls-per-minute: 60  # в коде не реализован; при вводе пересчитать под частый старт polling
     sql-learning-workspaces: 8
     sql-check-workspaces: 1
     sql-running-learning-operations: 1
