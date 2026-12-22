@@ -1,9 +1,12 @@
 -- Первое знакомство с REST: пустые разделы query и заголовков с кнопкой «Добавить строку» скрыты.
 -- Метод, путь и тело остаются доступны, чтобы можно было ошибиться и прочитать ответ сервера.
+-- Формат тела у каждого запроса один: текст для /token, без тела для чтения заявки.
 INSERT INTO lesson_activities(id,kind,author_config)
 SELECT 'de000000-0000-4000-8000-000000000111',kind,
-       jsonb_set(jsonb_set(author_config,
+       jsonb_set(jsonb_set(jsonb_set(jsonb_set(author_config,
          '{fixedRows}','["query","headers"]'::jsonb),
+         '{steps,0,bodyModes}','["raw"]'::jsonb),
+         '{steps,1,bodyModes}','["none"]'::jsonb),
          '{instructions}',to_jsonb('Получите токен, затем запросите заявку. Запросы уже заполнены, но вы можете менять метод, путь и тело. Попробуйте ошибиться и исправить запрос по ответу сервера. После успешных запросов результат проверится автоматически.'::text))
 FROM lesson_activity_revisions WHERE id='de000000-0000-4000-8000-000000000210';
 

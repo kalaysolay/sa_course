@@ -12,8 +12,11 @@ window.CourseRest = (function () {
     cancelled: 'Операция отменена', outcome_unknown: 'Сервер не подтвердил выполнение запроса. Он мог успеть изменить данные.' };
   const sensitiveHeader = /^(?:authorization|proxy-authorization|cookie|set-cookie|x-api-key|x-lab-.*)$/i;
   const defaultRequest = () => ({ method: 'GET', pathTemplate: '/applications', pathParameters: [], query: [], headers: [], body: { mode: 'none' } });
-  const bodyModes = [['none', 'Без тела'], ['raw', 'raw'], ['binary', 'Двоичный файл'], ['multipart', 'Multipart-вложение']];
+  const bodyModes = [['none', 'Без тела'], ['raw', 'Текст'], ['binary', 'Двоичный файл'], ['multipart', 'Файл с названием (multipart)']];
   const text = value => value == null ? '' : String(value);
+  // Название формата следует за Content-Type, чтобы ученик видел знакомое слово, а не термин raw.
+  const rawLabel = mediaType => /[/+]json\b/i.test(mediaType) ? 'Текст (JSON)' : /[/+]xml\b/i.test(mediaType) ? 'Текст (XML)'
+    : /x-www-form-urlencoded/i.test(mediaType) ? 'Текст (поля формы)' : 'Текст';
 
   function choices(values, current) {
     return values.map(([value, label]) => `<option value="${esc(value)}"${value === current ? ' selected' : ''}>${esc(label)}</option>`).join('');
@@ -27,7 +30,7 @@ window.CourseRest = (function () {
   const fieldHints = {
     method: 'HTTP-метод задаёт действие: GET читает данные, POST отправляет их серверу.',
     path: 'Адрес ресурса внутри учебного API, например /token или /applications/1. Параметры после ? задаются отдельно.',
-    bodyMode: 'Тело передаёт данные серверу. raw отправляет текст из редактора без изменений. Для обычного GET выберите «Без тела».',
+    bodyMode: 'Тело передаёт данные серверу. «Текст» отправляется без изменений; в Postman этот формат называется raw. Для обычного GET выберите «Без тела».',
     mediaType: 'Заголовок Content-Type сообщает серверу формат тела. application/x-www-form-urlencoded — поля формы, соединённые знаком &; application/json — JSON.',
     rawText: 'Данные, которые отправляются в теле HTTP-запроса. Их формат должен соответствовать Content-Type.',
     auth: 'Авторизация относится к текущему запросу. /token получает токен по реквизитам клиента; Bearer предъявляет уже выданный токен при чтении защищённого ресурса.',
@@ -95,12 +98,16 @@ window.CourseRest = (function () {
       ${writable && !compact ? '<button type="button" class="btn btn-outline btn-sm" data-pair-add>Добавить строку</button>' : ''}</fieldset>`;
   }
 
-  function requestFields(entry, editable, author = false, compact = false, fixedRows = []) {
+  function requestFields(entry, editable, author = false, compact = false, fixedRows = [], modes = null) {
     const source = entry || defaultRequest();
     const allowed = (name, aliases = []) => author || editable.includes(name) || aliases.some(n => editable.includes(n));
     const disabled = (name, aliases) => allowed(name, aliases) ? '' : 'disabled';
     const namedPath = source.pathTemplate || source.path || '/applications';
     const body = source.body || { mode: 'none' };
+    const formats = bodyModes.filter(([mode]) => author || !modes || modes.includes(mode))
+      .map(([mode, label]) => [mode, mode === 'raw' ? rawLabel(body.mediaType || 'application/json') : label]);
+    // Список из одного формата не даёт выбора, поэтому вместо него остаётся только само содержимое.
+    const chooseFormat = allowed('body') && formats.length > 1;
     const prepared = compact && !allowed('method') && !allowed('path', ['pathTemplate', 'pathParameters']);
     const queryValues = compact && allowed('query') && source.query?.length > 0 && source.query.every(row => row.enabled !== false);
     const send = compact ? '<button type="button" class="btn btn-ghost btn-sm rest-send" data-rest-action="execute" aria-label="Отправить запрос"><span>Отправить<span class="rest-send-detail"> запрос</span></span></button>' : '';
@@ -114,11 +121,11 @@ window.CourseRest = (function () {
       ${pairFields('headers', 'Заголовки', headers, allowed('headers'), fixedRows.includes('headers'))}
       <fieldset class="rest-request-section" data-rest-content-type ${body.mode === 'raw' ? '' : 'hidden'}><legend>Заголовки${headers?.length || allowed('headers') && !fixedRows.includes('headers') ? ' тела' : ''}</legend>
         ${field('Content-Type', fieldHints.mediaType, `<input data-rest-field="mediaType" value="${esc(body.mediaType || 'application/json')}" ${disabled('body')} spellcheck="false">`)}</fieldset>
-      <fieldset class="rest-request-section" ${!allowed('body') && body.mode === 'none' ? 'hidden' : ''}><legend>Тело запроса</legend>
-        ${allowed('body') ? field('Формат тела', fieldHints.bodyMode, `<select data-rest-field="bodyMode">${choices(bodyModes, body.mode)}</select>`)
-          : `<input type="hidden" data-rest-field="bodyMode" value="${esc(body.mode)}"><p class="rest-body-format">Формат тела: <code>${esc(bodyModes.find(([mode]) => mode === body.mode)?.[1] || body.mode)}</code></p>`}
+      <fieldset class="rest-request-section" ${!chooseFormat && body.mode === 'none' ? 'hidden' : ''}><legend>Тело запроса</legend>
+        ${chooseFormat ? field('Формат тела', fieldHints.bodyMode, `<select data-rest-field="bodyMode">${choices(formats, body.mode)}</select>`)
+          : `<input type="hidden" data-rest-field="bodyMode" value="${esc(body.mode)}">`}
         <div data-rest-raw ${body.mode === 'raw' ? '' : 'hidden'}>
-          ${field('raw', fieldHints.rawText, `<textarea data-rest-field="rawText" ${disabled('body')} rows="7" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(body.text)}</textarea>`)}
+          ${field('Содержимое', fieldHints.rawText, `<textarea data-rest-field="rawText" ${disabled('body')} rows="7" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(body.text)}</textarea>`)}
         </div>
         <div data-rest-file ${body.mode === 'binary' || body.mode === 'multipart' ? '' : 'hidden'}>
           ${field(`ID файла${author ? ' из библиотеки' : ' урока'}`, 'Идентификатор файла, разрешённого для этого задания.', `<input data-rest-field="assetId" value="${esc(body.assetId)}" ${disabled('body')} spellcheck="false" autocomplete="off">`)}
@@ -148,6 +155,8 @@ window.CourseRest = (function () {
       host.querySelector('[data-rest-content-type]').hidden = mode !== 'raw';
       host.querySelector('[data-rest-file]').hidden = mode !== 'binary' && mode !== 'multipart';
       host.querySelector('[data-rest-multipart]').hidden = mode !== 'multipart';
+      const rawOption = host.querySelector('[data-rest-field="bodyMode"] option[value="raw"]');
+      if (rawOption) rawOption.textContent = rawLabel(host.querySelector('[data-rest-field="mediaType"]').value);
       change();
     });
     host.addEventListener('click', event => {
@@ -190,7 +199,7 @@ window.CourseRest = (function () {
   function requestBlock(block, request) {
     return { ...block, rest: { ...block.rest, title: request.title || `Запрос ${block.rest.steps.indexOf(request) + 1}`, instructions: request.instruction,
       starter: request.starter || block.rest.starter, editable: request.editable || block.rest.editable,
-      fixedRows: request.fixedRows || block.rest.fixedRows,
+      fixedRows: request.fixedRows || block.rest.fixedRows, bodyModes: request.bodyModes || block.rest.bodyModes,
       steps: [request], hints: [] } };
   }
 
@@ -220,7 +229,7 @@ window.CourseRest = (function () {
       <div class="rest-workspace"><div data-rest-controls>
         <div class="rest-recovery-notice" data-rest-recovery hidden role="status"><p data-rest-recovery-message></p>
           <button type="button" class="btn btn-outline btn-sm" data-rest-action="reset">Восстановить среду</button></div>
-        ${requestFields(config.starter, editable, false, true, config.fixedRows)}
+        ${requestFields(config.starter, editable, false, true, config.fixedRows, config.bodyModes)}
         <fieldset class="rest-request-section" data-rest-auth-section><legend>Авторизация запроса</legend>
           <p class="muted" data-rest-auth-note hidden>Для /token Bearer не нужен. Реквизиты приложения передаются в полях client_id и client_secret.</p>
           <div data-rest-auth-controls>${field('Режим', fieldHints.auth, `<select data-rest-auth ${editable.includes('auth') ? '' : 'disabled'}>${choices(Object.entries(authModes), 'none')}</select>`)}
@@ -583,7 +592,7 @@ window.CourseRest = (function () {
       const starter = article.querySelector('[data-rest-request]');
       if (!payload?.request) return;
       const execute = article.querySelector('[data-rest-action="execute"]');
-      starter.outerHTML = requestFields(payload.request.pathTemplate ? payload.request : editorShape(payload.request), block.rest.editable || [], false, true, block.rest.fixedRows);
+      starter.outerHTML = requestFields(payload.request.pathTemplate ? payload.request : editorShape(payload.request), block.rest.editable || [], false, true, block.rest.fixedRows, block.rest.bodyModes);
       article.querySelector('[data-rest-action="execute"]').replaceWith(execute);
       bindFields(article.querySelector('[data-rest-request]'), draftChange);
       if (!context.requestStep && block.rest.steps.some(item => item.id === payload.stepId)) step.value = payload.stepId;
@@ -821,5 +830,5 @@ window.CourseRest = (function () {
   }
 
   const LessonAsset = id => '/api/assets/' + path(id) + '/content';
-  return { methods, authModes, choices, defaultRequest, requestFields, readFields, bindFields, operationCommand, widget, bind, bindPreview };
+  return { methods, authModes, bodyModes, choices, defaultRequest, requestFields, readFields, bindFields, operationCommand, widget, bind, bindPreview };
 })();

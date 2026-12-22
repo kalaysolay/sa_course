@@ -1,7 +1,7 @@
 /* Редактор курса закрепляет конкретные редакции задания и фикстуры applications@1. */
 window.AdminLessonRest = (function () {
   const { esc, path } = CourseLessons;
-  const { authModes, choices, defaultRequest, requestFields, readFields, bindFields } = CourseRest;
+  const { authModes, bodyModes, choices, defaultRequest, requestFields, readFields, bindFields } = CourseRest;
   const endpoint = '/api/admin/activities';
   const editableFields = { method: 'Метод', path: 'Путь', pathParameters: 'Параметры пути', query: 'Параметры запроса',
     headers: 'Заголовки', body: 'Тело запроса', auth: 'Учебная авторизация' };
@@ -9,6 +9,9 @@ window.AdminLessonRest = (function () {
   const fixedRowsControls = (selected, attribute) => `<p class="muted">Запретить добавлять строки: ученик меняет только готовые значения, пустой раздел скрыт.</p>
     <div class="course-actions">${Object.entries(rowSections).map(([key, label]) => `<label><input type="checkbox" ${attribute}="${key}" ${(selected || []).includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}</div>`;
   const withKey = (list, key, on) => [...(list || []).filter(name => name !== key), ...(on ? [key] : [])];
+  const allFormats = bodyModes.map(([mode]) => mode);
+  const bodyModesControls = (selected, attribute) => `<p class="muted">Форматы тела для ученика. Если отмечен один, список выбора скрыт; если только «Без тела», скрыт весь раздел.</p>
+    <div class="course-actions">${bodyModes.map(([mode, label]) => `<label><input type="checkbox" ${attribute}="${mode}" ${(selected || allFormats).includes(mode) ? 'checked' : ''}> ${label}</label>`).join('')}</div>`;
   const drafts = new Map();
   let library = [], fixtures = [];
   const stringify = data => JSON.stringify(data, null, 2);
@@ -68,7 +71,8 @@ window.AdminLessonRest = (function () {
       <details><summary>Подготовленный запрос и доступные поля</summary>
         ${requestFields(step.starter || config.starter, [], true)}
         <div class="course-actions">${Object.entries(editableFields).map(([key,label]) => `<label><input type="checkbox" data-rest-step-editable="${key}" ${(step.editable || config.editable).includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}</div>
-        ${fixedRowsControls(step.fixedRows || config.fixedRows, 'data-rest-step-fixed')}</details>
+        ${fixedRowsControls(step.fixedRows || config.fixedRows, 'data-rest-step-fixed')}
+        ${bodyModesControls(step.bodyModes || config.bodyModes, 'data-rest-step-format')}</details>
       ${config.steps.length > 1 ? button('Удалить шаг', 'remove-step', 'btn-ghost') : ''}</fieldset>`).join('');
     return `<div data-rest-admin>
       <p class="muted">Учебный API applications@1</p>
@@ -87,7 +91,7 @@ window.AdminLessonRest = (function () {
           ${button('Обновить библиотеку', 'refresh-library')}</div>
         <fieldset class="rest-request-section mt-16"><legend>Поля для редактирования учеником</legend><div class="course-actions">
           ${Object.entries(editableFields).map(([key, label]) => `<label><input type="checkbox" data-rest-editable="${key}" ${config.editable.includes(key) ? 'checked' : ''}> ${label}</label>`).join('')}
-        </div>${fixedRowsControls(config.fixedRows, 'data-rest-fixed')}</fieldset>
+        </div>${fixedRowsControls(config.fixedRows, 'data-rest-fixed')}${bodyModesControls(config.bodyModes, 'data-rest-format')}</fieldset>
         <h4 class="mt-16">Стартовый запрос</h4>${requestFields(config.starter, [], true)}
         <h4 class="mt-16">HTTP-блоки ученика</h4>${stepControls}${config.steps.length < 10 ? `<div class="mt-16">${button('Добавить HTTP-блок', 'add-step')}</div>` : ''}
         <label class="field mt-16">Подсказки, по строке<textarea data-rest-admin="hints">${esc(stored.hints)}</textarea></label>
@@ -116,6 +120,11 @@ window.AdminLessonRest = (function () {
       step.fixedRows = withKey(step.fixedRows || config.fixedRows, target.dataset.restStepFixed, target.checked);
     } else if (target.dataset.restFixed) {
       config.fixedRows = withKey(config.fixedRows, target.dataset.restFixed, target.checked);
+    } else if (target.dataset.restStepFormat) {
+      const step = config.steps[Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep)];
+      step.bodyModes = withKey(step.bodyModes || config.bodyModes || allFormats, target.dataset.restStepFormat, target.checked);
+    } else if (target.dataset.restFormat) {
+      config.bodyModes = withKey(config.bodyModes || allFormats, target.dataset.restFormat, target.checked);
     } else if (field === 'stepTitle' || field === 'stepAuthorization') {
       const index = Number(target.closest('[data-rest-admin-step]').dataset.restAdminStep);
       const name = field === 'stepTitle' ? 'title' : 'authorization';

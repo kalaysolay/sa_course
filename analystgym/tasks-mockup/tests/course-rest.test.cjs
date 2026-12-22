@@ -83,6 +83,24 @@ test('fixedRows убирает добавление строк, скрывает
   assert.doesNotMatch(html, /data-pair-value[^>]*disabled/);
 });
 
+// Автор оставляет только нужные форматы bodyModes, чтобы новичок не выбирал между незнакомыми словами.
+test('bodyModes сокращает список форматов, один формат показан без списка, «Без тела» скрывает раздел', () => {
+  const api = rest();
+  const empty = api.defaultRequest();
+  const json = { ...empty, method: 'POST', body: { mode: 'raw', mediaType: 'application/json', text: '{}' } };
+  const show = (request, modes) => api.requestFields(request, ['body'], false, true, [], modes);
+  const all = show(json);
+  for (const mode of ['none', 'raw', 'binary', 'multipart']) assert.match(all, new RegExp(`<option value="${mode}"`));
+  assert.match(all, /<option value="raw" selected>Текст \(JSON\)</);
+  assert.doesNotMatch(show(json, ['none', 'raw']), /<option value="(?:binary|multipart)"/);
+  const single = show(json, ['raw']);
+  assert.match(single, /type="hidden" data-rest-field="bodyMode" value="raw"/);
+  assert.doesNotMatch(single, /Формат тела|<textarea[^>]*disabled/);
+  assert.match(show(empty, ['none']), /<fieldset class="rest-request-section" hidden><legend>Тело запроса/);
+  assert.match(show(empty, ['none', 'raw']), /<fieldset class="rest-request-section" ><legend>Тело запроса/);
+  assert.match(api.requestFields(json, [], true, false, [], ['raw']), /<option value="multipart"/);
+});
+
 test('Закреплённый формат показан без стрелки, разрешённый формат и raw-тело доступны для редактирования', () => {
   const api = rest();
   const request = { ...api.defaultRequest(), method: 'POST', pathTemplate: '/token',

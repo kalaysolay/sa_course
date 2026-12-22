@@ -129,6 +129,9 @@ class RestDemoCourseIntegrationTest extends InteractiveLessonHttpTest {
             var config = rest.revision(UUID.fromString(id(211))).authorConfig();
             // Первое задание не предлагает добавлять query и заголовки, и настройка доходит до формы ученика.
             assertThat(json.valueToTree(restSchema.publicView(config)).path("fixedRows")).hasSize(2);
+            // Выбирать формат тела новичку не нужно: у каждого запроса он один.
+            assertThat(config.at("/steps/0/bodyModes").toString()).isEqualTo("[\"raw\"]");
+            assertThat(config.at("/steps/1/bodyModes").toString()).isEqualTo("[\"none\"]");
             assertThat(config.at("/steps/0/editable")).contains(json.getNodeFactory().textNode("body"),
                     json.getNodeFactory().textNode("method"), json.getNodeFactory().textNode("path"));
             assertThat(config.at("/steps/1/editable")).contains(json.getNodeFactory().textNode("headers"));

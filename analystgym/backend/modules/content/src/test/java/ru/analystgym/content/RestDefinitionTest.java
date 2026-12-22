@@ -66,6 +66,47 @@ class RestDefinitionTest {
         assertThat(schema.forStep(config, json.getNodeFactory().textNode("free")).path("fixedRows")).isEmpty();
     }
 
+    /** Формат вне списка автора сервер не принимает даже в обход формы, а без списка доступны прежние форматы. */
+    @Test
+    void bodyModesLimitLearnerFormats() throws Exception {
+        var config = config();
+        config.putArray("editable").add("body");
+        var text = request("/token");
+        text.putObject("body").put("mode", "raw").put("mediaType", "application/json").put("text", "{}");
+        assertThat(schema.publicView(config).bodyModes()).hasSize(4);
+        schema.learnerRequest(text, config, "none");
+
+        config.putArray("bodyModes").add("none");
+        assertThat(schema.publicView(config).bodyModes()).hasSize(1);
+        schema.learnerRequest(request("/token"), config, "none");
+        assertThatThrownBy(() -> schema.learnerRequest(text, config, "none")).isInstanceOf(LessonProblem.class);
+
+        config.putArray("steps").addObject().put("id", "text").putArray("bodyModes").add("raw");
+        schema.learnerRequest(text, schema.forStep(config, json.getNodeFactory().textNode("text")), "none");
+    }
+
+    /** Автор сразу узнаёт о пустом, неизвестном или несовместимом с готовым запросом списке, а не ученик при отправке. */
+    @Test
+    void validatesBodyModes() throws Exception {
+        var config = config();
+        config.put("kind", "rest").put("title", "Токен").put("instructions", "Получите токен").put("trainingAuth", "none")
+                .put("fixtureRevisionId", "30000000-0000-4000-8000-000000000001");
+        config.putObject("template").put("id", "applications").put("version", 1);
+        config.putArray("steps").addObject().put("id", "one").put("instruction", "Отправьте запрос");
+        config.putArray("hints");
+        config.putArray("referenceActions").addObject().put("stepId", "one").put("authSource", "none").put("requestSource", "starter");
+        config.putObject("checks").put("kind", "rest_state").putArray("rules").addObject()
+                .put("type", "response_status").put("stepId", "one").put("status", 200);
+        schema.validate(config);
+        config.putArray("bodyModes").add("none").add("raw");
+        schema.validate(config);
+        for (String[] modes : new String[][]{{}, {"xml"}, {"none", "none"}, {"raw"}}) {
+            var list = config.putArray("bodyModes");
+            for (String mode : modes) list.add(mode);
+            assertThatThrownBy(() -> schema.validate(config)).isInstanceOf(LessonProblem.class);
+        }
+    }
+
     private ArrayNode rows(String... pairs) {
         var result = json.createArrayNode();
         for (int index = 0; index < pairs.length; index += 2) {

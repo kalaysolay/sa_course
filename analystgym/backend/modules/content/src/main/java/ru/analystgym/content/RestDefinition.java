@@ -26,6 +26,7 @@ public class RestDefinition {
     private static final Set<String> SOURCES = Set.of("none", "session.read", "session.write");
     private static final Set<String> EDITABLE = Set.of("method", "path", "pathParameters", "query", "headers", "auth", "body");
     private static final Set<String> ROW_SECTIONS = Set.of("query", "headers");
+    private static final List<String> BODY_MODES = List.of("none", "raw", "binary", "multipart");
     private static final Set<String> HEADERS =Set.of("accept", "idempotency-key", "x-correlation-id", "x-trace-id");
     private static final Set<String> MEDIA = Set.of("application/json", "application/merge-patch+json",
             "text/plain", "application/xml", "application/octet-stream", "application/x-www-form-urlencoded");
@@ -38,7 +39,8 @@ public class RestDefinition {
 
     /** Поля ученика. Здесь отсутствуют эталон, фикстура и правила оценки. */
     public record PublicRest(String title, String instructions, String trainingAuth, JsonNode starter,
-                             JsonNode editable, JsonNode fixedRows, JsonNode steps, JsonNode hints) { }
+                             JsonNode editable, JsonNode fixedRows, JsonNode bodyModes, JsonNode steps,
+                             JsonNode hints) { }
 
     /** Ссылка на файл в starter или закрытом эталоне. */
     public record FileUse(UUID assetId, String mode, String path) { }
@@ -46,7 +48,7 @@ public class RestDefinition {
     /** Проверяет авторский снимок и возвращает его явно выбранную фикстуру. */
     public UUID validate(JsonNode value) {
         keys(value, "authorConfig", "kind", "title", "instructions", "template", "fixtureRevisionId",
-                "trainingAuth", "starter", "editable", "fixedRows", "steps", "hints", "referenceActions", "checks");
+                "trainingAuth", "starter", "editable", "fixedRows", "bodyModes", "steps", "hints", "referenceActions", "checks");
         if (!"rest".equals(value.path("kind").asText())) throw LessonProblem.invalid("authorConfig.kind", "Ожидается rest");
         string(value.get("title"), "authorConfig.title", 240);
         string(value.get("instructions"), "authorConfig.instructions", 16000);
@@ -64,15 +66,22 @@ public class RestDefinition {
             if (!editable.add(choice(entry, "authorConfig.editable", EDITABLE))) throw LessonProblem.invalid("editable", "Поле повторяется");
         }
         fixedRows(value, "authorConfig.fixedRows");
+        bodyModes(value, "authorConfig.bodyModes");
         var steps = new HashSet<String>();
         for (var step : array(value.get("steps"), "authorConfig.steps", 20)) {
-            keys(step, "steps", "id", "instruction", "title", "starter", "editable", "fixedRows", "authorization");
+            keys(step, "steps", "id", "instruction", "title", "starter", "editable", "fixedRows", "bodyModes", "authorization");
             fixedRows(step, "steps.fixedRows");
+            bodyModes(step, "steps.bodyModes");
             var id = token(step.get("id"), "steps.id");
             if (!steps.add(id)) throw LessonProblem.invalid("steps.id", "Шаг повторяется");
             string(step.get("instruction"), "steps.instruction", 4000);
             if (step.has("title")) string(step.get("title"), "steps.title", 240);
             if (step.has("starter")) starter(step.get("starter"), "steps.starter");
+            // Иначе форма откроется с форматом, который сервер не примет.
+            var prepared = (step.has("starter") ? step : value).path("starter").path("body").path("mode");
+            if (!allowsBodyMode(step.has("bodyModes") ? step : value, prepared)) {
+                throw LessonProblem.invalid("steps.bodyModes", "Формат тела подготовленного запроса должен быть среди доступных ученику");
+            }
             if (step.has("authorization")) choice(step.get("authorization"), "steps.authorization", Set.of("none", "read", "write"));
             if (step.has("editable")) {
                 var fields = new HashSet<String>();
@@ -102,10 +111,12 @@ public class RestDefinition {
 
     /** Формирует безопасное представление изучаемого действия. */
     public PublicRest publicView(JsonNode config) {
+        var modes = JsonNodeFactory.instance.arrayNode();
+        BODY_MODES.forEach(modes::add);
         return new PublicRest(config.path("title").asText(), config.path("instructions").asText(),
                 config.path("trainingAuth").asText(), config.get("starter"), config.get("editable"),
                 config.path("fixedRows").isArray() ? config.get("fixedRows") : JsonNodeFactory.instance.arrayNode(),
-                config.get("steps"), config.get("hints"));
+                config.path("bodyModes").isArray() ? config.get("bodyModes") : modes, config.get("steps"), config.get("hints"));
     }
 
     /** Собирает только ссылки, хранящиеся в определении, без байтов и учётных данных. */
@@ -133,6 +144,7 @@ public class RestDefinition {
             if (step.has("starter")) result.set("starter", step.get("starter").deepCopy());
             if (step.has("editable")) result.set("editable", step.get("editable").deepCopy());
             if (step.has("fixedRows")) result.set("fixedRows", step.get("fixedRows").deepCopy());
+            if (step.has("bodyModes")) result.set("bodyModes", step.get("bodyModes").deepCopy());
             if (step.has("authorization") && !"none".equals(step.path("authorization").asText())) {
                 boolean auth = false;
                 for (var field : result.path("editable")) if (field.asText().equals("auth")) auth = true;
@@ -229,6 +241,9 @@ public class RestDefinition {
                 throw LessonProblem.invalid("command." + name, "В этом упражнении можно менять только значения готовых строк");
             }
         }
+        if (!allowsBodyMode(config, source.path("body").path("mode"))) {
+            throw LessonProblem.invalid("command.body.mode", "Этот формат тела недоступен в упражнении");
+        }
         if (!editable.contains("auth") && !"none".equals(authSource)) {
             throw LessonProblem.invalid("command.auth", "Авторизация закреплена условием упражнения");
         }
@@ -245,6 +260,23 @@ public class RestDefinition {
         for (var entry : array(owner.get("fixedRows"), path, ROW_SECTIONS.size())) {
             if (!sections.add(choice(entry, path, ROW_SECTIONS))) throw LessonProblem.invalid(path, "Раздел повторяется");
         }
+    }
+
+    /** Необязательный непустой список форматов тела, из которых выбирает ученик. */
+    private static void bodyModes(JsonNode owner, String path) {
+        if (!owner.has("bodyModes")) return;
+        var modes = new HashSet<String>();
+        for (var entry : array(owner.get("bodyModes"), path, BODY_MODES.size())) {
+            if (!modes.add(choice(entry, path, Set.copyOf(BODY_MODES)))) throw LessonProblem.invalid(path, "Формат повторяется");
+        }
+        if (modes.isEmpty()) throw LessonProblem.invalid(path, "Оставьте хотя бы один формат тела");
+    }
+
+    /** Без настройки доступны все форматы: ранее созданные задания работают как прежде. */
+    private static boolean allowsBodyMode(JsonNode owner, JsonNode mode) {
+        if (!owner.path("bodyModes").isArray()) return true;
+        for (var entry : owner.get("bodyModes")) if (entry.equals(mode)) return true;
+        return false;
     }
 
     /** Состав строк совпадает с подготовленным запросом: отличаться могут только значения. */
