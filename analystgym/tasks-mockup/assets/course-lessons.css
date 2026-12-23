@@ -60,25 +60,30 @@
 .course-quiz-option { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
 .course-quiz-option .field { flex: 1 1 180px; margin-bottom: 0; }
 .course-editor [data-quiz-question] legend { padding-inline: 6px; }
-.course-quiz { border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; background: var(--panel-2); }
 .course-quiz > form > fieldset { min-width: 0; border: none; margin: 0; padding: 0; }
-.course-quiz-question { min-width: 0; margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px; }
-.course-quiz-question legend { padding: 0 4px; color: var(--text); }
+.course-quiz-question { min-width: 0; margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; }
+/* Длинный вопрос переносится внутри рамки, а не разрывает её. */
+.course-quiz-question legend { float: left; width: 100%; padding: 0; margin-bottom: 4px; color: var(--text); font-weight: 600; }
+.course-quiz-question legend + * { clear: both; }
 .course-quiz-question label { display: block; margin: 4px 0; }
 .course-quiz [data-quiz-sync] { margin-top: 10px; }
 .course-quiz [data-quiz-result] { border-radius: var(--r-md); }
+.learn-body strong.quiz-right, .quiz-right { color: var(--ok); }
+.learn-body strong.quiz-wrong, .quiz-wrong { color: var(--bad); }
 .course-progress { padding: 14px 28px; border-top: 1px solid var(--line-soft); }
 .course-rest { border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; min-width: 0; }
-/* Тренажёр внутри лекции: своя поверхность, цветная рамка и шапка. Вложенные запросы лежат на нём карточками. */
-.trainer-card { --trainer-pad: 20px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line-strong)); border-radius: var(--r-lg); padding: var(--trainer-pad); background: color-mix(in srgb, var(--accent) 2%, var(--panel-2)); overflow: clip; }
-.trainer-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: calc(-1 * var(--trainer-pad)) calc(-1 * var(--trainer-pad)) var(--trainer-pad); padding: 12px var(--trainer-pad); background: var(--accent-soft); border-bottom: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); }
-.trainer-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; }
-.trainer-progress { color: var(--text-2); font-size: 13px; }
-.trainer-card.is-done .trainer-progress { color: var(--ok); font-weight: 600; }
-.trainer-card h2 { margin-top: 0; }
-.trainer-card .rest-call { background: var(--panel); }
-.lesson-placement:has(> .trainer-card) { margin-block: 40px; }
-.lesson-placement > .trainer-card + * { margin-top: 12px; }
+/* Задание внутри лекции: своя поверхность, цветная рамка и шапка. Тренажёры лаймовые, тесты фиолетовые. */
+.activity-card { --activity: var(--accent); --activity-soft: var(--accent-soft); --activity-pad: 20px; border: 1px solid color-mix(in srgb, var(--activity) 45%, var(--line-strong)); border-radius: var(--r-lg); padding: var(--activity-pad); background: color-mix(in srgb, var(--activity) 2%, var(--panel-2)); overflow: clip; }
+.activity-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: calc(-1 * var(--activity-pad)) calc(-1 * var(--activity-pad)) var(--activity-pad); padding: 12px var(--activity-pad); background: var(--activity-soft); border-bottom: 1px solid color-mix(in srgb, var(--activity) 25%, var(--line)); }
+.activity-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--activity); font-weight: 600; }
+.activity-kind { padding: 1px 8px; border: 1px solid color-mix(in srgb, var(--activity) 40%, transparent); border-radius: var(--r-pill); font-size: 12px; }
+.course-quiz.activity-card { --activity: var(--violet); --activity-soft: var(--violet-soft); }
+.activity-progress { color: var(--text-2); font-size: 13px; }
+.activity-card.is-done .activity-progress { color: var(--ok); font-weight: 600; }
+.activity-card h2 { margin-top: 0; }
+.activity-card .rest-call, .activity-card .course-quiz-question { background: var(--panel); }
+.lesson-placement:has(> .activity-card) { margin-block: 40px; }
+.lesson-placement > .activity-card + * { margin-top: 12px; }
 .course-rest [hidden] { display: none; }
 .course-rest .field { min-width: 0; }
 .course-rest .field > input, .course-rest .field > select, .course-rest .field > textarea { min-width: 0; max-width: 100%; }
@@ -160,8 +165,8 @@
   .course-views { padding-inline: 18px; }
 }
 @media (max-width: 520px) {
-  .trainer-card { --trainer-pad: 14px; }
-  .trainer-card .rest-call { padding: 12px; }
+  .activity-card { --activity-pad: 14px; }
+  .activity-card .rest-call { padding: 12px; }
   .course-editor-grid { grid-template-columns: 1fr; }
   .rest-student-builder .rest-request-line { grid-template-columns: minmax(96px, 1fr) auto; }
   .rest-student-builder .rest-request-line > .field:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }

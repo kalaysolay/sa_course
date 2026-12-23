@@ -6,15 +6,16 @@ window.CourseQuizzes = (function () {
   function widget(block, state, next, run, preview) {
     const quiz = block.quiz;
     if (block.type !== 'quiz' || !quiz) return undefined;
-    const header = `<h2>${esc(quiz.title)}</h2><p class="muted" data-quiz-progress>${progress(block, state)}</p>
+    const done = state?.passed && !state.waived ? ' is-done' : '';
+    const header = `${CourseLessons.activityHead('quiz', progress(block, state), 'data-quiz-progress')}<h2>${esc(quiz.title)}</h2>
       ${quiz.instructions ? AppMD.renderRestricted(quiz.instructions) : ''}`;
-    if (preview === 'read') return `<article class="course-quiz">${header}</article>`;
+    if (preview === 'read') return `<article class="course-quiz activity-card${done}">${header}</article>`;
     if ((!run && preview !== 'edit') || (run && (!Api.user || state?.waived || !run.active))) {
       const help = !Api.user ? `<a class="btn btn-primary btn-sm" href="${esc(loginUrl(next))}">Войти для проверки ответов</a>`
         : !run ? '<button type="button" class="btn btn-primary btn-sm" data-enroll="lesson">Начать или продолжить прохождение</button>' : '';
-      return `<article class="course-quiz">${header}${help}</article>`;
+      return `<article class="course-quiz activity-card${done}">${header}${help}</article>`;
     }
-    return `<article class="course-quiz" data-quiz="${esc(block.id)}">${header}<p>Проходной порог ${esc(quiz.passingPercent)}%</p>
+    return `<article class="course-quiz activity-card${done}" data-quiz="${esc(block.id)}">${header}<p>Проходной порог ${esc(quiz.passingPercent)}%</p>
       <form data-quiz-form><fieldset data-quiz-answers disabled><legend class="sr-only">Ответы</legend>${quiz.questions.map((item, index) => `<fieldset class="course-quiz-question" data-question="${esc(item.id)}">
         <legend>${index + 1}. ${esc(item.prompt)}</legend><p class="muted">${item.type === 'single' ? 'Выберите один вариант' : 'Выберите все подходящие варианты'}</p>
         ${item.options.map(answer => `<label><input type="${item.type === 'single' ? 'radio' : 'checkbox'}" name="${esc(block.id + '-' + item.id)}" value="${esc(answer.id)}"> ${esc(answer.text)}</label>`).join('')}
@@ -35,7 +36,7 @@ window.CourseQuizzes = (function () {
     const rows = result.feedback.map(item => {
       const question = block.quiz.questions.find(candidate => candidate.id === item.questionId);
       const correct = question?.options.filter(answer => item.correctOptionIds.includes(answer.id)).map(answer => answer.text) || [];
-      return `<li><strong>${esc(question?.prompt)}</strong><p>${item.correct ? 'Верно' : 'Неверно'}. Правильный ответ: ${esc(correct.join(', '))}.</p>
+      return `<li><strong>${esc(question?.prompt)}</strong><p><strong class="${item.correct ? 'quiz-right' : 'quiz-wrong'}">${item.correct ? 'Верно' : 'Неверно'}.</strong> Правильный ответ: ${esc(correct.join(', '))}.</p>
         ${item.explanation ? AppMD.renderRestricted(item.explanation) : ''}</li>`;
     });
     return `<p><strong>${result.outcome === 'passed' ? 'Тест зачтён' : 'Порог не достигнут'}</strong> · ${esc(result.correctQuestions)} из ${esc(result.totalQuestions)} · ${percent(result.percent)}% · нужно ${esc(result.passingPercent)}%</p>
@@ -215,6 +216,7 @@ window.CourseQuizzes = (function () {
       flush: async () => { while (dirty && belongs()) if (!await commit()) return false; return true; },
       update: state => {
         article.querySelector('[data-quiz-progress]').textContent = progress(block, state);
+        article.classList.toggle('is-done', Boolean(state?.passed && !state.waived));
         if (state?.waived) form.hidden = true;
       }
     };

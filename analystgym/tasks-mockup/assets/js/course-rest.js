@@ -218,33 +218,29 @@ window.CourseRest = (function () {
     article.classList.toggle('is-done', Boolean(state?.passed && !state.waived));
   }
 
-  const trainerIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l5 5-5 5M13 17h6"/></svg>';
-
   function widget(block, state, next, context = {}) {
     if (block.type !== 'lab.rest' || !block.rest) return undefined;
     const config = block.rest;
-    // Шапка отделяет тренажёр от текста лекции: видно, где чтение заканчивается и начинается практика.
     const done = state?.passed && !state.waived ? ' is-done' : '';
-    const summary = `<header class="trainer-head"><span class="trainer-badge">${trainerIcon}Попробуйте в тренажёре</span>
-        <span class="trainer-progress" data-rest-progress>${progress(block, state)}</span></header>
+    const summary = `${CourseLessons.activityHead(block.type, progress(block, state), 'data-rest-progress')}
       <h2>${esc(config.title)}</h2>
       ${AppMD.renderRestricted(config.instructions || '')}`;
-    if (context.preview) return `<article class="course-rest trainer-card" data-rest-preview="${esc(block.id)}">${summary}
+    if (context.preview) return `<article class="course-rest activity-card" data-rest-preview="${esc(block.id)}">${summary}
       ${config.steps.length > 1 ? config.steps.map(request => `<section class="rest-call"><h3>${esc(request.title || 'HTTP-запрос')}</h3><p>${esc(request.instruction)}</p>${requestFields(request.starter || config.starter, [])}</section>`).join('') : requestFields(config.starter, [])}${context.readOnly ? '' : `<button type="button" class="btn btn-outline" data-rest-preflight>Проверить авторский эталон</button>
       <p data-rest-preview-status role="status"></p><div data-rest-check aria-live="polite"></div>`}</article>`;
     if (state?.waived || context.readOnly || !context.run) {
       const action = !Api.user ? `<a class="btn btn-primary btn-sm" href="${esc(loginUrl(next))}">Войти для выполнения практики</a>`
         : !context.run ? '<button type="button" class="btn btn-primary btn-sm" data-enroll="lesson">Начать или продолжить прохождение</button>' : '';
-      return `<article class="course-rest trainer-card${done}">${summary}${state?.waived || context.readOnly ? '' : action}</article>`;
+      return `<article class="course-rest activity-card${done}">${summary}${state?.waived || context.readOnly ? '' : action}</article>`;
     }
     if (!context.requestStep && config.steps.length > 1) {
-      return `<article class="course-rest-group trainer-card${done}" data-rest="${esc(block.id)}" data-rest-group>${summary}
+      return `<article class="course-rest-group activity-card${done}" data-rest="${esc(block.id)}" data-rest-group>${summary}
         ${config.steps.map((request, index) => widget(requestBlock(block, request), state, next,
           { ...context, requestStep: request.id, requestIndex: index, requestCount: config.steps.length, authorization: request.authorization })).join('')}</article>`;
     }
     const editable = config.editable || [];
     const heading = context.requestStep ? `<h3>${esc(config.title)}</h3>${AppMD.renderRestricted(config.instructions || '')}` : summary;
-    return `<article class="course-rest${context.requestStep ? ' rest-call' : ` trainer-card${done}`}" ${context.requestStep ? `data-rest-call="${esc(context.requestStep)}"` : `data-rest="${esc(block.id)}"`}>${heading}
+    return `<article class="course-rest${context.requestStep ? ' rest-call' : ` activity-card${done}`}" ${context.requestStep ? `data-rest-call="${esc(context.requestStep)}"` : `data-rest="${esc(block.id)}"`}>${heading}
       ${context.requestStep ? '<p class="rest-call-wait" data-rest-wait hidden>Сначала выполните предыдущий запрос.</p>' : ''}
       ${(config.hints || []).length ? `<details><summary>Подсказки</summary><ul>${config.hints.map(hint => `<li>${AppMD.renderRestricted(hint)}</li>`).join('')}</ul></details>` : ''}
       <div class="rest-workspace"><div data-rest-controls>

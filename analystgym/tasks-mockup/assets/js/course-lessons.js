@@ -5,6 +5,18 @@ window.CourseLessons = (function () {
     text: 'Текст', table: 'Таблица', image: 'Изображение', video: 'Видео', callout: 'Акцент',
     material: 'Материал', quiz: 'Тест', 'lab.rest': 'REST', 'lab.sql': 'SQL'
   };
+  // Задания лежат в лекции отдельными карточками. Вид задаёт тип блока, поэтому новый тренажёр получает его сам.
+  const icon = lines => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lines}</svg>`;
+  const activities = {
+    quiz: { label: 'Проверьте себя', kind: 'Тест', icon: icon('<path d="M4 12.5l5 5L20 6.5"/>') },
+    'lab.rest': { label: 'Попробуйте в тренажёре', kind: 'REST', icon: icon('<path d="M5 7l5 5-5 5M13 17h6"/>') },
+    'lab.sql': { label: 'Попробуйте в тренажёре', kind: 'SQL', icon: icon('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>') }
+  };
+  const activityHead = (type, status, attribute) => {
+    const activity = activities[type];
+    return `<header class="activity-head"><span class="activity-badge">${activity.icon}${activity.label}<span class="activity-kind">${activity.kind}</span></span>
+      <span class="activity-progress" ${attribute}>${esc(status)}</span></header>`;
+  };
   const esc = value => AppUI.esc(String(value ?? ''));
   const path = value => encodeURIComponent(value);
   const query = params => new URLSearchParams(Object.entries(params).filter(([, value]) => value != null)).toString();
@@ -130,5 +142,5 @@ window.CourseLessons = (function () {
       `<a class="btn ${id === active ? 'btn-primary' : 'btn-ghost'} btn-sm" href="${esc(link(id))}"${id === active ? ' aria-current="page"' : ''}>${text}</a>`).join('')}</nav>`;
   }
 
-  return { views, types, esc, path, query, url, loginUrl, asset, demoMode, errorText, fieldErrors, renderDocument, tabs };
+  return { views, types, activityHead, esc, path, query, url, loginUrl, asset, demoMode, errorText, fieldErrors, renderDocument, tabs };
 })();
