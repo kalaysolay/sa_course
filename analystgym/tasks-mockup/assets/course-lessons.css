@@ -83,7 +83,10 @@
 .activity-card h2 { margin-top: 0; }
 .activity-card .rest-call, .activity-card .course-quiz-question { background: var(--panel); }
 .lesson-placement:has(> .activity-card) { margin-block: 40px; }
-.lesson-placement > .activity-card + * { margin-top: 12px; }
+/* Служебная ссылка: не спорит с кнопками задания и не прилипает к рамке карточки */
+.issue-link { display: block; width: fit-content; min-height: 24px; margin: 8px 0 0 auto; padding: 2px 0; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 12px; line-height: 20px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.issue-link:hover { color: var(--text); }
+.lesson-placement > .activity-card + .issue-link { margin-top: 12px; }
 .course-rest [hidden] { display: none; }
 .course-rest .field { min-width: 0; }
 .course-rest .field > input, .course-rest .field > select, .course-rest .field > textarea { min-width: 0; max-width: 100%; }

@@ -10,7 +10,7 @@ window.CourseContentIssues = (function () {
       const placement = placements.get('placement-' + path(block.id));
       if (!placement) continue;
       const trigger = window.document.createElement('button');
-      trigger.className = 'btn btn-ghost btn-sm';
+      trigger.className = 'issue-link';
       trigger.type = 'button';
       trigger.textContent = 'Сообщить об ошибке';
       trigger.onclick = () => open(run, block, widgets(), checks.get(block.id), active);
