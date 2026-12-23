@@ -162,14 +162,9 @@ final class ApplicationsSupervisorTarget {
             ApplicationsSupervisorTransfer.download(result, received, media, response.body(), fileBytes);
         } else if (media.endsWith("json") || media.startsWith("text/") || media.equals("application/xml") || response.body().length == 0) {
             try {
-                String text = TargetRequests.utf8(response.body());
-                if (path.equals("/token") && response.statusCode() == 200) {
-                    // Значение не попадает в журнал/БД; следующий Bearer-запрос берёт тот же токен из памяти рантайма.
-                    var token = (ObjectNode) JSON_MAPPER.readTree(text);
-                    token.put("access_token", "[скрыт: токен текущей среды]");
-                    text = JSON_MAPPER.writeValueAsString(token);
-                }
-                received.put("text", text);
+                // Учебный токен из /token виден целиком: урок учит, что именно вернул сервер. Он случайный, действует
+                // только в этой среде за подписанным шлюзом и умирает вместе с ней.
+                received.put("text", TargetRequests.utf8(response.body()));
             } catch (CharacterCodingException ex) {
                 throw new IOException("Текст ответа имеет неверную кодировку", ex);
             }

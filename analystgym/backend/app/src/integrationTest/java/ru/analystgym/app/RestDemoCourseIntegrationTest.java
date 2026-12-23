@@ -187,7 +187,7 @@ class RestDemoCourseIntegrationTest extends InteractiveLessonHttpTest {
             var issued = execute(student, learner.id(), authSession, "token", token, runtime, log);
             assertThat(issued.at("/result/httpStatus").asInt()).isEqualTo(200);
             var tokenBody = json.readTree(issued.at("/result/body/text").asText());
-            assertThat(tokenBody.path("access_token").asText()).isEqualTo("[скрыт: токен текущей среды]");
+            assertThat(tokenBody.path("access_token").asText()).matches("\\S{32}");
             assertThat(tokenBody.path("token_type").asText()).isEqualTo("Bearer");
             assertThat(check(student, learner.id(), authBlock, authSession, runtime, log).at("/result/outcome").asText())
                     .isEqualTo("incorrect");

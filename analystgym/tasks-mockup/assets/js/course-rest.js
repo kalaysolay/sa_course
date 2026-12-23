@@ -5,9 +5,9 @@ window.CourseRest = (function () {
   const authModes = { none: 'Без авторизации', bearer: 'Bearer', basic: 'Basic', api_key: 'API key' };
   const inflight = new Set(['creating', 'resetting', 'stopping', 'queued', 'running', 'pending']);
   const ended = new Set(['closed', 'expired', 'failed']);
-  const sessionText = { creating: 'Подготовка среды', ready: 'Среда готова', resetting: 'Среда сбрасывается',
-    stopping: 'Сервер останавливает работу', needs_recovery: 'Работа учебной среды прервалась. Восстановите её, чтобы продолжить.',
-    expired: 'Время работы среды истекло', failed: 'Подготовить среду не удалось', closed: 'Среда закрыта' };
+  const sessionText = { creating: 'Запускаем для вас отдельный учебный сервер. Обычно это занимает пару секунд.', ready: 'Учебный сервер готов', resetting: 'Возвращаем учебный сервер в исходное состояние',
+    stopping: 'Учебный сервер останавливается', needs_recovery: 'Учебный сервер остановился. Перезапустите его, чтобы продолжить.',
+    expired: 'Учебный сервер выключился: истекло время работы', failed: 'Не удалось запустить учебный сервер', closed: 'Учебный сервер остановлен' };
   const opText = { queued: 'Запрос в очереди', running: 'Запрос выполняется', succeeded: 'Получен ответ API',
     rejected: 'Сервер отклонил запрос', failed: 'Техническая ошибка', timed_out: 'Превышено время операции',
     cancelled: 'Операция отменена', outcome_unknown: 'Сервер не подтвердил выполнение запроса. Он мог успеть изменить данные.' };
@@ -41,7 +41,7 @@ window.CourseRest = (function () {
     mediaType: 'Заголовок Content-Type сообщает серверу формат тела. application/x-www-form-urlencoded — поля формы, соединённые знаком &; application/json — JSON.',
     rawText: 'Данные, которые отправляются в теле HTTP-запроса. Их формат должен соответствовать Content-Type.',
     auth: 'Авторизация относится к текущему запросу. /token получает токен по реквизитам клиента; Bearer предъявляет уже выданный токен при чтении защищённого ресурса.',
-    credential: 'Учебный токен этой среды. «Доступ на чтение» разрешает GET; «Чтение и запись» также разрешает изменения. Значение токена хранит рантайм.',
+    credential: 'Токен вашего учебного сервера. «Доступ на чтение» разрешает GET; «Чтение и запись» также разрешает изменения.',
     grant_type: 'Способ получения токена. client_credentials означает, что приложение получает токен по своим реквизитам, без входа пользователя.',
     client_id: 'Идентификатор учебного приложения. Для этого стенда: demo-client.',
     client_secret: 'Реквизит для проверки учебного приложения. В этом стенде: demo-secret. Это открытый учебный пример, не пароль вашего аккаунта.',
@@ -245,12 +245,12 @@ window.CourseRest = (function () {
       ${(config.hints || []).length ? `<details><summary>Подсказки</summary><ul>${config.hints.map(hint => `<li>${AppMD.renderRestricted(hint)}</li>`).join('')}</ul></details>` : ''}
       <div class="rest-workspace"><div data-rest-controls>
         <div class="rest-recovery-notice" data-rest-recovery hidden role="status"><p data-rest-recovery-message></p>
-          <button type="button" class="btn btn-outline btn-sm" data-rest-action="reset">Восстановить среду</button></div>
+          <button type="button" class="btn btn-outline btn-sm" data-rest-action="reset">Перезапустить учебный сервер</button></div>
         ${requestFields(config.starter, editable, false, true, config.fixedRows, config.bodyModes)}
         <fieldset class="rest-request-section" data-rest-auth-section><legend>Авторизация запроса</legend>
           <p class="muted" data-rest-auth-note hidden>Для /token Bearer не нужен. Реквизиты приложения передаются в полях client_id и client_secret.</p>
           <div data-rest-auth-controls>${field('Режим', fieldHints.auth, `<select data-rest-auth ${editable.includes('auth') ? '' : 'disabled'}>${choices(Object.entries(authModes), 'none')}</select>`)}
-          ${field('Токен этой среды', fieldHints.credential, '<select data-rest-credential disabled><option value="">Без данных</option></select>', 'data-rest-credential-field')}
+          ${field('Токен учебного сервера', fieldHints.credential, '<select data-rest-credential disabled><option value="">Без данных</option></select>', 'data-rest-credential-field')}
           <button type="button" class="btn btn-outline btn-sm" data-rest-action="credentials" hidden>Получить учебные данные</button></div></fieldset>
         <div class="course-actions"><button type="button" class="btn btn-outline" data-rest-action="start">Начать практику</button>
           <button type="button" class="btn btn-outline" data-rest-action="check" hidden>Проверить решение</button></div>
@@ -412,7 +412,13 @@ window.CourseRest = (function () {
       const prescribed = context.authorization != null;
       const note = article.querySelector('[data-rest-auth-note]');
       note.hidden = !token && !prescribed;
-      if (guided) note.textContent = block.rest.trainingAuth === 'bearer'
+      // Показываем заголовок с тем самым токеном, который ученик только что получил; при других правах подставится другой.
+      const issued = group?.issued?.scope === (context.authorization === 'write' ? 'read write' : 'read') ? group.issued.access_token : '';
+      if (guided && block.rest.trainingAuth === 'bearer' && issued) {
+        const header = document.createElement('code');
+        header.textContent = `Authorization: Bearer ${issued}`;
+        note.replaceChildren('Токен из ответа выше отправится в заголовке: ', header);
+      } else if (guided) note.textContent = block.rest.trainingAuth === 'bearer'
         ? 'Bearer-токен из предыдущего блока будет передан автоматически.' : 'Учебные данные из предыдущего блока будут переданы автоматически.';
       else if (prescribed && !token) note.textContent = 'Для этого запроса авторизация не требуется.';
       article.querySelector('[data-rest-auth-controls]').hidden = token || prescribed;
@@ -446,11 +452,11 @@ window.CourseRest = (function () {
       if (!usable()) throw { editorMessage: 'Аккаунт изменился.' };
       const previous = hash ? storedOperation() : null;
       if (previous && previous.sessionId === session?.id && previous.epoch === session?.epoch && !pending.has(scope)) {
-        if (previous.hash !== hash) throw { editorMessage: 'Исход предыдущего запроса неизвестен. Восстановите его поля и учебную авторизацию либо сбросьте среду.' };
+        if (previous.hash !== hash) throw { editorMessage: 'Исход предыдущего запроса неизвестен. Восстановите его поля и учебную авторизацию либо перезапустите учебный сервер.' };
         pending.set(scope, { key: previous.key, identity: serialized });
       }
       if (pending.has(scope) && pending.get(scope).identity !== serialized) {
-        throw { editorMessage: 'Исход предыдущего запроса неизвестен. Восстановите его поля либо сбросьте среду.' };
+        throw { editorMessage: 'Исход предыдущего запроса неизвестен. Восстановите его поля либо перезапустите учебный сервер.' };
       }
       if (!pending.has(scope)) pending.set(scope, { key: crypto.randomUUID(), identity: serialized });
       const record = pending.get(scope);
@@ -483,8 +489,8 @@ window.CourseRest = (function () {
       notice.hidden = !recover || Boolean(group && context.requestIndex > 0);
       article.querySelector('[data-rest-recovery-message]').textContent = (operation?.status === 'outcome_unknown'
         ? 'Сервер не подтвердил выполнение запроса: изменения могли сохраниться. '
-        : 'Работа учебной среды прервалась, например после перезапуска сервера. ')
-        + 'Нажмите «Восстановить среду», чтобы продолжить. Заявки вернутся к исходным данным; текст запроса и результаты урока сохранятся.';
+        : 'Учебный сервер остановился. ')
+        + 'Нажмите «Перезапустить учебный сервер», чтобы продолжить. Заявки вернутся к исходным данным; текст запроса и результаты урока сохранятся.';
       const rules = {
         execute: [false, !draftReady || draftConflict || recover || opBusy || checkBusy || group?.busy || group?.inflight
           || (context.requestIndex > 0 && !group?.completed.has(context.requestIndex - 1))
@@ -534,7 +540,7 @@ window.CourseRest = (function () {
       if (group) {
         if (group.session && (group.session.id !== value.id || group.session.epoch !== value.epoch)
             || ended.has(value.status)) {
-          group.completed.clear(); group.credentials = null; group.cutoff = null; group.inflight = false;
+          group.completed.clear(); group.credentials = null; group.issued = null; group.cutoff = null; group.inflight = false;
         }
         group.session = value;
         notifyGroup();
@@ -569,7 +575,7 @@ window.CourseRest = (function () {
         updateSession(await poll(await Api.get(sessionPath()), () => Api.get(sessionPath()), usable));
         if (!usable()) return false;
       }
-      const reason = restarted ? 'Практика перезапустилась.' : 'Вас долго не было, и учебная среда закрылась.';
+      const reason = restarted ? 'Практика перезапустилась.' : 'Вас долго не было, и учебный сервер выключился.';
       if (group && context.requestIndex > 0) {
         // Этот блок снова закрыт до первого запроса, поэтому причину показывает первый блок.
         report('');
@@ -850,10 +856,11 @@ window.CourseRest = (function () {
         const completed = await settleOperation(first, true);
         if (usable() && command.method === 'POST' && command.path === '/token'
             && completed?.result?.httpStatus === 200 && block.rest.trainingAuth === 'bearer') {
-          // Значение токена остаётся в рантайме; форма использует привязанную к этой среде ссылку.
+          // Токен показан ученику, а запрос уходит со ссылкой на него: в черновики значение не попадает.
+          const issued = JSON.parse(completed.result.body.text);
+          if (group) group.issued = issued;
           const supplied = await handlers.credentials();
           if (!usable() || !supplied) return;
-          const issued = JSON.parse(completed.result.body.text);
           issuedCredential = issued.scope === 'read write' ? supplied.writeRef : supplied.readRef;
           credential.value = issuedCredential;
           syncAuthorization();
@@ -892,13 +899,13 @@ window.CourseRest = (function () {
       },
       reset: async () => {
         if (!await flush(true)) return;
-        if (!await AppUI.confirm({ title: 'Восстановить учебную среду?', text: 'Заявки вернутся к исходным данным. Текст запроса и результаты урока сохранятся. После восстановления повторите запрос на получение токена, если он используется в задании.' })) return;
+        if (!await AppUI.confirm({ title: 'Перезапустить учебный сервер?', text: 'Заявки вернутся к исходным данным. Текст запроса и результаты урока сохранятся. После перезапуска повторите запрос на получение токена, если он используется в задании.' })) return;
         await send('reset', `${sessionPath()}/reset`, { expectedEpoch: session.epoch });
         updateSession(await poll(await Api.get(sessionPath()), () => Api.get(sessionPath()), usable));
-        if (session.status === 'ready') report('Среда восстановлена. Повторите запрос; для доступа с токеном сначала получите его заново.');
+        if (session.status === 'ready') report('Учебный сервер перезапущен. Повторите запрос; для доступа с токеном сначала получите его заново.');
       },
       close: async () => {
-        if (!await AppUI.confirm({ title: 'Закрыть учебную среду?', text: 'Состояние заявок удалится. Запрос и завершённые проверки сохранятся.' })) return;
+        if (!await AppUI.confirm({ title: 'Остановить учебный сервер?', text: 'Состояние заявок удалится. Запрос и завершённые проверки сохранятся.' })) return;
         await send('close', `${sessionPath()}/close`, { expectedEpoch: session.epoch });
         updateSession(await poll(await Api.get(sessionPath()), () => Api.get(sessionPath()), usable));
       },
@@ -957,7 +964,7 @@ window.CourseRest = (function () {
     const saved = storedOperation();
     if (saved?.sessionId) Api.get(`/api/labs/sessions/${path(saved.sessionId)}`).then(value => {
       updateSession(value);
-      if (value.status === 'ready') report('Исход предыдущей отправки неизвестен. Повторите её с теми же полями или сбросьте среду.');
+      if (value.status === 'ready') report('Исход предыдущей отправки неизвестен. Повторите её с теми же полями или перезапустите учебный сервер.');
     }).catch(() => {});
     controls();
     return { dirty: () => changed, flush,

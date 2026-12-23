@@ -247,7 +247,7 @@
       frame.contentWindow.AppUI.confirm = async () => true;
       await wait(() => rest('close') && !rest('close').disabled, 'доступна кнопка закрытия среды');
       rest('close').click();
-      await wait(() => find('[data-rest-status]')?.textContent.includes('Среда закрыта'), 'среда закрыта через supervisor');
+      await wait(() => find('[data-rest-status]')?.textContent.includes('Учебный сервер остановлен'), 'среда закрыта через supervisor');
       check(true, 'Интерфейс дождался подтверждения закрытия среды');
     }
     output.textContent = 'PASS ' + passed.length + '\n' + passed.join('\n');
