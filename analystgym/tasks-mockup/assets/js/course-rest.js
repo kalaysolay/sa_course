@@ -314,6 +314,20 @@ window.CourseRest = (function () {
         .map(([message, passed]) => `<li class="${passed ? 'is-done' : ''}"><span role="img" aria-label="${passed ? 'Выполнено' : 'Не выполнено'}">${passed ? '✓' : '○'}</span> ${esc(message)}</li>`).join('')}</ul></details>` : ''}`;
   }
 
+  /** Прогоняет авторское решение тренажёра и ждёт итог. В отличие от poll работает и в свёрнутой вкладке. */
+  async function rehearse(preview, placement, isActive) {
+    let current = await Api.post(`/api/admin/previews/${path(preview)}/blocks/${path(placement)}/rest-preflight`, {}, { 'Idempotency-Key': crypto.randomUUID() });
+    const id = current.operationId;
+    current = { status: 'queued' };
+    for (let attempt = 0; isActive() && inflight.has(current.status) && attempt < 90; attempt++) {
+      await pause(attempt < 5 ? pollDelays[attempt] : 1000);
+      try { current = await Api.get(`/api/labs/operations/${path(id)}`); }
+      catch (error) { if (error.status && error.status < 500 && ![408, 429].includes(error.status)) throw error; }
+    }
+    const failed = (current.result?.feedback || []).find(row => row.state !== 'passed');
+    return { outcome: outcomeOf(current) || 'technical_error', message: failed?.message || '' };
+  }
+
   function bindPreview(article, preview, isActive) {
     const button = article.querySelector('[data-rest-preflight]');
     if (!button) return;
@@ -951,5 +965,5 @@ window.CourseRest = (function () {
   }
 
   const LessonAsset = id => '/api/assets/' + path(id) + '/content';
-  return { methods, authModes, bodyModes, choices, defaultRequest, requestFields, readFields, bindFields, operationCommand, mistake, pollDelay, widget, bind, bindPreview };
+  return { methods, authModes, bodyModes, choices, defaultRequest, requestFields, readFields, bindFields, operationCommand, mistake, pollDelay, rehearse, widget, bind, bindPreview };
 })();

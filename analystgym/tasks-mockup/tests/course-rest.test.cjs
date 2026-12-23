@@ -159,3 +159,18 @@ test('Получение токена не предъявляет Bearer от п
   assert.equal(command.auth.mode, 'none');
   assert.equal(Object.hasOwn(command.auth, 'credentialRef'), false);
 });
+
+// Публикация курса опирается на этот итог, поэтому обрыв чтения и незачёт не должны выглядеть успехом.
+test('Прогон решения автора ждёт итог, переживает обрыв связи и называет невыполненное условие', async () => {
+  const run = async answers => {
+    const env = { window: {}, setTimeout: next => next(), crypto: { randomUUID: () => 'key' }, CourseLessons: { path: encodeURIComponent },
+      Api: { post: async () => ({ operationId: 'op' }), get: async () => { const next = answers.shift(); if (next instanceof Error) throw next; return next; } } };
+    vm.runInNewContext(readFileSync(join(__dirname, '../assets/js/course-rest.js'), 'utf8'), env);
+    return { ...await env.window.CourseRest.rehearse('preview', 'block', () => true) };
+  };
+  assert.deepEqual(await run([{ status: 'running' }, new Error('обрыв'), { status: 'succeeded', result: { outcome: 'passed', feedback: [] } }]),
+    { outcome: 'passed', message: '' });
+  assert.deepEqual(await run([{ status: 'succeeded', result: { outcome: 'incorrect', feedback: [{ state: 'passed', message: 'А' }, { state: 'failed', message: 'Б' }] } }]),
+    { outcome: 'incorrect', message: 'Б' });
+  assert.equal((await run([{ status: 'failed' }])).outcome, 'technical_error');
+});

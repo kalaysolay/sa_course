@@ -88,12 +88,10 @@
     action('preview').click();
     await wait(() => find('[data-preview-document] strong'), 'открыт серверный предпросмотр');
     check(find('[data-preview-document] strong').textContent === 'Учебный текст', 'Автор видит сохранённый снимок документа');
-    await open('../admin-courses.html?id=' + id + '&view=publish', '[data-action=preflight]');
-    action('preflight').click();
-    await wait(() => action('publish'), 'успешная проверка');
+    await open('../admin-courses.html?id=' + id + '&view=publish', '[data-action=publish]');
     action('publish').click();
     await wait(() => find('.course-editor-status')?.textContent.includes('Релиз опубликован'), 'публикация');
-    check(true, 'Отдельные запросы выполнили проверку и публикацию');
+    check(true, 'Одна кнопка проверила и опубликовала курс');
     await frame.contentWindow.Api.logout();
     await open('../courses.html', '.course-card');
     check(doc().getElementById('coursesHost').textContent.includes(title), 'Гость видит курс в серверном каталоге');
@@ -153,9 +151,7 @@
       await wait(() => find('[data-quiz-result]')?.textContent.includes('Тест зачтён'), 'Авторский тест оценён сервером');
       check(true, 'Автор закрепил и проверил редакцию теста');
 
-      await open(`../admin-courses.html?id=${id}&view=publish`, '[data-action=preflight]');
-      action('preflight').click();
-      await wait(() => action('publish'), 'проверка публикации теста');
+      await open(`../admin-courses.html?id=${id}&view=publish`, '[data-action=publish]');
       action('publish').click();
       await wait(() => find('.course-editor-status')?.textContent.includes('Релиз опубликован'), 'опубликован тест');
       await open(`../course.html?id=${id}&lesson=${lesson}`, '[data-document] .course-quiz', 360);
@@ -221,9 +217,7 @@
       await wait(() => find('[data-rest-check]')?.textContent.includes('Авторский эталон прошёл'), 'эталон REST подтверждён рантаймом');
       check(true, 'Редактор получил реальный результат авторского REST-эталона');
 
-      await open(`../admin-courses.html?id=${id}&view=publish`, '[data-action=preflight]');
-      action('preflight').click();
-      await wait(() => action('publish'), 'проверка публикации REST');
+      await open(`../admin-courses.html?id=${id}&view=publish`, '[data-action=publish]');
       action('publish').click();
       await wait(() => find('.course-editor-status')?.textContent.includes('Релиз опубликован'), 'лабораторный релиз опубликован');
       const account = frame.contentWindow.Api;

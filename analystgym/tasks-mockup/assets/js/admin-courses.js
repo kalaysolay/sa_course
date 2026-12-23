@@ -456,9 +456,9 @@
   }
 
   function publishForm() {
-    setPane(`<div class="panel"><h2>Публикация</h2><p>Перед публикацией сервер проверяет программу, документ и доступность файлов. Изменение черновика требует новой проверки.</p>
-      <p class="muted">Черновик · версия ${esc(course.version)}</p><div class="course-actions">${button('Проверить черновик', 'preflight', '', 'btn-primary')}
-      ${preflight?.status === 'passed' ? button('Опубликовать', 'publish', '', 'btn-primary') : ''}
+    setPane(`<div class="panel"><h2>Публикация</h2><p>Перед публикацией курс проверяется сам: программа, файлы и решения тренажёров. Если что-то не так, релиз не выйдет, а здесь появится список правок.</p>
+      <p class="muted">Черновик · версия ${esc(course.version)}</p><div class="course-actions">${button('Опубликовать', 'publish', '', 'btn-primary')}
+      ${button('Только проверить', 'preflight', '', 'btn-outline')}
       ${course.currentReleaseId && !course.archived ? `<a class="btn btn-outline" href="${esc(CourseLessons.url(course.id))}">Открыть курс</a>
       ${button('Снять курс с витрины', 'archive-course')}` : ''}</div></div>
       <div class="panel course-editor-section"><h3>Релизы</h3>
@@ -494,7 +494,7 @@
     });
   }
 
-  async function runPreflight() {
+  async function requestPreflight() {
     preflight = await command(`${base()}/preflights`, expected({}));
     const id = preflight.id ?? preflight.preflightId;
     const statusPath = `${base()}/preflights/${path(id)}`;
@@ -502,13 +502,71 @@
       await new Promise(resolve => setTimeout(resolve, 1000));
       preflight = await Api.get(statusPath);
     }
-    publishForm();
-    if (preflight.status === 'passed') show('Проверка пройдена. Эту версию можно опубликовать.');
-    else if (preflight.status === 'failed') show('Черновик не прошёл проверку.', preflight.fieldErrors, true);
-    else show('Проверка ещё выполняется. Повторите запрос статуса.');
-    if (!['passed', 'failed'].includes(preflight.status)) {
-      status.insertAdjacentHTML('beforeend', button('Запросить статус', 'preflight-status', id));
+  }
+
+  const lessonOf = id => course.modules.flatMap(module => module.lessons).find(lesson => lesson.id === id);
+  const activityPath = /^lessons\.([^.]+)\.document\.blocks\[(\d+)\]\.activityRevisionId$/;
+
+  // Непроверенные тренажёры прогоняем сами: автору не нужно открывать предпросмотр каждого урока.
+  async function rehearseTrainers(errors) {
+    const targets = [];
+    const snapshots = new Map();
+    for (const error of errors) {
+      const [, lesson, index] = activityPath.exec(error.path) || [];
+      if (!lesson) continue;
+      if (!snapshots.has(lesson)) {
+        const { id } = await command('/api/admin/previews', expected({ courseId: course.id, lessonId: lesson }));
+        snapshots.set(lesson, { id, document: (await Api.get('/api/admin/previews/' + path(id))).document });
+      }
+      const { id, document } = snapshots.get(lesson);
+      const block = document.blocks[Number(index)];
+      if (block?.type === 'lab.rest') targets.push({ error, preview: id, block });
     }
+    const failures = new Map();
+    for (const [index, { error, preview, block }] of targets.entries()) {
+      if (stopped) break;
+      show(`Проверяем решения тренажёров: ${index + 1} из ${targets.length}…`);
+      try {
+        const { outcome, message } = await CourseRest.rehearse(preview, block.id, () => !stopped);
+        if (outcome === 'incorrect') failures.set(error.path, `Решение автора не прошло проверку тренажёра${message ? `: ${message}` : ''}`);
+        else if (outcome !== 'passed') failures.set(error.path, 'Тренажёр не ответил. Повторите проверку');
+      } catch (cause) { failures.set(error.path, errorText(cause)); }
+    }
+    return { count: targets.length, failures };
+  }
+
+  function preflightProblems(errors) {
+    return `<ul class="course-field-errors">${errors.map(({ path: place, message }) => {
+      const [, lessonId, index] = /^lessons\.([^.]+)\.document(?:\.blocks\[(\d+)\])?/.exec(place) || [];
+      const lesson = lessonId && lessonOf(lessonId);
+      const module = course.modules.find(item => place.startsWith(`modules.${item.id}.`));
+      const where = lesson ? `<a href="${esc(page({ id: course.id, lesson: lesson.id }))}">Урок «${esc(lesson.title)}»${index ? `, блок ${Number(index) + 1}` : ''}</a>: `
+        : module ? `Модуль «${esc(module.title)}»: ` : '';
+      return `<li>${where}${esc(message)}</li>`;
+    }).join('')}</ul>`;
+  }
+
+  function showPreflight() {
+    publishForm();
+    if (preflight.status === 'passed') show('Проверка пройдена. Курс можно опубликовать.');
+    else if (preflight.status === 'failed') {
+      show('Курс пока не готов к публикации. Исправьте:', [], true);
+      status.insertAdjacentHTML('beforeend', preflightProblems(preflight.fieldErrors));
+    } else {
+      show('Проверка ещё выполняется. Повторите запрос статуса.');
+      status.insertAdjacentHTML('beforeend', button('Запросить статус', 'preflight-status', preflight.id ?? preflight.preflightId));
+    }
+  }
+
+  async function runPreflight() {
+    await requestPreflight();
+    if (preflight.status === 'failed') {
+      const { count, failures } = await rehearseTrainers(preflight.fieldErrors);
+      if (stopped) return;
+      if (count) await requestPreflight();
+      preflight.fieldErrors = (preflight.fieldErrors || []).map(error => ({ ...error, message: failures.get(error.path) || error.message }));
+    }
+    showPreflight();
   }
 
   async function preview() {
@@ -681,18 +739,18 @@
     preflight: () => guarded(runPreflight, 'Проверка черновика…'),
     'preflight-status': id => guarded(async () => {
       preflight = await Api.get(`${base()}/preflights/${path(id)}`);
-      publishForm();
-      if (preflight.status === 'passed') show('Проверка пройдена. Эту версию можно опубликовать.');
-      else if (preflight.status === 'failed') show('Черновик не прошёл проверку.', preflight.fieldErrors, true);
-      else { show('Проверка ещё выполняется.'); status.insertAdjacentHTML('beforeend', button('Запросить статус', 'preflight-status', id)); }
+      showPreflight();
     }, 'Проверка черновика…'),
     publish: () => guarded(async () => {
+      if (preflight?.status !== 'passed') await runPreflight();
+      if (stopped || preflight.status !== 'passed') return;
+      show('Публикация…');
       const result = await command(`${base()}/releases`, { expectedDraftVersion: course.version, preflightId: preflight.id ?? preflight.preflightId });
       course.currentReleaseId = result.releaseId || result.id;
       preflight = null;
       await loadPublish();
       show('Релиз опубликован. Курс доступен в каталоге.');
-    }, 'Публикация…'),
+    }, 'Проверка черновика…'),
     'archive-course': async () => {
       if (!await AppUI.confirm({ title: 'Снять курс с витрины?', text: 'Ученики с начатым прохождением сохранят доступ.' })) return;
       await guarded(async () => {
