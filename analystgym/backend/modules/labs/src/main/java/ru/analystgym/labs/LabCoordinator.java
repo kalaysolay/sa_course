@@ -547,7 +547,7 @@ public class LabCoordinator {
         var resource = lockResource(kind);
         if (!resource.fresh(limits.protection().watchdogHeartbeatMs())) {
             throw new LessonProblem(HttpStatus.SERVICE_UNAVAILABLE, "supervision_unavailable",
-                    "Надзор за средой недоступен", List.of());
+                    "Практика перезапускается. Попробуйте снова через минуту: ваш запрос сохранён.", List.of());
         }
         return resource;
     }

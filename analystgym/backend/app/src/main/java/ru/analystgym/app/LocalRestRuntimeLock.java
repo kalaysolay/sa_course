@@ -60,7 +60,7 @@ final class LocalRestRuntimeLock implements AutoCloseable {
     }
 
     /** Проверка процессов обязательна: истёкший heartbeat сам по себе не доказывает остановку JVM. */
-    void requireStopped() throws IOException {
+    static void requireStopped() throws IOException {
         if (System.getProperty("os.name").startsWith("Windows")) {
             requireStoppedOnWindows();
             return;
@@ -82,7 +82,7 @@ final class LocalRestRuntimeLock implements AutoCloseable {
     }
 
     /** На Windows ProcessHandle не предоставляет аргументы JVM, поэтому запрашиваем только безопасные признаки через CIM. */
-    private void requireStoppedOnWindows() throws IOException {
+    private static void requireStoppedOnWindows() throws IOException {
         var executable = Path.of(System.getenv().getOrDefault("SystemRoot", "C:/Windows"),
                 "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
         String script = """

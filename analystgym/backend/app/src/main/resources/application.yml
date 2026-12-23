@@ -214,3 +214,15 @@ management:
   endpoint:
     health:
       show-details: never
+      # Сбой практики не делает нездоровым весь сайт, иначе мониторинг и выкладка его перезапустят.
+      status:
+        order: DOWN,OUT_OF_SERVICE,UP,UNKNOWN,PRACTICE_DOWN
+        http-mapping:
+          DOWN: 503
+          OUT_OF_SERVICE: 503
+          PRACTICE_DOWN: 503
+      # /actuator/health/practice показывает состояние практики. Без включённой практики группа пуста.
+      validate-group-membership: false
+      group:
+        practice:
+          include: restRuntime

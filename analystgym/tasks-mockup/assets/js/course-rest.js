@@ -528,7 +528,7 @@ window.CourseRest = (function () {
       return session?.status === 'ready';
     }
 
-    // Среда закрывается без действий ученика: по времени или чтобы уступить место другому.
+    // Среда пропадает без действий ученика: по времени, чтобы уступить место другому, или из-за перезапуска практики.
     // Сервер отказал до выполнения, поэтому тот же запрос можно безопасно отправить в новую среду.
     async function revive(command) {
       // Срок уже вышел, но первые доли секунды сервер ещё показывает среду готовой.
@@ -538,15 +538,23 @@ window.CourseRest = (function () {
       };
       updateSession(await poll(await read(), read, usable));
       if (!usable()) return false;
+      const restarted = session.status === 'needs_recovery';
+      if (restarted) {
+        // Практика перезапустилась: прежняя среда пропала, поднимаем её заново из исходных данных.
+        await send('reset', `${sessionPath()}/reset`, { expectedEpoch: session.epoch });
+        updateSession(await poll(await Api.get(sessionPath()), () => Api.get(sessionPath()), usable));
+        if (!usable()) return false;
+      }
+      const reason = restarted ? 'Практика перезапустилась.' : 'Вас долго не было, и учебная среда закрылась.';
       if (group && context.requestIndex > 0) {
         // Этот блок снова закрыт до первого запроса, поэтому причину показывает первый блок.
         report('');
-        group.notice = 'Вас долго не было, и учебная среда закрылась. Отправьте этот запрос ещё раз, затем следующий: их текст сохранён.';
+        group.notice = `${reason} Отправьте этот запрос ещё раз, затем следующий: их текст сохранён.`;
         notifyGroup();
         return false;
       }
       if (command.auth.mode !== 'none' && !context.authorization) {
-        throw { editorMessage: 'Вас долго не было, и учебная среда закрылась. Получите токен заново и повторите запрос: его текст сохранён.' };
+        throw { editorMessage: `${reason} Получите токен заново и повторите запрос: его текст сохранён.` };
       }
       return ready();
     }
@@ -810,7 +818,7 @@ window.CourseRest = (function () {
         let first;
         try { first = await submit(command); }
         catch (error) {
-          if (error.body?.error?.code !== 'session_expired') throw error;
+          if (!['session_expired', 'session_recovery_required'].includes(error.body?.error?.code)) throw error;
           if (!await revive(command)) return;
           command = await authorize();
           first = await submit(command);

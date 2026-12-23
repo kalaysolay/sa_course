@@ -87,7 +87,7 @@ public class SecurityConfig {
                         // на 404 контроллера пере-проверяется цепочкой и маскарадит 404 в 401.
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/robots.txt", "/sitemap.xml", "/api/site-config").permitAll()
-                        .requestMatchers("/", "/*.html", "/privacy", "/terms", "/assets/**", "/docs/**", "/actuator/health", "/favicon.ico").permitAll()
+                        .requestMatchers("/", "/*.html", "/privacy", "/terms", "/assets/**", "/docs/**", "/actuator/health", "/actuator/health/practice", "/favicon.ico").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(e -> e.authenticationEntryPoint((request, response, ex) -> {

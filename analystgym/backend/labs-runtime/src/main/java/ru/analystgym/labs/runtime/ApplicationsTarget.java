@@ -49,6 +49,9 @@ public final class ApplicationsTarget implements AutoCloseable {
 
     /** Точка входа процессов локального стенда. */
     public static void main(String[] args) throws IOException {
+        // Среда не переживает свой supervisor: иначе после его сбоя она занимала бы память и мешала перезапуску.
+        ProcessHandle.current().parent().ifPresent(parent -> parent.onExit()
+                .thenRun(() -> Runtime.getRuntime().halt(0)));
         var env = System.getenv();
         int port = Integer.parseInt(env.getOrDefault("LAB_TARGET_PORT", "0"));
         UUID session = UUID.fromString(env.get("LAB_TARGET_SESSION_ID"));

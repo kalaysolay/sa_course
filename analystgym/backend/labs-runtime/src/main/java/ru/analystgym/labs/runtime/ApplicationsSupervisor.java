@@ -171,12 +171,17 @@ public final class ApplicationsSupervisor implements AutoCloseable {
         var old = workspaces.get(work.sessionId);
         JsonNode config = work.lease.path("payload");
         if (reset) {
-            if (old == null || old.epoch() != work.epoch) {
+            // После перезапуска supervisor прежней среды здесь нет: поднимаем её заново из сохранённых данных.
+            boolean lost = old == null;
+            if (lost ? config.isMissingNode() || config.isNull() || workspaces.size() >= settings.maxWorkspaces()
+                    : old.epoch() != work.epoch) {
                 throw new IllegalArgumentException("Нет локальной среды, которую можно сбросить");
             }
-            work.target = old;
-            if (!old.destroy(DESTROY_WAIT_MS)) throw new IOException("Старая среда не остановлена");
-            if (config.isMissingNode() || config.isNull()) config = old.settings();
+            if (!lost) {
+                work.target = old;
+                if (!old.destroy(DESTROY_WAIT_MS)) throw new IOException("Старая среда не остановлена");
+                if (config.isMissingNode() || config.isNull()) config = old.settings();
+            }
         } else if (old != null || workspaces.size() >= settings.maxWorkspaces()) {
             throw new IllegalArgumentException("Нет места для новой локальной среды");
         }

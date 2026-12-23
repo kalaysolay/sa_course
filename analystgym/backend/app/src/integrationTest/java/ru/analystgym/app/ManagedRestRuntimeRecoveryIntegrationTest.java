@@ -43,13 +43,16 @@ class ManagedRestRuntimeRecoveryIntegrationTest {
             int port = awaitReady(first, directory.resolve("first.log"));
             assertThat(number("SELECT resource_epoch FROM lab_resources WHERE kind='rest'")).isEqualTo(2);
             var second = startApp("duplicate");
-            assertThat(second.waitFor(45, TimeUnit.SECONDS)).isTrue();
-            assertThat(second.exitValue()).isNotZero();
-            assertThat(Files.readString(directory.resolve("duplicate.log"))).contains("уже запущен другим локальным приложением");
+            // Второй экземпляр не забирает практику у первого, но его сайт работает.
+            await(() -> log("duplicate").contains("уже запущен другим локальным приложением"), second, directory.resolve("duplicate.log"));
+            int duplicate = port("duplicate");
+            assertThat(health(duplicate, "")).isEqualTo(200);
+            assertThat(health(duplicate, "/practice")).isEqualTo(503);
+            second.destroyForcibly().waitFor(5, TimeUnit.SECONDS);
             assertThat(healthy(port)).isTrue();
             assertThat(number("SELECT resource_epoch FROM lab_resources WHERE kind='rest'")).isEqualTo(2);
             try (var probe = LocalRestRuntimeLock.acquire("jdbc:postgresql://localhost/guard_" + UUID.randomUUID())) {
-                assertThatThrownBy(probe::requireStopped).isInstanceOf(IllegalStateException.class).hasMessageContaining("PID");
+                assertThatThrownBy(LocalRestRuntimeLock::requireStopped).isInstanceOf(IllegalStateException.class).hasMessageContaining("PID");
             }
             UUID owner = UUID.randomUUID(), session = UUID.randomUUID();
             sql("INSERT INTO users(id,email,password_hash,name) VALUES (?,?,'unused-test-hash','Recovery test')", owner, owner + "@example.test");
@@ -71,6 +74,23 @@ class ManagedRestRuntimeRecoveryIntegrationTest {
                 connection.commit();
             }
             await(() -> "ready".equals(value("SELECT status FROM lab_sessions WHERE id=?", session)), first, directory.resolve("first.log"));
+            // Сбой одной практики: сайт отвечает, среда-сирота завершается, новое поколение поднимается само.
+            var runtime = first.descendants().toList();
+            assertThat(runtime).hasSizeGreaterThanOrEqualTo(2);
+            first.children().findFirst().orElseThrow().destroyForcibly();
+            await(() -> number("SELECT resource_epoch FROM lab_resources WHERE kind='rest'") == 3, first, directory.resolve("first.log"));
+            assertThat(health(port, "")).isEqualTo(200);
+            await(() -> healthy(port), first, directory.resolve("first.log"));
+            assertThat(runtime).noneMatch(ProcessHandle::isAlive);
+            assertThat(value("SELECT status FROM lab_sessions WHERE id=?", session)).isEqualTo("needs_recovery");
+            // «Восстановить среду» работает и для среды, которой новый supervisor не видел.
+            sql("UPDATE lab_sessions SET status='resetting',resource_epoch=3 WHERE id=?", session);
+            sql("""
+                    INSERT INTO lab_jobs(id,session_id,owner_id,session_epoch,resource_epoch,kind,may_write,payload,status,
+                      queue_deadline,execution_budget_ms)
+                    VALUES (?,?,?,1,3,'reset',true,CAST(? AS jsonb),'queued',now()+interval '30 seconds',10000)
+                    """, UUID.randomUUID(), session, owner, fixture);
+            await(() -> "ready".equals(value("SELECT status FROM lab_sessions WHERE id=?", session)), first, directory.resolve("first.log"));
             var children = first.descendants().toList();
             assertThat(children).hasSizeGreaterThanOrEqualTo(2);
             first.destroyForcibly().waitFor(5, TimeUnit.SECONDS);
@@ -80,30 +100,46 @@ class ManagedRestRuntimeRecoveryIntegrationTest {
             sql("""
                     INSERT INTO lab_jobs(id,session_id,owner_id,session_epoch,resource_epoch,kind,may_write,payload,status,
                       queue_deadline,execution_budget_ms,started_at,execution_deadline,lease_id,lease_until)
-                    VALUES (?,?,?,1,2,'execute',true,'{}','running',now()+interval '5 minutes',10000,
+                    VALUES (?,?,?,2,3,'execute',true,'{}','running',now()+interval '5 minutes',10000,
                       now(),now()+interval '5 minutes',?,now()+interval '5 minutes')
                     """, unfinished, session, owner, UUID.randomUUID());
             var restarted = startApp("restarted");
             awaitReady(restarted, directory.resolve("restarted.log"));
-            assertThat(number("SELECT resource_epoch FROM lab_resources WHERE kind='rest'")).isEqualTo(3);
+            assertThat(number("SELECT resource_epoch FROM lab_resources WHERE kind='rest'")).isEqualTo(4);
             assertThat(value("SELECT status FROM lab_sessions WHERE id=?", session)).isEqualTo("needs_recovery");
             assertThat(value("SELECT status FROM lab_jobs WHERE id=?", unfinished)).isEqualTo("outcome_unknown");
             assertThat(value("SELECT stop_confirmed::text FROM lab_jobs WHERE id=?", unfinished)).isEqualTo("true");
             assertThat(number("SELECT count(*) FROM learning_activity_checks")).isZero();
-        } finally {
-            for (var app : apps) {
-                var children = app.descendants().toList();
-                if (app.isAlive()) app.destroyForcibly().waitFor(5, TimeUnit.SECONDS);
-                for (var child : children) {
-                    try { child.onExit().get(8, TimeUnit.SECONDS); }
-                    catch (java.util.concurrent.TimeoutException error) { child.destroyForcibly(); }
-                }
+        } finally { stopApps(); }
+    }
+
+    private void stopApps() throws Exception {
+        for (var app : apps) {
+            var children = app.descendants().toList();
+            if (app.isAlive()) app.destroyForcibly().waitFor(5, TimeUnit.SECONDS);
+            for (var child : children) {
+                try { child.onExit().get(8, TimeUnit.SECONDS); }
+                catch (java.util.concurrent.TimeoutException error) { child.destroyForcibly(); }
             }
         }
     }
 
+    /** На сервере локальной блокировки нет: после аварийной остановки сайт всё равно поднимается вместе с практикой. */
+    @Test
+    void поднимаетсяПослеАварииВНастройкахСервера() throws Exception {
+        Flyway.configure().dataSource(DB.getJdbcUrl(), DB.getUsername(), DB.getPassword()).load().migrate();
+        sql("UPDATE lab_resources SET invalidated=true,online=false,supervisor_seen_at=now()-interval '1 minute' WHERE kind='rest'");
+        long before = number("SELECT resource_epoch FROM lab_resources WHERE kind='rest'");
+        try {
+            awaitReady(startApp("server", false), directory.resolve("server.log"));
+            assertThat(number("SELECT resource_epoch FROM lab_resources WHERE kind='rest'")).isEqualTo(before + 1);
+        } finally { stopApps(); }
+    }
+
     /** Зависимости те же, что у bootRun; секреты передаются только окружением. */
-    private Process startApp(String name) throws Exception {
+    private Process startApp(String name) throws Exception { return startApp(name, true); }
+
+    private Process startApp(String name, boolean localRecovery) throws Exception {
         var executable = Path.of(System.getProperty("java.home"), "bin", System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java");
         var builder = new ProcessBuilder(executable.toString(), "-Xmx256m", "-Dfile.encoding=UTF-8", "-cp",
                 System.getProperty("analystgym.test.app.classpath"), AnalystGymApplication.class.getName(), "--server.port=0");
@@ -112,7 +148,7 @@ class ManagedRestRuntimeRecoveryIntegrationTest {
         env.put("FEATURES_INTERACTIVE_LESSONS_ENABLED", "true");
         env.put("LABS_ENABLED", "true"); env.put("LABS_REST_ENABLED", "true");
         env.put("LABS_CONTROL_LOCAL_ENABLED", "true"); env.put("LABS_CONTROL_MANAGED_ENABLED", "true");
-        env.put("LABS_CONTROL_LOCAL_RECOVERY_ENABLED", "true");
+        env.put("LABS_CONTROL_LOCAL_RECOVERY_ENABLED", Boolean.toString(localRecovery));
         env.put("LABS_CONTROL_SECRET", UUID.randomUUID().toString());
         env.put("LABS_RUNTIME_CLASSPATH", System.getProperty("analystgym.test.runtime.lib") + "/*");
         var process = builder.redirectErrorStream(true).redirectOutput(directory.resolve(name + ".log").toFile()).start();
@@ -121,23 +157,29 @@ class ManagedRestRuntimeRecoveryIntegrationTest {
     }
 
     private int awaitReady(Process process, Path log) throws Exception {
-        var port = new int[1];
-        await(() -> {
-            try {
-                var matcher = Pattern.compile("Tomcat started on port (\\d+)").matcher(Files.readString(log));
-                if (matcher.find()) port[0] = Integer.parseInt(matcher.group(1));
-                return port[0] != 0 && healthy(port[0]);
-            } catch (java.io.IOException error) { throw new IllegalStateException(error); }
-        }, process, log);
-        return port[0];
+        String name = log.getFileName().toString().replace(".log", "");
+        await(() -> port(name) != 0 && healthy(port(name)), process, log);
+        return port(name);
     }
 
-    private boolean healthy(int port) {
+    private int port(String name) {
+        var matcher = Pattern.compile("Tomcat started on port (\\d+)").matcher(log(name));
+        return matcher.find() ? Integer.parseInt(matcher.group(1)) : 0;
+    }
+
+    private String log(String name) {
+        try { return Files.readString(directory.resolve(name + ".log")); }
+        catch (java.io.IOException error) { throw new IllegalStateException(error); }
+    }
+
+    private boolean healthy(int port) { return health(port, "/practice") == 200; }
+
+    private int health(int port, String group) {
         try {
-            var response = http.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/actuator/health"))
+            var response = http.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/actuator/health" + group))
                     .timeout(Duration.ofSeconds(2)).build(), HttpResponse.BodyHandlers.ofString());
-            return response.statusCode() == 200 && response.body().contains("\"UP\"");
-        } catch (java.io.IOException error) { return false; }
+            return response.statusCode();
+        } catch (java.io.IOException error) { return 0; }
         catch (InterruptedException error) { Thread.currentThread().interrupt(); throw new IllegalStateException(error); }
     }
 
