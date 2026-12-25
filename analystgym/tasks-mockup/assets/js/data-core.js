@@ -137,8 +137,8 @@ SA_DATA.collections = [
     icon: '⇄',
     tagline: 'REST, SOAP, брокеры, файловый обмен',
     description: 'Задачи про то, как системы разговаривают друг с другом: контракты, идемпотентность, таймауты и ретраи, гарантии доставки, разбор ошибок. Самый частый блок на собеседованиях системного аналитика.',
-    audience: 'SA / BA, Middle и выше',
-    taskIds: ['int-timeouts', 'int-idempotency', 'int-soap-migration', 'int-kafka-events', 'int-oauth-partner'],
+    audience: 'SA / BA, Junior и выше',
+    taskIds: ['int-todo-api', 'int-api-contract-errors', 'mod-password-reset', 'req-api-contract', 'int-timeouts', 'int-idempotency', 'int-soap-migration', 'int-kafka-events', 'int-oauth-partner'],
     active: true
   },
   {
@@ -158,7 +158,7 @@ SA_DATA.collections = [
     tagline: 'Схемы, запросы, производительность, миграции',
     description: 'От простого SELECT до плана миграции на сотни миллионов строк: нормализация, индексы, транзакции, витрины и качество данных. Практика, которую реально дают на технических экранах.',
     audience: 'SA / BA / Data-ориентированные роли',
-    taskIds: ['db-slow-report', 'db-normalization', 'db-dwh-metrics', 'db-migration'],
+    taskIds: ['db-billing-crm-check', 'db-store-revenue', 'db-slow-report', 'db-normalization', 'db-dwh-metrics', 'db-migration'],
     active: true
   },
   {
@@ -168,17 +168,17 @@ SA_DATA.collections = [
     tagline: 'Сбор, формализация, конфликты стейкхолдеров',
     description: 'Превращение «хотим как у конкурентов» в требования, по которым можно разрабатывать: user stories, критерии приёмки, альтернативные сценарии, работа с конфликтом заказчика и рисков.',
     audience: 'BA / SA, Junior и выше',
-    taskIds: ['req-vague-feature', 'req-api-contract', 'req-stakeholder-conflict'],
+    taskIds: ['req-promo-acceptance', 'req-spec-defects', 'req-meeting-notes', 'req-train-ticket-case', 'mod-invoice-approval', 'req-vague-feature', 'req-api-contract', 'req-stakeholder-conflict'],
     active: true
   },
   {
     id: 'interview-warmup',
     name: 'Разминка перед собеседованием',
     icon: '⚡',
-    tagline: '6 задач на 2–3 вечера',
-    description: 'Короткий набор, который покрывает типовые вопросы технического экрана: контракт API, идемпотентность, медленный запрос, модель состояний, бизнес-процесс и нефункциональные требования.',
+    tagline: '9 задач: от лёгких к средним',
+    description: 'Набор по типовым вопросам технического экрана. Начните с трёх коротких задач на 20 минут: открытый кейс, методы REST и SQL-отчёт. Дальше контракт API, идемпотентность, медленный запрос, модель состояний и расплывчатые требования.',
     audience: 'Все уровни',
-    taskIds: ['req-vague-feature', 'int-timeouts', 'db-slow-report', 'des-order-state', 'int-idempotency', 'req-api-contract'],
+    taskIds: ['req-train-ticket-case', 'int-todo-api', 'db-store-revenue', 'req-vague-feature', 'int-timeouts', 'db-slow-report', 'des-order-state', 'int-idempotency', 'req-api-contract'],
     active: true
   },
   {
