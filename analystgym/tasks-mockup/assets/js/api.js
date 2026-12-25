@@ -221,7 +221,7 @@
 
   // Эталоны встроены только в отдельный макет. В серверной сборке этих файлов нет.
   async function loadDemo() {
-    for (const name of ['data-tasks-1.js', 'data-tasks-2.js', 'questions.js']) {
+    for (const name of ['data-tasks-1.js', 'data-tasks-2.js', 'data-tasks-3.js', 'questions.js']) {
       await new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = './assets/js/' + name;
