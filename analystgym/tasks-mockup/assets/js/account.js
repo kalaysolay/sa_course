@@ -155,16 +155,16 @@
   /* ==================== оформление ==================== */
 
   /**
-   * Кнопка «Сменить оформление»: открывает меню тем (Серая IDE / Светлая)
+   * Кнопка «Сменить оформление»: открывает меню тем (Тёмная / Светлая)
    * через AppUI.themeMenu. Отрисовка в два места — панель для
    * вошедшего (#themeBody) и гостевой блок ([data-theme-host]).
    */
   function renderTheme(host) {
     if (!host) return;
     host.innerHTML = `
-      <p class="muted" style="font-size:13px;margin-bottom:10px">«Серая IDE» или светлая — сработает на всём сайте и запомнится. Переключатель день/ночь также доступен в шапке.</p>
+      <p class="muted" style="font-size:13px;margin-bottom:10px">Тёмная или светлая — сработает на всём сайте и запомнится. Переключатель день/ночь также доступен в шапке.</p>
       <button class="btn btn-outline btn-sm" type="button" data-theme-toggle title="Сменить оформление">
-        <span aria-hidden="true">◐</span>&nbsp;<span data-theme-label>Серая · IDE</span>
+        <span aria-hidden="true">◐</span>&nbsp;<span data-theme-label>Тёмная</span>
       </button>`;
     host.querySelector('[data-theme-toggle]').addEventListener('click', (event) => {
       event.stopPropagation();

@@ -57,11 +57,6 @@
     return usage;
   }
 
-  function collectionCount(id) {
-    const collection = Store.collection(id);
-    return collection ? (collection.taskIds || []).length : 0;
-  }
-
   function matches(task) {
     const dict = Store.dictionaries();
     const activeTags = new Set(dict.tags.filter((t) => t.active !== false).map((t) => t.id));
@@ -132,51 +127,21 @@
 
   /* ---------- рендер фильтров ---------- */
 
-  function renderLevelFilters() {
-    const host = document.getElementById('levelFilters');
-    const levels = Store.dictionaries().levels.filter((l) => l.active !== false);
-    const tasks = Store.tasks();
-    host.innerHTML = levels.map((level) => {
-      const count = tasks.filter((t) => t.level === level.id).length;
-      const checked = state.levels.has(level.id);
-      return `
-        <label class="filter-option" data-on="${checked}">
-          <input type="checkbox" data-level="${AppUI.esc(level.id)}" ${checked ? 'checked' : ''}>
-          <span class="level ${AppUI.esc(level.cssClass || '')}">${AppUI.esc(level.name)}</span>
-          <span class="count">${count}</span>
-        </label>
-        <div class="muted" style="font-size:11.5px;padding:0 9px 6px 34px;margin-top:-4px">${AppUI.esc(level.timeHint || '')}</div>`;
-    }).join('');
-
-    host.querySelectorAll('input[data-level]').forEach((input) => {
-      input.addEventListener('change', () => {
-        const id = input.dataset.level;
-        if (input.checked) state.levels.add(id); else state.levels.delete(id);
-        update();
-      });
-    });
+  /* Подборки — это темы: в списке их одна, но ссылка с несколькими темами продолжает работать. */
+  function renderTopicSelect() {
+    const select = document.getElementById('topicSelect');
+    const collections = Store.dictionaries().collections.filter((c) => c.active !== false);
+    const many = state.collections.size > 1;
+    select.innerHTML = '<option value="">Все темы</option>'
+      + (many ? '<option value="many">Несколько тем</option>' : '')
+      + collections.map((c) => `<option value="${AppUI.esc(c.id)}">${AppUI.esc(c.name)}</option>`).join('');
+    select.value = many ? 'many' : [...state.collections][0] || '';
   }
 
-  function renderCollectionFilters() {
-    const host = document.getElementById('collectionFilters');
-    const collections = Store.dictionaries().collections.filter((c) => c.active !== false);
-    host.innerHTML = collections.map((collection) => {
-      const checked = state.collections.has(collection.id);
-      return `
-        <label class="filter-option" data-on="${checked}">
-          <input type="checkbox" data-collection="${AppUI.esc(collection.id)}" ${checked ? 'checked' : ''}>
-          <span>${AppUI.esc(collection.icon || '◈')} ${AppUI.esc(collection.name)}</span>
-          <span class="count">${collectionCount(collection.id)}</span>
-        </label>`;
-    }).join('');
-
-    host.querySelectorAll('input[data-collection]').forEach((input) => {
-      input.addEventListener('change', () => {
-        const id = input.dataset.collection;
-        if (input.checked) state.collections.add(id); else state.collections.delete(id);
-        update();
-      });
-    });
+  function renderLevelFilters() {
+    const levels = Store.dictionaries().levels.filter((l) => l.active !== false);
+    document.getElementById('levelFilters').innerHTML = [{ id: '', name: 'Любая' }, ...levels].map((level) =>
+      `<button type="button" data-level="${AppUI.esc(level.id)}" aria-pressed="${level.id ? state.levels.has(level.id) : !state.levels.size}">${AppUI.esc(level.id ? AppUI.taskLevelName(level) : level.name)}</button>`).join('');
   }
 
   function renderStatusFilters() {
@@ -205,7 +170,6 @@
     const dict = Store.dictionaries();
     const usage = tagUsage();
     const catHost = document.getElementById('tagCategories');
-    const cloudHost = document.getElementById('tagCloud');
 
     const activeTags = dict.tags.filter((t) => t.active !== false);
     const categories = dict.tagCategories.filter((cat) => activeTags.some((t) => t.category === cat.id));
@@ -232,16 +196,6 @@
         </details>`;
     }).join('');
 
-    /* все выбранные метки показываем отдельным облаком, даже если категория свёрнута */
-    const selected = activeTags.filter((t) => state.tags.has(t.id));
-    cloudHost.innerHTML = selected.length
-      ? `<div class="mono" style="font-size:10.5px;color:var(--dim);width:100%;margin-bottom:2px">ВЫБРАНО: ${selected.length}</div>` +
-        selected.map((tag) => `
-          <button type="button" class="tag-filter" data-tag="${AppUI.esc(tag.id)}" aria-pressed="true">
-            ${AppUI.esc(tag.name)}<span class="count">×</span>
-          </button>`).join('')
-      : `<span class="muted" style="font-size:12px">Раскройте категорию и отметьте метки — например «REST API» и «Идемпотентность».</span>`;
-
     document.querySelectorAll('[data-tag]').forEach((button) => {
       button.addEventListener('click', () => {
         const id = button.dataset.tag;
@@ -261,18 +215,18 @@
     const host = document.getElementById('activeFilters');
     const chips = [];
 
-    if (state.q) chips.push({ label: `поиск: «${state.q}»`, clear: () => { state.q = ''; document.getElementById('searchInput').value = ''; } });
-    state.levels.forEach((id) => chips.push({ label: Store.level(id).name, clear: () => state.levels.delete(id) }));
+    // Поиск, тема и сложность видны в самих полях: повторяем здесь только то, что спрятано в «Ещё фильтры».
     state.tags.forEach((id) => chips.push({ label: Store.tag(id).name, clear: () => state.tags.delete(id) }));
-    state.collections.forEach((id) => {
+    if (state.collections.size > 1) state.collections.forEach((id) => {
       const collection = Store.collection(id);
-      chips.push({ label: `подборка: ${collection ? collection.name : id}`, clear: () => state.collections.delete(id) });
+      chips.push({ label: `тема: ${collection ? collection.name : id}`, clear: () => state.collections.delete(id) });
     });
     state.statuses.forEach((id) => {
       const item = STATUS_LIST.find((s) => s.id === id);
       chips.push({ label: item ? item.label : id, clear: () => state.statuses.delete(id) });
     });
 
+    host.classList.toggle('hidden', !chips.length);
     host.innerHTML = chips.map((chip, index) => `<button type="button" class="tag-filter" data-chip="${index}" aria-pressed="true">${AppUI.esc(chip.label)} <span class="count">×</span></button>`).join('');
     host.querySelectorAll('[data-chip]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -284,12 +238,12 @@
 
   /* ---------- рендер списка ---------- */
 
-  function statusCell(taskId) {
-    const status = Store.status(taskId);
-    const meta = AppUI.statusMeta[status] || AppUI.statusMeta.new;
+  /** Состояние пишем словами и только когда оно есть: у нетронутой задачи говорить не о чем. */
+  function statusText(taskId) {
+    const meta = AppUI.statusMeta[Store.status(taskId)] || AppUI.statusMeta.new;
     const grade = Store.bestGrade(taskId);
-    const title = meta.label + (grade ? ` · лучший балл ${grade}/100` : '');
-    return `<span class="task-status" data-state="${meta.state}" title="${AppUI.esc(title)}">${meta.icon || ''}</span>`;
+    if (grade) return `<span class="state-done">Лучший разбор: ${grade} из 100</span>`;
+    return meta.state === 'new' ? '' : `<span class="state-${meta.state}">${AppUI.esc(meta.label)}</span>`;
   }
 
   function renderList() {
@@ -297,58 +251,49 @@
     const filtered = sortTasks(all.filter(matches));
     const host = document.getElementById('taskRows');
     const empty = document.getElementById('emptyState');
-    const table = document.getElementById('taskList');
 
-    document.getElementById('resultCount').textContent =
-      `${filtered.length} ${AppUI.plural(filtered.length, ['задача', 'задачи', 'задач'])} из ${all.length}`;
+    const filtering = filtered.length !== all.length;
+    document.getElementById('resultCount').textContent = filtering
+      ? `Показано ${filtered.length} из ${all.length}`
+      : `${all.length} ${AppUI.plural(all.length, ['задача', 'задачи', 'задач'])}`;
+    document.getElementById('resetFilters').classList.toggle('hidden', !filtering);
 
     if (!filtered.length) {
-      table.classList.add('hidden');
+      host.innerHTML = '';
       empty.innerHTML = `
         <div class="empty-state">
-          <h3>Под фильтры ничего не подошло</h3>
-          <p class="muted" style="margin-bottom:16px">Попробуйте убрать часть меток или выбрать другой уровень.</p>
+          <h2>Ничего не нашлось</h2>
+          <p class="muted" style="margin-bottom:16px">Попробуйте другую тему или сложность.</p>
           <button class="btn btn-ghost" type="button" id="emptyReset">Сбросить фильтры</button>
         </div>`;
       document.getElementById('emptyReset').addEventListener('click', resetAll);
       return;
     }
 
-    table.classList.remove('hidden');
     empty.innerHTML = '';
 
     host.innerHTML = filtered.map((task) => {
-      const collections = Store.collectionsOfTask(task.id);
-      const grade = Store.bestGrade(task.id);
+      const topic = Store.collectionsOfTask(task.id)[0];
       return `
         <a class="task-row" href="task.html?id=${AppUI.esc(task.id)}">
-          ${statusCell(task.id)}
-          <div>
-            <div class="task-title">${AppUI.esc(task.title)}</div>
-            <div class="task-meta">
-              ${AppUI.levelBadge(task.level)}
-              ${collections.length ? `<span class="chip">${AppUI.esc(collections[0].icon || '')} ${AppUI.esc(collections[0].name)}</span>` : ''}
-              ${grade ? `<span class="chip chip-accent">ревью: ${grade}/100</span>` : ''}
-            </div>
-          </div>
-          <div class="task-tags">${AppUI.tagChips(task.tags, 3)}${(task.tags || []).length > 3 ? `<span class="chip">+${task.tags.length - 3}</span>` : ''}</div>
-          <div class="task-rate">${Api.mode === 'embedded' ? task.solvedRate + '%' : '—'}</div>
-          <div class="task-time">${task.timeMin} мин</div>
+          <span class="task-title">${AppUI.esc(task.title)}</span>
+          <span class="task-sub">${topic ? `<span>${AppUI.esc(topic.name)}</span>` : ''}<span>${task.timeMin} мин</span>${statusText(task.id)}</span>
+          <span class="level ${AppUI.esc(Store.level(task.level).cssClass || '')}">${AppUI.esc(AppUI.taskLevelName(Store.level(task.level)))}</span>
         </a>`;
     }).join('');
   }
 
-  function renderQuickStats() {
-    const host = document.getElementById('quickStats');
-    const stats = Store.stats();
+  function renderProgress() {
     const tasks = Store.tasks();
-    host.innerHTML = `
-      <span class="badge">${tasks.length} задач</span>
-      <span class="badge badge-ok">с ревью: ${stats.reviewed}</span>
-      <span class="badge badge-info">в работе: ${stats.inProgress}</span>
-      ${stats.avgScore ? `<span class="badge badge-accent">средний балл ревью: ${stats.avgScore}/100</span>` : ''}
-      ${stats.assessment ? `<span class="badge badge-violet">знания по тесту: ${AppUI.esc(stats.assessment.grade.name)}</span>` : '<a class="badge" href="assessment.html" style="cursor:pointer">проверить знания →</a>'}
-    `;
+    document.getElementById('levelProgress').innerHTML = Store.dictionaries().levels.filter((l) => l.active !== false).map((level) => {
+      const own = tasks.filter((t) => t.level === level.id);
+      const done = own.filter((t) => Store.status(t.id) === 'reviewed').length;
+      return own.length ? `
+        <div class="level-progress">
+          <span>${AppUI.esc(AppUI.taskLevelName(level))}</span><span>${done} из ${own.length}</span>
+          <i style="--v:${done / own.length * 100}%;--c:var(--lvl-${AppUI.esc(level.id)}, var(--accent))"></i>
+        </div>` : '';
+    }).join('');
   }
 
   /* ---------- общий цикл ---------- */
@@ -356,12 +301,12 @@
   function update() {
     writeUrl();
     renderLevelFilters();
-    renderCollectionFilters();
+    renderTopicSelect();
     renderStatusFilters();
     renderTagFilters();
     renderActiveFilters();
     renderList();
-    renderQuickStats();
+    renderProgress();
   }
 
   function resetAll() {
@@ -403,11 +348,22 @@
     });
 
     document.getElementById('resetFilters').addEventListener('click', resetAll);
-    document.getElementById('clearTags').addEventListener('click', () => {
-      state.tags.clear();
+    document.getElementById('topicSelect').addEventListener('change', (event) => {
+      if (event.target.value === 'many') return;
+      state.collections.clear();
+      if (event.target.value) state.collections.add(event.target.value);
       update();
     });
-
+    document.getElementById('levelFilters').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-level]');
+      if (!button) return;
+      const id = button.dataset.level;
+      state.levels.clear();
+      if (id) state.levels.add(id);
+      update();
+      // Кнопки перерисованы: возвращаем фокус, чтобы с клавиатуры можно было идти дальше.
+      document.querySelector(`#levelFilters [data-level="${id}"]`)?.focus();
+    });
     // Первый рендер ждёт Api: если рядом поднят backend, каталог приедет из Postgres.
     update();
   });

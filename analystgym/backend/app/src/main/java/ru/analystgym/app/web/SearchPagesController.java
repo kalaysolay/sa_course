@@ -91,12 +91,8 @@ public class SearchPagesController {
             for (Task task : tasks.search(null, null, "published", null).stream()
                     .sorted(java.util.Comparator.comparing(Task::getId)).toList()) {
                 Element row = rows.appendElement("a").attr("class", "task-row").attr("href", taskPath(task.getId()));
-                row.appendElement("span").text("—");
-                row.appendElement("div").attr("class", "task-title").text(task.getTitle());
-                Element tags = row.appendElement("div").attr("class", "task-tags");
-                for (String tag : task.getTags()) tags.appendElement("span").attr("class", "chip").text(tag);
-                row.appendElement("div").attr("class", "task-rate").text("—");
-                row.appendElement("div").attr("class", "task-time").text(task.getTimeMin() + " мин");
+                row.appendElement("span").attr("class", "task-title").text(task.getTitle());
+                row.appendElement("span").attr("class", "task-sub").text(task.getTimeMin() + " мин");
             }
         }
         metadata(doc, base + canonical, doc.title(), doc.selectFirst("meta[name=description]").attr("content"));

@@ -6,43 +6,36 @@
   <title>Задача — AnalystGym</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script>try{var __t=localStorage.getItem('sa-trainer:theme');document.documentElement.setAttribute('data-theme',__t==='light'?'light':'gray')}catch(e){document.documentElement.setAttribute('data-theme','gray')}</script>
   <link rel="icon" type="image/png" href="./assets/logo.png">
-  <link rel="stylesheet" href="./assets/styles.css?v=20261020-courses">
+  <link rel="stylesheet" href="./assets/styles.css?v=20270101-design">
 </head>
 <body>
   <header id="siteHeader"></header>
 
-  <div class="wrap wrap-wide task-page">
-    <nav class="task-crumb" id="crumbs" aria-label="Хлебные крошки"></nav>
+  <div class="wrap task-page">
+    <nav class="task-crumb" id="crumbs" aria-label="Навигация по задачам"></nav>
 
     <div id="taskHost"></div>
 
-    <!-- ============ процесс ревью ============ -->
-    <section class="review-section hidden" id="reviewProgressSection" aria-live="polite">
-      <div class="panel review-progress">
-        <div class="row-between" style="align-items:flex-start;gap:16px">
-          <div>
-            <p class="eyebrow" style="margin-bottom:8px">Идёт ревью решения</p>
-            <h3 style="font-size:17px;margin-bottom:6px">Разбираем ваше решение</h3>
-            <p class="muted" style="font-size:13.5px;margin:0">Время зависит от нагрузки и доступности проверки. Можно вернуться позже — результат сохранится.</p>
-          </div>
-          <button class="btn btn-ghost btn-sm hidden" type="button" id="speedUpBtn" title="Для демо: пропустить анимацию">Ускорить (демо)</button>
-        </div>
-
+    <!-- Разделы разбора: task.js переносит их во вкладку «Разбор» рядом с условием. -->
+    <div id="reviewParts" hidden>
+      <section class="review-section hidden" id="reviewProgressSection" aria-live="polite">
+        <h2>Агенты читают решение</h2>
+        <p class="lead">Можно закрыть страницу и вернуться позже, результат сохранится.</p>
         <div class="progress-bar mt-16"><i id="reviewProgressBar"></i></div>
-        <div class="mono mt-8" style="font-size:11.5px;color:var(--dim)" id="reviewProgressLabel">подготовка…</div>
-
+        <p class="muted mt-8" id="reviewProgressLabel">подготовка…</p>
         <div class="rp-agents" id="rpAgents"></div>
-      </div>
-    </section>
-
-    <!-- ============ ответ ревью ============ -->
-    <section class="review-section hidden" id="reviewResultSection"></section>
-
-    <!-- ============ история попыток ============ -->
-    <section class="review-section hidden" id="attemptsSection"></section>
+        <button class="btn btn-sm mt-16 hidden" type="button" id="speedUpBtn" title="Для демо: пропустить анимацию">Ускорить (демо)</button>
+      </section>
+      <section class="review-section hidden" id="reviewResultSection"></section>
+      <section class="review-section" id="reviewEmpty">
+        <h2>Разбора пока нет</h2>
+        <p class="lead">Он появится здесь, когда вы отправите решение.</p>
+      </section>
+      <section class="review-section hidden" id="attemptsSection"></section>
+    </div>
 
     <!-- ============ соседние задачи ============ -->
     <section class="review-section" id="relatedSection"></section>
@@ -53,9 +46,9 @@
   <script src="./assets/js/data-core.js" defer></script>
   <script src="./assets/js/store.js?v=20261103-review" defer></script>
   <script src="./assets/js/review-engine.js" defer></script>
-  <script src="./assets/js/ui.js?v=20261020-courses" defer></script>
+  <script src="./assets/js/ui.js?v=20270101-design" defer></script>
   <script src="./assets/js/api.js" defer></script>
   <script src="./assets/js/waitlist.js?v=20261105-analytics" defer></script>
-  <script src="./assets/js/task.js?v=20261105-analytics" defer></script>
+  <script src="./assets/js/task.js?v=20270101-design" defer></script>
 </body>
 </html>

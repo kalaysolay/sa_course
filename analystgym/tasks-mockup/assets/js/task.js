@@ -1,7 +1,7 @@
 /* ============================================================
    task.js — рабочее место задачи
-   Слева: условие. Справа: вкладки решения (документ / PlantUML / Mermaid).
-   Внизу: процесс ревью → ответ двух агентов → история попыток.
+   Слева: описание, критерии и разбор — по вкладкам, чтобы на экране было
+   что-то одно. Справа: вкладки решения (документ / PlantUML / Mermaid).
    ============================================================ */
 
 (function () {
@@ -35,8 +35,6 @@
   let solution = null;          // { tabs, activeTabId, updatedAt }
   let activeAttempt = null;     // попытка, которую сейчас показываем
   let saveTimer = null;
-  let startedAt = Date.now();
-  let timerId = null;
   let reviewRunning = false;
   let submitting = false;
   let serverPollTimer = null;
@@ -54,7 +52,7 @@
     AppUI.mountHeader('catalog');
     AppUI.mountFooter();
 
-    ['crumbs', 'taskHost', 'reviewProgressSection', 'reviewResultSection', 'attemptsSection', 'relatedSection']
+    ['crumbs', 'taskHost', 'reviewParts', 'reviewProgressSection', 'reviewResultSection', 'reviewEmpty', 'attemptsSection', 'relatedSection']
       .forEach((id) => { el[id] = document.getElementById(id); });
 
     document.getElementById('speedUpBtn').classList.toggle('hidden', !!window.Api && Api.mode !== 'embedded');
@@ -86,7 +84,6 @@
     renderRelated();
     bindTabBar();
     mountActiveTab();
-    startTimer();
 
     if (Api.serverPractice()) {
       try { reviewLimits = await Api.getReviewLimits(); } catch (error) { /* Сервер проверит лимит при submit. */ }
@@ -270,17 +267,6 @@
     }
   }
 
-  function startTimer() {
-    const node = document.getElementById('taskTimer');
-    if (!node) return;
-    timerId = setInterval(() => {
-      const sec = Math.floor((Date.now() - startedAt) / 1000);
-      const mm = String(Math.floor(sec / 60)).padStart(2, '0');
-      const ss = String(sec % 60).padStart(2, '0');
-      node.textContent = `${mm}:${ss}`;
-    }, 1000);
-  }
-
   /* ==================== крошки и навигация ==================== */
 
   function renderCrumbs() {
@@ -288,51 +274,73 @@
     const index = all.findIndex((t) => t.id === task.id);
     const prev = index > 0 ? all[index - 1] : null;
     const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
-    const collections = Store.collectionsOfTask(task.id);
 
     el.crumbs.innerHTML = `
-      <a href="catalog.html">Каталог</a>
-      ${collections.length ? `<span class="sep">/</span><a href="collections.html#${AppUI.esc(collections[0].id)}">${AppUI.esc(collections[0].name)}</a>` : ''}
-      <span class="sep">/</span>
-      <span style="color:var(--text-2)">${AppUI.esc(task.title.slice(0, 60))}${task.title.length > 60 ? '…' : ''}</span>
-      <div class="grow"></div>
-      ${prev ? `<a href="task.html?id=${AppUI.esc(prev.id)}" title="${AppUI.esc(prev.title)}">← предыдущая</a>` : ''}
-      ${next ? `<a href="task.html?id=${AppUI.esc(next.id)}" title="${AppUI.esc(next.title)}">следующая →</a>` : ''}
+      <a href="catalog.html">Все задачи</a>
+      <span class="grow"></span>
+      ${prev ? `<a href="task.html?id=${AppUI.esc(prev.id)}" title="${AppUI.esc(prev.title)}">Предыдущая</a>` : ''}
+      ${next ? `<a href="task.html?id=${AppUI.esc(next.id)}" title="${AppUI.esc(next.title)}">Следующая</a>` : ''}
     `;
   }
 
   /* ==================== рабочая область ==================== */
 
+  const PANE_TABS = [['brief', 'Описание'], ['criteria', 'Критерии'], ['review', 'Разбор']];
+
+  /** reveal: на узком экране панели стоят друг под другом, поэтому к разбору нужно ещё и прокрутить. */
+  function openPane(id, reveal) {
+    document.querySelectorAll('[data-pane]').forEach((button) => {
+      const on = button.dataset.pane === id;
+      button.setAttribute('aria-selected', String(on));
+      button.tabIndex = on ? 0 : -1;
+      document.getElementById('pane-' + button.dataset.pane).hidden = !on;
+    });
+    const pane = document.querySelector('.pane[aria-label="Условие задачи"]');
+    pane.querySelector('.pane-scroll').scrollTop = 0;
+    if (reveal && window.matchMedia('(max-width: 1080px)').matches) pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function bindPaneTabs() {
+    const list = document.getElementById('paneTabs');
+    list.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-pane]');
+      if (button) openPane(button.dataset.pane);
+    });
+    list.addEventListener('keydown', (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const buttons = [...list.querySelectorAll('[data-pane]')];
+      const next = buttons[(buttons.indexOf(document.activeElement) + step + buttons.length) % buttons.length];
+      openPane(next.dataset.pane);
+      next.focus();
+    });
+  }
+
   function renderWorkspace() {
-    const collections = Store.collectionsOfTask(task.id);
+    const topic = Store.collectionsOfTask(task.id)[0];
     el.taskHost.innerHTML = `
       <div class="workspace">
-        <!-- ---------- УСЛОВИЕ ---------- -->
+        <!-- ---------- УСЛОВИЕ И РАЗБОР ---------- -->
         <section class="pane" aria-label="Условие задачи">
-          <div class="pane-head">
-            <div>
-              <h1 class="title">${AppUI.esc(task.title)}</h1>
-              <div class="row mt-8" style="gap:8px;flex-wrap:wrap">
-                ${AppUI.levelPill(task.level)}
-                <span class="badge">${task.timeMin} мин</span>
-                ${Api.mode === 'embedded' ? `<span class="badge">решили ${task.solvedRate}%</span><span class="badge badge-info">${task.attempts} ${AppUI.plural(task.attempts, ['попытка', 'попытки', 'попыток'])}</span>` : ''}
-                ${collections.map((c) => `<span class="badge">${AppUI.esc(c.icon || '')} ${AppUI.esc(c.name)}</span>`).join('')}
-              </div>
-            </div>
+          <div class="pane-head" id="paneTabs" role="tablist" aria-label="Задача">
+            ${PANE_TABS.map(([id, name]) => `<button class="pane-tab" type="button" role="tab" id="tab-${id}" data-pane="${id}" aria-controls="pane-${id}">${name}</button>`).join('')}
           </div>
           <div class="pane-scroll">
-            <div class="statement">
-              <div class="info-box" style="margin-top:0">
-                <div class="ib-title">Коротко</div>
-                <p style="margin:0">${contentHtml(task.statement.brief)}</p>
+            <div class="statement" id="pane-brief" role="tabpanel" aria-labelledby="tab-brief">
+              <div class="statement-top">
+                <span>${topic ? AppUI.esc(topic.name) + ', ' : ''}${task.timeMin} мин${Api.mode === 'embedded' ? `, решили ${task.solvedRate}%` : ''}</span>
+                ${AppUI.levelPill(task.level)}
               </div>
+              <h1>${AppUI.esc(task.title)}</h1>
               ${renderStatement()}
-              ${renderRubric()}
               ${renderHints()}
+            </div>
+            <div class="statement" id="pane-criteria" role="tabpanel" aria-labelledby="tab-criteria" hidden>${renderRubric()}</div>
+            <div class="review-pane" id="pane-review" role="tabpanel" aria-labelledby="tab-review" hidden>
               ${renderAuthorSolution()}
-              <div class="info-box mt-16" data-ai-disclaimer>
+              <div class="info-box" data-ai-disclaimer>
                 <div class="ib-title">ИИ может ошибаться</div>
-                <p style="margin:0">Разбор вашего решения создаёт искусственный интеллект, а не человек. ИИ может неверно понять контекст, пропустить важные детали или дать ошибочную оценку и рекомендации. Разбор предназначен для обучения и не заменяет проверку специалистом. Самостоятельно проверяйте выводы: решение об их применении и ответственность за него остаются за вами.</p>
+                <p style="margin:0">Разбор создаёт искусственный интеллект, а не человек. Он может неверно понять контекст, пропустить важное или дать ошибочную оценку. Разбор предназначен для обучения и не заменяет проверку специалистом: проверяйте выводы сами, решение об их применении остаётся за вами.</p>
               </div>
             </div>
           </div>
@@ -341,8 +349,7 @@
         <!-- ---------- РЕШЕНИЕ ---------- -->
         <section class="pane" aria-label="Ваше решение">
           <div class="pane-head">
-            <span class="panel-title">Ваше решение</span>
-            <span class="badge" id="taskTimerWrap">на задаче <b id="taskTimer" style="margin-left:4px">00:00</b></span>
+            <span class="title">Ваше решение</span>
             <div class="actions">
               <button class="btn btn-ghost btn-sm" type="button" id="resetSolution" title="Вернуть стартовые вкладки">Сбросить</button>
               <button class="btn btn-primary btn-sm" type="button" id="submitBtn">Отправить решение</button>
@@ -357,11 +364,14 @@
             <span class="dim">·</span>
             <span id="wordCount"></span>
             <div class="grow"></div>
-            <span class="dim">Ctrl+S — сохранить, Ctrl+Enter — отправить</span>
+            <span class="hidden-mobile">Ctrl+Enter — отправить</span>
           </div>
         </section>
       </div>`;
 
+    document.getElementById('pane-review').prepend(...el.reviewParts.children);
+    bindPaneTabs();
+    openPane('brief');
     document.getElementById('submitBtn').addEventListener('click', askSubmit);
     paintSubmitNote();
     document.getElementById('resetSolution').addEventListener('click', resetSolution);
@@ -411,17 +421,18 @@
       return `<${tag}>${items.map((i) => `<li>${contentHtml(i)}</li>`).join('')}</${tag}>`;
     };
     return `
+      <p>${contentHtml(s.brief)}</p>
+      <div class="ask">Что нужно сделать<strong>${contentHtml(s.goal)}</strong></div>
       <h2>Контекст</h2>
       ${s.context.map((p) => `<p>${contentHtml(p)}</p>`).join('')}
-      <h2>Что нужно сделать</h2>
-      <p><strong>${contentHtml(s.goal)}</strong></p>
       <h2>Входные данные</h2>
       ${list(s.inputs)}
-      <h2>Что должно быть в решении</h2>
-      ${list(s.deliverables, true)}
       <h2>Ограничения</h2>
       ${list(s.constraints)}
-      <blockquote><strong>Как это звучит на собеседовании.</strong><br>${contentHtml(s.interview)}</blockquote>
+      <h2>Что должно быть в решении</h2>
+      ${list(s.deliverables, true)}
+      <h2>Как это звучит на собеседовании</h2>
+      <p>${contentHtml(s.interview)}</p>
     `;
   }
 
@@ -429,18 +440,11 @@
     const items = task.rubric || [];
     const weightLabel = { high: 'ключевой', mid: 'важный', low: 'плюс' };
     return `
-      <details class="fold">
-        <summary>Критерии оценки · ${items.length} ${AppUI.plural(items.length, ['пункт', 'пункта', 'пунктов'])}</summary>
-        <div class="fold-body">
-          <p class="muted" style="font-size:12.5px;margin-bottom:12px">
-            Ревью оценивает не «верно/неверно», а качество решения: агенты идут по этому списку
-            и ищут подтверждения в вашем тексте.
-          </p>
-          <ul class="rubric-list">
-            ${items.map((c) => `<li><span class="w ${c.weight === 'high' ? 'high' : c.weight === 'mid' ? 'mid' : ''}">${c.weightValue ? AppUI.esc(String(c.weightValue)) + '/10' : weightLabel[c.weight] || ''}</span><span>${AppUI.esc(c.title)}</span></li>`).join('')}
-          </ul>
-        </div>
-      </details>`;
+      <h2>По чему разбирают решение</h2>
+      <p>Агенты ищут подтверждение каждого пункта в вашем тексте. Чем больше вес, тем сильнее пункт влияет на балл.</p>
+      <ul class="rubric-list">
+        ${items.map((c) => `<li><span>${AppUI.esc(c.title)}</span><span class="w">${c.weightValue ? `вес ${AppUI.esc(String(c.weightValue))}` : weightLabel[c.weight] || ''}</span></li>`).join('')}
+      </ul>`;
   }
 
   function renderHints() {
@@ -466,10 +470,7 @@
       <details class="fold" id="authorFold">
         <summary>Эталонное решение автора</summary>
         <div class="fold-body" id="authorBody">
-          <div class="info-box" style="margin-top:0">
-            <div class="ib-title">Спойлер</div>
-            <p style="margin:0;font-size:13px">Смотреть эталон имеет смысл после собственного решения и ревью — иначе тренировка теряет смысл.</p>
-          </div>
+          <p class="muted">Полезнее смотреть после своего решения: иначе тренировка теряет смысл.</p>
         </div>
       </details>`;
   }
@@ -1086,6 +1087,23 @@
 
   const SERVER_STAGE_LABELS = { system: 'В очереди', waiting: 'Ожидание повторной обработки', sa: 'Системный аналитик', arch: 'Архитектор', grading: 'Вердикт', done: 'Готово' };
 
+  /** Карточки повторяют настоящую стадию с сервера: выдуманных шагов внутри неё не показываем. */
+  function paintAgents(stage) {
+    const passed = { arch: 1, grading: 2, done: 2 }[stage] || 0;
+    const active = { sa: 0, arch: 1 }[stage];
+    document.getElementById('rpAgents').innerHTML = [
+      ['Агент-аналитик', 'Сверяет решение с критериями задачи'],
+      ['Агент-архитектор', 'Ищет, где система сломается']
+    ].map(([name, work], index) => {
+      const state = index < passed ? 'done' : index === active ? 'active' : 'pending';
+      return `
+        <div class="rp-agent" data-state="${state}">
+          ${state === 'done' ? pixelMark(true) : '<i class="mark" aria-hidden="true"></i>'}
+          <div><b>${name}</b><span>${{ done: 'Замечания готовы', active: work, pending: 'Ждёт очереди' }[state]}</span></div>
+        </div>`;
+    }).join('');
+  }
+
   /* Polling статуса попытки: прогресс показывает воркер бэка. */
   function startServerPoll(attempt, options) {
     clearInterval(serverPollTimer);
@@ -1094,7 +1112,8 @@
     el.reviewProgressSection.classList.remove('hidden');
     el.reviewResultSection.classList.add('hidden');
     el.reviewResultSection.innerHTML = '';
-    document.getElementById('rpAgents').innerHTML = '<p class="muted">Показываем текущую стадию обработки на сервере. После временного сбоя проверка продолжится автоматически.</p>';
+    el.reviewEmpty.classList.add('hidden');
+    paintAgents('system');
 
     const bar = document.getElementById('reviewProgressBar');
     const label = document.getElementById('reviewProgressLabel');
@@ -1105,7 +1124,7 @@
       AppUI.toast('Ревью не завершилось в прошлый раз — проверяем статус на сервере', 'warn');
     }
 
-    el.reviewProgressSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    openPane('review', true);
 
     let failures = 0;
     let polling = false;
@@ -1132,6 +1151,7 @@
       const progress = Math.max(0, Math.min(100, state.progress || 0));
       bar.style.width = `${progress}%`;
       label.textContent = `${SERVER_STAGE_LABELS[state.stage] || 'Ревью'} · ${progress}%`;
+      paintAgents(state.stage);
 
       if (state.status === 'reviewed' && state.review) {
         clearInterval(pollTimer);
@@ -1158,35 +1178,13 @@
 
   /* ==================== процесс ревью ==================== */
 
-  function renderProgressSkeleton() {
-    const host = document.getElementById('rpAgents');
-    const stages = ReviewEngine.stages;
-    host.innerHTML = stages.map((stage) => {
-      const persona = stage.id === 'sa' || stage.id === 'arch' ? ReviewEngine.agents[stage.id] : null;
-      return `
-        <div class="rp-agent" data-stage="${AppUI.esc(stage.id)}">
-          <div class="rp-agent-head">
-            ${persona
-              ? `<span class="agent-avatar ${persona.id}">${AppUI.esc(persona.initials)}</span>`
-              : '<span class="agent-avatar">⚙</span>'}
-            <div>
-              <div class="name">${AppUI.esc(persona ? persona.name : 'Подготовка')}</div>
-              <div class="role">${AppUI.esc(persona ? persona.role : stage.label)}</div>
-            </div>
-          </div>
-          <ul class="rp-steps">
-            ${stage.steps.map((step, index) => `<li data-step="${index}" data-state="pending"><span class="mark">·</span><span>${AppUI.esc(step)}</span></li>`).join('')}
-          </ul>
-        </div>`;
-    }).join('');
-  }
-
   function startReview(attempt, options) {
     reviewRunning = true;
     el.reviewProgressSection.classList.remove('hidden');
     el.reviewResultSection.classList.add('hidden');
     el.reviewResultSection.innerHTML = '';
-    renderProgressSkeleton();
+    el.reviewEmpty.classList.add('hidden');
+    paintAgents('system');
 
     const bar = document.getElementById('reviewProgressBar');
     const label = document.getElementById('reviewProgressLabel');
@@ -1197,7 +1195,7 @@
       AppUI.toast('Ревью не завершилось в прошлый раз — запускаем снова', 'warn');
     }
 
-    el.reviewProgressSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    openPane('review', true);
 
     ReviewEngine.runReview({
       task,
@@ -1211,12 +1209,7 @@
         }
         bar.style.width = `${event.progress}%`;
         label.textContent = `${event.stageLabel}: ${event.stepLabel}`;
-        const card = document.querySelector(`.rp-agent[data-stage="${event.stageId}"]`);
-        if (!card) return;
-        const item = card.querySelector(`li[data-step="${event.stepIndex}"]`);
-        if (!item) return;
-        item.dataset.state = event.state;
-        item.querySelector('.mark').textContent = event.state === 'done' ? '✓' : '·';
+        paintAgents(event.stageId);
       }
     }).then((review) => {
       reviewRunning = false;
@@ -1270,13 +1263,68 @@
       } catch (error) { AppUI.toast('Не удалось обновить ревью. Сохранённая копия может быть устаревшей.', 'warn'); }
     }
     el.reviewProgressSection.classList.add('hidden');
+    el.reviewEmpty.classList.add('hidden');
     activeAttempt = attempt;
     renderReview(attempt);
     window.AppAnalytics?.goal('review_open');
     renderAttempts();
-    requestAnimationFrame(() => {
-      el.reviewResultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    openPane('review', true);
+  }
+
+  /** Пиксельные знаки того же стиля, что аналитик на главной. */
+  function pixelMark(good) {
+    const path = good
+      ? 'M6 0h1v1H6zM5 1h2v1H5zM0 2h1v1H0zM4 2h2v1H4zM0 3h2v1H0zM3 3h2v1H3zM1 4h3v1H1zM2 5h1v1H2z'
+      : 'M2.5 0h2v4h-2zM2.5 5h2v1h-2z';
+    return `<span class="px-mark ${good ? '' : 'miss'}"><svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="${path}"/></svg></span>`;
+  }
+
+  function renderCriterion(c, index) {
+    const label = c.state === 'hit' ? 'Учтено' : c.state === 'partial' ? 'Учтено частично' : 'Не учтено';
+    const note = c.state === 'hit' ? (c.evidence ? `В решении: «${c.evidence}»` : '') : c.why || '';
+    return `
+      <div class="crit-row" style="--n:${index}">
+        ${pixelMark(c.state === 'hit')}
+        <b>${AppUI.esc(c.title)}</b>
+        <span class="why">${label}${note ? `. ${AppUI.esc(note)}` : ''}</span>
+      </div>`;
+  }
+
+  /** Подсвечивает цитаты разбора в редакторе. Текст решения не меняется, старый браузер просто не покажет подсветку. */
+  function highlightEvidence(quotes) {
+    if (!window.Highlight || !CSS.highlights) return;
+    CSS.highlights.delete('review-evidence');
+    const editor = document.getElementById('docEditor');
+    if (!editor) return;
+    const ranges = [];
+    const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const text = walker.currentNode.data.toLowerCase();
+      quotes.filter((quote) => quote && quote.length > 3).forEach((quote) => {
+        const start = text.indexOf(quote.toLowerCase());
+        if (start < 0) return;
+        const range = new Range();
+        range.setStart(walker.currentNode, start);
+        range.setEnd(walker.currentNode, start + quote.length);
+        ranges.push(range);
+      });
+    }
+    if (ranges.length) CSS.highlights.set('review-evidence', new Highlight(...ranges));
+  }
+
+  function reviewActions(attempt, review, demo) {
+    const next = !demo && review.recommendations?.[0];
+    return `
+      <div class="review-foot">
+        <button class="btn btn-primary" type="button" id="resubmitBtn">${demo ? 'Вернуться к решению' : 'Доработать решение'}</button>
+        ${next ? `<a class="btn" href="task.html?id=${AppUI.esc(next.id)}" title="${AppUI.esc(next.title)}">Следующая задача по теме</a>` : ''}
+      </div>
+      <div class="review-more">
+        <button class="link-btn" type="button" id="openAuthorBtn">Смотреть эталон</button>
+        ${attempt.server ? '<button class="link-btn" type="button" id="taskContextBtn">Условие этой попытки</button>' : ''}
+        ${attempt.server && !demo ? '<button class="link-btn" type="button" id="reviewHistoryBtn">История исправлений</button>' : ''}
+        ${demo ? '' : '<button class="link-btn" type="button" id="complainBtn">Оспорить разбор</button>'}
+      </div>`;
   }
 
   function gradeMeter(code) {
@@ -1287,101 +1335,47 @@
     const review = attempt.review;
     if (!review) return;
     const grade = review.grade;
-    const stats = review.stats;
     const demo = Store.isDemoReview(review);
+    const tone = { accent: 'accent', ok: 'ok', warn: 'warn' }[grade?.tone] || 'bad';
+    const criteria = review.criteria || [];
+    const questions = (review.agents || []).flatMap((agent) => agent.questions || []);
 
     el.reviewResultSection.classList.remove('hidden');
-    el.reviewResultSection.innerHTML = `
-      <div class="panel">
-        <div class="panel-head">
-          <p class="panel-title">Ответ на решение · ${AppUI.esc(attempt.submittedAt ? AppUI.dateTime(attempt.submittedAt) : '')}</p>
-          ${demo ? '' : `<span class="badge">${String(review.engine).includes('human') ? 'Проверено методистом' : 'Разбор ИИ'}</span>`}
+    el.reviewResultSection.innerHTML = demo ? `
+      <h2>Решение сохранено, но ещё не проверено</h2>
+      <p class="lead">Проверка ИИ в этом режиме недоступна. Пока можно сравнить свой ответ с эталоном.</p>
+      ${reviewActions(attempt, review, demo)}` : `
+      ${review.correctionReason ? `<p class="info-box">Причина исправления: ${AppUI.esc(review.correctionReason)}</p>` : ''}
+      <div class="verdict-head">
+        <div>
+          <h2>Учтено ${criteria.filter((c) => c.state === 'hit').length} из ${criteria.length}</h2>
+          <p class="lead">${AppUI.esc(grade.headline)}</p>
         </div>
+        <div class="nowrap"><span class="verdict-grade" style="color:var(--${tone})">${grade.score}</span><span class="muted"> из 100</span></div>
+      </div>
+      ${gradeMeter(grade.code)}
+      <p class="mt-16 mb-24">${AppUI.esc(review.summary)}</p>
 
-        ${demo ? `
-        <div class="verdict-head">
-          <h3 class="verdict-label">Решение сохранено, но ещё не проверено</h3>
-          <p class="verdict-summary mt-16">Проверка ИИ в этом режиме недоступна. Пока можно сравнить свой ответ с эталоном.</p>
-        </div>` : `
-        ${review.correctionReason ? `<p class="info-box">Причина исправления: ${AppUI.esc(review.correctionReason)}</p>` : ''}
+      <h3>Разбор по критериям задачи</h3>
+      <div class="crit-list">${criteria.map(renderCriterion).join('')}</div>
 
-        <!-- вердикт -->
-        <div class="verdict-head">
-          <div class="verdict-top">
-            <div>
-              <div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:var(--dim);margin-bottom:6px">ВЕРДИКТ</div>
-              <div class="verdict-label">${AppUI.esc(grade.headline)}</div>
-              <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:6px">
-                <span class="badge badge-${grade.tone === 'accent' ? 'accent' : grade.tone === 'ok' ? 'ok' : grade.tone === 'warn' ? 'warn' : 'bad'}">${AppUI.esc(grade.label)}</span>
-              </div>
-            </div>
-            <div style="margin-left:auto;text-align:right">
-              <div class="verdict-grade" style="color:var(--${grade.tone === 'accent' ? 'accent' : grade.tone === 'ok' ? 'ok' : grade.tone === 'warn' ? 'warn' : 'bad'})">${grade.score}</div>
-              <div class="mono" style="font-size:10.5px;color:var(--dim);letter-spacing:.08em">КАЧЕСТВО РЕШЕНИЯ</div>
-            </div>
-          </div>
-          ${gradeMeter(grade.code)}
-          <p class="verdict-summary mt-16">${AppUI.esc(review.summary)}</p>
+      ${questions.length ? `
+        <div class="next-questions">
+          <h3>Интервьюер спросит дальше</h3>
+          <ul>${questions.slice(0, 2).map((q) => `<li>${AppUI.esc(q)}</li>`).join('')}</ul>
+        </div>` : ''}
 
-          <div class="crit-card">
-            <h5>Почему такая оценка</h5>
-            ${review.why.map((line) => `<div class="crit-row" style="border:0;padding:4px 0"><span class="grow">${AppUI.esc(line)}</span></div>`).join('')}
-          </div>
-
-          <div class="verdict-stats">
-            <div class="vstat"><span class="k">Объём решения</span><span class="v">${stats.words} слов · ${stats.tabs} вкладок</span></div>
-            <div class="vstat"><span class="k">Диаграмм</span><span class="v">${stats.diagramTabs}</span></div>
-            <div class="vstat"><span class="k">Попытка</span><span class="v">${Store.attempts(task.id).indexOf(attempt) + 1} из ${Store.attempts(task.id).length}</span></div>
-          </div>
+      ${review.agents.map(renderAgent).join('')}
+      <details class="fold">
+        <summary>Почему такая оценка</summary>
+        <div class="fold-body">
+          <ul>${review.why.map((line) => `<li>${AppUI.esc(line)}</li>`).join('')}</ul>
+          <p>${String(review.engine).includes('human') ? 'Проверено методистом' : 'Разбор ИИ'}${attempt.submittedAt ? `, ${AppUI.esc(AppUI.dateTime(attempt.submittedAt))}` : ''}.</p>
         </div>
+      </details>
+      ${reviewActions(attempt, review, demo)}`;
 
-        <!-- агенты -->
-        ${review.agents.map(renderAgent).join('')}
-
-        <!-- рубрика -->
-        <div class="review-agent">
-          <div class="ra-head">
-            <span class="ra-avatar" style="color:var(--accent);background:var(--accent-soft);border-color:rgba(211,242,106,.35)">РБ</span>
-            <div>
-              <div class="ra-name">Разбор по критериям задачи</div>
-              <div class="ra-role">что учтено и что нет — с подтверждением из вашего текста</div>
-            </div>
-          </div>
-          <div class="crit-card" style="margin-top:0">
-            ${review.criteria.map((c) => {
-              const cls = c.state === 'hit' ? 'hit' : c.state === 'partial' ? 'miss' : 'crit';
-              const label = c.state === 'hit' ? 'учтено' : c.state === 'partial' ? 'частично' : 'не учтено';
-              return `
-                <div class="crit-row">
-                  <span class="state ${cls}">${label}</span>
-                  <span class="grow">
-                    <span style="color:var(--text)">${AppUI.esc(c.title)}</span>
-                    ${c.state === 'hit' && c.evidence ? `<div class="why">В решении: «${AppUI.esc(c.evidence)}»</div>` : ''}
-                    ${c.state !== 'hit' && c.why ? `<div class="why">Почему важно: ${AppUI.esc(c.why)}</div>` : ''}
-                  </span>
-                  <span class="badge" style="align-self:flex-start">${typeof c.weightValue === 'number' ? `вес ${c.weightValue}` : c.weight === 'high' ? 'ключевой' : c.weight === 'mid' ? 'важный' : 'плюс'}</span>
-                </div>`;
-            }).join('')}
-          </div>
-        </div>`}
-
-        <!-- что дальше -->
-        <div class="review-foot">
-          ${!demo && review.recommendations && review.recommendations.length ? `
-            <div class="grow">
-              <div class="mono" style="font-size:10.5px;color:var(--dim);letter-spacing:.1em;margin-bottom:8px">ЧТО ПОТРЕНИРОВАТЬ ДАЛЬШЕ</div>
-              <div class="row" style="gap:8px;flex-wrap:wrap">
-                ${review.recommendations.map((rec) => `<a class="btn btn-ghost btn-sm" href="task.html?id=${AppUI.esc(rec.id)}">${AppUI.esc(rec.title.slice(0, 44))}${rec.title.length > 44 ? '…' : ''} · ${AppUI.esc(Store.level(rec.level).name)}</a>`).join('')}
-              </div>
-            </div>` : '<div class="grow"></div>'}
-          <span class="note">${demo ? 'сохранено' : 'ревью'} ${AppUI.timeAgo(attempt.submittedAt)}</span>
-          ${attempt.server ? '<button class="btn btn-ghost btn-sm" type="button" id="taskContextBtn">Условие этой попытки</button>' : ''}
-          ${attempt.server && !demo ? '<button class="btn btn-ghost btn-sm" type="button" id="reviewHistoryBtn">История исправлений</button>' : ''}
-          ${demo ? '' : '<button class="btn btn-ghost btn-sm" type="button" id="complainBtn">Оспорить</button>'}
-          <button class="btn btn-outline btn-sm" type="button" id="openAuthorBtn">Смотреть эталон</button>
-          <button class="btn btn-primary btn-sm" type="button" id="resubmitBtn">${demo ? 'Вернуться к решению' : 'Доработать и отправить снова'}</button>
-        </div>
-      </div>`;
+    highlightEvidence(demo ? [] : criteria.filter((c) => c.state === 'hit').map((c) => c.evidence));
 
     document.getElementById('reviewHistoryBtn')?.addEventListener('click', async () => {
       try {
@@ -1403,14 +1397,9 @@
     });
 
     document.getElementById('resubmitBtn').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => {
-        const panel = document.querySelector('.pane[aria-label="Ваше решение"]');
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const editor = document.getElementById('docEditor');
-        if (editor) editor.focus();
-        if (!demo) AppUI.toast('Поправьте решение по замечаниям и отправьте ещё раз — сравним попытки', 'ok');
-      }, 400);
+      const editor = document.getElementById('docEditor') || document.getElementById('diagramCode');
+      document.querySelector('.pane[aria-label="Ваше решение"]').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (editor) editor.focus({ preventScroll: true });
     });
 
     document.getElementById('openAuthorBtn').addEventListener('click', () => {
@@ -1443,62 +1432,20 @@
     });
   }
 
+  /** Полный разбор агента свёрнут: главное уже сказано по критериям выше. */
   function renderAgent(agent) {
+    const item = (entry, text) => `<li><strong>${AppUI.esc(entry.title)}.</strong> ${AppUI.esc(text || '')}</li>`;
     return `
-      <div class="review-agent ${AppUI.esc(agent.id)}">
-        <div class="ra-head">
-          <span class="ra-avatar ${AppUI.esc(agent.id)}">${AppUI.esc(agent.initials)}</span>
-          <div>
-            <div class="ra-name">${AppUI.esc(agent.name)}</div>
-            <div class="ra-role">Агент · ${AppUI.esc(agent.role)}</div>
-          </div>
-          <div class="ra-score">
-            <div class="num">${agent.score.toFixed(1)}</div>
-            <div class="lbl">оценка / 10</div>
-          </div>
+      <details class="fold review-agent ${AppUI.esc(agent.id)}">
+        <summary>${agent.id === 'sa' ? 'Разбор аналитика' : 'Разбор архитектора'}, ${agent.score.toFixed(1)} из 10</summary>
+        <div class="fold-body">
+          <p>${AppUI.esc(agent.narrative)}</p>
+          ${agent.covered.length ? `<h4>Что учтено</h4><ul>${agent.covered.map((c) => item(c, c.detail)).join('')}</ul>` : ''}
+          ${agent.missed.length ? `<h4>Что не учтено</h4><ul>${agent.missed.map((c) => item(c, (c.why || '') + (c.state === 'partial' ? ' Затронуто, но не раскрыто.' : ''))).join('')}</ul>` : ''}
+          ${agent.improve.length ? `<h4>Как усилить</h4><ul>${agent.improve.map((c) => item(c, c.detail)).join('')}</ul>` : ''}
+          ${agent.questions.length ? `<h4>Что спросят на собеседовании</h4><ol>${agent.questions.map((q) => `<li>${AppUI.esc(q)}</li>`).join('')}</ol>` : ''}
         </div>
-
-        <div class="row mb-16" style="gap:6px;flex-wrap:wrap">
-          <span class="badge">покрыто ${agent.coverage}% моей зоны</span>
-          ${agent.checks.map((c) => `<span class="chip">${AppUI.esc(c)}</span>`).join('')}
-        </div>
-
-        <div class="ra-cols">
-          <div class="ra-block good">
-            <h5><span class="dot"></span>Что учтено</h5>
-            <ul class="ra-list">
-              ${agent.covered.length
-                ? agent.covered.map((item) => `<li><span class="ico">✓</span><span><strong>${AppUI.esc(item.title)}.</strong> ${AppUI.esc(item.detail)}</span></li>`).join('')
-                : '<li><span class="ico">−</span><span class="muted">Пока не за что зацепиться: решение слишком общее. Начните со структуры ответа.</span></li>'}
-            </ul>
-          </div>
-          <div class="ra-block miss">
-            <h5><span class="dot"></span>Что не учтено</h5>
-            <ul class="ra-list">
-              ${agent.missed.length
-                ? agent.missed.map((item) => `<li><span class="ico ${item.critical ? 'crit' : ''}">${item.critical ? '!' : '−'}</span><span><strong>${AppUI.esc(item.title)}.</strong> ${AppUI.esc(item.why || '')}${item.state === 'partial' ? ' <span class="dim">(затронуто, но не раскрыто)</span>' : ''}</span></li>`).join('')
-                : '<li><span class="ico">✓</span><span class="muted">Существенных пробелов в моей зоне не нашлось.</span></li>'}
-            </ul>
-          </div>
-        </div>
-
-        <div class="ra-narrative">
-          <span class="lbl">${agent.id === 'sa' ? 'Разбор аналитика' : 'Разбор архитектора'}</span>
-          ${AppUI.esc(agent.narrative)}
-        </div>
-
-        ${agent.improve.length ? `
-          <div class="crit-card">
-            <h5>Как усилить</h5>
-            ${agent.improve.map((item) => `<div class="crit-row"><span class="grow"><span style="color:var(--text)">${AppUI.esc(item.title)}</span><div class="why">${AppUI.esc(item.detail)}</div></span></div>`).join('')}
-          </div>` : ''}
-
-        ${agent.questions.length ? `
-          <div class="ra-questions crit-card">
-            <h5>Что бы вас спросили на собеседовании</h5>
-            <ol>${agent.questions.map((q) => `<li>${AppUI.esc(q)}</li>`).join('')}</ol>
-          </div>` : ''}
-      </div>`;
+      </details>`;
   }
 
   /* ==================== история попыток ==================== */
@@ -1512,17 +1459,15 @@
     }
     el.attemptsSection.classList.remove('hidden');
     el.attemptsSection.innerHTML = `
-      <div class="panel">
-        <div class="panel-head">
-          <p class="panel-title">История попыток · ${attempts.length}</p>
-        </div>
-        <div class="panel-body" style="padding:12px">
+      <details class="fold">
+        <summary>История попыток: ${attempts.length}</summary>
+        <div class="fold-body">
           ${attempts.slice().reverse().map((attempt) => {
             const isActive = activeAttempt && attempt.id === activeAttempt.id;
             const demo = Store.isDemoReview(attempt.review);
             const grade = !demo && attempt.review ? attempt.review.grade : null;
             return `
-              <div class="plan-item" style="margin-bottom:6px;${isActive ? 'border-color:rgba(211,242,106,.4)' : ''}">
+              <div class="plan-item" style="margin-bottom:6px;${isActive ? 'border-color:var(--accent)' : ''}">
                 <span class="n">${AppUI.esc(AppUI.dateTime(attempt.submittedAt))}</span>
                 <div>
                   <div class="t">${demo ? 'Решение сохранено · без оценки' : grade ? AppUI.esc(grade.label) : attempt.status === 'failed' ? 'Не удалось проверить' : 'Ревью в процессе…'}</div>
@@ -1535,7 +1480,7 @@
               </div>`;
           }).join('')}
         </div>
-      </div>`;
+      </details>`;
 
     el.attemptsSection.querySelectorAll('[data-show-attempt]').forEach((button) => {
       button.addEventListener('click', () => {

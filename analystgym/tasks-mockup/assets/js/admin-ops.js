@@ -640,7 +640,7 @@ window.AdminOps = (function () {
               </div>`).join('')}
             <div class="mono dim" style="font-size:10.5px;letter-spacing:.1em;margin:12px 0 8px">КРИТЕРИИ: УЧТЕНО / НЕТ</div>
             ${(review.criteria || []).map((c) => `
-              <div class="crit-row" style="font-size:12.5px">
+              <div class="crit-row row" style="align-items:flex-start;padding:6px 0;font-size:12.5px">
                 <span class="state ${c.state === 'hit' ? 'hit' : c.state === 'partial' ? 'miss' : 'crit'}">${c.state === 'hit' ? 'учтено' : c.state === 'partial' ? 'частично' : 'не учтено'}</span>
                 <span class="grow">${AppUI.esc(c.title)}</span>
               </div>`).join('')}
@@ -670,7 +670,7 @@ window.AdminOps = (function () {
             <div class="card" style="padding:18px;${agent.enabled ? '' : 'opacity:.65'}">
               <div class="row-between mb-16" style="flex-wrap:wrap;gap:10px">
                 <div class="row" style="gap:12px">
-                  <span class="ra-avatar ${AppUI.esc(agent.id)}" style="width:38px;height:38px;font-size:12px">${AppUI.esc(agent.initials)}</span>
+                  <span class="agent-avatar ${AppUI.esc(agent.id)}" style="width:38px;height:38px;font-size:12px">${AppUI.esc(agent.initials)}</span>
                   <div>
                     <div style="font-weight:650;font-size:15px">${AppUI.esc(agent.name)}</div>
                     <div class="mono dim" style="font-size:11px">${AppUI.esc(agent.role)}</div>
@@ -684,8 +684,8 @@ window.AdminOps = (function () {
               <div class="grid-2" style="gap:14px;align-items:start">
                 <div>
                   <div class="mono dim" style="font-size:10.5px;letter-spacing:.1em;margin-bottom:8px">ФОКУС ПРОВЕРКИ</div>
-                  <ul class="ra-list">
-                    ${(agent.checks || []).map((c) => `<li><span class="ico">✓</span><span>${AppUI.esc(c)}</span></li>`).join('')}
+                  <ul>
+                    ${(agent.checks || []).map((c) => `<li>${AppUI.esc(c)}</li>`).join('')}
                   </ul>
                   <button class="btn btn-ghost btn-sm mt-16" type="button" data-agent-edit="${AppUI.esc(agent.id)}">Настроить фокус</button>
                 </div>

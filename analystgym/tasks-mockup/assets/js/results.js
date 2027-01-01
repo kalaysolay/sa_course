@@ -258,8 +258,8 @@
                 </div>`;
               }).join('')}
             </div>
-            <div class="ra-narrative" style="margin-top:0">
-              <span class="lbl">Разбор</span>
+            <div class="info-box" style="margin-top:0">
+              <div class="ib-title">Разбор</div>
               ${AppUI.esc(item.explain)}
             </div>
           </div>

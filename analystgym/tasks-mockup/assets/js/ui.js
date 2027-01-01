@@ -39,10 +39,11 @@
     };
   };
 
-  /* ---------- тема оформления (серая IDE / светлая) ---------- */
+  /* ---------- тема оформления (тёмная по умолчанию / светлая) ---------- */
 
+  // id 'gray' остался от прежней серой темы: он уже сохранён в браузерах посетителей.
   const THEMES = [
-    { id: 'gray', name: 'Серая · IDE' },
+    { id: 'gray', name: 'Тёмная' },
     { id: 'light', name: 'Светлая' }
   ];
 
@@ -54,7 +55,7 @@
   UI.theme = function () {
     try {
       const saved = localStorage.getItem('sa-trainer:theme');
-      // Прежнюю тёмную тему и неизвестные значения заменяем серой IDE.
+      // Неизвестные значения заменяем основной, тёмной темой.
       if (saved === 'light') return saved;
       return 'gray';
     } catch (error) {
@@ -77,7 +78,7 @@
       const label = button.querySelector('[data-theme-label]');
       if (label) label.textContent = themeName(value);
       if (button.hasAttribute('data-theme-switch')) {
-        const next = value === 'light' ? 'серую тему (IDE)' : 'светлую тему';
+        const next = value === 'light' ? 'тёмную тему' : 'светлую тему';
         button.title = `Включить ${next}`;
         button.setAttribute('aria-label', button.title);
       } else {
@@ -123,9 +124,14 @@
     return `<span class="level ${UI.esc(level.cssClass || '')}">${UI.esc(level.name)}</span>`;
   };
 
+  /** «Лёгкая задача»: в справочнике названия в мужском роде, про уровень. Свои уровни из админки — как есть. */
+  UI.taskLevelName = function (level) {
+    return { easy: 'Лёгкая', medium: 'Средняя', hard: 'Сложная' }[level.id] || level.name;
+  };
+
   UI.levelPill = function (levelId) {
     const level = window.Store.level(levelId);
-    return `<span class="level-pill ${UI.esc(level.cssClass || '')}">${UI.esc(level.name)}</span>`;
+    return `<span class="level-pill ${UI.esc(level.cssClass || '')}">${UI.esc(UI.taskLevelName(level))}</span>`;
   };
 
   UI.tagChips = function (tagIds, limit) {
@@ -169,11 +175,10 @@
 
   /* ---------- шапка и подвал (навигация — отдельно под каждый продукт) ---------- */
 
+  /* Три раздела на виду; подборки, курсы и вопросы — в подвале, чтобы новичок не выбирал из десяти ссылок. */
   const NAV_PRACTICE = [
     { href: 'catalog.html', label: 'Задачи', id: 'catalog' },
-    { href: 'collections.html', label: 'Подборки', id: 'collections' },
-    { label: 'Курсы', id: 'courses', href: 'courses.html' },
-    { href: 'index.html#how', label: 'Как это работает', id: 'how' },
+    { href: 'assessment.html', label: 'Тест', id: 'assessment' },
     { href: 'index.html#pricing', label: 'Цены', id: 'pricing' }
   ];
 
@@ -188,8 +193,7 @@
     return encodeURIComponent(page + (window.location.search || ''));
   }
 
-  /* Вход/кабинет в шапке: гостю — текстовые ссылки (кнопка здесь одна —
-     «К задачам», иначе два одинаковых primary рядом), своему — имя и выход.
+  /* Вход/кабинет в шапке: гостю — одна кнопка «Войти», своему — имя и выход.
      Api подтягивается асинхронно (ready), поэтому рисуем дважды: сразу
      гостевой вариант и повторно после ready (без сервера останется гость). */
   function paintAuthSlot(mount) {
@@ -201,9 +205,8 @@
       const user = window.Api ? Api.user : null;
       if (!user) {
         const next = returnPage();
-        target.innerHTML = `
-          <a class="link-btn" href="login.html${next ? '?next=' + next : ''}">Войти</a>
-          <a class="link-btn" href="login.html?mode=register${next ? '&next=' + next : ''}">Регистрация</a>`;
+        // Регистрация — вкладка той же страницы: две ссылки рядом спорили друг с другом.
+        target.innerHTML = `<a class="btn btn-primary btn-sm" href="login.html${next ? '?next=' + next : ''}">Войти</a>`;
         return;
       }
       const short = String(user.name || user.email || 'Кабинет').split(' ')[0];
@@ -231,16 +234,13 @@
     UI.initTheme();
     const isCourse = product === 'course';
     const nav = isCourse ? NAV_COURSE : NAV_PRACTICE;
-    const stats = window.Store.stats();
-    const levelName = stats.assessment ? stats.assessment.grade.name : null;
 
     mount.className = 'site-header';
     mount.innerHTML = `
-      <div class="wrap wrap-wide">
+      <div class="wrap">
         <a class="brand" href="index.html" title="AnalystGym — на главную">
           ${UI.logoImg()}
-          <span>Analyst<span style="color:var(--accent)">Gym</span></span>
-          <span class="brand-sub hidden-mobile">${isCourse ? 'курсы для аналитиков' : 'тренажёр собеседований'}</span>
+          <span>AnalystGym</span>
         </a>
         <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false">☰</button>
         <nav class="main-nav" aria-label="Основная навигация">
@@ -250,17 +250,9 @@
         </nav>
         <div class="header-actions">
           <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-theme-switch aria-label="Включить светлую тему" title="Включить светлую тему">
-            <svg class="theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-            <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
           </button>
           <span data-auth-slot style="display:contents"></span>
-          ${!isCourse && (stats.reviewed || stats.assessment) ? `
-            <div class="progress-chip" title="Ваш прогресс">
-              <span class="avatar">Я</span>
-              <span>
-                ${levelName ? `знания: <b>${UI.esc(levelName)}</b>` : `решено <b>${stats.reviewed}</b>`}
-              </span>
-            </div>` : ''}
           ${isCourse
             ? '<a class="btn btn-primary btn-sm" href="index.html">Онлайн-тренажёр</a>'
             : ''}
