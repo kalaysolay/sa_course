@@ -20,8 +20,8 @@
   document.addEventListener('DOMContentLoaded', async () => {
     if (window.Api) await Api.ready;
     if (!CourseLessons.demoMode()) return;
-    AppUI.mountHeader('courses', 'course');
-    AppUI.mountFooter('course');
+    AppUI.mountHeader('courses');
+    AppUI.mountFooter();
 
     const id = AppUI.qs('id') || 'interactive-course';
     course = id ? Store.course(id) : null;

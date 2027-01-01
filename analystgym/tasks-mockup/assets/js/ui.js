@@ -173,17 +173,15 @@
     });
   };
 
-  /* ---------- шапка и подвал (навигация — отдельно под каждый продукт) ---------- */
+  /* ---------- шапка и подвал ---------- */
 
-  /* Три раздела на виду; подборки, курсы и вопросы — в подвале, чтобы новичок не выбирал из десяти ссылок. */
-  const NAV_PRACTICE = [
+  /* Меню одно на весь сайт: тренажёр и курсы — разделы одного продукта, а не два сайта. */
+  const NAV = [
     { href: 'catalog.html', label: 'Задачи', id: 'catalog' },
+    { href: 'collections.html', label: 'Подборки', id: 'collections' },
+    { href: 'courses.html', label: 'Курсы', id: 'courses' },
     { href: 'assessment.html', label: 'Тест', id: 'assessment' },
     { href: 'index.html#pricing', label: 'Цены', id: 'pricing' }
-  ];
-
-  const NAV_COURSE = [
-    { label: 'Курсы', id: 'courses', href: 'courses.html' }
   ];
 
   /* Куда вернуть после входа: на ту же страницу. С главной и страницы входа — в кабинет, как раньше. */
@@ -228,12 +226,10 @@
     window.addEventListener('ag:session-expired', paint);
   }
 
-  UI.mountHeader = function (active, product) {
+  UI.mountHeader = function (active) {
     const mount = document.getElementById('siteHeader');
     if (!mount) return;
     UI.initTheme();
-    const isCourse = product === 'course';
-    const nav = isCourse ? NAV_COURSE : NAV_PRACTICE;
 
     mount.className = 'site-header';
     mount.innerHTML = `
@@ -244,18 +240,13 @@
         </a>
         <button class="icon-btn burger" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false">☰</button>
         <nav class="main-nav" aria-label="Основная навигация">
-          ${nav.map((item) => item.comingSoon
-            ? `<span class="nav-coming-soon">${UI.esc(item.label)} <small>Скоро</small></span>`
-            : `<a href="${item.href}" ${item.id === active ? 'aria-current="page"' : ''}>${UI.esc(item.label)}</a>`).join('')}
+          ${NAV.map((item) => `<a href="${item.href}" ${item.id === active ? 'aria-current="page"' : ''}>${UI.esc(item.label)}</a>`).join('')}
         </nav>
         <div class="header-actions">
           <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-theme-switch aria-label="Включить светлую тему" title="Включить светлую тему">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
           </button>
           <span data-auth-slot style="display:contents"></span>
-          ${isCourse
-            ? '<a class="btn btn-primary btn-sm" href="index.html">Онлайн-тренажёр</a>'
-            : ''}
         </div>
       </div>`;
     paintAuthSlot(mount);
@@ -298,43 +289,27 @@
     UI.initTheme();
   };
 
-  const FOOTERS = {
-    practice: [
-      { title: 'Практика', links: [
-        ['catalog.html', 'Каталог задач'],
-        ['collections.html', 'Подборки по доменам'],
-        ['courses.html', 'Курсы'],
-        ['results.html', 'Мои результаты']
-      ]},
-      { title: 'Домены', links: [
-        ['collections.html#integrations', 'Интеграции'],
-        ['collections.html#system-design', 'Системный дизайн'],
-        ['collections.html#databases', 'Базы данных и SQL'],
-        ['collections.html#requirements', 'Требования']
-      ]},
-      { title: 'Платформа', links: [
-        ['index.html', 'Главная'],
-        ['index.html#pricing', 'Цены'],
-        ['index.html#faq', 'Вопросы и ответы'],
-        ['privacy.html', 'Обработка данных'],
-        ['terms.html', 'Оферта']
-      ]}
-    ],
-    course: [
-      { title: 'Курсы', links: [
-        ['courses.html', 'Курсы']
-      ]},
-      { title: 'Тренажёр', links: [
-        ['index.html', 'Онлайн-тренажёр'],
-        ['catalog.html', 'Каталог задач']
-      ]},
-      { title: 'Платформа', links: [
-        ['index.html', 'Главная'],
-        ['privacy.html', 'Обработка данных'],
-        ['terms.html', 'Оферта']
-      ]}
-    ]
-  };
+  const FOOTER = [
+    { title: 'Практика', links: [
+      ['catalog.html', 'Каталог задач'],
+      ['collections.html', 'Подборки по доменам'],
+      ['courses.html', 'Курсы'],
+      ['results.html', 'Мои результаты']
+    ]},
+    { title: 'Домены', links: [
+      ['collections.html#integrations', 'Интеграции'],
+      ['collections.html#system-design', 'Системный дизайн'],
+      ['collections.html#databases', 'Базы данных и SQL'],
+      ['collections.html#requirements', 'Требования']
+    ]},
+    { title: 'Платформа', links: [
+      ['index.html', 'Главная'],
+      ['index.html#pricing', 'Цены'],
+      ['index.html#faq', 'Вопросы и ответы'],
+      ['privacy.html', 'Обработка данных'],
+      ['terms.html', 'Оферта']
+    ]}
+  ];
 
   /* Ссылки для персонала (админка): по умолчанию скрыты (fail-closed),
      показываем только METHODIST/REVIEWER/LLM_ADMIN/SUPERADMIN после ready.
@@ -361,14 +336,11 @@
     }
   }
 
-  UI.mountFooter = function (product) {
+  UI.mountFooter = function () {
     const mount = document.getElementById('siteFooter');
     if (!mount) return;
-    const isCourse = product === 'course';    const columns = FOOTERS[isCourse ? 'course' : 'practice'];
     const demo = !window.Api || Api.mode === 'embedded';
-    const about = isCourse
-      ? 'Уроки для аналитиков: теория, проверки понимания и практика.'
-      : 'Тренажёр для системных и бизнес-аналитиков: практические задачи, предварительное автоматическое ревью и диагностика знаний.';
+    const about = 'Качалка для системных и бизнес-аналитиков: практические задачи с разбором ИИ, подборки, тест и курсы.';
     mount.className = 'site-footer';
     mount.innerHTML = `
       <div class="wrap">
@@ -381,12 +353,10 @@
             <p class="footer-note">${about}</p>
             ${demo ? '<p class="footer-note mono" style="margin-top:14px;font-size:12px">Статическое демо · решения и результаты в браузере · заявки отправляются отдельно</p>' : ''}
           </div>
-          ${columns.map((col) => `
+          ${FOOTER.map((col) => `
             <div class="footer-col">
               <h4>${UI.esc(col.title)}</h4>
-              ${col.links.map(([href, label]) => href
-                ? `<a href="${href}">${UI.esc(label)}</a>`
-                : `<span class="nav-coming-soon">${UI.esc(label)}</span>`).join('')}
+              ${col.links.map(([href, label]) => `<a href="${href}">${UI.esc(label)}</a>`).join('')}
             </div>`).join('')}
           ${demo ? `<div class="footer-col">
             <h4>Демо</h4>

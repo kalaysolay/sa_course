@@ -58,6 +58,19 @@
 .lift-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 0 24px 24px; }
 .lift-caption p { flex: 1 1 200px; margin: 0; font-size: 16px; line-height: 1.4; }
 
+/* ---------- подборки ---------- */
+.home-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.home-collections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.home-collections a {
+  display: flex; flex-direction: column; gap: 6px; min-height: 168px; padding: 22px 24px; border-radius: 22px;
+  background: var(--panel); transition: transform 0.3s var(--ease), background 0.2s, color 0.2s;
+}
+.home-collections a:hover { transform: translateY(-6px); background: var(--lime); color: var(--ink); }
+.home-collections b { font-size: 21px; line-height: 1.25; }
+.home-collections span, .home-collections small { color: var(--muted); font-size: 16px; }
+.home-collections small { margin-top: auto; }
+.home-collections a:hover span, .home-collections a:hover small { color: var(--ink); }
+
 /* ---------- один вопрос ---------- */
 .home-quiz {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px 52px;
@@ -128,11 +141,14 @@ html[data-theme="light"] .price-main .btn { --btn-main: var(--lime); --btn-main-
 .home-geo a { text-decoration: underline; }
 
 @media (max-width: 820px) {
+  .home-collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lift, .home-quiz, .prices { grid-template-columns: minmax(0, 1fr); }
   .lift-stage { order: -1; }
   .lift-levels button[aria-pressed="true"] { transform: none; }
 }
 @media (max-width: 560px) {
+  .home-collections { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .home-collections a { min-height: 0; }
   .home-hero, .home-quiz { border-radius: 26px; }
   .home-go, .home-go .btn { width: 100%; }
   .home-go .btn { padding: 0 14px; font-size: 18px; }

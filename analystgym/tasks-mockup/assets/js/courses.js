@@ -23,8 +23,8 @@
   document.addEventListener('DOMContentLoaded', async () => {
     if (window.Api) await Api.ready;
     if (!CourseLessons.demoMode()) return;
-    AppUI.mountHeader('courses', 'course');
-    AppUI.mountFooter('course');
+    AppUI.mountHeader('courses');
+    AppUI.mountFooter();
     document.getElementById('coursesLead').textContent = 'Локальные примеры уроков. Тест, API и SQL в этом режиме показывают работу интерфейса.';
 
     const courses = (SA_DATA.courses || []);

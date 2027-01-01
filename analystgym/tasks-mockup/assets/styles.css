@@ -391,11 +391,10 @@ html[data-theme="light"] .theme-toggle svg { transform: rotate(180deg); }
 
 /* На виду только то, чем пользуются все: поиск, тема и вес. Остальное — в «Ещё фильтры». */
 .list-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-.list-toolbar .search input, .list-toolbar .select, .more-filters .select {
+.list-toolbar .search input, .more-filters .select {
   min-height: 48px; border: 0; box-shadow: inset 0 0 0 1px var(--muted); border-radius: var(--r-md); font-size: 16px;
 }
 .list-toolbar .search input { padding-left: 16px; }
-.list-toolbar .select { flex: 0 1 220px; min-width: 0; }
 .segmented { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 15px; background: var(--panel-2); }
 .segmented button {
   min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; color: inherit;
@@ -403,6 +402,8 @@ html[data-theme="light"] .theme-toggle svg { transform: rotate(180deg); }
 }
 .segmented button[aria-pressed="true"] { background: #45494e; }
 html[data-theme="light"] .segmented button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px #0003; }
+.collection-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.collection-tabs .tag-filter { min-height: 44px; padding: 0 16px; font-size: 15px; }
 .more-filters { margin-bottom: 14px; }
 .more-filters > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: 16px; cursor: pointer; }
 /* inline-flex убирает стандартный треугольник, поэтому рисуем свой */
@@ -1130,9 +1131,11 @@ html[data-theme="light"] .field textarea:focus { border-color: rgba(77, 124, 15,
   .grid-4 { grid-template-columns: 1fr; }
   .kpi-row { grid-template-columns: 1fr 1fr; }
   .catalog-layout { padding: 20px 16px 48px; }
+  /* Семь подборок в столбик отодвигали бы список на экран вниз: листаем их вбок. */
+  .collection-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; scrollbar-width: none; }
+  .collection-tabs .tag-filter { flex: none; }
   .list-toolbar .segmented { width: 100%; flex-wrap: nowrap; }
   .list-toolbar .segmented button { flex: 1; padding: 0 4px; font-size: 15px; }
-  .list-toolbar .select { flex: 1 1 100%; }
   .task-row { padding-inline: 16px 12px; }
   .task-row .level { width: auto; font-size: 0; gap: 0; }
   .task-row .level::before { width: 58px; height: 33px; }
@@ -1293,8 +1296,6 @@ html[data-theme="light"] .switch[aria-checked="true"] {
 .consent + .field-error { margin: -6px 0 12px 28px; }
 .field input[aria-invalid="true"]:not([type="checkbox"]) { border-color: var(--bad); }
 
-.nav-coming-soon { color: var(--muted); font-size: 13px; }
-.nav-coming-soon small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; margin-left: 4px; }
 
 /* страница курса: сайдбар уроков + контент */
 .learn-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; padding: 24px 0 80px; align-items: start; }

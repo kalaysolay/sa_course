@@ -239,8 +239,8 @@
   document.addEventListener('DOMContentLoaded', async () => {
     await Api.ready;
     if (CourseLessons.demoMode()) return;
-    AppUI.mountHeader('courses', 'course');
-    AppUI.mountFooter('course');
+    AppUI.mountHeader('courses');
+    AppUI.mountFooter();
     const catalogHost = document.getElementById('coursesHost');
     const host = catalogHost || document.getElementById('courseHost');
     window.addEventListener('ag:before-account-change', () => { stopped = true; host.replaceChildren(); });

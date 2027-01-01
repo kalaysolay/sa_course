@@ -127,15 +127,16 @@
 
   /* ---------- рендер фильтров ---------- */
 
-  /* Подборки — это темы: в списке их одна, но ссылка с несколькими темами продолжает работать. */
-  function renderTopicSelect() {
-    const select = document.getElementById('topicSelect');
-    const collections = Store.dictionaries().collections.filter((c) => c.active !== false);
-    const many = state.collections.size > 1;
-    select.innerHTML = '<option value="">Все темы</option>'
-      + (many ? '<option value="many">Несколько тем</option>' : '')
-      + collections.map((c) => `<option value="${AppUI.esc(c.id)}">${AppUI.esc(c.name)}</option>`).join('');
-    select.value = many ? 'many' : [...state.collections][0] || '';
+  /** Подборки на виду: один клик собирает задачи темы, повторный возвращает все. */
+  function renderCollectionTabs() {
+    const ids = new Set(Store.tasks().map((task) => task.id));
+    const collections = Store.dictionaries().collections
+      .map((c) => ({ ...c, count: (c.taskIds || []).filter((id) => ids.has(id)).length }))
+      .filter((c) => c.active !== false && c.count);
+    const button = (id, name, count, on) =>
+      `<button type="button" class="tag-filter" data-collection="${AppUI.esc(id)}" aria-pressed="${on}">${AppUI.esc(name)} <span class="count">${count}</span></button>`;
+    document.getElementById('collectionTabs').innerHTML = button('', 'Все задачи', ids.size, !state.collections.size)
+      + collections.map((c) => button(c.id, c.name, c.count, state.collections.has(c.id))).join('');
   }
 
   function renderLevelFilters() {
@@ -215,12 +216,8 @@
     const host = document.getElementById('activeFilters');
     const chips = [];
 
-    // Поиск, тема и сложность видны в самих полях: повторяем здесь только то, что спрятано в «Ещё фильтры».
+    // Поиск, подборка и сложность видны в самих полях: повторяем здесь только то, что спрятано в «Ещё фильтры».
     state.tags.forEach((id) => chips.push({ label: Store.tag(id).name, clear: () => state.tags.delete(id) }));
-    if (state.collections.size > 1) state.collections.forEach((id) => {
-      const collection = Store.collection(id);
-      chips.push({ label: `тема: ${collection ? collection.name : id}`, clear: () => state.collections.delete(id) });
-    });
     state.statuses.forEach((id) => {
       const item = STATUS_LIST.find((s) => s.id === id);
       chips.push({ label: item ? item.label : id, clear: () => state.statuses.delete(id) });
@@ -263,7 +260,7 @@
       empty.innerHTML = `
         <div class="empty-state">
           <h2>Ничего не нашлось</h2>
-          <p class="muted" style="margin-bottom:16px">Попробуйте другую тему или сложность.</p>
+          <p class="muted" style="margin-bottom:16px">Попробуйте другую подборку или сложность.</p>
           <button class="btn btn-ghost" type="button" id="emptyReset">Сбросить фильтры</button>
         </div>`;
       document.getElementById('emptyReset').addEventListener('click', resetAll);
@@ -273,7 +270,9 @@
     empty.innerHTML = '';
 
     host.innerHTML = filtered.map((task) => {
-      const topic = Store.collectionsOfTask(task.id)[0];
+      // Задача бывает в нескольких подборках: подписываем той, которую человек выбрал.
+      const own = Store.collectionsOfTask(task.id);
+      const topic = own.find((c) => state.collections.has(c.id)) || own[0];
       return `
         <a class="task-row" href="task.html?id=${AppUI.esc(task.id)}">
           <span class="task-title">${AppUI.esc(task.title)}</span>
@@ -301,7 +300,7 @@
   function update() {
     writeUrl();
     renderLevelFilters();
-    renderTopicSelect();
+    renderCollectionTabs();
     renderStatusFilters();
     renderTagFilters();
     renderActiveFilters();
@@ -348,11 +347,15 @@
     });
 
     document.getElementById('resetFilters').addEventListener('click', resetAll);
-    document.getElementById('topicSelect').addEventListener('change', (event) => {
-      if (event.target.value === 'many') return;
+    document.getElementById('collectionTabs').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-collection]');
+      if (!button) return;
+      const id = button.dataset.collection;
+      const same = state.collections.size === 1 && state.collections.has(id);
       state.collections.clear();
-      if (event.target.value) state.collections.add(event.target.value);
+      if (id && !same) state.collections.add(id);
       update();
+      document.querySelector(`#collectionTabs [data-collection="${CSS.escape(id)}"]`)?.focus();
     });
     document.getElementById('levelFilters').addEventListener('click', (event) => {
       const button = event.target.closest('[data-level]');
@@ -366,5 +369,7 @@
     });
     // Первый рендер ждёт Api: если рядом поднят backend, каталог приедет из Postgres.
     update();
+    // На телефоне подборки листаются вбок: пришли по ссылке — показываем выбранную.
+    document.querySelector('#collectionTabs [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   });
 })();

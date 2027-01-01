@@ -124,6 +124,20 @@
     }
   }
 
+  function paintCollections() {
+    const tasks = Store.tasks();
+    const collections = Store.dictionaries().collections
+      .map((c) => ({ ...c, count: (c.taskIds || []).filter((id) => tasks.some((t) => t.id === id)).length }))
+      .filter((c) => c.active !== false && c.count);
+    document.getElementById('homeCollections').hidden = !collections.length;
+    document.getElementById('landingCollections').innerHTML = collections.slice(0, 6).map((c) => `
+      <a href="catalog.html?collection=${encodeURIComponent(c.id)}">
+        <b>${AppUI.esc(c.name)}</b>
+        <span>${AppUI.esc(c.tagline || '')}</span>
+        <small>${c.count} ${AppUI.plural(c.count, ['задача', 'задачи', 'задач'])}</small>
+      </a>`).join('');
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     if (window.Api) await Api.ready;
     AppUI.mountHeader('home');
@@ -134,6 +148,7 @@
       if (hint) button.querySelector('[data-lift-time]').textContent = hint;
     });
     paintLevel();
+    paintCollections();
 
     // Новичка ведём сразу в задачу, минуя каталог: первая лёгкая, которую он ещё не решал.
     const first = Store.tasks().find((task) => task.level === 'easy' && Store.status(task.id) !== 'reviewed');
