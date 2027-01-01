@@ -69,8 +69,9 @@ tasks-mockup/
     vendor/           mermaid + plantuml (локальный рендер)
     js/
       data-core.js      уровни, метки, подборки, компетенции, грейды
-      data-tasks-1.js   задачи: интеграции + системный дизайн (5)
-      data-tasks-2.js   задачи: базы данных + требования (8)
+      data-tasks-1.js   задачи: интеграции + системный дизайн (9)
+      data-tasks-2.js   задачи: базы данных + требования (7)
+      data-tasks-3.js   задачи: лёгкий уровень (10)
       questions.js      55 вопросов диагностики
       data-courses.js   3 курса: уроки, цены, outcomes
       store.js          состояние в localStorage (решения, ревью, результаты)

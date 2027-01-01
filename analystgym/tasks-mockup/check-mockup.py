@@ -82,12 +82,12 @@ competency_ids = set(re.findall(r"\{\s*id:\s*'([^']+)',\s*name:.*icon:", all_js[
 collection_ids = set(re.findall(r"id:\s*'([\w-]+)'\s*,\s*\n?\s*name:", all_js["data-core.js"]))
 
 # task ids: top-level task objects start with "id: '...',\n    title:"
-task_ids = set(re.findall(r"\n  \{\n    id:\s*'([\w-]+)',\s*\n    title:", all_js["data-tasks-1.js"] + all_js["data-tasks-2.js"]))
+task_ids = set(re.findall(r"\n  \{\n    id:\s*'([\w-]+)',\s*\n    title:", all_js["data-tasks-1.js"] + all_js["data-tasks-2.js"] + all_js["data-tasks-3.js"]))
 
 print(f"\ntags={len(tag_ids)} levels={level_ids} competencies={len(competency_ids)} collections={len(collection_ids)} tasks={len(task_ids)}")
 
 # ---------- 2. tag/level/collection references ----------
-for fname in ("data-tasks-1.js", "data-tasks-2.js"):
+for fname in ("data-tasks-1.js", "data-tasks-2.js", "data-tasks-3.js"):
     text = all_js[fname]
     # tags arrays
     for match in re.finditer(r"tags:\s*\[([^\]]*)\]", text):
@@ -135,7 +135,7 @@ for qid, comp, diff, middle, answer in qblocks:
             err(f"questions.js: {qid} answer={answer} out of {n_opts} options")
 
 # rubric entries non-empty + keywords non-empty
-for fname in ("data-tasks-1.js", "data-tasks-2.js"):
+for fname in ("data-tasks-1.js", "data-tasks-2.js", "data-tasks-3.js"):
     text = all_js[fname]
     n_rubric = len(re.findall(r"rubric:\s*\[", text))
     n_criteria = len(re.findall(r"\n\s+id:\s*'[\w-]+',\s*\n\s+title:", text))
