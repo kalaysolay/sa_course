@@ -175,12 +175,12 @@
 
   /* ---------- шапка и подвал ---------- */
 
-  /* Меню одно на весь сайт: тренажёр и курсы — разделы одного продукта, а не два сайта. */
+  /* Тест в меню не показываем, чтобы оно оставалось коротким: вход в него есть на главной, в списке задач и в подвале.
+     Меню одно на весь сайт: тренажёр и курсы — разделы одного продукта, а не два сайта. */
   const NAV = [
     { href: 'catalog.html', label: 'Задачи', id: 'catalog' },
     { href: 'collections.html', label: 'Подборки', id: 'collections' },
     { href: 'courses.html', label: 'Курсы', id: 'courses' },
-    { href: 'assessment.html', label: 'Тест', id: 'assessment' },
     { href: 'index.html#pricing', label: 'Цены', id: 'pricing' }
   ];
 
@@ -294,6 +294,7 @@
       ['catalog.html', 'Каталог задач'],
       ['collections.html', 'Подборки по доменам'],
       ['courses.html', 'Курсы'],
+      ['assessment.html', 'Тест по семи темам'],
       ['results.html', 'Мои результаты']
     ]},
     { title: 'Домены', links: [
