@@ -341,7 +341,7 @@
     const mount = document.getElementById('siteFooter');
     if (!mount) return;
     const demo = !window.Api || Api.mode === 'embedded';
-    const about = 'Качалка для системных и бизнес-аналитиков: практические задачи с разбором ИИ, подборки, тест и курсы.';
+    const about = 'Тренажёр для системных и бизнес-аналитиков: практические задачи с разбором ИИ, подборки, тест и курсы.';
     mount.className = 'site-footer';
     mount.innerHTML = `
       <div class="wrap">
