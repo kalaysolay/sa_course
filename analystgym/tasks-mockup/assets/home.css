@@ -31,8 +31,8 @@
 .home-go { display: flex; flex-direction: column; gap: 12px; }
 .home-go .btn { min-height: 66px; padding: 0 34px; font-size: 20px; }
 .home-go small { font-size: 16px; }
-.home .btn svg, .ways svg { transition: transform 0.3s var(--ease); }
-.home .btn:hover svg, .ways a:hover svg { transform: translateX(6px); }
+.home .btn svg { transition: transform 0.3s var(--ease); }
+.home .btn:hover svg { transform: translateX(6px); }
 
 .welcome { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 14px; padding: 16px 22px; border-radius: 20px; background: var(--panel); }
 .welcome p { flex: 1 1 260px; margin: 0; }
@@ -93,22 +93,6 @@
 @keyframes option-shake { 25% { transform: translateX(-8px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
 .home-quiz .home-why { min-height: 84px; margin: 16px 0 0; color: #e4e6e8; font-size: 17px; }
 
-/* ---------- способы ---------- */
-.ways { margin-top: 22px; }
-.ways > * {
-  position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(120px, 0.55fr) minmax(0, 1.6fr) 40px;
-  gap: 4px 24px; align-items: center; padding: 24px 20px; border-top: 1px solid var(--line); transition: color 0.25s, padding 0.35s var(--ease);
-}
-.ways a::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 18px; background: var(--lime);
-  transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.3s var(--ease);
-}
-.ways b { font-size: clamp(22px, 2.6vw, 30px); }
-.ways span { color: var(--muted); }
-.ways a:hover { padding-left: 34px; color: var(--ink); }
-.ways a:hover::before { transform: none; }
-.ways a:hover span { color: var(--ink); }
-
 /* ---------- цены ---------- */
 .prices { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 18px; margin-top: 26px; }
 .price { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 26px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
@@ -122,6 +106,7 @@ html[data-theme="light"] .price-main .btn { --btn-main: var(--lime); --btn-main-
 .price li { position: relative; margin-top: 6px; padding-left: 28px; }
 .price li::before { content: ''; position: absolute; left: 4px; top: 0.42em; width: 12px; height: 6px; border: solid; border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
 .price .btn { margin-top: auto; }
+.price li a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .price small { font-size: 15px; }
 .home-team { margin-top: 20px; color: var(--muted); }
 .home-team .link-btn { font-size: inherit; }
@@ -153,9 +138,6 @@ html[data-theme="light"] .price-main .btn { --btn-main: var(--lime); --btn-main-
   .home-go, .home-go .btn { width: 100%; }
   .home-go .btn { padding: 0 14px; font-size: 18px; }
   .lift-stage canvas { height: 300px; }
-  .ways > * { grid-template-columns: minmax(0, 1fr) 30px; padding: 20px 8px; }
-  .ways span { grid-row: 2; }
-  .ways a:hover { padding-left: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home *, .home *::before { animation: none !important; transition: none !important; }
