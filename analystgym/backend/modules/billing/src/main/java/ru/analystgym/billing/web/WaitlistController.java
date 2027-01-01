@@ -34,7 +34,7 @@ public class WaitlistController {
         this.users = users;
     }
 
-    public record JoinRequest(String email, String phone, String source) {
+    public record JoinRequest(String email, String phone, String source, Boolean consent) {
     }
 
     public record JoinView(UUID id, String email, String phone) {
@@ -47,6 +47,10 @@ public class WaitlistController {
     public ResponseEntity<JoinView> join(@RequestBody JoinRequest body) {
         if (body == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "empty body");
+        }
+        // Контакты без согласия не принимаем, даже если запрос пришёл мимо формы.
+        if (!Boolean.TRUE.equals(body.consent())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "consent required");
         }
         WaitlistEntry saved = waitlist.join(body.email(), body.phone(), body.source());
         return ResponseEntity.status(HttpStatus.CREATED)

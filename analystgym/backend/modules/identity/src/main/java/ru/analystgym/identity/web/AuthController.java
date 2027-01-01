@@ -43,23 +43,26 @@ public class AuthController {
     private final JwtService jwt;
     private final SessionCookies cookies;
     private final boolean googleEnabled;
+    private final String legalVersion;
 
     public AuthController(
             AuthService auth,
             UserRepository users,
             JwtService jwt,
             SessionCookies cookies,
-            @Value("${app.google.enabled:false}") boolean googleEnabled) {
+            @Value("${app.google.enabled:false}") boolean googleEnabled,
+            @Value("${legal.version}") String legalVersion) {
         this.auth = auth;
         this.users = users;
         this.jwt = jwt;
         this.cookies = cookies;
         this.googleEnabled = googleEnabled;
+        this.legalVersion = legalVersion;
     }
 
     @PostMapping("/register")
     public ResponseEntity<MeResponse> register(@Valid @RequestBody RegisterRequest req) {
-        User user = auth.register(req.email(), req.password(), req.name());
+        User user = auth.register(req.email(), req.password(), req.name(), legalVersion);
         AuthService.TokenPair pair = auth.login(req.email(), req.password());
         return withCookies(pair, HttpStatus.CREATED, toMe(user));
     }

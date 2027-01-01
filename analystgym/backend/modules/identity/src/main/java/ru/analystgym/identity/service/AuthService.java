@@ -58,13 +58,14 @@ public class AuthService {
     }
 
     @Transactional
-    public User register(String email, String rawPassword, String name) {
+    public User register(String email, String rawPassword, String name, String legalVersion) {
         PasswordPolicy.validate(rawPassword);
         String norm = normalize(email);
         users.findByEmail(norm).ifPresent(u -> {
             throw new EmailTakenException();
         });
         User user = User.of(norm, passwords.encode(rawPassword), displayName(name, norm));
+        user.acceptLegal(legalVersion);
         return users.save(user);
     }
 

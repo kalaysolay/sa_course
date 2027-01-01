@@ -29,6 +29,10 @@ HTML_FILES = [
     "account.html",
     "privacy.html",
     "terms.html",
+    "consent.html",
+    "privacy-kk.html",
+    "terms-kk.html",
+    "consent-kk.html",
     "admin.html",
 ]
 

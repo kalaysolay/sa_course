@@ -74,7 +74,7 @@ public class SearchPagesController {
     }
 
     /** Короткие адреса документов: их набирают вручную и указывают в анкетах платёжных систем. */
-    @GetMapping({"/privacy", "/terms"})
+    @GetMapping({"/privacy", "/terms", "/consent"})
     public ResponseEntity<Void> legal(jakarta.servlet.http.HttpServletRequest request) {
         return ResponseEntity.status(org.springframework.http.HttpStatus.FOUND)
                 .header("Location", request.getRequestURI() + ".html").build();

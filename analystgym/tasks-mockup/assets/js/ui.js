@@ -307,8 +307,9 @@
       ['index.html', 'Главная'],
       ['index.html#pricing', 'Цены'],
       ['index.html#faq', 'Вопросы и ответы'],
-      ['privacy.html', 'Обработка данных'],
-      ['terms.html', 'Оферта']
+      ['terms.html', 'Публичная оферта'],
+      ['privacy.html', 'Политика конфиденциальности'],
+      ['terms.html#requisites', 'Реквизиты и контакты']
     ]}
   ];
 

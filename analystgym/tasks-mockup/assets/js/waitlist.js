@@ -102,7 +102,7 @@
    * 409 с сервера маппим в {duplicate:true}, а не в ошибку.
    */
   async function submit(email, phone, source) {
-    const payload = { email: cleanEmail(email), phone, source: source || '' };
+    const payload = { email: cleanEmail(email), phone, source: source || '', consent: true };
     if (window.Api && typeof Api.post === 'function') {
       try {
         await Api.post('/api/waitlist', payload);
@@ -157,7 +157,7 @@
       </div>
       <p class="muted" style="font-size:12px">Основной контакт — почта. Номер другой страны вводите с + и кодом.</p>
       <label class="consent"><input id="wlConsent" type="checkbox">
-        <span>Согласен на <a href="privacy.html" target="_blank" rel="noopener">обработку почты и телефона</a>, чтобы со мной связались по этой заявке</span></label>
+        <span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку почты и телефона</a>, чтобы со мной связались по этой заявке</span></label>
       <p data-role="status" role="status" aria-live="polite"></p>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary" data-role="send">Оставить заявку</button>

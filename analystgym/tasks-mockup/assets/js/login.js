@@ -144,7 +144,7 @@
         regEmail: emailError(email),
         regPassword: passwordError(password),
         regConsent: agreed('regConsent') ? '' : 'Без согласия на обработку данных аккаунт создать нельзя.',
-        regTerms: agreed('regTerms') ? '' : 'Примите условия использования.'
+        regTerms: agreed('regTerms') ? '' : 'Подтвердите возраст и примите оферту.'
       })) return;
       const btn = document.getElementById('regBtn');
       btn.disabled = true;
@@ -215,7 +215,7 @@
           <span class="muted" style="font-size:12px">или</span>
         </div>
         <button class="btn btn-outline" type="button" id="googleBtn" style="width:100%">Продолжить через Google</button>
-        <p class="muted mt-16" style="font-size:12px">При первом входе через Google создаётся аккаунт. Продолжая, вы соглашаетесь на <a href="privacy.html" style="color:var(--accent)">обработку данных</a> и принимаете <a href="terms.html" style="color:var(--accent)">условия использования</a>.</p>`;
+        <p class="muted mt-16" style="font-size:12px">При первом входе через Google создаётся аккаунт. Продолжая, вы даёте <a href="consent.html" style="color:var(--accent)">согласие на обработку данных</a> и принимаете <a href="terms.html" style="color:var(--accent)">публичную оферту</a>.</p>`;
       document.getElementById('googleBtn').addEventListener('click', () => {
         window.location.href = '/api/auth/oauth2/google';
       });

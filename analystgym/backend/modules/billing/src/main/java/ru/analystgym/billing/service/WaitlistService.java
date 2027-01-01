@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.regex.Pattern;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,9 +25,11 @@ public class WaitlistService {
             Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$");
 
     private final WaitlistRepository waitlist;
+    private final String legalVersion;
 
-    public WaitlistService(WaitlistRepository waitlist) {
+    public WaitlistService(WaitlistRepository waitlist, @Value("${legal.version}") String legalVersion) {
         this.waitlist = waitlist;
+        this.legalVersion = legalVersion;
     }
 
     /** Почта строчными: регистр при сравнении не должен плодить дубли. */
@@ -70,6 +73,7 @@ public class WaitlistService {
                     && !"team".equals(existing.get().getSource())) {
                 existing.get().setSource("team");
                 existing.get().setPhone(phone);
+                existing.get().setConsent(legalVersion);
                 return waitlist.save(existing.get());
             }
             throw new ResponseStatusException(HttpStatus.CONFLICT, "already_registered");
@@ -78,6 +82,7 @@ public class WaitlistService {
         entry.setId(UUID.randomUUID());
         entry.setEmail(email);
         entry.setPhone(phone);
+        entry.setConsent(legalVersion);
         String source = rawSource == null ? "" : rawSource.trim();
         entry.setSource(source.length() > 32 ? source.substring(0, 32) : source);
         return waitlist.save(entry);

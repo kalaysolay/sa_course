@@ -46,7 +46,7 @@ test('После регистрации гостевые черновики пе
   assert.equal(asked.length, 0);
   assert.equal(c.Store.solution('t1').tabs[0].content, 'Моё');
   assert.equal(c.Store.solution('t2').tabs[0].content, 'Второе');
-  assert.deepEqual(Object.keys(sent[0]).sort(), ['email', 'password'], 'Форма больше не требует имя');
+  assert.deepEqual(Object.keys(sent[0]).sort(), ['consent', 'email', 'password', 'terms'], 'Форма больше не требует имя');
 });
 
 /* На общем компьютере чужой черновик не должен попасть в аккаунт молча: переносим только отправленную задачу. */

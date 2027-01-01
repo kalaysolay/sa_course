@@ -54,7 +54,7 @@ class AuthServiceTest {
         when(users.findByEmail("user@example.com")).thenReturn(Optional.empty());
         when(users.save(any(User.class))).thenAnswer(call -> call.getArgument(0));
 
-        User saved = auth().register("  User@Example.COM ", "password123", "Тест");
+        User saved = auth().register("  User@Example.COM ", "password123", "Тест", "2027-01-02");
 
         assertThat(saved.getEmail()).isEqualTo("user@example.com");
         ArgumentCaptor<User> captor = ArgumentCaptor.forClass(User.class);
@@ -69,9 +69,9 @@ class AuthServiceTest {
         when(users.findByEmail(any())).thenReturn(Optional.empty());
         when(users.save(any(User.class))).thenAnswer(call -> call.getArgument(0));
 
-        assertThat(auth().register("anna.k@example.com", "password123", null).getName()).isEqualTo("anna.k");
-        assertThat(auth().register("anna.k@example.com", "password123", "  ").getName()).isEqualTo("anna.k");
-        assertThat(auth().register("anna.k@example.com", "password123", " Анна ").getName()).isEqualTo("Анна");
+        assertThat(auth().register("anna.k@example.com", "password123", null, "2027-01-02").getName()).isEqualTo("anna.k");
+        assertThat(auth().register("anna.k@example.com", "password123", "  ", "2027-01-02").getName()).isEqualTo("anna.k");
+        assertThat(auth().register("anna.k@example.com", "password123", " Анна ", "2027-01-02").getName()).isEqualTo("Анна");
     }
 
     @Test
@@ -79,7 +79,7 @@ class AuthServiceTest {
         when(users.findByEmail("dup@example.com"))
                 .thenReturn(Optional.of(User.of("dup@example.com", "hash", "Дубль")));
 
-        assertThatThrownBy(() -> auth().register("dup@example.com", "password123", "Дубль"))
+        assertThatThrownBy(() -> auth().register("dup@example.com", "password123", "Дубль", "2027-01-02"))
                 .isInstanceOf(AuthService.EmailTakenException.class);
     }
 
@@ -124,7 +124,7 @@ class AuthServiceTest {
         when(users.save(any(User.class))).thenAnswer(call -> call.getArgument(0));
 
         User saved = auth()
-                .register("Boss@Example.com", "password123", "Босс");
+                .register("Boss@Example.com", "password123", "Босс", "2027-01-02");
 
         assertThat(saved.getRole()).isEqualTo("STUDENT");
     }
@@ -134,7 +134,7 @@ class AuthServiceTest {
         when(users.findByEmail("user@example.com")).thenReturn(Optional.empty());
         when(users.save(any(User.class))).thenAnswer(call -> call.getArgument(0));
 
-        User saved = auth().register("user@example.com", "password123", "Тест");
+        User saved = auth().register("user@example.com", "password123", "Тест", "2027-01-02");
 
         assertThat(saved.getRole()).isEqualTo("STUDENT");
     }

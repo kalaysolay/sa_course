@@ -118,7 +118,7 @@ class SessionIntegrationTest {
         var moved = mvc.perform(get("/practice.html?utm_source=test")).andExpect(status().isMovedPermanently()).andReturn().getResponse();
         assertThat(moved.getHeader("Location")).isEqualTo("/?utm_source=test");
         // Документы открыты без входа; черновики не попадают в поиск.
-        for (String page : new String[]{"/privacy", "/terms"}) {
+        for (String page : new String[]{"/privacy", "/terms", "/consent"}) {
             assertThat(mvc.perform(get(page)).andExpect(status().isFound()).andReturn().getResponse().getHeader("Location")).isEqualTo(page + ".html");
             assertThat(mvc.perform(get(page + ".html")).andExpect(status().isOk()).andReturn().getResponse().getHeader("X-Robots-Tag")).isEqualTo("noindex, nofollow");
         }
@@ -602,9 +602,35 @@ class SessionIntegrationTest {
                 .andExpect(status().isConflict());
     }
 
+    /** Без согласия и оферты нет ни аккаунта, ни заявки, а принятая редакция остаётся в базе: иначе в споре нечем подтвердить договор. */
+    @Test
+    void согласиеОбязательноИСохраняетсяСРедакцией() throws Exception {
+        String email = email();
+        for (Map<String, Object> flags : List.<Map<String, Object>>of(Map.of(), Map.of("consent", true), Map.of("consent", false, "terms", true))) {
+            var body = new java.util.HashMap<String, Object>(flags);
+            body.put("email", email);
+            body.put("password", "password123");
+            mvc.perform(post("/api/auth/register").with(csrf()).contentType("application/json")
+                    .content(json.writeValueAsString(body))).andExpect(status().isBadRequest());
+        }
+        assertThat(users.findByEmail(email)).isEmpty();
+        register(email);
+        var user = users.findByEmail(email).orElseThrow();
+        assertThat(user.getLegalVersion()).isEqualTo("2027-01-02");
+        assertThat(user.getLegalAcceptedAt()).isNotNull();
+
+        mvc.perform(post("/api/waitlist").with(csrf()).contentType("application/json")
+                .content(json.writeValueAsString(Map.of("email", email, "phone", "+77010000000")))).andExpect(status().isBadRequest());
+        mvc.perform(post("/api/waitlist").with(csrf()).contentType("application/json")
+                .content(json.writeValueAsString(Map.of("email", email, "phone", "+77010000000", "consent", true)))).andExpect(status().isCreated());
+        assertThat(jdbc.queryForObject("SELECT consent_version FROM waitlist WHERE email=? AND consent_at IS NOT NULL", String.class, email))
+                .isEqualTo("2027-01-02");
+    }
+
     private MvcResult register(String email) throws Exception {
         return mvc.perform(post("/api/auth/register").with(csrf()).contentType("application/json")
-                .content(json.writeValueAsString(Map.of("email", email, "password", "password123", "name", "Тест"))))
+                .content(json.writeValueAsString(Map.of("email", email, "password", "password123", "name", "Тест",
+                        "consent", true, "terms", true))))
                 .andExpect(status().isCreated()).andReturn();
     }
 
@@ -971,7 +997,8 @@ class SessionIntegrationTest {
     void регистрацияБезИмениИОстатокБесплатныхРазборов() throws Exception {
         String email = email();
         var login = mvc.perform(post("/api/auth/register").with(csrf()).contentType("application/json")
-                .content(json.writeValueAsString(Map.of("email", email, "password", "password123"))))
+                .content(json.writeValueAsString(Map.of("email", email, "password", "password123",
+                        "consent", true, "terms", true))))
                 .andExpect(status().isCreated()).andReturn();
         assertThat(bodyOf(login).path("name").asText()).isEqualTo(email.substring(0, email.indexOf('@')));
 

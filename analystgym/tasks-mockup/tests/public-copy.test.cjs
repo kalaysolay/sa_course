@@ -34,12 +34,23 @@ test('Технические подписи подвала остаются то
 });
 
 /* Ссылки на документы вели в 401: проверяем, что страницы есть и доступны из подвала и форм. */
-test('Политика и оферта существуют, помечены черновиком и доступны из форм', () => {
-  for (const name of ['privacy.html', 'terms.html']) {
-    assert.match(visible(read(name)), /Черновик/);
-    assert.ok(read('assets/js/ui.js').includes(`['${name}'`), name + ' в подвале');
-    assert.ok(read('login.html').includes(`href="${name}"`), name + ' в регистрации');
+test('Документы есть на двух языках, одинаковы по структуре и доступны из форм', () => {
+  const version = /version: "([\d-]+)"/.exec(read('../backend/app/src/main/resources/application.yml').split('\nlegal:')[1])[1];
+  const shown = version.split('-').reverse().join('.');
+  const count = (html, tag) => html.split(tag).length;
+  for (const name of ['privacy', 'terms', 'consent']) {
+    const ru = read(name + '.html'), kk = read(name + '-kk.html');
+    for (const html of [ru, kk]) {
+      // Дата на странице и редакция, которую пишет сервер, обязаны совпадать.
+      assert.ok(html.includes(shown), name + ': дата редакции');
+      // Плашка и незаполненные места живут вместе: нельзя снять одно и забыть другое.
+      assert.equal(html.includes('legal-draft'), html.includes('<mark>'), name + ': плашка черновика');
+    }
+    for (const tag of ['<h2', '<p>', '<li>', '<tr>', '<mark>']) assert.equal(count(ru, tag), count(kk, tag), `${name}: ${tag}`);
+    assert.ok(ru.includes(`href="${name}-kk.html"`) && kk.includes(`href="${name}.html"`), name + ': переключатель языка');
+    assert.ok(read('login.html').includes(`href="${name}.html"`), name + ' в регистрации');
   }
+  for (const name of ['privacy.html', 'terms.html']) assert.ok(read('assets/js/ui.js').includes(`['${name}'`), name + ' в подвале');
   // Согласие ставит человек: флажок не может быть отмечен заранее.
   for (const file of ['login.html', 'assets/js/waitlist.js']) {
     assert.match(read(file), /type="checkbox"/);

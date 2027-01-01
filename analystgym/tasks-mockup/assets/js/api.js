@@ -291,7 +291,7 @@
 
     /* ---------- вход (куки ставит сервер, сюда токены не возвращаются) ---------- */
     async register(email, password) {
-      changeUser(await postJson('/api/auth/register', { email, password }), true);
+      changeUser(await postJson('/api/auth/register', { email, password, consent: true, terms: true }), true);
       await offerGuestDrafts(true);
       return Api.user;
     },
@@ -445,7 +445,7 @@
 
     /* ---------- предзапись на Pro (вместо paywall): гостевая ---------- */
     async submitWaitlist(email, phone, source) {
-      return postJson('/api/waitlist', { email, phone, source: source || '' });
+      return postJson('/api/waitlist', { email, phone, source: source || '', consent: true });
     },
 
     /* ---------- биллинг (Фаза 4): тарифы, заказы, Pro-статус ---------- */    async plans() {

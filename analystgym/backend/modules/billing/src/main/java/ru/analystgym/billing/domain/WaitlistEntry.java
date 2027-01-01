@@ -28,6 +28,13 @@ public class WaitlistEntry {
     @Column(nullable = false)
     private String source = "";
 
+    /** Редакция согласия, которую принял человек; null у заявок до её введения. */
+    @Column(name = "consent_version")
+    private String consentVersion;
+
+    @Column(name = "consent_at")
+    private Instant consentAt;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -65,6 +72,15 @@ public class WaitlistEntry {
 
     public void setSource(String source) {
         this.source = source;
+    }
+
+    public String getConsentVersion() {
+        return consentVersion;
+    }
+
+    public void setConsent(String version) {
+        consentVersion = version;
+        consentAt = Instant.now();
     }
 
     public Instant getCreatedAt() {

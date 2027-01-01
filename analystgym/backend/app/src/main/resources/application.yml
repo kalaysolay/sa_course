@@ -37,6 +37,11 @@ app:
     # В проде за https — true (см. deploy/.env.example). Локально по http — false.
     secure: ${APP_COOKIES_SECURE:false}
 
+# Дата редакции оферты, политики и согласия: записывается при регистрации и заявке.
+# Меняется вместе с текстом terms/privacy/consent*.html, поэтому не выносится в env.
+legal:
+  version: "2027-01-02"
+
 analytics:
   metrika-id: ${ANALYTICS_METRIKA_ID:}
 

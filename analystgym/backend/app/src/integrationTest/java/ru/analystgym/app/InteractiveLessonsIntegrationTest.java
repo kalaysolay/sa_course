@@ -378,7 +378,7 @@ abstract class InteractiveLessonHttpTest {
     Account account() throws Exception {
         String email = UUID.randomUUID() + "@example.com";
         var registered = expect(request("POST", "/api/auth/register", csrfSession(),
-                Map.of("email", email, "password", PASSWORD, "name", "Участник проверки"), null, true), 201);
+                Map.of("email", email, "password", PASSWORD, "name", "Участник проверки", "consent", true, "terms", true), null, true), 201);
         return new Account(email, UUID.fromString(text(body(registered), "id")));
     }
 

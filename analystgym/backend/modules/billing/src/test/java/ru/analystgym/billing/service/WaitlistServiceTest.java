@@ -46,7 +46,7 @@ class WaitlistServiceTest {
     }
 
     private WaitlistService serviceOf(ru.analystgym.billing.repo.WaitlistRepository repo) {
-        return new WaitlistService(repo);
+        return new WaitlistService(repo, "2027-01-02");
     }
 
     private ru.analystgym.billing.repo.WaitlistRepository emptyRepo() {

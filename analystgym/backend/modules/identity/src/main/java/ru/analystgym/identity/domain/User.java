@@ -41,6 +41,13 @@ public class User {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    /** Редакция оферты и согласия, которые человек принял при регистрации; null — принимал до их вступления в силу. */
+    @Column(name = "legal_version")
+    private String legalVersion;
+
+    @Column(name = "legal_accepted_at")
+    private Instant legalAcceptedAt;
+
     protected User() {
         // Конструктор для Hibernate: сущность создаём через of(...).
     }
@@ -59,6 +66,20 @@ public class User {
     @PrePersist
     void onCreate() {
         createdAt = Instant.now();
+    }
+
+    /** Фиксирует, какую редакцию документов и когда принял человек: это доказательство на случай спора. */
+    public void acceptLegal(String version) {
+        legalVersion = version;
+        legalAcceptedAt = Instant.now();
+    }
+
+    public String getLegalVersion() {
+        return legalVersion;
+    }
+
+    public Instant getLegalAcceptedAt() {
+        return legalAcceptedAt;
     }
 
     public UUID getId() {
