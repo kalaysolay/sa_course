@@ -13,13 +13,7 @@
   margin-top: 8px; padding: clamp(28px, 4vw, 54px) clamp(22px, 3.6vw, 48px);
   border-radius: 36px; background: var(--lime); color: var(--ink);
 }
-/* Пиксельный шрифт только для главного заголовка, в пару к пиксельному аналитику.
-   Лежит у нас: заголовок не ждёт внешнего сервиса. Лицензия OFL рядом с файлом. */
-@font-face {
-  font-family: 'Handjet'; font-weight: 800; font-display: swap;
-  src: url('fonts/handjet-cyrillic-800-normal.woff2') format('woff2');
-}
-.home-hero h1 { position: relative; font-family: 'Handjet', var(--font-ui); font-size: clamp(48px, 14vw, 192px); line-height: 0.86; font-weight: 800; letter-spacing: 0; cursor: default; touch-action: pan-y; }
+.home-hero h1 { position: relative; font-size: clamp(33px, 9.2vw, 126px); line-height: 1; font-weight: 800; letter-spacing: -0.025em; cursor: default; touch-action: pan-y; }
 .home-hero h1 > span { display: block; white-space: nowrap; }
 /* --p: насколько буква «накачалась» под курсором, 0..1 (считает landing.js) */
 .home-hero h1 i {
