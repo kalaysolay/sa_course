@@ -108,7 +108,6 @@ html[data-theme="light"] .price-main .btn { --btn-main: var(--lime); --btn-main-
 .price .btn { margin-top: auto; }
 .price li a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .price small { font-size: 15px; }
-.price small a { color: inherit; text-decoration: underline; }
 .home-team { margin-top: 20px; color: var(--muted); }
 .home-team .link-btn { font-size: inherit; }
 
