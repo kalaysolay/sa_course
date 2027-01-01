@@ -75,13 +75,15 @@ class UpgradeTest(unittest.TestCase):
                                 'status': 'created', 'passwordMatches': True} for a in accounts]).encode()
         return b''
 
-    def execute(self, label='test-one', fail_health=False, digest=None):
+    def execute(self, label='test-one', fail_health=False, digest=None, staff=True, marker='hub-coming-soon'):
         """Root/HTTPS/gateway заменены тестовыми двойниками; файлы остаются реальными."""
         access = SimpleNamespace(trusted=lambda p: None, validate=lambda c, s: None,
                                  atomic_write=self.write, compose=lambda s: ['docker', 'compose'])
         loader = SimpleNamespace(load_module=lambda: access)
         arguments = ['tool', '--archive', str(self.archive), '--sha256', digest or self.digest,
-                     '--config-digest', self.config_digest, '--release', label]
+                     '--config-digest', self.config_digest, '--release', label, '--page-marker', marker]
+        if staff:
+            arguments.append('--bootstrap-staff')
         with contextlib.ExitStack() as stack:
             stack.enter_context(patch.object(upgrade, 'BASE', self.base))
             stack.enter_context(patch.object(upgrade, 'RELEASES', self.releases))
@@ -115,6 +117,20 @@ class UpgradeTest(unittest.TestCase):
             self.execute(fail_health=True)
         self.assertEqual(json.loads((self.base/'compose.json').read_text()), self.old)
         self.assertEqual(self.inputs, [])
+
+    def test_plain_release_does_not_touch_staff(self):
+        """Обычное обновление меняет образ, но не создаёт аккаунты и файл паролей."""
+        self.execute(staff=False)
+        actual = json.loads((self.base/'compose.json').read_text())
+        self.assertEqual(actual['services']['app']['image'], 'sha256:'+'b'*64)
+        self.assertEqual(self.inputs, [])
+        self.assertFalse((self.base/'staff-credentials.json').exists())
+
+    def test_old_page_restores_original(self):
+        """Если сайт отдаёт не новую главную, прежняя конфигурация возвращается."""
+        with self.assertRaises(RuntimeError):
+            self.execute(staff=False, marker='нет такой строки')
+        self.assertEqual(json.loads((self.base/'compose.json').read_text()), self.old)
 
     def test_bad_archive_never_runs_docker(self):
         """Неверный SHA останавливает выпуск до загрузки/замены образа."""

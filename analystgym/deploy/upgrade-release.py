@@ -59,6 +59,10 @@ def main():
     parser.add_argument('--config-digest', required=True)
     parser.add_argument('--release', required=True)
     parser.add_argument('--staff-domain', default='analystgym.pro')
+    # Служебные аккаунты нужны один раз; при обычном обновлении их не трогаем.
+    parser.add_argument('--bootstrap-staff', action='store_true')
+    # Строка, которая есть только на новой главной: отличает новый образ от прежнего.
+    parser.add_argument('--page-marker', required=True)
     args = parser.parse_args()
     if os.geteuid() != 0:
         raise RuntimeError('Одобрение релиза выполняется root')
@@ -117,13 +121,20 @@ def main():
         health()
         with urllib.request.urlopen('https://analystgym.pro/', timeout=15) as response:
             page = response.read().decode('utf-8')
-        if 'hub-coming-soon' not in page or 'href="courses.html"' in page:
+        if args.page_marker not in page:
             raise RuntimeError('Новая главная не прошла проверку')
     except Exception:
-        # Этот релиз не меняет схему БД: возврат прежнего образа совместим.
+        # Возвращаем только образ: применённые миграции остаются в БД, а прежний образ
+        # их пропускает. Совместимость старого образа с новой схемой проверяют до выпуска
+        # (RELEASES.md); дамп database.dump автоматически не восстанавливаем.
         access.atomic_write(BASE/'compose.json', original, 0o600)
         run(['/usr/local/sbin/analystgym-deploy', 'deploy'])
         raise RuntimeError('Проверка релиза не прошла; прежняя конфигурация восстановлена')
+    if not args.bootstrap_staff:
+        access.atomic_write(destination/'result.json', json.dumps({'image': image, 'archiveSha256': args.sha256,
+                            'status': 'ok'}, indent=2)+'\n', 0o600)
+        print('Готово: новый образ работает, служебные аккаунты не менялись', flush=True)
+        return
     print('4/5: создание служебных пользователей без смены существующих паролей', flush=True)
     credentials = BASE/'staff-credentials.json'
     if credentials.exists():
